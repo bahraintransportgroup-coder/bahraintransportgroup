@@ -130,6 +130,15 @@ export default function CorporateTravelPage() {
                 </div>
             </section>
 
+            <section className="pb-20 bg-slate-50">
+                <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                    <p className="text-slate-600">
+                        Picking up from a specific office? See fixed-rate transfers for
+                        {' '}<Link href="/bahrain-business-transfer" className="text-amber-600 font-semibold hover:text-amber-700">every major Bahrain business district</Link>.
+                    </p>
+                </div>
+            </section>
+
             <CTASection />
         </div>
     );

@@ -65,7 +65,7 @@ export function CTASection({ locale = 'en' }: CTASectionProps) {
           >
             <GradientButton href="tel:+97334427708" variant="primary" external>
               <Phone className="w-5 h-5 mr-2" />
-              {isArabic ? 'اتصل الآن' : 'Call Now'}
+              {isArabic ? 'اتصل: 3442 7708 973+' : 'Call: +973 3442 7708'}
             </GradientButton>
             <GradientButton
               href={whatsappLink}
@@ -73,7 +73,7 @@ export function CTASection({ locale = 'en' }: CTASectionProps) {
               external
             >
               <MessageCircle className="w-5 h-5 mr-2" />
-              {isArabic ? 'واتساب الآن' : 'WhatsApp Now'}
+              {isArabic ? 'واتساب: 3442 7708 973+' : 'WhatsApp: +973 3442 7708'}
             </GradientButton>
           </motion.div>
         </motion.div>

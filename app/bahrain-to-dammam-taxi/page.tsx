@@ -124,7 +124,7 @@ export default function CompactRoutePage() {
                         <Shield className="w-4 h-4" /> Ministry Approved
                     </div>
                     <p className="mt-6">
-                        Traveling the other way? See our <Link href="/dammam-to-bahrain-taxi" className="text-amber-600 font-semibold hover:text-amber-700">Dammam to Bahrain taxi</Link> page, or book a direct <Link href="/bahrain-to-dammam-airport-taxi" className="text-amber-600 font-semibold hover:text-amber-700">Bahrain to Dammam Airport (DMM) transfer</Link>.
+                        Traveling the other way? See our <Link href="/dammam-to-bahrain-taxi" className="text-amber-600 font-semibold hover:text-amber-700">Dammam to Bahrain taxi</Link> page, or book a direct <Link href="/bahrain-to-dammam-airport-taxi" className="text-amber-600 font-semibold hover:text-amber-700">Bahrain to Dammam Airport (DMM) transfer</Link>. Staying at a specific hotel? See our <Link href="/dammam-hotel-transfer" className="text-amber-600 font-semibold hover:text-amber-700">Dammam hotel transfer directory</Link>.
                     </p>
                 </div>
 

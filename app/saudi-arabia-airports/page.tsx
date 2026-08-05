@@ -32,6 +32,23 @@ const charterRoutes = [
     { name: 'Jizan Regional Airport', code: 'GIZ', distance: '~1,850km', href: '/bahrain-to-jizan-airport-taxi' },
 ];
 
+const returnRoutes = [
+    { name: 'Dammam (King Fahd) Airport to Bahrain', href: '/dammam-airport-to-bahrain-taxi' },
+    { name: 'Riyadh (King Khalid) Airport to Bahrain', href: '/riyadh-to-bahrain-taxi' },
+    { name: 'Al-Qassim Airport to Bahrain', href: '/qassim-airport-to-bahrain-taxi' },
+    { name: 'Hail Airport to Bahrain', href: '/hail-airport-to-bahrain-taxi' },
+    { name: 'Jeddah Airport to Bahrain', href: '/jeddah-airport-to-bahrain-taxi' },
+    { name: 'Medina Airport to Bahrain', href: '/medina-airport-to-bahrain-taxi' },
+    { name: 'Taif Airport to Bahrain', href: '/taif-airport-to-bahrain-taxi' },
+    { name: 'Yanbu Airport to Bahrain', href: '/yanbu-airport-to-bahrain-taxi' },
+    { name: 'Al-Jawf Airport to Bahrain', href: '/aljawf-airport-to-bahrain-taxi' },
+    { name: 'Al-Baha Airport to Bahrain', href: '/albaha-airport-to-bahrain-taxi' },
+    { name: 'Al Ula Airport to Bahrain', href: '/alula-airport-to-bahrain-taxi' },
+    { name: 'Abha Airport to Bahrain', href: '/abha-airport-to-bahrain-taxi' },
+    { name: 'Tabuk Airport to Bahrain', href: '/tabuk-airport-to-bahrain-taxi' },
+    { name: 'Jizan Airport to Bahrain', href: '/jizan-airport-to-bahrain-taxi' },
+];
+
 export default function SaudiArabiaAirportsPage() {
     return (
         <div className="bg-white min-h-screen pt-20">
@@ -83,6 +100,25 @@ export default function SaudiArabiaAirportsPage() {
                                     <p className="font-bold text-slate-900 group-hover:text-amber-700 transition-colors">{route.name}</p>
                                     <p className="text-xs text-slate-500 mt-1">{route.code && `${route.code} • `}{route.distance} from Bahrain</p>
                                 </div>
+                                <MapPin className="w-5 h-5 text-amber-500 flex-shrink-0" />
+                            </Link>
+                        ))}
+                    </div>
+                </div>
+
+                <div className="mt-16">
+                    <h2 className="text-2xl font-bold text-slate-900 mb-2 flex items-center gap-2">
+                        <MapPin className="w-6 h-6 text-amber-600" /> Return Journey (Saudi Arabia to Bahrain)
+                    </h2>
+                    <p className="text-slate-500 mb-6 text-sm">Flying or driving back into Bahrain? Every airport above also has a dedicated return-leg pickup page.</p>
+                    <div className="grid sm:grid-cols-2 gap-4">
+                        {returnRoutes.map((route) => (
+                            <Link
+                                key={route.href}
+                                href={route.href}
+                                className="flex items-center justify-between p-5 bg-slate-50 border border-slate-200 rounded-2xl hover:border-amber-400 hover:bg-amber-50/50 transition-all group"
+                            >
+                                <p className="font-bold text-slate-900 group-hover:text-amber-700 transition-colors text-sm">{route.name}</p>
                                 <MapPin className="w-5 h-5 text-amber-500 flex-shrink-0" />
                             </Link>
                         ))}

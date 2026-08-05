@@ -32,6 +32,9 @@ export function Footer({ locale = 'en' }: FooterProps) {
               <h4 className="text-slate-900 font-semibold mb-4">روابط سريعة</h4>
               <ul className="space-y-2 mb-6">
                 <li><Link href="/ar" className="text-slate-600 hover:text-amber-600 transition-colors text-sm">الرئيسية</Link></li>
+                <li><Link href="/ar/about" className="text-slate-600 hover:text-amber-600 transition-colors text-sm">من نحن</Link></li>
+                <li><Link href="/ar/fleet" className="text-slate-600 hover:text-amber-600 transition-colors text-sm">الأسطول</Link></li>
+                <li><Link href="/ar/help-center" className="text-amber-600 font-bold hover:text-amber-700 transition-colors text-sm">مركز المساعدة</Link></li>
                 <li><Link href="/ar/contact" className="text-slate-600 hover:text-amber-600 transition-colors text-sm">احجز تاكسي</Link></li>
               </ul>
 
@@ -39,11 +42,27 @@ export function Footer({ locale = 'en' }: FooterProps) {
               <ul className="space-y-2">
                 <li><Link href="/ar/airport-transfer" className="text-slate-600 hover:text-amber-600 transition-colors text-sm">توصيل المطار</Link></li>
                 <li><Link href="/ar/city-taxi" className="text-slate-600 hover:text-amber-600 transition-colors text-sm">تاكسي داخل المدينة</Link></li>
-                <li><Link href="/ar/saudi-causeway" className="text-slate-600 hover:text-amber-600 transition-colors text-sm">جسر الملك فهد</Link></li>
+                <li><Link href="/ar/corporate-travel" className="text-slate-600 hover:text-amber-600 transition-colors text-sm">نقل الشركات</Link></li>
+                <li><Link href="/ar/hotel-pickup" className="text-slate-600 hover:text-amber-600 transition-colors text-sm">استقبال من الفندق</Link></li>
+                <li><Link href="/ar/chauffeur-service" className="text-slate-600 hover:text-amber-600 transition-colors text-sm">خدمة السائق الخاص</Link></li>
+                <li><Link href="/ar/city-tour" className="text-slate-600 hover:text-amber-600 transition-colors text-sm">استئجار بالساعة</Link></li>
+                <li><Link href="/ar/wedding-transport" className="text-slate-600 hover:text-amber-600 transition-colors text-sm">نقل الأعراس</Link></li>
+                <li><Link href="/ar/student-transport" className="text-slate-600 hover:text-amber-600 transition-colors text-sm">نقل الطلاب</Link></li>
+                <li><Link href="/ar/pet-transport" className="text-slate-600 hover:text-amber-600 transition-colors text-sm">نقل الحيوانات الأليفة</Link></li>
               </ul>
             </div>
 
             <div>
+              <h4 className="text-slate-900 font-semibold mb-4">المسارات الحدودية</h4>
+              <ul className="space-y-2 mb-6">
+                <li><Link href="/ar/bahrain-to-dammam-taxi" className="text-slate-600 hover:text-amber-600 transition-colors text-sm">البحرين إلى الدمام</Link></li>
+                <li><Link href="/ar/dammam-to-bahrain-taxi" className="text-slate-600 hover:text-amber-600 transition-colors text-sm">الدمام إلى البحرين</Link></li>
+                <li><Link href="/ar/manama-to-riyadh-taxi" className="text-slate-600 hover:text-amber-600 transition-colors text-sm">البحرين إلى الرياض</Link></li>
+                <li><Link href="/ar/riyadh-to-bahrain-taxi" className="text-slate-600 hover:text-amber-600 transition-colors text-sm">الرياض إلى البحرين</Link></li>
+                <li><Link href="/ar/bahrain-to-khobar-taxi" className="text-slate-600 hover:text-amber-600 transition-colors text-sm">البحرين إلى الخبر</Link></li>
+                <li><Link href="/ar/saudi-causeway" className="text-slate-600 hover:text-amber-600 transition-colors text-sm">جسر الملك فهد</Link></li>
+              </ul>
+
               <h4 className="text-slate-900 font-semibold mb-4">الأسعار</h4>
               <ul className="space-y-2 mb-6">
                 <li><Link href="/ar/fare-calculator" className="text-slate-600 hover:text-amber-600 transition-colors text-sm">حاسبة الأجرة</Link></li>
@@ -207,8 +226,19 @@ export function Footer({ locale = 'en' }: FooterProps) {
               <li><Link href="/manama-to-riyadh-taxi" className="text-slate-600 hover:text-amber-600 transition-colors text-sm">Bahrain to Riyadh</Link></li>
               <li><Link href="/riyadh-to-bahrain-taxi" className="text-slate-600 hover:text-amber-600 transition-colors text-sm">Riyadh to Bahrain</Link></li>
               <li><Link href="/bahrain-to-khobar-taxi" className="text-slate-600 hover:text-amber-600 transition-colors text-sm">Bahrain to Khobar</Link></li>
+              <li><Link href="/khobar-to-bahrain-taxi" className="text-slate-600 hover:text-amber-600 transition-colors text-sm">Khobar to Bahrain</Link></li>
               <li><Link href="/saudi-arabia-airports" className="text-amber-600 font-semibold hover:text-amber-700 transition-colors text-sm">All Saudi Arabia Airports →</Link></li>
               <li><Link href="/bahrain-to-kuwait-taxi" className="text-slate-600 hover:text-amber-600 transition-colors text-sm">Bahrain to Kuwait</Link></li>
+              <li><Link href="/dammam-hotel-transfer" className="text-amber-600 font-semibold hover:text-amber-700 transition-colors text-sm">All Dammam Hotels →</Link></li>
+              <li><Link href="/bahrain-hotel-transfer" className="text-amber-600 font-semibold hover:text-amber-700 transition-colors text-sm">All Bahrain Hotels →</Link></li>
+              <li><Link href="/bahrain-business-transfer" className="text-amber-600 font-semibold hover:text-amber-700 transition-colors text-sm">All Bahrain Business Districts →</Link></li>
+              <li><Link href="/bahrain-landmark-transfer" className="text-amber-600 font-semibold hover:text-amber-700 transition-colors text-sm">All Bahrain Landmarks →</Link></li>
+              <li><Link href="/bahrain-venue-transfer" className="text-amber-600 font-semibold hover:text-amber-700 transition-colors text-sm">All Malls & Entertainment →</Link></li>
+              <li><Link href="/bahrain-service-transfer" className="text-amber-600 font-semibold hover:text-amber-700 transition-colors text-sm">All Hospitals & Govt Centres →</Link></li>
+              <li><Link href="/bahrain-residential-transfer" className="text-amber-600 font-semibold hover:text-amber-700 transition-colors text-sm">All Residential & Clubs →</Link></li>
+              <li><Link href="/bahrain-embassy-transfer" className="text-amber-600 font-semibold hover:text-amber-700 transition-colors text-sm">All Embassies & Free Zones →</Link></li>
+              <li><Link href="/bahrain-heritage-transfer" className="text-amber-600 font-semibold hover:text-amber-700 transition-colors text-sm">All Souqs & Heritage Sites →</Link></li>
+              <li><Link href="/school-transfer" className="text-amber-600 font-semibold hover:text-amber-700 transition-colors text-sm">All Schools & Universities →</Link></li>
             </ul>
 
             <h4 className="text-slate-900 font-semibold mb-4">Verified Reputation</h4>

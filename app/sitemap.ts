@@ -1,6 +1,15 @@
 import { MetadataRoute } from 'next';
 import { getAllSlugs } from '@/lib/locations';
 import { getAllAirportSlugs } from '@/lib/airports';
+import { getAllDammamHotelSlugs, getAllBahrainHotelSlugs } from '@/lib/hotels';
+import { getAllBusinessLocationSlugs } from '@/lib/business-locations';
+import { getAllLandmarkSlugs } from '@/lib/landmarks';
+import { getAllEntertainmentVenueSlugs } from '@/lib/entertainment';
+import { getAllServiceLocationSlugs } from '@/lib/services';
+import { getAllResidentialLeisureLocationSlugs } from '@/lib/residential-leisure';
+import { getAllDiplomaticIndustrialLocationSlugs } from '@/lib/diplomatic-industrial';
+import { getAllHeritageVenueSlugs } from '@/lib/heritage-venues';
+import { getAllSchoolSlugs } from '@/lib/schools';
 
 export default function sitemap(): MetadataRoute.Sitemap {
     const baseUrl = 'https://bahraintransportgroup.com';
@@ -63,6 +72,29 @@ export default function sitemap(): MetadataRoute.Sitemap {
         '/bahrain-to-aljawf-airport-taxi',
         '/bahrain-to-alula-airport-taxi',
         '/bahrain-to-kuwait-taxi',
+        '/khobar-to-bahrain-taxi',
+        '/qassim-airport-to-bahrain-taxi',
+        '/hail-airport-to-bahrain-taxi',
+        '/jeddah-airport-to-bahrain-taxi',
+        '/medina-airport-to-bahrain-taxi',
+        '/taif-airport-to-bahrain-taxi',
+        '/yanbu-airport-to-bahrain-taxi',
+        '/abha-airport-to-bahrain-taxi',
+        '/tabuk-airport-to-bahrain-taxi',
+        '/jizan-airport-to-bahrain-taxi',
+        '/albaha-airport-to-bahrain-taxi',
+        '/aljawf-airport-to-bahrain-taxi',
+        '/alula-airport-to-bahrain-taxi',
+        '/dammam-hotel-transfer',
+        '/bahrain-hotel-transfer',
+        '/bahrain-business-transfer',
+        '/bahrain-landmark-transfer',
+        '/bahrain-venue-transfer',
+        '/bahrain-service-transfer',
+        '/bahrain-residential-transfer',
+        '/bahrain-embassy-transfer',
+        '/bahrain-heritage-transfer',
+        '/school-transfer',
     ].map((route) => ({
         url: `${baseUrl}${route}/`,
         lastModified: new Date(),
@@ -128,5 +160,81 @@ export default function sitemap(): MetadataRoute.Sitemap {
         priority: 0.9,
     }));
 
-    return [...staticPages, ...arPages, ...locationPages, ...airportPages];
+    const dammamHotelPages = getAllDammamHotelSlugs().map((slug) => ({
+        url: `${baseUrl}/dammam-hotel-transfer/${slug}/`,
+        lastModified: new Date(),
+        changeFrequency: 'weekly' as const,
+        priority: 0.8,
+    }));
+
+    const bahrainHotelPages = getAllBahrainHotelSlugs().map((slug) => ({
+        url: `${baseUrl}/bahrain-hotel-transfer/${slug}/`,
+        lastModified: new Date(),
+        changeFrequency: 'weekly' as const,
+        priority: 0.8,
+    }));
+
+    const businessLocationPages = getAllBusinessLocationSlugs().map((slug) => ({
+        url: `${baseUrl}/bahrain-business-transfer/${slug}/`,
+        lastModified: new Date(),
+        changeFrequency: 'weekly' as const,
+        priority: 0.8,
+    }));
+
+    const landmarkPages = getAllLandmarkSlugs().map((slug) => ({
+        url: `${baseUrl}/bahrain-landmark-transfer/${slug}/`,
+        lastModified: new Date(),
+        changeFrequency: 'weekly' as const,
+        priority: 0.8,
+    }));
+
+    const venuePages = getAllEntertainmentVenueSlugs().map((slug) => ({
+        url: `${baseUrl}/bahrain-venue-transfer/${slug}/`,
+        lastModified: new Date(),
+        changeFrequency: 'weekly' as const,
+        priority: 0.8,
+    }));
+
+    const serviceLocationPages = getAllServiceLocationSlugs().map((slug) => ({
+        url: `${baseUrl}/bahrain-service-transfer/${slug}/`,
+        lastModified: new Date(),
+        changeFrequency: 'weekly' as const,
+        priority: 0.8,
+    }));
+
+    const residentialLeisurePages = getAllResidentialLeisureLocationSlugs().map((slug) => ({
+        url: `${baseUrl}/bahrain-residential-transfer/${slug}/`,
+        lastModified: new Date(),
+        changeFrequency: 'weekly' as const,
+        priority: 0.8,
+    }));
+
+    const diplomaticIndustrialPages = getAllDiplomaticIndustrialLocationSlugs().map((slug) => ({
+        url: `${baseUrl}/bahrain-embassy-transfer/${slug}/`,
+        lastModified: new Date(),
+        changeFrequency: 'weekly' as const,
+        priority: 0.8,
+    }));
+
+    const heritageVenuePages = getAllHeritageVenueSlugs().map((slug) => ({
+        url: `${baseUrl}/bahrain-heritage-transfer/${slug}/`,
+        lastModified: new Date(),
+        changeFrequency: 'weekly' as const,
+        priority: 0.8,
+    }));
+
+    const schoolPages = getAllSchoolSlugs().map((slug) => ({
+        url: `${baseUrl}/school-transfer/${slug}/`,
+        lastModified: new Date(),
+        changeFrequency: 'weekly' as const,
+        priority: 0.8,
+    }));
+
+    return [
+        ...staticPages, ...arPages, ...locationPages, ...airportPages,
+        ...dammamHotelPages, ...bahrainHotelPages, ...businessLocationPages,
+        ...landmarkPages, ...venuePages, ...serviceLocationPages,
+        ...residentialLeisurePages, ...diplomaticIndustrialPages,
+        ...heritageVenuePages, ...schoolPages,
+    ];
 }

@@ -1,4 +1,5 @@
 import { Metadata } from 'next';
+import Link from 'next/link';
 import { generateSEO, getSemanticEntityGraph } from '@/lib/seo';
 import { Hotel, Clock, Shield, MapPin, Luggage, Star } from 'lucide-react';
 import { FloatingCard } from '@/components/floating-card';
@@ -180,6 +181,16 @@ export default function HotelPickupPage() {
                             </div>
                         ))}
                     </div>
+                </div>
+            </section>
+
+            <section className="pb-20 bg-slate-50">
+                <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                    <p className="text-slate-600">
+                        Staying at a specific property? See fixed-rate transfers by name for
+                        {' '}<Link href="/bahrain-hotel-transfer" className="text-amber-600 font-semibold hover:text-amber-700">every major Bahrain hotel</Link>
+                        {' '}or <Link href="/dammam-hotel-transfer" className="text-amber-600 font-semibold hover:text-amber-700">every major Dammam hotel</Link>.
+                    </p>
                 </div>
             </section>
 

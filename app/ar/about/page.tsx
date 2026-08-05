@@ -4,7 +4,6 @@ import { Award, Shield, Users, Clock, Target, Heart, CheckCircle, MessageCircle,
 import { FloatingCard } from '@/components/floating-card';
 import { CTASection } from '@/components/cta-section';
 import { StructuredData } from '@/components/structured-data';
-import Link from 'next/link';
 
 const breadcrumbs = [
   { name: 'الرئيسية', item: 'https://bahraintransportgroup.com/ar' },
@@ -403,39 +402,31 @@ export default function AboutPageAr() {
           </div>
 
           <div className="grid md:grid-cols-2 gap-8">
-            <Link
-              href="/authors/zahra-al-bahraini"
-              className="group bg-white p-8 rounded-4xl border border-slate-200 shadow-sm hover:shadow-xl hover:border-amber-500/30 transition-all flex flex-col md:flex-row items-center gap-6"
+            <div
+              className="bg-white p-8 rounded-4xl border border-slate-200 shadow-sm flex flex-col md:flex-row items-center gap-6"
             >
-              <div className="w-24 h-24 rounded-3xl bg-amber-50 flex-shrink-0 flex items-center justify-center font-black text-amber-600 text-2xl border border-amber-100 group-hover:scale-110 transition-transform">ZB</div>
+              <div className="w-24 h-24 rounded-3xl bg-amber-50 flex-shrink-0 flex items-center justify-center font-black text-amber-600 text-2xl border border-amber-100">ZB</div>
               <div>
                 <p className="text-xs font-bold text-amber-600 uppercase tracking-widest mb-1">كبيرة مسؤولي اللوجستيات</p>
                 <h3 className="text-xl font-bold text-slate-900 mb-2">زهراء البحريني</h3>
                 <p className="text-sm text-slate-600 leading-relaxed max-w-sm">
                   بعد أكثر من 5,000 عملية عبور حدودي ناجحة، زهراء هي مرجعيتنا الأولى في بروتوكولات جسر الملك فهد.
-                  <span className="block mt-3 text-amber-600 font-bold flex items-center gap-1 group-hover:translate-x-1 transition-transform">
-                    التحقق من الملف الكامل للخبيرة <Award className="w-3 h-3" />
-                  </span>
                 </p>
               </div>
-            </Link>
+            </div>
 
-            <Link
-              href="/authors/hassan-rashid"
-              className="group bg-white p-8 rounded-4xl border border-slate-200 shadow-sm hover:shadow-xl hover:border-amber-500/30 transition-all flex flex-col md:flex-row items-center gap-6"
+            <div
+              className="bg-white p-8 rounded-4xl border border-slate-200 shadow-sm flex flex-col md:flex-row items-center gap-6"
             >
-              <div className="w-24 h-24 rounded-3xl bg-amber-50 flex-shrink-0 flex items-center justify-center font-black text-amber-600 text-2xl border border-amber-100 group-hover:scale-110 transition-transform">HR</div>
+              <div className="w-24 h-24 rounded-3xl bg-amber-50 flex-shrink-0 flex items-center justify-center font-black text-amber-600 text-2xl border border-amber-100">HR</div>
               <div>
                 <p className="text-xs font-bold text-amber-600 uppercase tracking-widest mb-1">مدير عمليات الأسطول</p>
                 <h3 className="text-xl font-bold text-slate-900 mb-2">حسن راشد</h3>
                 <p className="text-sm text-slate-600 leading-relaxed max-w-sm">
                   يشرف حسن على صيانة أسطول يضم أكثر من 50 مركبة وعلى إرسال السائقين على مدار الساعة بمعدل إنجاز قياسي يبلغ 99.4%.
-                  <span className="block mt-3 text-amber-600 font-bold flex items-center gap-1 group-hover:translate-x-1 transition-transform">
-                    التحقق من الملف الكامل للخبير <Award className="w-3 h-3" />
-                  </span>
                 </p>
               </div>
-            </Link>
+            </div>
           </div>
 
           <div className="mt-12 bg-slate-900 text-white p-8 rounded-3xl text-center">
