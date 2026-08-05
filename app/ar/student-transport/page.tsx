@@ -36,7 +36,7 @@ const features = [
 ];
 
 export default function StudentTransportArabicPage() {
-    const whatsappLink = `https://wa.me/966569487569?text=${encodeURIComponent('مرحباً بحرين ترانسبورت جروب! أنا مهتم بخدمات نقل الطلاب لديكم. هل يمكنني الحصول على عرض سعر؟')}`;
+    const whatsappLink = `https://wa.me/97334427708?text=${encodeURIComponent('مرحباً بحرين ترانسبورت جروب! أنا مهتم بخدمات نقل الطلاب لديكم. هل يمكنني الحصول على عرض سعر؟')}`;
 
     return (
         <div className="bg-white" dir="rtl">

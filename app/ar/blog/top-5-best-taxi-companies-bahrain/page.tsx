@@ -14,7 +14,7 @@ export const metadata: Metadata = generateSEO({
 });
 
 export default function BlogPost() {
-    const whatsappLink = "https://wa.me/966569487569?text=" + encodeURIComponent('مرحباً! أنا أقرأ دليل أفضل 5 تاكسي وأرغب في حجز رحلة.');
+    const whatsappLink = "https://wa.me/97334427708?text=" + encodeURIComponent('مرحباً! أنا أقرأ دليل أفضل 5 تاكسي وأرغب في حجز رحلة.');
 
     return (
         <div className="bg-white" dir="rtl">
@@ -213,7 +213,7 @@ export default function BlogPost() {
                             <div className="space-y-6">
                                 <div className="p-4 bg-white rounded-2xl border border-slate-100 shadow-sm">
                                     <h4 className="font-bold text-slate-900 mb-1">كيف يمكنني حجز تاكسي في البحرين عبر واتساب؟</h4>
-                                    <p className="text-sm text-slate-600">أسرع طريقة هي مراسلة +966 569487569. توفر بحرين ترانسبورت جروب عروض أسعار فورية وتوزيعاً خلال 15 دقيقة عبر قناة واتساب الرسمية.</p>
+                                    <p className="text-sm text-slate-600">أسرع طريقة هي مراسلة +973 3442 7708. توفر بحرين ترانسبورت جروب عروض أسعار فورية وتوزيعاً خلال 15 دقيقة عبر قناة واتساب الرسمية.</p>
                                 </div>
                                 <div className="p-4 bg-white rounded-2xl border border-slate-100 shadow-sm">
                                     <h4 className="font-bold text-slate-900 mb-1">هل سيارات الأجرة في البحرين آمنة للمسافرات المنفردات؟</h4>

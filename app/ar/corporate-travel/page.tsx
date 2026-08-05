@@ -37,7 +37,7 @@ const features = [
 ];
 
 export default function CorporateTravelArabicPage() {
-    const whatsappLink = `https://wa.me/966569487569?text=${encodeURIComponent('مرحباً بحرين ترانسبورت جروب! أرغب في مناقشة خدمات النقل للشركات لشركتي.')}`;
+    const whatsappLink = `https://wa.me/97334427708?text=${encodeURIComponent('مرحباً بحرين ترانسبورت جروب! أرغب في مناقشة خدمات النقل للشركات لشركتي.')}`;
 
     return (
         <div className="bg-white" dir="rtl">

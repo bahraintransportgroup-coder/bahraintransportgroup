@@ -14,7 +14,7 @@ export const metadata: Metadata = generateSEO({
 });
 
 export default function AirportGuidePage() {
-    const whatsappLink = "https://wa.me/966569487569?text=" + encodeURIComponent('مرحباً! أنا أقرأ مقال دليل النقل من المطار وأرغب في حجز رحلة.');
+    const whatsappLink = "https://wa.me/97334427708?text=" + encodeURIComponent('مرحباً! أنا أقرأ مقال دليل النقل من المطار وأرغب في حجز رحلة.');
 
     return (
         <div className="bg-white" dir="rtl">

@@ -26,7 +26,7 @@ const features = [
 ];
 
 export default function ArabicHomePage() {
-  const whatsappLink = "https://wa.me/966569487569?text=" + encodeURIComponent('مرحباً! أرغب في حجز تاكسي في البحرين.');
+  const whatsappLink = "https://wa.me/97334427708?text=" + encodeURIComponent('مرحباً! أرغب في حجز تاكسي في البحرين.');
 
   return (
     <div className="bg-white" dir="rtl">

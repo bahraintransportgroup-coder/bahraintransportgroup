@@ -44,7 +44,7 @@ const hotelAreas = [
 
 export default function HotelPickupArabicPage() {
     const whatsappMsg = `مرحباً بحرين ترانسبورت جروب! أرغب في حجز استقبال/توصيل من الفندق. فندقي هو: `;
-    const whatsappLink = `https://wa.me/966569487569?text=${encodeURIComponent(whatsappMsg)}`;
+    const whatsappLink = `https://wa.me/97334427708?text=${encodeURIComponent(whatsappMsg)}`;
 
     const faqs = [
         {

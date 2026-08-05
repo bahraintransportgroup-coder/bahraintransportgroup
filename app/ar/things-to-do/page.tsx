@@ -239,7 +239,7 @@ export default function ThingsToDoPageAr() {
                             <div className="flex flex-col items-center gap-1">
                                 <span className="text-[9px] font-bold text-slate-400 uppercase tracking-widest px-2">تواصل معنا</span>
                                 <a
-                                    href="https://wa.me/966569487569"
+                                    href="https://wa.me/97334427708"
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     className="flex items-center gap-2 px-4 py-2 bg-green-50 hover:bg-green-100 rounded-lg border border-green-200 transition-colors"

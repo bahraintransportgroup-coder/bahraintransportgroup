@@ -22,7 +22,7 @@ const features = [
 ];
 
 export default function ArabicCityTaxiPage() {
-    const whatsappLink = "https://wa.me/966569487569?text=" + encodeURIComponent('مرحباً! أرغب في حجز تاكسي داخل المدينة.');
+    const whatsappLink = "https://wa.me/97334427708?text=" + encodeURIComponent('مرحباً! أرغب في حجز تاكسي داخل المدينة.');
 
     return (
         <div className="bg-white" dir="rtl">

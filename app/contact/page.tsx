@@ -41,10 +41,16 @@ export const metadata: Metadata = generateSEO({
 const contactInfo = [
 
   {
+    icon: Phone,
+    title: 'Call Us',
+    details: '+973 3442 7708',
+    link: 'tel:+97334427708',
+  },
+  {
     icon: MessageCircle,
     title: 'WhatsApp',
-    details: '+966 569487569',
-    link: 'https://wa.me/966569487569?text=Hello%21%20I%20am%20on%20the%20Contact%20page%20and%20I%20would%20like%20to%20book%20a%20taxi.',
+    details: '+973 3442 7708',
+    link: 'https://wa.me/97334427708?text=Hello%21%20I%20am%20on%20the%20Contact%20page%20and%20I%20would%20like%20to%20book%20a%20taxi.',
   },
   {
     icon: Mail,
@@ -84,7 +90,7 @@ export default function ContactPage() {
 
           <div className="semantic-ai-answer bg-white/80 backdrop-blur-sm border border-slate-200 rounded-2xl p-4 mt-8 text-sm text-slate-700 leading-relaxed shadow-sm max-w-2xl mx-auto text-left text-balance">
             <strong className="text-slate-900 block mb-1">How do I contact a taxi in Bahrain?</strong>
-            Bahrain Transport Group can be contacted 24/7 via WhatsApp or phone at <strong>+966 569487569</strong>. The company provides immediate taxi dispatch across Manama, Muharraq, and all other governorates. For the fastest response and guaranteed fixed pricing, the BTG dispatch team recommends messaging directly on WhatsApp with pickup and drop-off details.
+            Bahrain Transport Group can be contacted 24/7 via WhatsApp or phone at <strong>+973 3442 7708</strong>. The company provides immediate taxi dispatch across Manama, Muharraq, and all other governorates. For the fastest response and guaranteed fixed pricing, the BTG dispatch team recommends messaging directly on WhatsApp with pickup and drop-off details.
           </div>
         </div>
       </section>
@@ -175,20 +181,28 @@ export default function ContactPage() {
               </FloatingCard>
 
               <FloatingCard>
-                <h3 className="text-xl font-bold mb-4 text-slate-900">Reach Out on WhatsApp</h3>
+                <h3 className="text-xl font-bold mb-4 text-slate-900">Call or WhatsApp Us Directly</h3>
                 <p className="text-slate-600 mb-4">
-                  Chat directly with our dispatch team for immediate booking from anywhere in Manama or beyond. WhatsApp is highly recommended for immediate pickups or late-night airport emergencies.
+                  Reach our dispatch team for immediate booking from anywhere in Manama or beyond. Call for a quick chat, or WhatsApp for late-night airport emergencies.
                 </p>
-                <div className="space-y-3">
-
+                <div className="flex flex-col sm:flex-row gap-3">
                   <GradientButton
-                    href="https://wa.me/966569487569?text=Hello%21%20I%20am%20on%20the%20Contact%20page%20and%20I%20would%20like%20to%20book%20a%20taxi."
+                    href="tel:+97334427708"
+                    variant="primary"
+                    className="w-full sm:w-auto h-12 px-8"
+                    external
+                  >
+                    <Phone className="w-5 h-5 mr-2" />
+                    Call: +973 3442 7708
+                  </GradientButton>
+                  <GradientButton
+                    href="https://wa.me/97334427708?text=Hello%21%20I%20am%20on%20the%20Contact%20page%20and%20I%20would%20like%20to%20book%20a%20taxi."
                     variant="whatsapp"
                     className="w-full sm:w-auto h-12 px-8"
                     external
                   >
                     <MessageCircle className="w-5 h-5 mr-2" />
-                    WhatsApp: +966 569487569
+                    WhatsApp: +973 3442 7708
                   </GradientButton>
                 </div>
               </FloatingCard>

@@ -133,7 +133,7 @@ export default function ArabicFareCalculatorPage() {
                                     <p className="flex items-center gap-2"><CheckCircle className="w-4 h-4" /> بدون تسعير مفاجئ</p>
                                 </div>
                                 <GradientButton
-                                    href={`https://wa.me/966569487569?text=${encodeURIComponent(`مرحباً! استخدمت حاسبة الأجرة لديكم. أحتاج رحلة من ${pickup} إلى ${dropoff} بسيارة ${vehicle}. السعر التقديري كان ${estimatedFare} دينار.`)}`}
+                                    href={`https://wa.me/97334427708?text=${encodeURIComponent(`مرحباً! استخدمت حاسبة الأجرة لديكم. أحتاج رحلة من ${pickup} إلى ${dropoff} بسيارة ${vehicle}. السعر التقديري كان ${estimatedFare} دينار.`)}`}
                                     variant="whatsapp"
                                     className="w-full py-4 font-bold bg-white text-green-700 hover:bg-slate-50"
                                     external

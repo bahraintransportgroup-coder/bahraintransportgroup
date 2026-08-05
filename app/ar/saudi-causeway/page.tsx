@@ -20,7 +20,7 @@ const features = [
 ];
 
 export default function ArabicSaudiCausewayPage() {
-    const whatsappLink = "https://wa.me/966569487569?text=" + encodeURIComponent('مرحباً! أرغب في حجز تاكسي عبر جسر الملك فهد.');
+    const whatsappLink = "https://wa.me/97334427708?text=" + encodeURIComponent('مرحباً! أرغب في حجز تاكسي عبر جسر الملك فهد.');
 
     const faqs = [
         { q: 'هل أحتاج لتغيير السيارة عند الحدود السعودية البحرينية؟', a: 'لا، مع بحرين ترانسبورت جروب تبقى في نفس السيارة من البحرين إلى السعودية. أسطولنا يملك تصاريح عبور حدودي خاصة لرحلة سلسة.' },

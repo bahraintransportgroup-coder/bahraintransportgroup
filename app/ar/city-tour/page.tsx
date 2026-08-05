@@ -43,7 +43,7 @@ const features = [
 
 export default function CityTourArabicPage() {
     const whatsappMsg = `مرحباً بحرين ترانسبورت جروب! أرغب في حجز جولة مدينة بالساعة. المدة المفضلة لدي هي: `;
-    const whatsappLink = `https://wa.me/966569487569?text=${encodeURIComponent(whatsappMsg)}`;
+    const whatsappLink = `https://wa.me/97334427708?text=${encodeURIComponent(whatsappMsg)}`;
 
     const faqs = [
         {

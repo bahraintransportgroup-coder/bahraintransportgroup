@@ -172,7 +172,7 @@ export function BookingForm({ locale = 'en' }: BookingFormProps) {
           <Input
             type="tel"
             required
-            placeholder="+966 569487569"
+            placeholder="+973 3442 7708"
             value={formData.phone}
             onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
             className="bg-white border-slate-200 text-slate-900 placeholder:text-slate-400"

@@ -44,7 +44,7 @@ const features = [
 
 export default function CityTourPage() {
     const whatsappMsg = `Hello Bahrain Transport Group! I would like to book a Hire-by-Hour city tour. My preferred duration is: `;
-    const whatsappLink = `https://wa.me/966569487569?text=${encodeURIComponent(whatsappMsg)}`;
+    const whatsappLink = `https://wa.me/97334427708?text=${encodeURIComponent(whatsappMsg)}`;
 
     const faqs = [
         {

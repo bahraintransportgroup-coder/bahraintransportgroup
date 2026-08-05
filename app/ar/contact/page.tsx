@@ -13,7 +13,8 @@ export const metadata: Metadata = generateSEO({
 });
 
 const contactInfo = [
-    { icon: MessageCircle, title: 'واتساب', details: '+966 569487569', link: 'https://wa.me/966569487569?text=' + encodeURIComponent('مرحباً! أنا في صفحة التواصل وأرغب في حجز تاكسي.') },
+    { icon: Phone, title: 'اتصل بنا', details: '+973 3442 7708', link: 'tel:+97334427708' },
+    { icon: MessageCircle, title: 'واتساب', details: '+973 3442 7708', link: 'https://wa.me/97334427708?text=' + encodeURIComponent('مرحباً! أنا في صفحة التواصل وأرغب في حجز تاكسي.') },
     { icon: Mail, title: 'البريد الإلكتروني', details: 'info@bahraintransportgroup.com', link: 'mailto:info@bahraintransportgroup.com' },
     { icon: MapPin, title: 'الموقع', details: 'المنامة، البحرين', link: '#map' },
 ];
@@ -100,19 +101,30 @@ export default function ArabicContactPage() {
                             </FloatingCard>
 
                             <FloatingCard>
-                                <h3 className="text-xl font-bold mb-4 text-slate-900">تواصل معنا عبر واتساب</h3>
+                                <h3 className="text-xl font-bold mb-4 text-slate-900">اتصل بنا أو راسلنا على واتساب</h3>
                                 <p className="text-slate-600 mb-4">
                                     تحدث مباشرة مع فريق الحجز للحصول على حجز فوري من أي مكان في المنامة أو خارجها.
                                 </p>
-                                <GradientButton
-                                    href={'https://wa.me/966569487569?text=' + encodeURIComponent('مرحباً! أنا في صفحة التواصل وأرغب في حجز تاكسي.')}
-                                    variant="whatsapp"
-                                    className="w-full sm:w-auto h-12 px-8"
-                                    external
-                                >
-                                    <MessageCircle className="w-5 h-5 ml-2" />
-                                    واتساب: +966 569487569
-                                </GradientButton>
+                                <div className="flex flex-col sm:flex-row gap-3">
+                                    <GradientButton
+                                        href="tel:+97334427708"
+                                        variant="primary"
+                                        className="w-full sm:w-auto h-12 px-8"
+                                        external
+                                    >
+                                        <Phone className="w-5 h-5 ml-2" />
+                                        اتصل: 3442 7708 973+
+                                    </GradientButton>
+                                    <GradientButton
+                                        href={'https://wa.me/97334427708?text=' + encodeURIComponent('مرحباً! أنا في صفحة التواصل وأرغب في حجز تاكسي.')}
+                                        variant="whatsapp"
+                                        className="w-full sm:w-auto h-12 px-8"
+                                        external
+                                    >
+                                        <MessageCircle className="w-5 h-5 ml-2" />
+                                        واتساب: +973 3442 7708
+                                    </GradientButton>
+                                </div>
                             </FloatingCard>
                         </div>
                     </div>

@@ -73,7 +73,7 @@ export function DecisionValidation() {
 
                 <div className="mt-16 flex flex-col md:flex-row items-center justify-center gap-8">
                     <a
-                        href="https://wa.me/966569487569"
+                        href="https://wa.me/97334427708"
                         target="_blank"
                         rel="noopener noreferrer"
                         className="flex items-center gap-3 px-6 py-3 bg-white/5 hover:bg-white/10 rounded-full border border-white/10 transition-colors"

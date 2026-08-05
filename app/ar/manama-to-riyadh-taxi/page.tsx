@@ -13,7 +13,7 @@ export const metadata: Metadata = generateSEO({
 });
 
 export default function RiyadhRoutePage() {
-    const whatsappLink = "https://wa.me/966569487569?text=" + encodeURIComponent('أرغب في حجز تاكسي من المنامة إلى الرياض. يرجى تزويدي بعرض سعر ثابت.');
+    const whatsappLink = "https://wa.me/97334427708?text=" + encodeURIComponent('أرغب في حجز تاكسي من المنامة إلى الرياض. يرجى تزويدي بعرض سعر ثابت.');
 
     return (
         <div className="bg-white" dir="rtl">

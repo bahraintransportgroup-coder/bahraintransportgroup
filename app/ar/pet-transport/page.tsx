@@ -36,7 +36,7 @@ const features = [
 ];
 
 export default function PetTransportArabicPage() {
-    const whatsappLink = `https://wa.me/966569487569?text=${encodeURIComponent('مرحباً بحرين ترانسبورت جروب! أرغب في حجز رحلة صديقة للحيوانات الأليفة. ما هي أسعاركم؟')}`;
+    const whatsappLink = `https://wa.me/97334427708?text=${encodeURIComponent('مرحباً بحرين ترانسبورت جروب! أرغب في حجز رحلة صديقة للحيوانات الأليفة. ما هي أسعاركم؟')}`;
 
     return (
         <div className="bg-white" dir="rtl">

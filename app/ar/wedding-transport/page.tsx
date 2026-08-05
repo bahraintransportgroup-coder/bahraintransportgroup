@@ -44,7 +44,7 @@ const eventTypes = [
 
 export default function WeddingTransportArabicPage() {
     const whatsappMsg = `مرحباً بحرين ترانسبورت جروب! أرغب في حجز نقل لزفاف/مناسبة. تاريخ مناسبتي هو: `;
-    const whatsappLink = `https://wa.me/966569487569?text=${encodeURIComponent(whatsappMsg)}`;
+    const whatsappLink = `https://wa.me/97334427708?text=${encodeURIComponent(whatsappMsg)}`;
 
     const faqs = [
         {

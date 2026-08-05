@@ -20,7 +20,7 @@ const features = [
 ];
 
 export default function ArabicAirportTransferPage() {
-    const whatsappLink = "https://wa.me/966569487569?text=" + encodeURIComponent('مرحباً! أرغب في حجز توصيل من/إلى مطار البحرين.');
+    const whatsappLink = "https://wa.me/97334427708?text=" + encodeURIComponent('مرحباً! أرغب في حجز توصيل من/إلى مطار البحرين.');
 
     const faqs = [
         { q: 'هل يمكنكم استقبالي من داخل صالة الوصول في مطار البحرين؟', a: 'نعم، يقف سائقنا داخل صالة الوصول حاملاً لوحة باسمك، ويتابع رحلتك لضمان وصوله في الوقت المناسب حتى لو تأخرت الرحلة.' },
