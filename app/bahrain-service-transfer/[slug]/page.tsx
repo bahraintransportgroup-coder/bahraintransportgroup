@@ -391,8 +391,8 @@ export default function BahrainServiceTransferPage({ params }: Props) {
                     hubHref="/bahrain-service-transfer"
                     hubLabel="Bahrain hospital & government transfers"
                     crossLinks={[
-                        { href: '/airport-transfer', label: 'Bahrain Airport Transfer' },
-                        { href: '/saudi-causeway', label: 'Saudi Causeway' },
+                        { href: '/airport-transfer', label: 'Airport Transfers for Patients & Visitors' },
+                        { href: '/saudi-causeway', label: 'Cross-Border Causeway Trips' },
                     ]}
                 />
             </main>

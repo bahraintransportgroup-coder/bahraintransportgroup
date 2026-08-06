@@ -169,8 +169,8 @@ export default function LandmarkTransferPage({ params }: Props) {
                     hubHref="/bahrain-landmark-transfer"
                     hubLabel="Bahrain landmark transfers"
                     crossLinks={[
-                        { href: '/airport-transfer', label: 'Airport Transfer' },
-                        { href: '/hotel-pickup', label: 'Hotel Pickup' },
+                        { href: '/airport-transfer', label: 'Bahrain Airport Pickup' },
+                        { href: '/hotel-pickup', label: 'Hotel Lobby Pickup Service' },
                     ]}
                 />
 

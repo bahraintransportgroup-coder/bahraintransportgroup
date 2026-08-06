@@ -205,8 +205,8 @@ export default function DiplomaticIndustrialTransferPage({ params }: Props) {
                     hubHref="/bahrain-embassy-transfer"
                     hubLabel="embassy & free zone transfers"
                     crossLinks={[
-                        { href: '/saudi-causeway', label: 'Saudi Causeway' },
-                        { href: '/corporate-travel', label: 'Corporate Travel' },
+                        { href: '/saudi-causeway', label: 'Onward Travel Across the Causeway' },
+                        { href: '/corporate-travel', label: 'Corporate Chauffeur Service' },
                     ]}
                 />
 

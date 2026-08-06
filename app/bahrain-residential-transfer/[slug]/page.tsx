@@ -270,8 +270,8 @@ export default function ResidentialLeisureTransferPage({ params }: Props) {
                     hubHref="/bahrain-residential-transfer"
                     hubLabel="Bahrain compound, golf & beach club transfers"
                     crossLinks={[
-                        { href: '/airport-transfer', label: 'Bahrain Airport Transfer' },
-                        { href: '/bahrain-hotel-transfer', label: 'Hotel Transfer' },
+                        { href: '/airport-transfer', label: 'Airport Runs from Your Compound' },
+                        { href: '/bahrain-hotel-transfer', label: 'Bahrain Hotel Transfers' },
                     ]}
                 />
 

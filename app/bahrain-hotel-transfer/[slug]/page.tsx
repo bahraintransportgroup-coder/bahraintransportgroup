@@ -153,8 +153,8 @@ export default function BahrainHotelTransferPage({ params }: Props) {
                     hubHref="/bahrain-hotel-transfer"
                     hubLabel="Bahrain hotel transfers"
                     crossLinks={[
-                        { href: '/airport-transfer', label: 'Airport Transfer' },
-                        { href: '/saudi-causeway', label: 'Saudi Causeway' },
+                        { href: '/airport-transfer', label: 'Fixed-Rate Airport Transfers' },
+                        { href: '/saudi-causeway', label: 'Cross-Border Causeway Transfers' },
                     ]}
                 />
 

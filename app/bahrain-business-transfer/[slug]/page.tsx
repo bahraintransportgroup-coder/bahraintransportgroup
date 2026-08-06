@@ -153,8 +153,8 @@ export default function BusinessLocationTransferPage({ params }: Props) {
                     hubHref="/bahrain-business-transfer"
                     hubLabel="Bahrain business district transfers"
                     crossLinks={[
-                        { href: '/corporate-travel', label: 'Corporate Travel' },
-                        { href: '/saudi-causeway', label: 'Saudi Causeway' },
+                        { href: '/corporate-travel', label: 'VIP Corporate Transit' },
+                        { href: '/saudi-causeway', label: 'Cross-Border Trips via the Causeway' },
                     ]}
                 />
 

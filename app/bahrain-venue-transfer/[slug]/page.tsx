@@ -280,8 +280,8 @@ export default function BahrainVenueTransferPage({ params }: Props) {
                     hubHref="/bahrain-venue-transfer"
                     hubLabel="Bahrain mall, cinema & waterpark transfers"
                     crossLinks={[
-                        { href: '/airport-transfer', label: 'Bahrain Airport Transfer' },
-                        { href: '/bahrain-hotel-transfer', label: 'Bahrain Hotel Transfer' },
+                        { href: '/airport-transfer', label: 'Airport Drop-off After Your Visit' },
+                        { href: '/bahrain-hotel-transfer', label: 'Hotel Pickup & Drop-off' },
                     ]}
                 />
 
