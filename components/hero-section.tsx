@@ -4,6 +4,7 @@ import { usePathname } from 'next/navigation';
 import { motion } from 'framer-motion';
 import { MessageCircle } from 'lucide-react';
 import { GradientButton } from './gradient-button';
+import { HeroBackgroundSlider } from './hero-background-slider';
 
 interface HeroSectionProps {
   title?: string;
@@ -16,12 +17,7 @@ export function HeroSection({ title, description }: HeroSectionProps) {
   const whatsappLink = `https://wa.me/97334427708?text=${encodeURIComponent(whatsappMsg)}`;
   return (
     <section className="relative min-h-[90vh] flex items-center justify-center overflow-hidden pt-20">
-      <div className="absolute inset-0 bg-gradient-to-b from-slate-50 via-white to-slate-50" />
-
-      <div className="absolute inset-0 opacity-20">
-        <div className="absolute top-20 left-10 w-72 h-72 bg-amber-500 rounded-full blur-[120px]" />
-        <div className="absolute bottom-20 right-10 w-96 h-96 bg-orange-600 rounded-full blur-[120px]" />
-      </div>
+      <HeroBackgroundSlider />
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 pb-24">
         <motion.div
@@ -34,38 +30,38 @@ export function HeroSection({ title, description }: HeroSectionProps) {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2 }}
-            className="inline-block mb-6 px-4 py-2 bg-amber-500/10 border border-amber-500/20 rounded-full relative overflow-hidden"
+            className="inline-block mb-6 px-4 py-2 bg-amber-500/20 border border-amber-400/30 rounded-full relative overflow-hidden backdrop-blur-sm"
           >
             <div className="absolute inset-0 bg-amber-500/20 animate-pulse" />
-            <span className="relative text-amber-600 text-sm font-semibold tracking-wide uppercase">24/7 Available Premium Transit</span>
+            <span className="relative text-amber-300 text-sm font-semibold tracking-wide uppercase">24/7 Available Premium Transit</span>
           </motion.div>
 
           <h1 className="text-5xl md:text-6xl lg:text-7xl font-extrabold mb-6 leading-tight tracking-tight">
             {title ? (
-              <span className="bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 bg-clip-text text-transparent">
+              <span className="bg-gradient-to-r from-white via-slate-100 to-white bg-clip-text text-transparent">
                 {title}
               </span>
             ) : (
               <>
-                <span className="bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 bg-clip-text text-transparent">
+                <span className="bg-gradient-to-r from-white via-slate-100 to-white bg-clip-text text-transparent">
                   Bahrain Transport Group
                 </span>
                 <br />
-                <span className="bg-gradient-to-r from-amber-600 to-orange-700 bg-clip-text text-transparent text-4xl md:text-5xl lg:text-6xl">
+                <span className="bg-gradient-to-r from-amber-400 to-orange-500 bg-clip-text text-transparent text-4xl md:text-5xl lg:text-6xl">
                   #1 Rated 24/7 Taxi Service in Bahrain
                 </span>
               </>
             )}
           </h1>
 
-          <p className="text-xl md:text-2xl text-slate-600 mb-10 leading-relaxed font-light">
+          <p className="text-xl md:text-2xl text-slate-200 mb-10 leading-relaxed font-light [text-shadow:0_1px_12px_rgba(0,0,0,0.35)]">
             {description ? (
               description
             ) : (
               <>
-                Bahrain Transport Group provides reliable, transparent, and fixed-price transportation across Bahrain and Saudi Arabia. We prioritize <strong>absolute safety</strong>, <strong>strict punctuality</strong>, and <strong>100% zero hidden fees</strong>.
+                Bahrain Transport Group provides reliable, transparent, and fixed-price transportation across Bahrain and Saudi Arabia. We prioritize <strong className="text-white">absolute safety</strong>, <strong className="text-white">strict punctuality</strong>, and <strong className="text-white">100% zero hidden fees</strong>.
                 <br className="hidden md:block" />
-                <span className="text-amber-600 font-medium mt-4 block">Professional Chauffeurs • Fixed 2026 Rates • No Surge Pricing</span>
+                <span className="text-amber-300 font-medium mt-4 block">Professional Chauffeurs • Fixed 2026 Rates • No Surge Pricing</span>
               </>
             )}
           </p>
