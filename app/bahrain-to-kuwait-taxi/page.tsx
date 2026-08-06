@@ -33,7 +33,7 @@ export default function CompactRoutePage() {
                 <div className="bg-amber-50 border border-amber-200 rounded-2xl p-6 mb-12 flex gap-4 items-start max-w-2xl mx-auto">
                     <Info className="w-6 h-6 text-amber-600 flex-shrink-0 mt-0.5" />
                     <p className="text-sm text-amber-900">
-                        <strong>Honest note:</strong> unlike our Saudi Arabia routes, we do not offer a direct road charter between Bahrain and Kuwait. Bahrain Transport Group handles your Bahrain-side airport transfer, and coordinates with our Kuwait pickup partner for the arrival leg — you fly the middle segment.
+                        <strong>Honest note:</strong> Bahrain and Kuwait don't share a land border, so we don't offer a direct road charter between them. Bahrain Transport Group is a licensed operator across the GCC, so our own fleet handles both ends: your Bahrain-side airport transfer, and your Kuwait-side arrival pickup — you fly the middle segment.
                     </p>
                 </div>
 
@@ -55,8 +55,8 @@ export default function CompactRoutePage() {
                                 <li className="flex items-start gap-3">
                                     <CheckCircle className="w-5 h-5 text-green-600 mt-1 flex-shrink-0" />
                                     <div>
-                                        <span className="font-bold text-slate-900 block">Confirmed Kuwait-Side Pickup</span>
-                                        <span className="text-sm text-slate-600">Our Kuwait pickup partner meets you at KWI arrivals with a name board, tracking your flight for delays.</span>
+                                        <span className="font-bold text-slate-900 block">Our Own Fleet at KWI</span>
+                                        <span className="text-sm text-slate-600">A Bahrain Transport Group chauffeur meets you at Kuwait International Airport arrivals with a name board, tracking your flight for delays.</span>
                                     </div>
                                 </li>
                                 <li className="flex items-start gap-3">
@@ -69,7 +69,7 @@ export default function CompactRoutePage() {
                             </ul>
                         </div>
                         <div className="mt-8 pt-8 border-t border-slate-200">
-                            <p className="text-xs text-slate-400 italic">"We coordinate the handover directly with our Kuwait partner, so you're never the one chasing confirmations between two countries."</p>
+                            <p className="text-xs text-slate-400 italic">"As a licensed GCC-wide operator, we manage the Kuwait-side pickup directly ourselves, so you're never the one chasing confirmations between two countries."</p>
                         </div>
                     </div>
 
@@ -94,11 +94,11 @@ export default function CompactRoutePage() {
                     <div className="grid md:grid-cols-2 gap-8">
                         <div className="bg-slate-50 p-6 rounded-2xl border border-slate-100">
                             <h4 className="font-bold text-slate-900 mb-2">Can I book a road taxi straight from Bahrain to Kuwait?</h4>
-                            <p className="text-sm text-slate-600">No — Bahrain and Kuwait don't share a border, and we don't currently offer a road charter for this route. We handle the Bahrain-side and Kuwait-side transfers around your flight instead.</p>
+                            <p className="text-sm text-slate-600">No — Bahrain and Kuwait don't share a border, so we don't offer a road charter for this route. We handle the Bahrain-side and Kuwait-side transfers around your flight instead.</p>
                         </div>
                         <div className="bg-slate-50 p-6 rounded-2xl border border-slate-100">
                             <h4 className="font-bold text-slate-900 mb-2">Who picks me up at Kuwait International Airport?</h4>
-                            <p className="text-sm text-slate-600">Our confirmed local pickup partner in Kuwait, coordinated by our dispatch team ahead of your arrival, with your flight tracked for any delays.</p>
+                            <p className="text-sm text-slate-600">A Bahrain Transport Group chauffeur, as we're a licensed operator across the GCC, with your flight tracked for any delays ahead of your arrival.</p>
                         </div>
                     </div>
                 </section>

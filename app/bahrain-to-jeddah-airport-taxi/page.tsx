@@ -107,7 +107,7 @@ export default function CompactRoutePage() {
                         <Shield className="w-4 h-4" /> Ministry Approved
                     </div>
                     <p className="mt-6">
-                        Need the port instead? See our <Link href="/bahrain-to-jeddah-port-taxi" className="text-amber-600 font-semibold hover:text-amber-700">Bahrain to Jeddah Islamic Port</Link> transfer, or view our full <Link href="/saudi-arabia-airports" className="text-amber-600 font-semibold hover:text-amber-700">Saudi Arabia directory</Link>.
+                        Travelling for Umrah? See our dedicated <Link href="/bahrain-to-makkah-umrah-taxi" className="text-amber-600 font-semibold hover:text-amber-700">Bahrain to Makkah Umrah</Link> chauffeur page. Need the port instead? See our <Link href="/bahrain-to-jeddah-port-taxi" className="text-amber-600 font-semibold hover:text-amber-700">Bahrain to Jeddah Islamic Port</Link> transfer, or view our full <Link href="/saudi-arabia-airports" className="text-amber-600 font-semibold hover:text-amber-700">Saudi Arabia directory</Link>.
                     </p>
                 </div>
 

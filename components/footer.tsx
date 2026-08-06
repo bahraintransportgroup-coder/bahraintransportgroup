@@ -228,7 +228,13 @@ export function Footer({ locale = 'en' }: FooterProps) {
               <li><Link href="/bahrain-to-khobar-taxi" className="text-slate-600 hover:text-amber-600 transition-colors text-sm">Bahrain to Khobar</Link></li>
               <li><Link href="/khobar-to-bahrain-taxi" className="text-slate-600 hover:text-amber-600 transition-colors text-sm">Khobar to Bahrain</Link></li>
               <li><Link href="/saudi-arabia-airports" className="text-amber-600 font-semibold hover:text-amber-700 transition-colors text-sm">All Saudi Arabia Airports →</Link></li>
+              <li><Link href="/bahrain-to-makkah-umrah-taxi" className="text-slate-600 hover:text-amber-600 transition-colors text-sm">Bahrain to Makkah (Umrah)</Link></li>
+              <li><Link href="/makkah-to-bahrain-taxi" className="text-slate-600 hover:text-amber-600 transition-colors text-sm">Makkah to Bahrain (Return)</Link></li>
               <li><Link href="/bahrain-to-kuwait-taxi" className="text-slate-600 hover:text-amber-600 transition-colors text-sm">Bahrain to Kuwait</Link></li>
+              <li><Link href="/bahrain-to-doha-taxi" className="text-slate-600 hover:text-amber-600 transition-colors text-sm">Bahrain to Doha (Qatar)</Link></li>
+              <li><Link href="/bahrain-to-dubai-taxi" className="text-slate-600 hover:text-amber-600 transition-colors text-sm">Bahrain to Dubai</Link></li>
+              <li><Link href="/bahrain-to-abu-dhabi-taxi" className="text-slate-600 hover:text-amber-600 transition-colors text-sm">Bahrain to Abu Dhabi</Link></li>
+              <li><Link href="/gcc-city-transfer" className="text-amber-600 font-semibold hover:text-amber-700 transition-colors text-sm">All Doha, Dubai & Abu Dhabi →</Link></li>
               <li><Link href="/dammam-hotel-transfer" className="text-amber-600 font-semibold hover:text-amber-700 transition-colors text-sm">All Dammam Hotels →</Link></li>
               <li><Link href="/saudi-golden-triangle-transfer" className="text-amber-600 font-semibold hover:text-amber-700 transition-colors text-sm">Dammam, Khobar & Dhahran Directory →</Link></li>
               <li><Link href="/bahrain-hotel-transfer" className="text-amber-600 font-semibold hover:text-amber-700 transition-colors text-sm">All Bahrain Hotels →</Link></li>

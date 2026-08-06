@@ -11,6 +11,7 @@ import { getAllDiplomaticIndustrialLocationSlugs } from '@/lib/diplomatic-indust
 import { getAllHeritageVenueSlugs } from '@/lib/heritage-venues';
 import { getAllSchoolSlugs } from '@/lib/schools';
 import { getAllGoldenTriangleLocationSlugs } from '@/lib/saudi-golden-triangle';
+import { getAllGccCityLocationSlugs } from '@/lib/gcc-cities';
 
 export default function sitemap(): MetadataRoute.Sitemap {
     const baseUrl = 'https://bahraintransportgroup.com';
@@ -73,6 +74,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
         '/bahrain-to-aljawf-airport-taxi',
         '/bahrain-to-alula-airport-taxi',
         '/bahrain-to-kuwait-taxi',
+        '/bahrain-to-doha-taxi',
+        '/doha-to-bahrain-taxi',
+        '/bahrain-to-dubai-taxi',
+        '/dubai-to-bahrain-taxi',
+        '/bahrain-to-abu-dhabi-taxi',
+        '/abu-dhabi-to-bahrain-taxi',
+        '/gcc-city-transfer',
+        '/bahrain-to-makkah-umrah-taxi',
+        '/makkah-to-bahrain-taxi',
         '/khobar-to-bahrain-taxi',
         '/qassim-airport-to-bahrain-taxi',
         '/hail-airport-to-bahrain-taxi',
@@ -212,6 +222,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
         priority: 0.8,
     }));
 
+    const gccCityPages = getAllGccCityLocationSlugs().map((slug) => ({
+        url: `${baseUrl}/gcc-city-transfer/${slug}/`,
+        changeFrequency: 'weekly' as const,
+        priority: 0.8,
+    }));
+
     const schoolPages = getAllSchoolSlugs().map((slug) => ({
         url: `${baseUrl}/school-transfer/${slug}/`,
         changeFrequency: 'weekly' as const,
@@ -229,7 +245,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
         ...dammamHotelPages, ...bahrainHotelPages, ...businessLocationPages,
         ...landmarkPages, ...venuePages, ...serviceLocationPages,
         ...residentialLeisurePages, ...diplomaticIndustrialPages,
-        ...goldenTrianglePages,
+        ...goldenTrianglePages, ...gccCityPages,
         ...heritageVenuePages, ...schoolPages,
     ];
 }

@@ -105,7 +105,7 @@ export default function CompactRoutePage() {
                         <Shield className="w-4 h-4" /> Ministry Approved
                     </div>
                     <p className="mt-6">
-                        Flying out to Jeddah instead? See our <Link href="/bahrain-to-jeddah-airport-taxi" className="text-amber-600 font-semibold hover:text-amber-700">Bahrain to Jeddah Airport</Link> page.
+                        Flying out to Jeddah instead? See our <Link href="/bahrain-to-jeddah-airport-taxi" className="text-amber-600 font-semibold hover:text-amber-700">Bahrain to Jeddah Airport</Link> page. Returning from Umrah? See our <Link href="/makkah-to-bahrain-taxi" className="text-amber-600 font-semibold hover:text-amber-700">Makkah to Bahrain</Link> return chauffeur.
                     </p>
                 </div>
 
