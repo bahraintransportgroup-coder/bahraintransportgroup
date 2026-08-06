@@ -5,11 +5,11 @@ import { AnimatePresence, motion } from 'framer-motion';
 import Image from 'next/image';
 
 const slides = [
-    { src: '/hero/slide-1.jpg', alt: 'Luxury chauffeur vehicle in Bahrain at golden hour' },
-    { src: '/hero/slide-2.jpg', alt: 'Professional chauffeur greeting a guest in Bahrain' },
-    { src: '/hero/slide-3.jpg', alt: 'Premium vehicle crossing the King Fahad Causeway at sunset' },
-    { src: '/hero/slide-4.jpg', alt: 'VIP airport meet and greet service at Bahrain International Airport' },
-    { src: '/hero/slide-5.jpg', alt: 'Manama skyline at night with premium taxi service' },
+    { src: '/hero/slide-1.webp', alt: 'Black GMC Yukon luxury chauffeur SUV at Bahrain World Trade Center' },
+    { src: '/hero/slide-2.webp', alt: 'Professional chauffeur opening a Mercedes-Benz E-Class door at a luxury hotel in Manama' },
+    { src: '/hero/slide-3.webp', alt: 'Luxury SUV crossing the King Fahad Causeway between Bahrain and Saudi Arabia' },
+    { src: '/hero/slide-4.webp', alt: 'Premium airport chauffeur meet and greet service at Bahrain International Airport' },
+    { src: '/hero/slide-5.webp', alt: 'Luxury chauffeur car driving along the Manama corniche at night' },
 ];
 
 export function HeroBackgroundSlider() {
