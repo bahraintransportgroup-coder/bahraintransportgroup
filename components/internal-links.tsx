@@ -13,9 +13,10 @@ export function InternalLinks() {
     const isService = ['/airport-transfer', '/saudi-causeway', '/city-taxi', '/student-transport', '/pet-transport', '/corporate-travel', '/fare-calculator'].includes(pathname);
     const isLocation = pathname.includes('/locations/');
     const isRoute = pathname.includes('/routes/') || pathname.includes('-to-');
+    const isTransferSilo = pathname.includes('-transfer');
 
-    // Only display the block on home, services, routes, and location pages (SILO structure)
-    if (!isHome && !isService && !isLocation && !isRoute) return null;
+    // Only display the block on home, services, routes, location, and transfer-silo pages (SILO structure)
+    if (!isHome && !isService && !isLocation && !isRoute && !isTransferSilo) return null;
 
     return (
         <section className="bg-slate-50 border-t border-slate-200 py-12 pb-16">
@@ -46,7 +47,7 @@ export function InternalLinks() {
                                 </Link>
                                 <p className="text-xs text-slate-400 ml-5 mt-1">Return to the top rated local cab service platform.</p>
                             </li>
-                            {(isLocation || isRoute || isService) && (
+                            {(isLocation || isRoute || isService || isTransferSilo) && (
                                 <li className="pt-2">
                                     <Link href="/locations" className="text-amber-600 font-medium hover:underline flex items-center before:content-['›'] before:text-amber-500 before:mr-2 before:text-lg">
                                         View All Target Locations
