@@ -2,9 +2,11 @@ import { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { generateSEO } from '@/lib/seo';
-import { getBusinessLocationBySlug, getAllBusinessLocationSlugs } from '@/lib/business-locations';
+import { getBusinessLocationBySlug, getAllBusinessLocationSlugs, businessLocations } from '@/lib/business-locations';
 import { GradientButton } from '@/components/gradient-button';
 import { CTASection } from '@/components/cta-section';
+import { Breadcrumbs } from '@/components/breadcrumbs';
+import { RelatedLinks } from '@/components/related-links';
 import { CheckCircle, Shield, Clock, DollarSign, Briefcase, Plane, Phone, MessageCircle, Map } from 'lucide-react';
 
 interface Props {
@@ -36,6 +38,7 @@ export default function BusinessLocationTransferPage({ params }: Props) {
     return (
         <div className="bg-white">
             <main className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+                <Breadcrumbs items={[{ label: 'Business Districts', href: '/bahrain-business-transfer' }, { label: location.name }]} />
                 <header className="mb-12 text-center">
                     <div className="inline-flex items-center justify-center p-3 bg-amber-100 rounded-full mb-6">
                         <Briefcase className="w-8 h-8 text-amber-700" />
@@ -133,16 +136,27 @@ export default function BusinessLocationTransferPage({ params }: Props) {
                     </div>
                 </section>
 
-                <div className="border-t border-slate-100 pt-12 text-center text-sm text-slate-400">
+                <div className="text-center text-sm text-slate-400">
                     <div className="inline-flex items-center gap-2 uppercase tracking-widest font-bold">
                         <Clock className="w-4 h-4" /> 24/7 Availability
                         <span className="mx-4 text-slate-200">|</span>
                         <Shield className="w-4 h-4" /> Ministry Approved
                     </div>
-                    <p className="mt-6">
-                        See all <Link href="/bahrain-business-transfer" className="text-amber-600 font-semibold hover:text-amber-700">Bahrain business district transfers</Link>, or view our <Link href="/corporate-travel" className="text-amber-600 font-semibold hover:text-amber-700">Corporate Travel</Link> and <Link href="/saudi-causeway" className="text-amber-600 font-semibold hover:text-amber-700">Saudi Causeway</Link> pages.
-                    </p>
                 </div>
+
+                <RelatedLinks
+                    basePath="/bahrain-business-transfer"
+                    currentSlug={location.slug}
+                    currentGroup={location.area}
+                    items={businessLocations.map((b) => ({ slug: b.slug, name: b.name, group: b.area }))}
+                    title="Other Business Districts"
+                    hubHref="/bahrain-business-transfer"
+                    hubLabel="Bahrain business district transfers"
+                    crossLinks={[
+                        { href: '/corporate-travel', label: 'Corporate Travel' },
+                        { href: '/saudi-causeway', label: 'Saudi Causeway' },
+                    ]}
+                />
 
             </main>
 

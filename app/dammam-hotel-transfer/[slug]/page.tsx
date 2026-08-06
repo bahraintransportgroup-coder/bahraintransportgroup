@@ -2,9 +2,11 @@ import { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { generateSEO } from '@/lib/seo';
-import { getDammamHotelBySlug, getAllDammamHotelSlugs } from '@/lib/hotels';
+import { getDammamHotelBySlug, getAllDammamHotelSlugs, dammamHotels } from '@/lib/hotels';
 import { GradientButton } from '@/components/gradient-button';
 import { CTASection } from '@/components/cta-section';
+import { Breadcrumbs } from '@/components/breadcrumbs';
+import { RelatedLinks } from '@/components/related-links';
 import { CheckCircle, Shield, Clock, DollarSign, Hotel, Plane, Phone, MessageCircle } from 'lucide-react';
 
 interface Props {
@@ -36,6 +38,7 @@ export default function DammamHotelTransferPage({ params }: Props) {
     return (
         <div className="bg-white">
             <main className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+                <Breadcrumbs items={[{ label: 'Dammam Hotels', href: '/dammam-hotel-transfer' }, { label: hotel.name }]} />
                 <header className="mb-12 text-center">
                     <div className="inline-flex items-center justify-center p-3 bg-amber-100 rounded-full mb-6">
                         <Hotel className="w-8 h-8 text-amber-700" />
@@ -136,16 +139,27 @@ export default function DammamHotelTransferPage({ params }: Props) {
                     </div>
                 </section>
 
-                <div className="border-t border-slate-100 pt-12 text-center text-sm text-slate-400">
+                <div className="text-center text-sm text-slate-400">
                     <div className="inline-flex items-center gap-2 uppercase tracking-widest font-bold">
                         <Clock className="w-4 h-4" /> 24/7 Availability
                         <span className="mx-4 text-slate-200">|</span>
                         <Shield className="w-4 h-4" /> Ministry Approved
                     </div>
-                    <p className="mt-6">
-                        See all <Link href="/dammam-hotel-transfer" className="text-amber-600 font-semibold hover:text-amber-700">Dammam hotel transfers</Link>, or view our <Link href="/bahrain-to-dammam-taxi" className="text-amber-600 font-semibold hover:text-amber-700">Bahrain to Dammam</Link> and <Link href="/dammam-to-bahrain-taxi" className="text-amber-600 font-semibold hover:text-amber-700">Dammam to Bahrain</Link> route pages.
-                    </p>
                 </div>
+
+                <RelatedLinks
+                    basePath="/dammam-hotel-transfer"
+                    currentSlug={hotel.slug}
+                    currentGroup={hotel.category}
+                    items={dammamHotels.map((h) => ({ slug: h.slug, name: h.name, group: h.category }))}
+                    title="Other Dammam Hotels"
+                    hubHref="/dammam-hotel-transfer"
+                    hubLabel="Dammam hotel transfers"
+                    crossLinks={[
+                        { href: '/bahrain-to-dammam-taxi', label: 'Bahrain to Dammam' },
+                        { href: '/dammam-to-bahrain-taxi', label: 'Dammam to Bahrain' },
+                    ]}
+                />
 
             </main>
 

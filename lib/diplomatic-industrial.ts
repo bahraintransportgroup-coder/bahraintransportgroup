@@ -181,6 +181,42 @@ export const diplomaticIndustrialLocations: DiplomaticIndustrialLocation[] = [
             },
         ],
     },
+    {
+        slug: 'bangladesh-embassy',
+        name: 'Embassy of Bangladesh',
+        area: 'Adliya, Manama',
+        category: 'Embassy',
+        description: 'Located at Villa 71, Qufool Avenue in Salhiya/Adliya, the Embassy of Bangladesh serves one of Bahrain\'s largest expatriate worker communities, with steady demand for passport renewal and labour-related consular services.',
+        intro: "The Bangladeshi community is one of the largest expatriate groups in Bahrain, and the Adliya chancery handles a heavy daily load of passport renewals, No Visa Required (NVR) certificates, and labour-related consular paperwork. Many visitors are workers with a narrow window away from their job site, so we treat pickup and return timing as the priority — arriving for your slot on time, and being reachable for a prompt return once your paperwork is done rather than leaving you to find transport outside a busy villa-street chancery.",
+        faqs: [
+            {
+                question: 'Can you do a quick pickup for a short embassy errand during a break from work?',
+                answer: "Yes, tell us your available window and we'll aim for prompt curbside pickup right outside the Adliya address so you can get back to your job site with minimal delay.",
+            },
+            {
+                question: 'Do you serve groups of workers travelling together for embassy paperwork?',
+                answer: "Yes, message us the group size and we'll arrange a vehicle sized for the group, with one fixed fare covering everyone rather than separate bookings.",
+            },
+        ],
+    },
+    {
+        slug: 'nepal-embassy',
+        name: 'Embassy of Nepal',
+        area: 'Juffair, Manama',
+        category: 'Embassy',
+        description: 'Located at Villa 2397, Road 2437 in Juffair, the Embassy of Nepal handles passport, visa, and labour-permit consular services for the Nepali community resident in Bahrain.',
+        intro: "The Juffair chancery is a regular stop for Nepali residents renewing passports, processing labour permits, or handling other consular paperwork, and like most embassy visits here, actual processing time can run past the scheduled slot. We time the outbound pickup to your appointment and stay reachable for a return trip once you're finished, rather than a fixed drop-off-and-leave arrangement that leaves you searching for a ride on a residential Juffair street.",
+        faqs: [
+            {
+                question: 'Is the Nepal Embassy easy to find on a residential Juffair street?',
+                answer: 'Yes, our drivers know Villa 2397 on Road 2437 and will confirm the exact gate with you before arrival, so there\'s no confusion finding the right villa.',
+            },
+            {
+                question: 'Can the driver wait or come back if my appointment runs long?',
+                answer: "Yes, just message us once you're inside and we'll adjust the return pickup time to match, with an updated fixed quote only if the wait changes significantly.",
+            },
+        ],
+    },
 
     // ---------------------------------------------------------------------
     // Free Zones / Industrial Areas

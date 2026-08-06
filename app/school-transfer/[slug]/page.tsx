@@ -2,9 +2,11 @@ import { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { generateSEO } from '@/lib/seo';
-import { getSchoolBySlug, getAllSchoolSlugs } from '@/lib/schools';
+import { getSchoolBySlug, getAllSchoolSlugs, bahrainSchools } from '@/lib/schools';
 import { GradientButton } from '@/components/gradient-button';
 import { CTASection } from '@/components/cta-section';
+import { Breadcrumbs } from '@/components/breadcrumbs';
+import { RelatedLinks } from '@/components/related-links';
 import { Shield, Clock, DollarSign, MessageCircle, GraduationCap, Phone, MapPin } from 'lucide-react';
 
 interface Props {
@@ -67,6 +69,7 @@ export default function SchoolTransferPage({ params }: Props) {
     return (
         <div className="bg-white">
             <main className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+                <Breadcrumbs items={[{ label: 'Schools & Universities', href: '/school-transfer' }, { label: school.name }]} />
                 <header className="mb-12 text-center">
                     <div className="inline-flex items-center justify-center p-3 bg-amber-100 rounded-full mb-6">
                         <GraduationCap className="w-8 h-8 text-amber-700" />
@@ -138,16 +141,24 @@ export default function SchoolTransferPage({ params }: Props) {
                     </div>
                 </section>
 
-                <div className="border-t border-slate-100 pt-12 text-center text-sm text-slate-400">
+                <div className="text-center text-sm text-slate-400">
                     <div className="inline-flex items-center gap-2 uppercase tracking-widest font-bold">
                         <Clock className="w-4 h-4" /> 24/7 Availability
                         <span className="mx-4 text-slate-200">|</span>
                         <Shield className="w-4 h-4" /> Vetted Drivers
                     </div>
-                    <p className="mt-6">
-                        See all <Link href="/school-transfer" className="text-amber-600 font-semibold hover:text-amber-700">Bahrain school & university transfers</Link>, or view our <Link href="/student-transport" className="text-amber-600 font-semibold hover:text-amber-700">Student Transport</Link> page.
-                    </p>
                 </div>
+
+                <RelatedLinks
+                    basePath="/school-transfer"
+                    currentSlug={school.slug}
+                    currentGroup={school.area}
+                    items={bahrainSchools.map((s) => ({ slug: s.slug, name: s.name, group: s.area }))}
+                    title={`Other Schools in ${school.area}`}
+                    hubHref="/school-transfer"
+                    hubLabel="Bahrain school & university transfers"
+                    crossLinks={[{ href: '/student-transport', label: 'Student Transport' }]}
+                />
             </main>
 
             <CTASection />

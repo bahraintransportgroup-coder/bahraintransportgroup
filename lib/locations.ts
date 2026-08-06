@@ -81,6 +81,22 @@ export const governorates: Governorate[] = [
                     'Historic neighborhood in the heart of Manama with traditional Bahraini character.',
                 highlights: ['Historic Area', 'Traditional Market', 'Central Manama'],
             },
+            {
+                slug: 'sanad',
+                name: 'Sanad',
+                governorate: 'Capital Governorate',
+                description:
+                    'Residential town a short drive from Isa Town, with family housing and easy access to the central highway network.',
+                highlights: ['Residential', 'Central Access', 'Family Housing'],
+            },
+            {
+                slug: 'karbabad',
+                name: 'Karbabad',
+                governorate: 'Capital Governorate',
+                description:
+                    'Coastal village roughly 6km west of Manama, best known for its proximity to the UNESCO-listed Bahrain Fort (Qal\'at al-Bahrain).',
+                highlights: ['Near Bahrain Fort (UNESCO)', 'Coastal', 'Quiet Village'],
+            },
         ],
     },
     {
@@ -150,6 +166,14 @@ export const governorates: Governorate[] = [
                 description:
                     'Massive modern development featuring Marassi Galleria, residential communities, and beachfront living.',
                 highlights: ['Marassi Galleria', 'Cipriani Beach', 'New Development', 'Shopping'],
+            },
+            {
+                slug: 'jurdab',
+                name: 'Jurdab',
+                governorate: 'Muharraq Governorate',
+                description:
+                    'Residential village in Muharraq Governorate, close to Muharraq\'s older neighbourhoods and the causeway into Manama.',
+                highlights: ['Residential', 'Muharraq Governorate', 'Local Community'],
             },
         ],
     },
@@ -229,6 +253,46 @@ export const governorates: Governorate[] = [
                     'Coastal village known for the Al Jasra Handicraft Centre and traditional Bahraini crafts.',
                 highlights: ['Handicraft Centre', 'Coastal', 'Traditional Crafts', 'Cultural'],
             },
+            {
+                slug: 'hamad-town',
+                name: 'Hamad Town',
+                governorate: 'Northern Governorate',
+                description:
+                    'One of Bahrain\'s largest planned towns, established in 1984, offering modern housing, schools, and shopping for local families.',
+                highlights: ['Planned Community', 'Shopping Centres', 'Schools', 'Family Housing'],
+            },
+            {
+                slug: 'aali',
+                name: "A'ali",
+                governorate: 'Northern Governorate',
+                description:
+                    'Home to the UNESCO-listed Dilmun Burial Mounds and generations of traditional Bahraini pottery workshops.',
+                highlights: ["Dilmun Burial Mounds (UNESCO)", 'Pottery Workshops', 'Heritage Site'],
+            },
+            {
+                slug: 'malkiya',
+                name: 'Malkiya',
+                governorate: 'Northern Governorate',
+                description:
+                    'Village in the Northern Governorate known for its palm groves and traditional Bahraini village character.',
+                highlights: ['Traditional Village', 'Palm Groves', 'Northern Bahrain'],
+            },
+            {
+                slug: 'sehla',
+                name: 'Sehla',
+                governorate: 'Northern Governorate',
+                description:
+                    'Village on the northern outskirts of Manama, split into North and South Sehla by the main highway.',
+                highlights: ['Residential', 'Near Manama', 'Northern Governorate'],
+            },
+            {
+                slug: 'salmabad',
+                name: 'Salmabad',
+                governorate: 'Northern Governorate',
+                description:
+                    'Residential village in the Northern Governorate, within easy reach of Janabiyah and Saar.',
+                highlights: ['Residential', 'Quiet Village', 'Northern Governorate'],
+            },
         ],
     },
     {
@@ -299,6 +363,14 @@ export const governorates: Governorate[] = [
                     'Home to the Bahrain International Circuit (F1 Grand Prix), University of Bahrain campus, and Sakhir Air Base.',
                 highlights: ['F1 Circuit', 'University', 'Desert Landscape', 'Air Base'],
             },
+            {
+                slug: 'nuwaidrat',
+                name: 'Nuwaidrat',
+                governorate: 'Southern Governorate',
+                description:
+                    'Village neighbouring Sitra in the Southern Governorate, with a mix of residential streets and small local businesses.',
+                highlights: ['Residential', 'Near Sitra', 'Southern Governorate'],
+            },
         ],
     },
 ];
@@ -336,7 +408,7 @@ export function generateLocationFAQs(location: Location): FAQ[] {
         },
         {
             question: `What areas near ${location.name} does your taxi service cover?`,
-            answer: `Our taxi service in ${location.name} extends to all neighboring areas within ${location.governorate} and across the entire Kingdom of Bahrain. Whether you need a ride from ${location.name} to Manama, Muharraq, Riffa, or the King Fahad Causeway, we have you covered. We serve over 30 cities and villages across all four governorates of Bahrain.`,
+            answer: `Our taxi service in ${location.name} extends to all neighboring areas within ${location.governorate} and across the entire Kingdom of Bahrain. Whether you need a ride from ${location.name} to Manama, Muharraq, Riffa, or the King Fahad Causeway, we have you covered. We serve over 40 cities and villages across all four governorates of Bahrain.`,
         },
         {
             question: `Is there a taxi service available late at night in ${location.name}?`,

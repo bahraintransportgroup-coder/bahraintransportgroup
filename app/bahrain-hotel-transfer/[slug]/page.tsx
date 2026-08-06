@@ -2,9 +2,11 @@ import { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { generateSEO } from '@/lib/seo';
-import { getBahrainHotelBySlug, getAllBahrainHotelSlugs } from '@/lib/hotels';
+import { getBahrainHotelBySlug, getAllBahrainHotelSlugs, bahrainHotels } from '@/lib/hotels';
 import { GradientButton } from '@/components/gradient-button';
 import { CTASection } from '@/components/cta-section';
+import { Breadcrumbs } from '@/components/breadcrumbs';
+import { RelatedLinks } from '@/components/related-links';
 import { CheckCircle, Shield, Clock, DollarSign, Hotel, Plane, Phone, MessageCircle, Map } from 'lucide-react';
 
 interface Props {
@@ -36,6 +38,7 @@ export default function BahrainHotelTransferPage({ params }: Props) {
     return (
         <div className="bg-white">
             <main className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+                <Breadcrumbs items={[{ label: 'Bahrain Hotels', href: '/bahrain-hotel-transfer' }, { label: hotel.name }]} />
                 <header className="mb-12 text-center">
                     <div className="inline-flex items-center justify-center p-3 bg-amber-100 rounded-full mb-6">
                         <Hotel className="w-8 h-8 text-amber-700" />
@@ -133,16 +136,27 @@ export default function BahrainHotelTransferPage({ params }: Props) {
                     </div>
                 </section>
 
-                <div className="border-t border-slate-100 pt-12 text-center text-sm text-slate-400">
+                <div className="text-center text-sm text-slate-400">
                     <div className="inline-flex items-center gap-2 uppercase tracking-widest font-bold">
                         <Clock className="w-4 h-4" /> 24/7 Availability
                         <span className="mx-4 text-slate-200">|</span>
                         <Shield className="w-4 h-4" /> Ministry Approved
                     </div>
-                    <p className="mt-6">
-                        See all <Link href="/bahrain-hotel-transfer" className="text-amber-600 font-semibold hover:text-amber-700">Bahrain hotel transfers</Link>, or view our <Link href="/airport-transfer" className="text-amber-600 font-semibold hover:text-amber-700">Bahrain Airport Transfer</Link> and <Link href="/saudi-causeway" className="text-amber-600 font-semibold hover:text-amber-700">Saudi Causeway</Link> pages.
-                    </p>
                 </div>
+
+                <RelatedLinks
+                    basePath="/bahrain-hotel-transfer"
+                    currentSlug={hotel.slug}
+                    currentGroup={hotel.area}
+                    items={bahrainHotels.map((h) => ({ slug: h.slug, name: h.name, group: h.area }))}
+                    title="Other Bahrain Hotels"
+                    hubHref="/bahrain-hotel-transfer"
+                    hubLabel="Bahrain hotel transfers"
+                    crossLinks={[
+                        { href: '/airport-transfer', label: 'Airport Transfer' },
+                        { href: '/saudi-causeway', label: 'Saudi Causeway' },
+                    ]}
+                />
 
             </main>
 

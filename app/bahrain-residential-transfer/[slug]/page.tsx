@@ -5,10 +5,13 @@ import { generateSEO } from '@/lib/seo';
 import {
     getResidentialLeisureLocationBySlug,
     getAllResidentialLeisureLocationSlugs,
+    residentialLeisureLocations,
     ResidentialLeisureCategory,
 } from '@/lib/residential-leisure';
 import { GradientButton } from '@/components/gradient-button';
 import { CTASection } from '@/components/cta-section';
+import { Breadcrumbs } from '@/components/breadcrumbs';
+import { RelatedLinks } from '@/components/related-links';
 import {
     CheckCircle,
     Shield,
@@ -171,6 +174,7 @@ export default function ResidentialLeisureTransferPage({ params }: Props) {
     return (
         <div className="bg-white">
             <main className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+                <Breadcrumbs items={[{ label: 'Residential & Leisure', href: '/bahrain-residential-transfer' }, { label: location.name }]} />
                 <header className="mb-12 text-center">
                     <div className="inline-flex items-center justify-center p-3 bg-amber-100 rounded-full mb-6">
                         <HeroIcon className="w-8 h-8 text-amber-700" />
@@ -249,16 +253,27 @@ export default function ResidentialLeisureTransferPage({ params }: Props) {
                     </div>
                 </section>
 
-                <div className="border-t border-slate-100 pt-12 text-center text-sm text-slate-400">
+                <div className="text-center text-sm text-slate-400">
                     <div className="inline-flex items-center gap-2 uppercase tracking-widest font-bold">
                         <Clock className="w-4 h-4" /> 24/7 Availability
                         <span className="mx-4 text-slate-200">|</span>
                         <Shield className="w-4 h-4" /> Ministry Approved
                     </div>
-                    <p className="mt-6">
-                        See all <Link href="/bahrain-residential-transfer" className="text-amber-600 font-semibold hover:text-amber-700">Bahrain compound, golf & beach club transfers</Link>, or view our <Link href="/airport-transfer" className="text-amber-600 font-semibold hover:text-amber-700">Bahrain Airport Transfer</Link> and <Link href="/bahrain-hotel-transfer" className="text-amber-600 font-semibold hover:text-amber-700">Hotel Transfer</Link> pages.
-                    </p>
                 </div>
+
+                <RelatedLinks
+                    basePath="/bahrain-residential-transfer"
+                    currentSlug={location.slug}
+                    currentGroup={location.category}
+                    items={residentialLeisureLocations.map((l) => ({ slug: l.slug, name: l.name, group: l.category }))}
+                    title={`Other ${location.category}s`}
+                    hubHref="/bahrain-residential-transfer"
+                    hubLabel="Bahrain compound, golf & beach club transfers"
+                    crossLinks={[
+                        { href: '/airport-transfer', label: 'Bahrain Airport Transfer' },
+                        { href: '/bahrain-hotel-transfer', label: 'Hotel Transfer' },
+                    ]}
+                />
 
             </main>
 

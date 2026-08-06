@@ -2,9 +2,11 @@ import { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { generateSEO } from '@/lib/seo';
-import { getEntertainmentVenueBySlug, getAllEntertainmentVenueSlugs, EntertainmentCategory } from '@/lib/entertainment';
+import { getEntertainmentVenueBySlug, getAllEntertainmentVenueSlugs, entertainmentVenues, EntertainmentCategory } from '@/lib/entertainment';
 import { GradientButton } from '@/components/gradient-button';
 import { CTASection } from '@/components/cta-section';
+import { Breadcrumbs } from '@/components/breadcrumbs';
+import { RelatedLinks } from '@/components/related-links';
 import { CheckCircle, Shield, Clock, DollarSign, ShoppingBag, Film, Waves, Phone, MessageCircle, MapPin, Users } from 'lucide-react';
 
 interface Props {
@@ -184,6 +186,7 @@ export default function BahrainVenueTransferPage({ params }: Props) {
     return (
         <div className="bg-white">
             <main className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+                <Breadcrumbs items={[{ label: 'Malls & Entertainment', href: '/bahrain-venue-transfer' }, { label: venue.name }]} />
                 <header className="mb-12 text-center">
                     <div className="inline-flex items-center justify-center p-3 bg-amber-100 rounded-full mb-6">
                         <CategoryIcon className="w-8 h-8 text-amber-700" />
@@ -260,16 +263,27 @@ export default function BahrainVenueTransferPage({ params }: Props) {
                     </div>
                 </section>
 
-                <div className="border-t border-slate-100 pt-12 text-center text-sm text-slate-400">
+                <div className="text-center text-sm text-slate-400">
                     <div className="inline-flex items-center gap-2 uppercase tracking-widest font-bold">
                         <Clock className="w-4 h-4" /> 24/7 Availability
                         <span className="mx-4 text-slate-200">|</span>
                         <Shield className="w-4 h-4" /> Ministry Approved
                     </div>
-                    <p className="mt-6">
-                        See all <Link href="/bahrain-venue-transfer" className="text-amber-600 font-semibold hover:text-amber-700">Bahrain mall, cinema & waterpark transfers</Link>, or view our <Link href="/airport-transfer" className="text-amber-600 font-semibold hover:text-amber-700">Bahrain Airport Transfer</Link> and <Link href="/bahrain-hotel-transfer" className="text-amber-600 font-semibold hover:text-amber-700">Bahrain Hotel Transfer</Link> pages.
-                    </p>
                 </div>
+
+                <RelatedLinks
+                    basePath="/bahrain-venue-transfer"
+                    currentSlug={venue.slug}
+                    currentGroup={venue.category}
+                    items={entertainmentVenues.map((v) => ({ slug: v.slug, name: v.name, group: v.category }))}
+                    title={`Other ${venue.category}s`}
+                    hubHref="/bahrain-venue-transfer"
+                    hubLabel="Bahrain mall, cinema & waterpark transfers"
+                    crossLinks={[
+                        { href: '/airport-transfer', label: 'Bahrain Airport Transfer' },
+                        { href: '/bahrain-hotel-transfer', label: 'Bahrain Hotel Transfer' },
+                    ]}
+                />
 
             </main>
 

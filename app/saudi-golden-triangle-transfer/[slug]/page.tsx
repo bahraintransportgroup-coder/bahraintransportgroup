@@ -2,9 +2,11 @@ import { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { generateSEO } from '@/lib/seo';
-import { getGoldenTriangleLocationBySlug, getAllGoldenTriangleLocationSlugs } from '@/lib/saudi-golden-triangle';
+import { getGoldenTriangleLocationBySlug, getAllGoldenTriangleLocationSlugs, goldenTriangleLocations } from '@/lib/saudi-golden-triangle';
 import { GradientButton } from '@/components/gradient-button';
 import { CTASection } from '@/components/cta-section';
+import { Breadcrumbs } from '@/components/breadcrumbs';
+import { RelatedLinks } from '@/components/related-links';
 import { CheckCircle, Shield, Clock, DollarSign, MapPin, Phone, MessageCircle, Building2, ShoppingBag, Stethoscope, GraduationCap, Home } from 'lucide-react';
 
 interface Props {
@@ -63,17 +65,24 @@ const categoryFraming: Record<string, { feature: string; faq1: string; faq1a: st
     },
 };
 
+const cityRouteLink: Record<string, { href: string; label: string }> = {
+    'Dammam': { href: '/bahrain-to-dammam-taxi', label: 'Bahrain to Dammam' },
+    'Khobar': { href: '/bahrain-to-khobar-taxi', label: 'Bahrain to Khobar' },
+};
+
 export default function GoldenTriangleTransferPage({ params }: Props) {
     const location = getGoldenTriangleLocationBySlug(params.slug);
     if (!location) notFound();
     const Icon = categoryIcon[location.category] || MapPin;
     const framing = categoryFraming[location.category];
+    const routeLink = cityRouteLink[location.city];
 
     const whatsappLink = `https://wa.me/97334427708?text=${encodeURIComponent(`I want to book a taxi between ${location.name} (${location.city}) and Bahrain. Please provide a fixed quote.`)}`;
 
     return (
         <div className="bg-white">
             <main className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+                <Breadcrumbs items={[{ label: 'Dammam, Khobar & Dhahran', href: '/saudi-golden-triangle-transfer' }, { label: location.name }]} />
                 <header className="mb-12 text-center">
                     <div className="inline-flex items-center justify-center p-3 bg-amber-100 rounded-full mb-6">
                         <Icon className="w-8 h-8 text-amber-700" />
@@ -169,16 +178,24 @@ export default function GoldenTriangleTransferPage({ params }: Props) {
                     </div>
                 </section>
 
-                <div className="border-t border-slate-100 pt-12 text-center text-sm text-slate-400">
+                <div className="text-center text-sm text-slate-400">
                     <div className="inline-flex items-center gap-2 uppercase tracking-widest font-bold">
                         <Clock className="w-4 h-4" /> 24/7 Availability
                         <span className="mx-4 text-slate-200">|</span>
                         <Shield className="w-4 h-4" /> Ministry Approved
                     </div>
-                    <p className="mt-6">
-                        See all <Link href="/saudi-golden-triangle-transfer" className="text-amber-600 font-semibold hover:text-amber-700">Dammam, Khobar & Dhahran transfers</Link>.
-                    </p>
                 </div>
+
+                <RelatedLinks
+                    basePath="/saudi-golden-triangle-transfer"
+                    currentSlug={location.slug}
+                    currentGroup={location.city}
+                    items={goldenTriangleLocations.map((l) => ({ slug: l.slug, name: l.name, group: l.city }))}
+                    title={`Other Stops in ${location.city}`}
+                    hubHref="/saudi-golden-triangle-transfer"
+                    hubLabel="Dammam, Khobar & Dhahran transfers"
+                    crossLinks={routeLink ? [routeLink] : []}
+                />
 
             </main>
 

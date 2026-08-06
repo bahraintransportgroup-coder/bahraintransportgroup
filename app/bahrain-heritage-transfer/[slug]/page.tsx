@@ -2,9 +2,11 @@ import { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { generateSEO } from '@/lib/seo';
-import { getHeritageVenueBySlug, getAllHeritageVenueSlugs, type HeritageVenue } from '@/lib/heritage-venues';
+import { getHeritageVenueBySlug, getAllHeritageVenueSlugs, heritageVenues, type HeritageVenue } from '@/lib/heritage-venues';
 import { GradientButton } from '@/components/gradient-button';
 import { CTASection } from '@/components/cta-section';
+import { Breadcrumbs } from '@/components/breadcrumbs';
+import { RelatedLinks } from '@/components/related-links';
 import {
     CheckCircle,
     Shield,
@@ -285,6 +287,7 @@ export default function HeritageTransferPage({ params }: Props) {
     return (
         <div className="bg-white">
             <main className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+                <Breadcrumbs items={[{ label: 'Heritage & Venues', href: '/bahrain-heritage-transfer' }, { label: venue.name }]} />
                 <header className="mb-12 text-center">
                     <div className="inline-flex items-center justify-center p-3 bg-amber-100 rounded-full mb-6">
                         <Icon className="w-8 h-8 text-amber-700" />
@@ -366,16 +369,24 @@ export default function HeritageTransferPage({ params }: Props) {
                     </>
                 )}
 
-                <div className="border-t border-slate-100 pt-12 text-center text-sm text-slate-400">
+                <div className="text-center text-sm text-slate-400">
                     <div className="inline-flex items-center gap-2 uppercase tracking-widest font-bold">
                         <Clock className="w-4 h-4" /> 24/7 Availability
                         <span className="mx-4 text-slate-200">|</span>
                         <Shield className="w-4 h-4" /> Ministry Approved
                     </div>
-                    <p className="mt-6">
-                        See all <Link href="/bahrain-heritage-transfer" className="text-amber-600 font-semibold hover:text-amber-700">Bahrain heritage transfers</Link>, or view our <Link href={footerLink.href} className="text-amber-600 font-semibold hover:text-amber-700">{footerLink.label}</Link> page.
-                    </p>
                 </div>
+
+                <RelatedLinks
+                    basePath="/bahrain-heritage-transfer"
+                    currentSlug={venue.slug}
+                    currentGroup={venue.category}
+                    items={heritageVenues.map((v) => ({ slug: v.slug, name: v.name, group: v.category }))}
+                    title={`Other ${venue.category}s`}
+                    hubHref="/bahrain-heritage-transfer"
+                    hubLabel="Bahrain heritage transfers"
+                    crossLinks={[{ href: footerLink.href, label: footerLink.label }]}
+                />
 
             </main>
 

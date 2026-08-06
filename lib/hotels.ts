@@ -86,6 +86,9 @@ export const bahrainHotels: BahrainHotel[] = [
     { slug: 'gulf-suites-hotel-amwaj', name: 'Gulf Suites Hotel Amwaj', category: 'Serviced Apartments', area: 'Amwaj Islands' },
     { slug: 'gulf-executive-hotel-residence-juffair', name: 'Gulf Executive Hotel & Residence', category: 'Serviced Apartments', area: 'Juffair' },
     { slug: 'asdal-boutique-hotel-seef', name: 'Asdal Boutique Hotel Seef', category: '3★', area: 'Seef' },
+    { slug: 'sheraton-bahrain-hotel', name: 'Sheraton Bahrain Hotel', category: '5★ Luxury', area: 'Manama' },
+    { slug: 'wyndham-grand-manama', name: 'Wyndham Grand Manama', category: '5★ Luxury', area: 'Manama' },
+    { slug: 'novotel-al-dana-resort', name: 'Novotel Al Dana Resort', category: 'Resort', area: 'Manama' },
 ];
 
 export function getBahrainHotelBySlug(slug: string): BahrainHotel | undefined {

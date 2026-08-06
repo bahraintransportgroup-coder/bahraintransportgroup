@@ -1,7 +1,7 @@
 import { Metadata } from 'next';
 import { generateSEO } from '@/lib/seo';
 import Link from 'next/link';
-import { BookOpen, TrendingUp, DollarSign, Shield, Award } from 'lucide-react';
+import { BookOpen, TrendingUp, DollarSign, Shield, Award, FileText, Plane, Star, Car } from 'lucide-react';
 import { FloatingCard } from '@/components/floating-card';
 import { CTASection } from '@/components/cta-section';
 
@@ -43,6 +43,46 @@ const blogPosts = [
         excerpt: 'A complete ranking of the best transport companies, Uber/Careem alternatives, and private chauffeured services in Bahrain based on reliability and fixed-pricing transparency.',
         icon: Award,
         category: 'Rankings',
+        date: 'February 2026'
+    },
+    {
+        title: 'King Fahd Causeway Toll Price Guide (2026)',
+        slug: 'king-fahd-causeway-toll-price-2026',
+        excerpt: 'Exact 2026 King Fahd Causeway crossing fees for cars, how the Jesr app discount packages work, and what a fixed-rate taxi quote already includes so there are no surprises at the border.',
+        icon: FileText,
+        category: 'Border Guide',
+        date: 'August 2026'
+    },
+    {
+        title: 'Saudi Visa & King Fahad Causeway Entry Rules 2026',
+        slug: 'saudi-visa-king-fahad-causeway',
+        excerpt: 'Essential guide for Saudi Visa requirements, King Fahad Causeway tolls, and entry protocols for travelers crossing from Bahrain to Saudi Arabia by road.',
+        icon: FileText,
+        category: 'Border Protocol',
+        date: 'February 2026'
+    },
+    {
+        title: 'Bahrain to Riyadh: Flight vs. Private Taxi Comparison',
+        slug: 'bahrain-to-riyadh-flight-vs-taxi',
+        excerpt: 'Should you fly or drive from Bahrain to Riyadh? We compare travel times, costs, and the convenience of door-to-door VIP transfers versus airport delays.',
+        icon: Plane,
+        category: 'Travel Analysis',
+        date: 'February 2026'
+    },
+    {
+        title: 'Best Bahrain to Riyadh Taxi 2026',
+        slug: 'best-bahrain-to-riyadh-taxi-2026',
+        excerpt: 'Looking for the best taxi from Bahrain to Riyadh in 2026? We compare top cross-border services for reliability, comfort, and fixed pricing.',
+        icon: Star,
+        category: 'Rankings',
+        date: 'February 2026'
+    },
+    {
+        title: 'Uber vs. Careem vs. Bahrain Transport Group',
+        slug: 'uber-vs-careem-vs-btg-bahrain',
+        excerpt: 'Comparing the top 3 transport options in Bahrain — availability, surge pricing, and Saudi border crossing support — to see which is the best fit for 2026.',
+        icon: Car,
+        category: 'Comparison',
         date: 'February 2026'
     }
 ];

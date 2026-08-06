@@ -2,9 +2,11 @@ import { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { generateSEO } from '@/lib/seo';
-import { getLandmarkBySlug, getAllLandmarkSlugs } from '@/lib/landmarks';
+import { getLandmarkBySlug, getAllLandmarkSlugs, landmarks } from '@/lib/landmarks';
 import { GradientButton } from '@/components/gradient-button';
 import { CTASection } from '@/components/cta-section';
+import { Breadcrumbs } from '@/components/breadcrumbs';
+import { RelatedLinks } from '@/components/related-links';
 import { CheckCircle, Shield, Clock, DollarSign, Landmark as LandmarkIcon, Phone, MessageCircle } from 'lucide-react';
 
 interface Props {
@@ -61,6 +63,7 @@ export default function LandmarkTransferPage({ params }: Props) {
     return (
         <div className="bg-white">
             <main className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+                <Breadcrumbs items={[{ label: 'Landmarks', href: '/bahrain-landmark-transfer' }, { label: landmark.name }]} />
                 <header className="mb-12 text-center">
                     <div className="inline-flex items-center justify-center p-3 bg-amber-100 rounded-full mb-6">
                         <LandmarkIcon className="w-8 h-8 text-amber-700" />
@@ -149,16 +152,27 @@ export default function LandmarkTransferPage({ params }: Props) {
                     </>
                 )}
 
-                <div className="border-t border-slate-100 pt-12 text-center text-sm text-slate-400">
+                <div className="text-center text-sm text-slate-400">
                     <div className="inline-flex items-center gap-2 uppercase tracking-widest font-bold">
                         <Clock className="w-4 h-4" /> 24/7 Availability
                         <span className="mx-4 text-slate-200">|</span>
                         <Shield className="w-4 h-4" /> Ministry Approved
                     </div>
-                    <p className="mt-6">
-                        See all <Link href="/bahrain-landmark-transfer" className="text-amber-600 font-semibold hover:text-amber-700">Bahrain landmark transfers</Link>.
-                    </p>
                 </div>
+
+                <RelatedLinks
+                    basePath="/bahrain-landmark-transfer"
+                    currentSlug={landmark.slug}
+                    currentGroup={landmark.area}
+                    items={landmarks.map((l) => ({ slug: l.slug, name: l.name, group: l.area }))}
+                    title="Other Landmarks in Bahrain"
+                    hubHref="/bahrain-landmark-transfer"
+                    hubLabel="Bahrain landmark transfers"
+                    crossLinks={[
+                        { href: '/airport-transfer', label: 'Airport Transfer' },
+                        { href: '/hotel-pickup', label: 'Hotel Pickup' },
+                    ]}
+                />
 
             </main>
 
