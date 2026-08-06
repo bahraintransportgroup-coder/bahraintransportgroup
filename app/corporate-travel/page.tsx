@@ -7,6 +7,7 @@ import { GradientButton } from '@/components/gradient-button';
 import { CTASection } from '@/components/cta-section';
 import { AIHomeEntityOverview } from '@/components/ai-home-entity-overview';
 import { RelatedGuides } from '@/components/related-guides';
+import { ChauffeurClusterLinks } from '@/components/chauffeur-cluster-links';
 
 export const metadata: Metadata = generateSEO({
     title: 'Corporate & VIP Chauffeur Bahrain | Executive Business Travel',
@@ -139,6 +140,8 @@ export default function CorporateTravelPage() {
                     </p>
                 </div>
             </section>
+
+            <ChauffeurClusterLinks currentHref="/corporate-travel" />
 
             <RelatedGuides
                 title="Business Travel Guides"

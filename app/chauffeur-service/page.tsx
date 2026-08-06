@@ -6,6 +6,7 @@ import { GradientButton } from '@/components/gradient-button';
 import { CTASection } from '@/components/cta-section';
 import { AIHomeEntityOverview } from '@/components/ai-home-entity-overview';
 import { RelatedGuides } from '@/components/related-guides';
+import { ChauffeurClusterLinks } from '@/components/chauffeur-cluster-links';
 
 export const metadata: Metadata = generateSEO({
     title: 'Private Chauffeur Service Bahrain | Hourly & Daily Hire',
@@ -180,6 +181,8 @@ export default function ChauffeurServicePage() {
                     </div>
                 </div>
             </section>
+
+            <ChauffeurClusterLinks currentHref="/chauffeur-service" />
 
             <RelatedGuides
                 title="Chauffeur & Travel Guides"

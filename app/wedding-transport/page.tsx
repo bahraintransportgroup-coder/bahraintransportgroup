@@ -5,6 +5,7 @@ import { FloatingCard } from '@/components/floating-card';
 import { GradientButton } from '@/components/gradient-button';
 import { CTASection } from '@/components/cta-section';
 import { AIHomeEntityOverview } from '@/components/ai-home-entity-overview';
+import { ChauffeurClusterLinks } from '@/components/chauffeur-cluster-links';
 
 export const metadata: Metadata = generateSEO({
     title: 'Wedding & Event Transport Bahrain | VIP Car Convoy Service',
@@ -85,7 +86,7 @@ export default function WeddingTransportPage() {
                         <span className="text-slate-900">VIP Transport</span>
                     </h1>
                     <p className="text-xl text-slate-600 mb-8 max-w-3xl mx-auto leading-relaxed">
-                        Decorated executive vehicles and coordinated multi-car convoys for weddings, engagements, and special occasions across the Kingdom of Bahrain, planned around your exact schedule.
+                        Your dedicated wedding chauffeur: decorated executive vehicles and coordinated multi-car convoys for weddings, engagements, and special occasions across the Kingdom of Bahrain, planned around your exact schedule.
                     </p>
                     <div className="flex flex-col sm:flex-row gap-4 justify-center">
                         <GradientButton href={whatsappLink} variant="whatsapp" external>
@@ -179,6 +180,8 @@ export default function WeddingTransportPage() {
                     </div>
                 </div>
             </section>
+
+            <ChauffeurClusterLinks currentHref="/wedding-transport" />
 
             <CTASection />
         </div>
