@@ -6,6 +6,7 @@ import { GradientButton } from '@/components/gradient-button';
 import { CTASection } from '@/components/cta-section';
 import { AIHomeEntityOverview } from '@/components/ai-home-entity-overview';
 import { Car } from 'lucide-react';
+import { fleetVehicles } from '@/lib/fleet';
 
 export const metadata: Metadata = generateSEO({
   title: 'Premium Taxi Fleet Bahrain [2026] - Better Than Uber/Careem Standards',
@@ -14,60 +15,37 @@ export const metadata: Metadata = generateSEO({
   canonicalUrl: 'https://bahraintransportgroup.com/fleet',
 });
 
-const vehicles = [
-  {
-    name: 'Economy Sedan',
-    model: 'Toyota Camry (Latest Model)',
-    passengers: 4,
-    luggage: 3,
-    features: ['Climate-Controlled Interior', 'GPS Navigation', 'Phone Charger', 'Free WiFi'],
-    category: 'Standard',
-    description: 'Perfect for solo travelers and business professionals needing reliable point-to-point transit while avoiding the intense Bahraini summer heat.',
-  },
-  {
-    name: 'Comfort Sedan',
-    model: 'Hyundai Sonata (Latest Model)',
-    passengers: 4,
-    luggage: 3,
-    features: ['Leather Seats', 'Climate-Controlled Interior', 'GPS Routing', 'Premium Sound'],
-    category: 'Standard',
-    description: 'Enhanced comfort for extended city rides or seamless transfers to BAH Airport, featuring sun-shielded windows for a relaxed journey.',
-  },
-  {
-    name: 'Family Van',
-    model: 'Kia Carnival (7-Seater)',
-    passengers: 7,
-    luggage: 5,
-    features: ['Spacious Interior', 'Child Seats Available', 'Dual-Zone Climate Control', 'Entertainment System'],
-    category: 'Van',
-    description: 'The ideal solution for large families arriving at the airport with oversized luggage, or for group excursions to the Tree of Life requiring comfortable seating for 7.',
-  },
-  {
-    name: 'Luxury SUV',
-    model: 'GMC Yukon V8',
-    passengers: 6,
-    luggage: 6,
-    features: ['Executive Leather', 'Premium Acoustics', 'Panoramic Roof', 'Advanced Safety'],
-    category: 'Luxury',
-    description: 'A premium, high-clearance SUV for corporate travel, VIP delegations, or special events requiring maximum comfort and an imposing road presence.',
-  },
-  {
-    name: 'VIP Black Car',
-    model: 'Mercedes-Benz E-Class / BMW 5 Series',
-    passengers: 4,
-    luggage: 3,
-    features: ['Premium Leather', 'Massage Seats', 'Ambient Lighting', 'Chauffeur Service'],
-    category: 'Luxury',
-    description: 'The preferred environment for corporate roadshows, VIP diplomatic transport, or executives requiring a quiet, professional cabin to conduct business between meetings.',
-  },
-];
+const vehicles = fleetVehicles.map((v) => ({
+  slug: v.slug,
+  name: v.name,
+  model: v.model,
+  passengers: v.passengers,
+  luggage: v.luggage,
+  features: v.features,
+  category: v.category,
+  description: v.intro,
+}));
 
 import { getSemanticEntityGraph } from '@/lib/seo';
 import { getSupabase } from '@/lib/supabase';
 import type { FleetVehicle } from '@/lib/types';
 
+function normalizeVehicleName(name: string): string {
+  return name.toLowerCase().replace(/-benz/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+}
+
+function findMatchingSlug(name: string): string | undefined {
+  const normalized = normalizeVehicleName(name);
+  const match = fleetVehicles.find((fv) => {
+    const fvNormalized = normalizeVehicleName(fv.name);
+    return normalized.includes(fvNormalized) || fvNormalized.includes(normalized);
+  });
+  return match?.slug;
+}
+
 function dbToDisplay(v: FleetVehicle) {
   return {
+    slug: findMatchingSlug(v.name),
     name: v.name,
     model: v.type || '',
     passengers: v.capacity,
@@ -80,7 +58,7 @@ function dbToDisplay(v: FleetVehicle) {
 }
 
 export default async function FleetPage() {
-  let displayVehicles = vehicles.map(v => ({ ...v, is_available: true }));
+  let displayVehicles: (ReturnType<typeof dbToDisplay>)[] = vehicles.map(v => ({ ...v, is_available: true }));
 
   try {
     const { data } = await getSupabase()
@@ -301,8 +279,8 @@ export default async function FleetPage() {
                     </div>
 
                     <div className="mt-auto pt-4">
-                      <GradientButton href="/contact" variant="primary" className="w-full">
-                        Book This Vehicle
+                      <GradientButton href={vehicle.slug ? `/fleet/${vehicle.slug}` : '/contact'} variant="primary" className="w-full">
+                        {vehicle.slug ? 'View Details & Book' : 'Book This Vehicle'}
                       </GradientButton>
                     </div>
                   </div>
