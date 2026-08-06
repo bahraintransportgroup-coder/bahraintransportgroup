@@ -1,5 +1,6 @@
 import { Metadata } from 'next';
 import Link from 'next/link';
+import { RelatedRoutes } from '@/components/related-routes';
 import { generateSEO } from '@/lib/seo';
 import { GradientButton } from '@/components/gradient-button';
 import { CTASection } from '@/components/cta-section';
@@ -113,6 +114,9 @@ export default function CompactRoutePage() {
                         Flying out to Abu Dhabi instead? See our <Link href="/bahrain-to-abu-dhabi-taxi" className="text-amber-600 font-semibold hover:text-amber-700">Bahrain to Abu Dhabi</Link> page.
                     </p>
                 </div>
+
+                <RelatedRoutes currentSlug="abu-dhabi-to-bahrain-taxi" />
+
 
             </main>
 

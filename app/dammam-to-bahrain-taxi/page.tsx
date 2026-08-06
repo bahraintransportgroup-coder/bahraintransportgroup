@@ -1,5 +1,6 @@
 import { Metadata } from 'next';
 import Link from 'next/link';
+import { RelatedRoutes } from '@/components/related-routes';
 import { generateSEO } from '@/lib/seo';
 import { GradientButton } from '@/components/gradient-button';
 import { CTASection } from '@/components/cta-section';
@@ -125,6 +126,9 @@ export default function CompactRoutePage() {
                         Traveling the other way? See our <Link href="/bahrain-to-dammam-taxi" className="text-amber-600 font-semibold hover:text-amber-700">Bahrain to Dammam taxi</Link> page, or book a direct <Link href="/dammam-airport-to-bahrain-taxi" className="text-amber-600 font-semibold hover:text-amber-700">Dammam Airport (DMM) to Bahrain transfer</Link>. Staying at a specific hotel? See our <Link href="/dammam-hotel-transfer" className="text-amber-600 font-semibold hover:text-amber-700">Dammam hotel transfer directory</Link>.
                     </p>
                 </div>
+
+                <RelatedRoutes currentSlug="dammam-to-bahrain-taxi" />
+
 
             </main>
 

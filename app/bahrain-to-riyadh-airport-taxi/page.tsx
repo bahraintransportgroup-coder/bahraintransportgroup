@@ -1,5 +1,6 @@
 import { Metadata } from 'next';
 import Link from 'next/link';
+import { RelatedRoutes } from '@/components/related-routes';
 import { generateSEO } from '@/lib/seo';
 import { GradientButton } from '@/components/gradient-button';
 import { CTASection } from '@/components/cta-section';
@@ -128,6 +129,9 @@ export default function CompactRoutePage() {
                         Flying from a different Saudi city? See our full <Link href="/saudi-arabia-airports" className="text-amber-600 font-semibold hover:text-amber-700">Saudi Arabia airport transfer</Link> directory.
                     </p>
                 </div>
+
+                <RelatedRoutes currentSlug="bahrain-to-riyadh-airport-taxi" />
+
 
             </main>
 

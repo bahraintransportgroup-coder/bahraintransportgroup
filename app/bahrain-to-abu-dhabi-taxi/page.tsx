@@ -1,5 +1,6 @@
 import { Metadata } from 'next';
 import Link from 'next/link';
+import { RelatedRoutes } from '@/components/related-routes';
 import { generateSEO } from '@/lib/seo';
 import { GradientButton } from '@/components/gradient-button';
 import { CTASection } from '@/components/cta-section';
@@ -113,6 +114,9 @@ export default function CompactRoutePage() {
                         Traveling the other way? See our <Link href="/abu-dhabi-to-bahrain-taxi" className="text-amber-600 font-semibold hover:text-amber-700">Abu Dhabi to Bahrain</Link> page, or flying to <Link href="/bahrain-to-dubai-taxi" className="text-amber-600 font-semibold hover:text-amber-700">Dubai instead</Link>?
                     </p>
                 </div>
+
+                <RelatedRoutes currentSlug="bahrain-to-abu-dhabi-taxi" />
+
 
             </main>
 

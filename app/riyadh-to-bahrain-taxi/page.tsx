@@ -1,5 +1,6 @@
 import { Metadata } from 'next';
 import Link from 'next/link';
+import { RelatedRoutes } from '@/components/related-routes';
 import { generateSEO } from '@/lib/seo';
 import { GradientButton } from '@/components/gradient-button';
 import { CTASection } from '@/components/cta-section';
@@ -163,6 +164,9 @@ export default function RiyadhReturnRoutePage() {
                         Heading to Riyadh instead? See our <Link href="/manama-to-riyadh-taxi" className="text-amber-600 font-semibold hover:text-amber-700">Bahrain to Riyadh taxi</Link> page for the outbound leg.
                     </p>
                 </div>
+
+                <RelatedRoutes currentSlug="riyadh-to-bahrain-taxi" />
+
 
             </main>
 

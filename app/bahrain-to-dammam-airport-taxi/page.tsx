@@ -1,5 +1,6 @@
 import { Metadata } from 'next';
 import Link from 'next/link';
+import { RelatedRoutes } from '@/components/related-routes';
 import { generateSEO } from '@/lib/seo';
 import { GradientButton } from '@/components/gradient-button';
 import { CTASection } from '@/components/cta-section';
@@ -128,6 +129,9 @@ export default function CompactRoutePage() {
                         Landing in Dammam instead? See our <Link href="/dammam-airport-to-bahrain-taxi" className="text-amber-600 font-semibold hover:text-amber-700">Dammam Airport to Bahrain taxi</Link> page, or a <Link href="/bahrain-to-dammam-taxi" className="text-amber-600 font-semibold hover:text-amber-700">Bahrain to Dammam city</Link> transfer.
                     </p>
                 </div>
+
+                <RelatedRoutes currentSlug="bahrain-to-dammam-airport-taxi" />
+
 
             </main>
 
