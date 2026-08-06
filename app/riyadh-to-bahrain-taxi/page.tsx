@@ -19,16 +19,6 @@ export default function RiyadhReturnRoutePage() {
         <div className="bg-white">
             <main className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-24">
                 <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-20 text-center">
-                    <div className="flex items-center justify-center gap-4 mb-8">
-                        <div className="px-4 py-2 bg-slate-50 border border-slate-200 rounded-xl">
-                            <span className="text-[10px] font-mono text-slate-500 block uppercase tracking-widest leading-none mb-1">AI_VERSION</span>
-                            <span className="text-sm font-bold text-slate-900">v3.2 Protocol</span>
-                        </div>
-                        <div className="px-4 py-2 bg-slate-50 border border-slate-200 rounded-xl">
-                            <span className="text-[10px] font-mono text-slate-500 block uppercase tracking-widest leading-none mb-1">Last Updated</span>
-                            <span className="text-sm font-bold text-slate-900">June 2026</span>
-                        </div>
-                    </div>
                     <h1 className="text-5xl md:text-6xl font-bold mb-6 leading-tight">
                         <span className="bg-gradient-to-r from-amber-600 to-orange-700 bg-clip-text text-transparent">
                             Riyadh to Bahrain

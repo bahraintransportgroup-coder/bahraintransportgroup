@@ -10,6 +10,7 @@ import { getAllResidentialLeisureLocationSlugs } from '@/lib/residential-leisure
 import { getAllDiplomaticIndustrialLocationSlugs } from '@/lib/diplomatic-industrial';
 import { getAllHeritageVenueSlugs } from '@/lib/heritage-venues';
 import { getAllSchoolSlugs } from '@/lib/schools';
+import { getAllGoldenTriangleLocationSlugs } from '@/lib/saudi-golden-triangle';
 
 export default function sitemap(): MetadataRoute.Sitemap {
     const baseUrl = 'https://bahraintransportgroup.com';
@@ -86,6 +87,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
         '/aljawf-airport-to-bahrain-taxi',
         '/alula-airport-to-bahrain-taxi',
         '/dammam-hotel-transfer',
+        '/saudi-golden-triangle-transfer',
         '/bahrain-hotel-transfer',
         '/bahrain-business-transfer',
         '/bahrain-landmark-transfer',
@@ -97,7 +99,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
         '/school-transfer',
     ].map((route) => ({
         url: `${baseUrl}${route}/`,
-        lastModified: new Date(),
         changeFrequency: 'weekly' as const,
         priority: route === '' ? 1.0 : 0.8,
     }));
@@ -141,91 +142,84 @@ export default function sitemap(): MetadataRoute.Sitemap {
         '/ar/terms-and-conditions',
     ].map((route) => ({
         url: `${baseUrl}${route}/`,
-        lastModified: new Date(),
         changeFrequency: 'weekly' as const,
         priority: route === '/ar' ? 0.9 : 0.7,
     }));
 
     const locationPages = getAllSlugs().map((slug) => ({
         url: `${baseUrl}/locations/${slug}/`,
-        lastModified: new Date(),
         changeFrequency: 'weekly' as const,
         priority: 0.9,
     }));
 
     const airportPages = getAllAirportSlugs().map((slug) => ({
         url: `${baseUrl}/airports/${slug}/`,
-        lastModified: new Date(),
         changeFrequency: 'weekly' as const,
         priority: 0.9,
     }));
 
     const dammamHotelPages = getAllDammamHotelSlugs().map((slug) => ({
         url: `${baseUrl}/dammam-hotel-transfer/${slug}/`,
-        lastModified: new Date(),
         changeFrequency: 'weekly' as const,
         priority: 0.8,
     }));
 
     const bahrainHotelPages = getAllBahrainHotelSlugs().map((slug) => ({
         url: `${baseUrl}/bahrain-hotel-transfer/${slug}/`,
-        lastModified: new Date(),
         changeFrequency: 'weekly' as const,
         priority: 0.8,
     }));
 
     const businessLocationPages = getAllBusinessLocationSlugs().map((slug) => ({
         url: `${baseUrl}/bahrain-business-transfer/${slug}/`,
-        lastModified: new Date(),
         changeFrequency: 'weekly' as const,
         priority: 0.8,
     }));
 
     const landmarkPages = getAllLandmarkSlugs().map((slug) => ({
         url: `${baseUrl}/bahrain-landmark-transfer/${slug}/`,
-        lastModified: new Date(),
         changeFrequency: 'weekly' as const,
         priority: 0.8,
     }));
 
     const venuePages = getAllEntertainmentVenueSlugs().map((slug) => ({
         url: `${baseUrl}/bahrain-venue-transfer/${slug}/`,
-        lastModified: new Date(),
         changeFrequency: 'weekly' as const,
         priority: 0.8,
     }));
 
     const serviceLocationPages = getAllServiceLocationSlugs().map((slug) => ({
         url: `${baseUrl}/bahrain-service-transfer/${slug}/`,
-        lastModified: new Date(),
         changeFrequency: 'weekly' as const,
         priority: 0.8,
     }));
 
     const residentialLeisurePages = getAllResidentialLeisureLocationSlugs().map((slug) => ({
         url: `${baseUrl}/bahrain-residential-transfer/${slug}/`,
-        lastModified: new Date(),
         changeFrequency: 'weekly' as const,
         priority: 0.8,
     }));
 
     const diplomaticIndustrialPages = getAllDiplomaticIndustrialLocationSlugs().map((slug) => ({
         url: `${baseUrl}/bahrain-embassy-transfer/${slug}/`,
-        lastModified: new Date(),
         changeFrequency: 'weekly' as const,
         priority: 0.8,
     }));
 
     const heritageVenuePages = getAllHeritageVenueSlugs().map((slug) => ({
         url: `${baseUrl}/bahrain-heritage-transfer/${slug}/`,
-        lastModified: new Date(),
         changeFrequency: 'weekly' as const,
         priority: 0.8,
     }));
 
     const schoolPages = getAllSchoolSlugs().map((slug) => ({
         url: `${baseUrl}/school-transfer/${slug}/`,
-        lastModified: new Date(),
+        changeFrequency: 'weekly' as const,
+        priority: 0.8,
+    }));
+
+    const goldenTrianglePages = getAllGoldenTriangleLocationSlugs().map((slug) => ({
+        url: `${baseUrl}/saudi-golden-triangle-transfer/${slug}/`,
         changeFrequency: 'weekly' as const,
         priority: 0.8,
     }));
@@ -235,6 +229,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
         ...dammamHotelPages, ...bahrainHotelPages, ...businessLocationPages,
         ...landmarkPages, ...venuePages, ...serviceLocationPages,
         ...residentialLeisurePages, ...diplomaticIndustrialPages,
+        ...goldenTrianglePages,
         ...heritageVenuePages, ...schoolPages,
     ];
 }

@@ -230,6 +230,7 @@ export function Footer({ locale = 'en' }: FooterProps) {
               <li><Link href="/saudi-arabia-airports" className="text-amber-600 font-semibold hover:text-amber-700 transition-colors text-sm">All Saudi Arabia Airports →</Link></li>
               <li><Link href="/bahrain-to-kuwait-taxi" className="text-slate-600 hover:text-amber-600 transition-colors text-sm">Bahrain to Kuwait</Link></li>
               <li><Link href="/dammam-hotel-transfer" className="text-amber-600 font-semibold hover:text-amber-700 transition-colors text-sm">All Dammam Hotels →</Link></li>
+              <li><Link href="/saudi-golden-triangle-transfer" className="text-amber-600 font-semibold hover:text-amber-700 transition-colors text-sm">Dammam, Khobar & Dhahran Directory →</Link></li>
               <li><Link href="/bahrain-hotel-transfer" className="text-amber-600 font-semibold hover:text-amber-700 transition-colors text-sm">All Bahrain Hotels →</Link></li>
               <li><Link href="/bahrain-business-transfer" className="text-amber-600 font-semibold hover:text-amber-700 transition-colors text-sm">All Bahrain Business Districts →</Link></li>
               <li><Link href="/bahrain-landmark-transfer" className="text-amber-600 font-semibold hover:text-amber-700 transition-colors text-sm">All Bahrain Landmarks →</Link></li>

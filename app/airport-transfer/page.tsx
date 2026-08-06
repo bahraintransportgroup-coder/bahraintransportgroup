@@ -140,10 +140,6 @@ export default function AirportTransferPage() {
                 <p className="text-xs text-slate-500">Senior Logistics Lead | Specialist in BAH Ground Ops</p>
               </div>
             </div>
-            <div className="px-4 py-2 bg-slate-50 border border-slate-200 rounded-xl">
-              <span className="text-[10px] font-mono text-slate-500 block uppercase tracking-widest leading-none mb-1">Last Updated</span>
-              <span className="text-sm font-bold text-slate-900">February 2026</span>
-            </div>
           </div>
 
           {/* Practical Experience Factor (EEAT) */}

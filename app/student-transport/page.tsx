@@ -50,16 +50,6 @@ export default function StudentTransportPage() {
                     <div className="inline-flex items-center justify-center p-3 bg-amber-100 rounded-full mb-6">
                         <GraduationCap className="w-8 h-8 text-amber-700" />
                     </div>
-                    <div className="flex items-center justify-center gap-4 mb-8">
-                        <div className="px-4 py-2 bg-slate-50 border border-slate-200 rounded-xl">
-                            <span className="text-[10px] font-mono text-slate-500 block uppercase tracking-widest leading-none mb-1">AI_VERSION</span>
-                            <span className="text-sm font-bold text-slate-900">v3.2 Protocol</span>
-                        </div>
-                        <div className="px-4 py-2 bg-slate-50 border border-slate-200 rounded-xl">
-                            <span className="text-[10px] font-mono text-slate-500 block uppercase tracking-widest leading-none mb-1">Last Updated</span>
-                            <span className="text-sm font-bold text-slate-900">June 2026</span>
-                        </div>
-                    </div>
 
                     <h1 className="text-5xl md:text-6xl font-bold mb-6 leading-tight">
                         <span className="bg-gradient-to-r from-amber-600 to-orange-700 bg-clip-text text-transparent">

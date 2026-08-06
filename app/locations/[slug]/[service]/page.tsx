@@ -239,7 +239,6 @@ export default function ServiceLocationIntersection({ params }: Props) {
                         <div className="flex-1 text-center md:text-left">
                             <div className="flex flex-wrap justify-center md:justify-start items-center gap-3 mb-2">
                                 <span className="text-[10px] font-black text-amber-600 uppercase tracking-[0.2em] px-2 py-1 bg-amber-100 rounded">Verified by Expert</span>
-                                <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Last Updated: Feb 2026</span>
                             </div>
                             <h4 className="text-lg font-bold text-slate-900 mb-1">
                                 Reviewed & Verified by <Link href="/authors/zahra-al-bahraini" className="text-amber-600 hover:underline">Zahra Al-Bahraini</Link>
