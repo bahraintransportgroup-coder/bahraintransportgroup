@@ -10,8 +10,7 @@ const clusterLinks: ClusterLink[] = [
     { href: '/chauffeur-service', label: 'Hourly & Daily Chauffeur Hire' },
     { href: '/corporate-travel', label: 'Corporate & Executive Chauffeur' },
     { href: '/wedding-transport', label: 'Wedding Chauffeur & Convoys' },
-    { href: '/weekly-monthly-chauffeur-hire', label: 'Weekly & Monthly Chauffeur Hire' },
-    { href: '/private-driver-bahrain', label: 'Private Driver in Bahrain' },
+    { href: '/chauffeur-services', label: 'Explore All Chauffeur Services' },
 ];
 
 export function ChauffeurClusterLinks({ currentHref }: { currentHref: string }) {

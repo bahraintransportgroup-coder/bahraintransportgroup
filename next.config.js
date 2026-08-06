@@ -27,6 +27,16 @@ const nextConfig = {
         destination: '/manama-to-riyadh-taxi',
         permanent: true,
       },
+      {
+        source: '/weekly-monthly-chauffeur-hire',
+        destination: '/chauffeur-services/monthly-chauffeur',
+        permanent: true,
+      },
+      {
+        source: '/private-driver-bahrain',
+        destination: '/chauffeur-services/private-driver',
+        permanent: true,
+      },
     ];
   },
   async headers() {
