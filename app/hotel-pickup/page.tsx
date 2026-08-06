@@ -6,6 +6,7 @@ import { FloatingCard } from '@/components/floating-card';
 import { GradientButton } from '@/components/gradient-button';
 import { CTASection } from '@/components/cta-section';
 import { AIHomeEntityOverview } from '@/components/ai-home-entity-overview';
+import { RelatedGuides } from '@/components/related-guides';
 
 export const metadata: Metadata = generateSEO({
     title: 'Hotel Pickup & Drop-Off Taxi Bahrain | Fixed-Rate Transfers',
@@ -193,6 +194,14 @@ export default function HotelPickupPage() {
                     </p>
                 </div>
             </section>
+
+            <RelatedGuides
+                title="Hotel & Airport Guides"
+                guides={[
+                    { href: '/blog/bahrain-airport-taxi-pickup-guide', label: 'BAH Airport Pickup Guide' },
+                    { href: '/blog/bahrain-taxi-prices', label: 'Bahrain Taxi Fare Guide' },
+                ]}
+            />
 
             <CTASection />
         </div>

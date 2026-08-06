@@ -5,6 +5,7 @@ import { FloatingCard } from '@/components/floating-card';
 import { GradientButton } from '@/components/gradient-button';
 import { CTASection } from '@/components/cta-section';
 import { AIHomeEntityOverview } from '@/components/ai-home-entity-overview';
+import { RelatedGuides } from '@/components/related-guides';
 export const metadata: Metadata = generateSEO({
     title: 'Saudi Arabia to Bahrain Taxi Support | King Fahad Causeway Transfer',
     description: 'Book your taxi connecting Saudi Arabia and Bahrain over the King Fahad Causeway. Border crossing protocols, fast transfers, 24/7 priority bookings.',
@@ -292,6 +293,15 @@ export default function SaudiCausewayPage() {
                     </div>
                 </div>
             </section>
+
+            <RelatedGuides
+                title="Cross-Border Travel Guides"
+                guides={[
+                    { href: '/blog/king-fahd-causeway-toll-price-2026', label: 'Causeway Toll Price Guide' },
+                    { href: '/blog/saudi-visa-king-fahad-causeway', label: 'Saudi Visa & Entry Rules' },
+                    { href: '/blog/bahrain-to-riyadh-flight-vs-taxi', label: 'Flight vs Taxi to Riyadh' },
+                ]}
+            />
 
             <CTASection />
         </div >

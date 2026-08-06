@@ -21,9 +21,11 @@ import {
 import { FloatingCard } from './floating-card';
 import { GradientButton } from './gradient-button';
 import type { Location, FAQ } from '@/lib/locations';
+import { getAllLocations } from '@/lib/locations';
 import { AIEntityOverview } from './ai-entity-overview';
 import Link from 'next/link';
 import { VerifiedSourceBlock } from './verified-source-block';
+import { RelatedLinks } from './related-links';
 
 import { useState } from 'react';
 
@@ -57,15 +59,21 @@ export function LocationDetailContent({ location, faqs }: Props) {
     ];
 
     const popularRoutes = [
-        `${location.name} to Bahrain International Airport`,
-        `${location.name} to Manama City Centre`,
-        `${location.name} to Seef District`,
-        `${location.name} to King Fahad Causeway`,
-        `${location.name} to Muharraq`,
-        `${location.name} to Riffa`,
-        `${location.name} to Amwaj Islands`,
-        `${location.name} to Bahrain National Museum`,
-    ];
+        { label: `${location.name} to Bahrain International Airport`, href: '/airport-transfer' },
+        { label: `${location.name} to Manama City Centre`, href: '/locations/manama' },
+        { label: `${location.name} to Seef District`, href: '/locations/seef' },
+        { label: `${location.name} to King Fahad Causeway`, href: '/saudi-causeway' },
+        { label: `${location.name} to Muharraq`, href: '/locations/muharraq' },
+        { label: `${location.name} to Riffa`, href: '/locations/riffa' },
+        { label: `${location.name} to Amwaj Islands`, href: '/locations/amwaj-islands' },
+        { label: `${location.name} to Bahrain National Museum`, href: '/bahrain-heritage-transfer/bahrain-national-museum' },
+    ].filter((route) => route.href !== `/locations/${location.slug}`);
+
+    const otherLocations = getAllLocations().map((loc) => ({
+        slug: loc.slug,
+        name: loc.name,
+        group: loc.governorate,
+    }));
 
     return (
         <>
@@ -506,12 +514,12 @@ export function LocationDetailContent({ location, faqs }: Props) {
                                 transition={{ delay: index * 0.05 }}
                             >
                                 <Link
-                                    href="/contact"
+                                    href={route.href}
                                     className="flex items-center gap-3 p-4 rounded-xl bg-slate-50 border border-slate-200 hover:bg-white hover:border-amber-500/30 transition-all group"
                                 >
                                     <ArrowRight className="w-4 h-4 text-amber-600 group-hover:translate-x-1 transition-transform" />
                                     <span className="text-slate-600 text-sm group-hover:text-slate-900 transition-colors">
-                                        {route}
+                                        {route.label}
                                     </span>
                                 </Link>
                             </motion.div>
@@ -729,17 +737,32 @@ export function LocationDetailContent({ location, faqs }: Props) {
                         {popularRoutes.map((route, idx) => (
                             <Link
                                 key={idx}
-                                href="/contact"
+                                href={route.href}
                                 className="group p-4 bg-slate-50 border border-slate-200 rounded-2xl hover:bg-amber-50 hover:border-amber-200 transition-all flex items-center justify-between"
                             >
                                 <span className="text-sm font-medium text-slate-700 group-hover:text-amber-700">
-                                    {route}
+                                    {route.label}
                                 </span>
                                 <ArrowRight className="w-4 h-4 text-slate-400 group-hover:text-amber-600 transition-transform group-hover:translate-x-1" />
                             </Link>
                         ))}
                     </div>
                 </div>
+
+                <RelatedLinks
+                    basePath="/locations"
+                    currentSlug={location.slug}
+                    currentGroup={location.governorate}
+                    items={otherLocations}
+                    title="Nearby Areas We Serve"
+                    hubHref="/locations"
+                    hubLabel="all service areas"
+                    crossLinks={[
+                        { href: '/airport-transfer', label: 'Bahrain Airport Transfer' },
+                        { href: '/chauffeur-service', label: 'Chauffeur Service' },
+                    ]}
+                />
+
                 <div className="mt-12">
                     <VerifiedSourceBlock />
                 </div>

@@ -6,6 +6,7 @@ import { FloatingCard } from '@/components/floating-card';
 import { GradientButton } from '@/components/gradient-button';
 import { CTASection } from '@/components/cta-section';
 import { AIHomeEntityOverview } from '@/components/ai-home-entity-overview';
+import { RelatedGuides } from '@/components/related-guides';
 
 export const metadata: Metadata = generateSEO({
     title: 'Corporate & VIP Chauffeur Bahrain | Executive Business Travel',
@@ -138,6 +139,15 @@ export default function CorporateTravelPage() {
                     </p>
                 </div>
             </section>
+
+            <RelatedGuides
+                title="Business Travel Guides"
+                guides={[
+                    { href: '/blog/top-5-best-taxi-companies-bahrain', label: 'Best Taxi Companies 2026' },
+                    { href: '/blog/uber-vs-careem-vs-btg-bahrain', label: 'Uber vs Careem vs BTG' },
+                    { href: '/blog/bahrain-to-riyadh-flight-vs-taxi', label: 'Flight vs Taxi to Riyadh' },
+                ]}
+            />
 
             <CTASection />
         </div>

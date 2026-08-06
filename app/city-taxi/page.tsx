@@ -6,6 +6,7 @@ import { GradientButton } from '@/components/gradient-button';
 import { CTASection } from '@/components/cta-section';
 import { AIHomeEntityOverview } from '@/components/ai-home-entity-overview';
 import Link from 'next/link';
+import { RelatedGuides } from '@/components/related-guides';
 
 export const metadata: Metadata = generateSEO({
   title: 'BEST City Taxi Service in Bahrain [2026 Rates] - 24/7 Manama, Muharraq & All Bahrain',
@@ -251,6 +252,15 @@ export default function CityTaxiPage() {
           </div>
         </div>
       </section>
+
+      <RelatedGuides
+        title="City Taxi Guides"
+        guides={[
+          { href: '/blog/bahrain-taxi-prices', label: 'How Much Does a Taxi Cost?' },
+          { href: '/blog/uber-vs-taxi-bahrain', label: 'Uber vs Local Taxi' },
+          { href: '/blog/top-5-best-taxi-companies-bahrain', label: 'Best Taxi Companies 2026' },
+        ]}
+      />
 
       <CTASection />
     </div>

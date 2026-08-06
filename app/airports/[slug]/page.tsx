@@ -1,12 +1,14 @@
 import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { getAirportBySlug, getAllAirportSlugs } from '@/lib/airports';
+import { getAirportBySlug, getAllAirportSlugs, airports } from '@/lib/airports';
 import { CTASection } from '@/components/cta-section';
 import { generateSEO } from '@/lib/seo';
 import Link from 'next/link';
 import { Plane, Shield, Navigation, MapPin, ArrowRight } from 'lucide-react';
 import { GradientButton } from '@/components/gradient-button';
 import { AIHomeEntityOverview } from '@/components/ai-home-entity-overview';
+import { Breadcrumbs } from '@/components/breadcrumbs';
+import { RelatedLinks } from '@/components/related-links';
 
 interface Props {
     params: { slug: string };
@@ -37,7 +39,10 @@ export default function AirportPage({ params }: Props) {
     return (
         <div className="bg-white min-h-screen pt-20">
             <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-20 text-center">
-                <Link href="/airport-transfer" className="inline-flex items-center text-amber-600 hover:text-amber-700 font-medium mb-8 transition-colors">
+                <div className="text-left">
+                    <Breadcrumbs items={[{ label: 'Airports', href: '/airports' }, { label: airport.name }]} />
+                </div>
+                <Link href="/airports" className="inline-flex items-center text-amber-600 hover:text-amber-700 font-medium mb-8 transition-colors">
                     <ArrowRight className="w-4 h-4 mr-2 rotate-180" /> Back to All Airports
                 </Link>
 
@@ -98,6 +103,22 @@ export default function AirportPage({ params }: Props) {
                 </div>
 
                 <AIHomeEntityOverview serviceName={`Taxi Service to ${airport.name}`} city={airport.location} />
+
+                <div className="text-left">
+                    <RelatedLinks
+                        basePath="/airports"
+                        currentSlug={airport.slug}
+                        currentGroup={airport.category}
+                        items={airports.map((a) => ({ slug: a.slug, name: a.name, group: a.category }))}
+                        title={`Other ${airport.category}`}
+                        hubHref="/airports"
+                        hubLabel="all airports & airfields"
+                        crossLinks={[
+                            { href: '/airport-transfer', label: 'Bahrain Airport Transfer Service' },
+                            { href: '/saudi-causeway', label: 'King Fahd Causeway Taxi' },
+                        ]}
+                    />
+                </div>
 
                 <CTASection />
             </div>

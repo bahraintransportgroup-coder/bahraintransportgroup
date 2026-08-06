@@ -6,6 +6,7 @@ import { GradientButton } from '@/components/gradient-button';
 import { CTASection } from '@/components/cta-section';
 import { AirportsSection } from '@/components/airports-section';
 import { AIHomeEntityOverview } from '@/components/ai-home-entity-overview';
+import { RelatedGuides } from '@/components/related-guides';
 
 export const metadata: Metadata = generateSEO({
   title: 'BEST Bahrain Airport Taxi [2026 Report] - Reliable Airport Transfer Service | All Airports',
@@ -400,6 +401,15 @@ export default function AirportTransferPage() {
       </section>
 
       <AirportsSection />
+
+      <RelatedGuides
+        title="Airport Travel Guides"
+        guides={[
+          { href: '/blog/bahrain-airport-taxi-pickup-guide', label: 'BAH Airport Pickup Guide' },
+          { href: '/blog/bahrain-taxi-prices', label: 'Bahrain Taxi Fare Guide' },
+          { href: '/blog/uber-vs-careem-vs-btg-bahrain', label: 'Uber vs Careem Comparison' },
+        ]}
+      />
 
       <CTASection />
     </div >

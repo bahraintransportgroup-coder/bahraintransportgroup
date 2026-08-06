@@ -5,6 +5,7 @@ import { FloatingCard } from '@/components/floating-card';
 import { GradientButton } from '@/components/gradient-button';
 import { CTASection } from '@/components/cta-section';
 import { AIHomeEntityOverview } from '@/components/ai-home-entity-overview';
+import { RelatedGuides } from '@/components/related-guides';
 
 export const metadata: Metadata = generateSEO({
     title: 'Private Chauffeur Service Bahrain | Hourly & Daily Hire',
@@ -179,6 +180,14 @@ export default function ChauffeurServicePage() {
                     </div>
                 </div>
             </section>
+
+            <RelatedGuides
+                title="Chauffeur & Travel Guides"
+                guides={[
+                    { href: '/blog/top-5-best-taxi-companies-bahrain', label: 'Best Taxi Companies 2026' },
+                    { href: '/blog/uber-vs-careem-vs-btg-bahrain', label: 'Uber vs Careem vs BTG' },
+                ]}
+            />
 
             <CTASection />
         </div>
