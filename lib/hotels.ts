@@ -89,6 +89,8 @@ export const bahrainHotels: BahrainHotel[] = [
     { slug: 'sheraton-bahrain-hotel', name: 'Sheraton Bahrain Hotel', category: '5★ Luxury', area: 'Manama' },
     { slug: 'wyndham-grand-manama', name: 'Wyndham Grand Manama', category: '5★ Luxury', area: 'Manama' },
     { slug: 'novotel-al-dana-resort', name: 'Novotel Al Dana Resort', category: 'Resort', area: 'Manama' },
+    { slug: 'swiss-international-palace-hotel', name: 'Swiss International Palace Hotel', category: '4★', area: 'Gudaibiya, Manama' },
+    { slug: 'ramee-baisan-hotel', name: 'Ramee Baisan Hotel', category: '4★', area: 'Manama' },
 ];
 
 export function getBahrainHotelBySlug(slug: string): BahrainHotel | undefined {

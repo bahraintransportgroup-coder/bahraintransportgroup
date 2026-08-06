@@ -46,6 +46,14 @@ const blogPosts = [
         date: 'February 2026'
     },
     {
+        title: 'Bahrain Airport (BAH) Taxi Pickup Guide 2026',
+        slug: 'bahrain-airport-taxi-pickup-guide',
+        excerpt: 'Exactly where to find the official taxi rank at Bahrain International Airport, what the metered fare costs, and how a pre-booked fixed-rate meet-and-greet skips the queue.',
+        icon: Plane,
+        category: 'Airport Tips',
+        date: 'August 2026'
+    },
+    {
         title: 'King Fahd Causeway Toll Price Guide (2026)',
         slug: 'king-fahd-causeway-toll-price-2026',
         excerpt: 'Exact 2026 King Fahd Causeway crossing fees for cars, how the Jesr app discount packages work, and what a fixed-rate taxi quote already includes so there are no surprises at the border.',

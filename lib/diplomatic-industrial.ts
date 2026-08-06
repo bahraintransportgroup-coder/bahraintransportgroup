@@ -217,6 +217,42 @@ export const diplomaticIndustrialLocations: DiplomaticIndustrialLocation[] = [
             },
         ],
     },
+    {
+        slug: 'egypt-embassy',
+        name: 'Embassy of Egypt',
+        area: 'Al Mahooz, Manama',
+        category: 'Embassy',
+        description: 'Located at Villa 18, Om Al Shooum Street in Al Mahooz, the Embassy of Egypt handles visa, passport, and consular services for Egyptian residents and visiting travelers.',
+        intro: "The Al Mahooz chancery sits on a quiet villa street a short drive from central Manama, and most visits here are either passport renewals for resident Egyptians or visa processing for travelers. We time the pickup to your appointment slot and, since Al Mahooz addresses can be easy to overshoot on a first visit, our drivers confirm the exact villa before arrival rather than leaving you to search the street yourself.",
+        faqs: [
+            {
+                question: 'Is the Egypt Embassy easy to find on Om Al Shooum Street?',
+                answer: 'Yes, our drivers regularly work the Al Mahooz villa streets and will confirm Villa 18 with you before pickup, so there\'s no confusion finding the right gate.',
+            },
+            {
+                question: 'Can you combine an Egypt Embassy visit with an airport drop-off?',
+                answer: "Yes, tell us your appointment time and flight time and we'll build a single itinerary — embassy first, then straight to Bahrain International Airport — quoted as one fixed fare.",
+            },
+        ],
+    },
+    {
+        slug: 'sri-lanka-embassy',
+        name: 'Embassy of Sri Lanka',
+        area: 'Al Mahooz, Manama',
+        category: 'Embassy',
+        description: 'Located at Villa 25, Um Shoom Avenue in Al Mahooz, the Embassy of Sri Lanka serves the Sri Lankan expatriate community with passport, visa, and labour-related consular services.',
+        intro: "A short walk from the Egyptian chancery on the same Al Mahooz stretch, the Sri Lankan embassy handles a steady flow of passport renewals and labour-permit paperwork for Bahrain's Sri Lankan community. As with our other embassy routes, we treat the appointment time as the anchor for pickup, and stay reachable for a return trip once your paperwork is actually finished rather than a fixed drop-off window.",
+        faqs: [
+            {
+                question: 'Do you serve workers travelling in a group for Sri Lanka Embassy appointments?',
+                answer: "Yes, message us the group size and we'll arrange a vehicle sized for the group, with one fixed fare covering everyone rather than separate bookings.",
+            },
+            {
+                question: 'Can the driver wait if the queue at the embassy is long?',
+                answer: "Yes, book wait-and-return and your driver stays close by, or message us once you're free and we'll send a car back for you.",
+            },
+        ],
+    },
 
     // ---------------------------------------------------------------------
     // Free Zones / Industrial Areas
