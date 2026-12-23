@@ -24,7 +24,7 @@ const services = [
 ];
 
 interface Props {
-    params: { slug: string; service: string };
+    params: Promise<{ slug: string; service: string }>;
 }
 
 export async function generateStaticParams() {
@@ -40,7 +40,8 @@ export async function generateStaticParams() {
     return params;
 }
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+export async function generateMetadata(props: Props): Promise<Metadata> {
+    const params = await props.params;
     const location = getLocationBySlug(params.slug);
     const service = services.find(s => s.slug === params.service);
 
@@ -62,7 +63,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     });
 }
 
-export default function ServiceLocationIntersection({ params }: Props) {
+export default async function ServiceLocationIntersection(props: Props) {
+    const params = await props.params;
     const location = getLocationBySlug(params.slug);
     const service = services.find(s => s.slug === params.service);
 

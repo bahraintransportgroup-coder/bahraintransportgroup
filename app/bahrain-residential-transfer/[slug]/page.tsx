@@ -30,7 +30,7 @@ import {
 } from 'lucide-react';
 
 interface Props {
-    params: { slug: string };
+    params: Promise<{ slug: string }>;
 }
 
 interface FeatureItem {
@@ -142,7 +142,8 @@ export async function generateStaticParams() {
     return getAllResidentialLeisureLocationSlugs().map((slug) => ({ slug }));
 }
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+export async function generateMetadata(props: Props): Promise<Metadata> {
+    const params = await props.params;
     const location = getResidentialLeisureLocationBySlug(params.slug);
     if (!location) return {};
 
@@ -156,7 +157,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     });
 }
 
-export default function ResidentialLeisureTransferPage({ params }: Props) {
+export default async function ResidentialLeisureTransferPage(props: Props) {
+    const params = await props.params;
     const location = getResidentialLeisureLocationBySlug(params.slug);
     if (!location) notFound();
 

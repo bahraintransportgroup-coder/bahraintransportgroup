@@ -9,14 +9,15 @@ import { RelatedLinks } from '@/components/related-links';
 import { Users, Briefcase, CheckCircle, Clock, Shield, DollarSign, Phone, MessageCircle, Car } from 'lucide-react';
 
 interface Props {
-    params: { slug: string };
+    params: Promise<{ slug: string }>;
 }
 
 export async function generateStaticParams() {
     return getAllFleetVehicleSlugs().map((slug) => ({ slug }));
 }
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+export async function generateMetadata(props: Props): Promise<Metadata> {
+    const params = await props.params;
     const vehicle = getFleetVehicleBySlug(params.slug);
     if (!vehicle) return {};
 
@@ -28,7 +29,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     });
 }
 
-export default function FleetVehiclePage({ params }: Props) {
+export default async function FleetVehiclePage(props: Props) {
+    const params = await props.params;
     const vehicle = getFleetVehicleBySlug(params.slug);
     if (!vehicle) notFound();
 

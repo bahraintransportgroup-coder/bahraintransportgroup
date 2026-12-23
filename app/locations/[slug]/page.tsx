@@ -11,14 +11,15 @@ import { CTASection } from '@/components/cta-section';
 import { LocationDetailContent } from '@/components/location-detail-content';
 
 interface Props {
-    params: { slug: string };
+    params: Promise<{ slug: string }>;
 }
 
 export async function generateStaticParams() {
     return getAllSlugs().map((slug) => ({ slug }));
 }
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+export async function generateMetadata(props: Props): Promise<Metadata> {
+    const params = await props.params;
     const location = getLocationBySlug(params.slug);
     if (!location) return {};
 
@@ -30,7 +31,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     });
 }
 
-export default function LocationPage({ params }: Props) {
+export default async function LocationPage(props: Props) {
+    const params = await props.params;
     const location = getLocationBySlug(params.slug);
     if (!location) notFound();
 

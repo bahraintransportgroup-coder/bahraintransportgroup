@@ -8,14 +8,15 @@ import { CTASection } from '@/components/cta-section';
 import { StructuredData } from '@/components/structured-data';
 
 interface Props {
-    params: { slug: string };
+    params: Promise<{ slug: string }>;
 }
 
 export async function generateStaticParams() {
     return getAllAuthors().map(author => ({ slug: author.slug }));
 }
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+export async function generateMetadata(props: Props): Promise<Metadata> {
+    const params = await props.params;
     const author = getAuthorBySlug(params.slug);
     if (!author) return {};
 
@@ -26,7 +27,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     });
 }
 
-export default function AuthorPage({ params }: Props) {
+export default async function AuthorPage(props: Props) {
+    const params = await props.params;
     const author = getAuthorBySlug(params.slug);
     if (!author) notFound();
 

@@ -10,14 +10,15 @@ import { RelatedLinks } from '@/components/related-links';
 import { CheckCircle, Shield, Clock, DollarSign, Hotel, Plane, Phone, MessageCircle } from 'lucide-react';
 
 interface Props {
-    params: { slug: string };
+    params: Promise<{ slug: string }>;
 }
 
 export async function generateStaticParams() {
     return getAllDammamHotelSlugs().map((slug) => ({ slug }));
 }
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+export async function generateMetadata(props: Props): Promise<Metadata> {
+    const params = await props.params;
     const hotel = getDammamHotelBySlug(params.slug);
     if (!hotel) return {};
 
@@ -29,7 +30,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     });
 }
 
-export default function DammamHotelTransferPage({ params }: Props) {
+export default async function DammamHotelTransferPage(props: Props) {
+    const params = await props.params;
     const hotel = getDammamHotelBySlug(params.slug);
     if (!hotel) notFound();
 

@@ -22,7 +22,7 @@ import {
 } from 'lucide-react';
 
 interface Props {
-    params: { slug: string };
+    params: Promise<{ slug: string }>;
 }
 
 interface FAQItem {
@@ -210,7 +210,8 @@ export async function generateStaticParams() {
     return getAllServiceLocationSlugs().map((slug) => ({ slug }));
 }
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+export async function generateMetadata(props: Props): Promise<Metadata> {
+    const params = await props.params;
     const location = getServiceLocationBySlug(params.slug);
     if (!location) return {};
 
@@ -226,7 +227,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     });
 }
 
-export default function BahrainServiceTransferPage({ params }: Props) {
+export default async function BahrainServiceTransferPage(props: Props) {
+    const params = await props.params;
     const location = getServiceLocationBySlug(params.slug);
     if (!location) notFound();
 

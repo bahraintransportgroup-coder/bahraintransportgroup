@@ -1,0 +1,15 @@
+# Copy to .dev.vars for local `npm run preview`. In production, set these in
+# Cloudflare dashboard > Workers & Pages > bahraintransportgroup > Settings > Variables and Secrets.
+# NEXT_PUBLIC_* values are baked in at build time, so also add them as Build variables.
+NEXT_PUBLIC_SUPABASE_URL=
+NEXT_PUBLIC_SUPABASE_ANON_KEY=
+SUPABASE_SERVICE_ROLE_KEY=
+JWT_SECRET=
+ADMIN_EMAIL=
+ADMIN_PASSWORD=
+EMAIL_SERVER_HOST=
+EMAIL_SERVER_PORT=
+EMAIL_SERVER_USER=
+EMAIL_SERVER_PASSWORD=
+EMAIL_FROM_ADDRESS=
+EMAIL_TO_ADDRESS=

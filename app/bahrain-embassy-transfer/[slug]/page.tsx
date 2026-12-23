@@ -10,14 +10,15 @@ import { RelatedLinks } from '@/components/related-links';
 import { CheckCircle, Shield, Clock, DollarSign, Landmark, Factory, Plane, Phone, MessageCircle, Map, Timer, Users } from 'lucide-react';
 
 interface Props {
-    params: { slug: string };
+    params: Promise<{ slug: string }>;
 }
 
 export async function generateStaticParams() {
     return getAllDiplomaticIndustrialLocationSlugs().map((slug) => ({ slug }));
 }
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+export async function generateMetadata(props: Props): Promise<Metadata> {
+    const params = await props.params;
     const location = getDiplomaticIndustrialLocationBySlug(params.slug);
     if (!location) return {};
 
@@ -35,7 +36,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     });
 }
 
-export default function DiplomaticIndustrialTransferPage({ params }: Props) {
+export default async function DiplomaticIndustrialTransferPage(props: Props) {
+    const params = await props.params;
     const location = getDiplomaticIndustrialLocationBySlug(params.slug);
     if (!location) notFound();
 

@@ -10,14 +10,15 @@ import { RelatedLinks } from '@/components/related-links';
 import { CheckCircle, Shield, Clock, DollarSign, MapPin, Phone, MessageCircle, Building2, ShoppingBag, Stethoscope, GraduationCap, Home } from 'lucide-react';
 
 interface Props {
-    params: { slug: string };
+    params: Promise<{ slug: string }>;
 }
 
 export async function generateStaticParams() {
     return getAllGoldenTriangleLocationSlugs().map((slug) => ({ slug }));
 }
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+export async function generateMetadata(props: Props): Promise<Metadata> {
+    const params = await props.params;
     const location = getGoldenTriangleLocationBySlug(params.slug);
     if (!location) return {};
 
@@ -70,7 +71,8 @@ const cityRouteLink: Record<string, { href: string; label: string }> = {
     'Khobar': { href: '/bahrain-to-khobar-taxi', label: 'Bahrain to Khobar' },
 };
 
-export default function GoldenTriangleTransferPage({ params }: Props) {
+export default async function GoldenTriangleTransferPage(props: Props) {
+    const params = await props.params;
     const location = getGoldenTriangleLocationBySlug(params.slug);
     if (!location) notFound();
     const Icon = categoryIcon[location.category] || MapPin;

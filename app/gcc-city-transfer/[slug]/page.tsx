@@ -10,14 +10,15 @@ import { RelatedLinks } from '@/components/related-links';
 import { CheckCircle, Shield, Clock, DollarSign, Phone, MessageCircle, Building2, ShoppingBag, Hotel, Info } from 'lucide-react';
 
 interface Props {
-    params: { slug: string };
+    params: Promise<{ slug: string }>;
 }
 
 export async function generateStaticParams() {
     return getAllGccCityLocationSlugs().map((slug) => ({ slug }));
 }
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+export async function generateMetadata(props: Props): Promise<Metadata> {
+    const params = await props.params;
     const location = getGccCityLocationBySlug(params.slug);
     if (!location) return {};
 
@@ -41,7 +42,8 @@ const cityRouteLink: Record<string, { href: string; label: string }> = {
     'Abu Dhabi': { href: '/bahrain-to-abu-dhabi-taxi', label: 'Bahrain to Abu Dhabi' },
 };
 
-export default function GccCityTransferPage({ params }: Props) {
+export default async function GccCityTransferPage(props: Props) {
+    const params = await props.params;
     const location = getGccCityLocationBySlug(params.slug);
     if (!location) notFound();
     const Icon = categoryIcon[location.category] || Building2;

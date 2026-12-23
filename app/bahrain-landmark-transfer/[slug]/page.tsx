@@ -10,14 +10,15 @@ import { RelatedLinks } from '@/components/related-links';
 import { CheckCircle, Shield, Clock, DollarSign, Landmark as LandmarkIcon, Phone, MessageCircle } from 'lucide-react';
 
 interface Props {
-    params: { slug: string };
+    params: Promise<{ slug: string }>;
 }
 
 export async function generateStaticParams() {
     return getAllLandmarkSlugs().map((slug) => ({ slug }));
 }
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+export async function generateMetadata(props: Props): Promise<Metadata> {
+    const params = await props.params;
     const landmark = getLandmarkBySlug(params.slug);
     if (!landmark) return {};
 
@@ -53,7 +54,8 @@ const specificContent: Record<string, { intro: string; faqs: { q: string; a: str
     },
 };
 
-export default function LandmarkTransferPage({ params }: Props) {
+export default async function LandmarkTransferPage(props: Props) {
+    const params = await props.params;
     const landmark = getLandmarkBySlug(params.slug);
     if (!landmark) notFound();
     const content = specificContent[landmark.slug];

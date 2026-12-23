@@ -11,14 +11,15 @@ import { Breadcrumbs } from '@/components/breadcrumbs';
 import { RelatedLinks } from '@/components/related-links';
 
 interface Props {
-    params: { slug: string };
+    params: Promise<{ slug: string }>;
 }
 
 export async function generateStaticParams() {
     return getAllAirportSlugs().map((slug) => ({ slug }));
 }
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+export async function generateMetadata(props: Props): Promise<Metadata> {
+    const params = await props.params;
     const airport = getAirportBySlug(params.slug);
     if (!airport) return {};
 
@@ -30,7 +31,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     });
 }
 
-export default function AirportPage({ params }: Props) {
+export default async function AirportPage(props: Props) {
+    const params = await props.params;
     const airport = getAirportBySlug(params.slug);
     if (!airport) notFound();
 
