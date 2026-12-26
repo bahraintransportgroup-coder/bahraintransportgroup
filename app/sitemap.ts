@@ -13,6 +13,9 @@ import { getAllSchoolSlugs } from '@/lib/schools';
 import { getAllGoldenTriangleLocationSlugs } from '@/lib/saudi-golden-triangle';
 import { getAllGccCityLocationSlugs } from '@/lib/gcc-cities';
 
+// Date of the last site-wide content change (contact number in navbar, footer and schema).
+const LAST_MODIFIED = '2026-12-27';
+
 export default function sitemap(): MetadataRoute.Sitemap {
     const baseUrl = 'https://bahraintransportgroup.com';
 
@@ -109,6 +112,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
         '/school-transfer',
     ].map((route) => ({
         url: `${baseUrl}${route}/`,
+        lastModified: LAST_MODIFIED,
         changeFrequency: 'weekly' as const,
         priority: route === '' ? 1.0 : 0.8,
     }));
@@ -152,90 +156,105 @@ export default function sitemap(): MetadataRoute.Sitemap {
         '/ar/terms-and-conditions',
     ].map((route) => ({
         url: `${baseUrl}${route}/`,
+        lastModified: LAST_MODIFIED,
         changeFrequency: 'weekly' as const,
         priority: route === '/ar' ? 0.9 : 0.7,
     }));
 
     const locationPages = getAllSlugs().map((slug) => ({
         url: `${baseUrl}/locations/${slug}/`,
+        lastModified: LAST_MODIFIED,
         changeFrequency: 'weekly' as const,
         priority: 0.9,
     }));
 
     const airportPages = getAllAirportSlugs().map((slug) => ({
         url: `${baseUrl}/airports/${slug}/`,
+        lastModified: LAST_MODIFIED,
         changeFrequency: 'weekly' as const,
         priority: 0.9,
     }));
 
     const dammamHotelPages = getAllDammamHotelSlugs().map((slug) => ({
         url: `${baseUrl}/dammam-hotel-transfer/${slug}/`,
+        lastModified: LAST_MODIFIED,
         changeFrequency: 'weekly' as const,
         priority: 0.8,
     }));
 
     const bahrainHotelPages = getAllBahrainHotelSlugs().map((slug) => ({
         url: `${baseUrl}/bahrain-hotel-transfer/${slug}/`,
+        lastModified: LAST_MODIFIED,
         changeFrequency: 'weekly' as const,
         priority: 0.8,
     }));
 
     const businessLocationPages = getAllBusinessLocationSlugs().map((slug) => ({
         url: `${baseUrl}/bahrain-business-transfer/${slug}/`,
+        lastModified: LAST_MODIFIED,
         changeFrequency: 'weekly' as const,
         priority: 0.8,
     }));
 
     const landmarkPages = getAllLandmarkSlugs().map((slug) => ({
         url: `${baseUrl}/bahrain-landmark-transfer/${slug}/`,
+        lastModified: LAST_MODIFIED,
         changeFrequency: 'weekly' as const,
         priority: 0.8,
     }));
 
     const venuePages = getAllEntertainmentVenueSlugs().map((slug) => ({
         url: `${baseUrl}/bahrain-venue-transfer/${slug}/`,
+        lastModified: LAST_MODIFIED,
         changeFrequency: 'weekly' as const,
         priority: 0.8,
     }));
 
     const serviceLocationPages = getAllServiceLocationSlugs().map((slug) => ({
         url: `${baseUrl}/bahrain-service-transfer/${slug}/`,
+        lastModified: LAST_MODIFIED,
         changeFrequency: 'weekly' as const,
         priority: 0.8,
     }));
 
     const residentialLeisurePages = getAllResidentialLeisureLocationSlugs().map((slug) => ({
         url: `${baseUrl}/bahrain-residential-transfer/${slug}/`,
+        lastModified: LAST_MODIFIED,
         changeFrequency: 'weekly' as const,
         priority: 0.8,
     }));
 
     const diplomaticIndustrialPages = getAllDiplomaticIndustrialLocationSlugs().map((slug) => ({
         url: `${baseUrl}/bahrain-embassy-transfer/${slug}/`,
+        lastModified: LAST_MODIFIED,
         changeFrequency: 'weekly' as const,
         priority: 0.8,
     }));
 
     const heritageVenuePages = getAllHeritageVenueSlugs().map((slug) => ({
         url: `${baseUrl}/bahrain-heritage-transfer/${slug}/`,
+        lastModified: LAST_MODIFIED,
         changeFrequency: 'weekly' as const,
         priority: 0.8,
     }));
 
     const gccCityPages = getAllGccCityLocationSlugs().map((slug) => ({
         url: `${baseUrl}/gcc-city-transfer/${slug}/`,
+        lastModified: LAST_MODIFIED,
         changeFrequency: 'weekly' as const,
         priority: 0.8,
     }));
 
     const schoolPages = getAllSchoolSlugs().map((slug) => ({
         url: `${baseUrl}/school-transfer/${slug}/`,
+        lastModified: LAST_MODIFIED,
         changeFrequency: 'weekly' as const,
         priority: 0.8,
     }));
 
     const goldenTrianglePages = getAllGoldenTriangleLocationSlugs().map((slug) => ({
         url: `${baseUrl}/saudi-golden-triangle-transfer/${slug}/`,
+        lastModified: LAST_MODIFIED,
         changeFrequency: 'weekly' as const,
         priority: 0.8,
     }));
