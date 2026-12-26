@@ -23,7 +23,7 @@ function escapeHtml(value: unknown): string {
 const brand = {
   name: 'Bahrain Transport Group',
   color: '#d97706',
-  whatsapp: 'https://wa.me/97334427708',
+  whatsapp: 'https://wa.me/97335319157',
   site: 'https://bahraintransportgroup.com',
 };
 

@@ -44,7 +44,7 @@ export default async function DiplomaticIndustrialTransferPage(props: Props) {
     const isEmbassy = location.category === 'Embassy';
     const Icon = isEmbassy ? Landmark : Factory;
 
-    const whatsappLink = `https://wa.me/97334427708?text=${encodeURIComponent(
+    const whatsappLink = `https://wa.me/97335319157?text=${encodeURIComponent(
         isEmbassy
             ? `I need a taxi for an appointment at the ${location.name} (${location.area}, Bahrain). Please provide a fixed quote.`
             : `I need a taxi to/from ${location.name} (${location.area}, Bahrain). Please provide a fixed quote.`
@@ -158,13 +158,13 @@ export default async function DiplomaticIndustrialTransferPage(props: Props) {
                                     : `Tell us your pickup point, shift time, or visitor schedule at ${location.name} for an instant fixed quote.`}
                             </p>
                             <div className="flex flex-col gap-3">
-                                <GradientButton href="tel:+97334427708" variant="primary" className="w-full justify-center" external>
+                                <GradientButton href="tel:+97335319157" variant="primary" className="w-full justify-center" external>
                                     <Phone className="w-5 h-5 mr-2" />
-                                    Call: +973 3442 7708
+                                    Call: +973 3531 9157
                                 </GradientButton>
                                 <GradientButton href={whatsappLink} variant="whatsapp" className="w-full justify-center" external>
                                     <MessageCircle className="w-5 h-5 mr-2" />
-                                    WhatsApp: +973 3442 7708
+                                    WhatsApp: +973 3531 9157
                                 </GradientButton>
                             </div>
                         </div>

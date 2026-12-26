@@ -15,7 +15,7 @@ export function CTASection({ locale = 'en' }: CTASectionProps) {
   const whatsappMsg = isArabic
     ? `مرحباً بحرين ترانسبورت جروب! أنا في هذه الصفحة: https://bahraintransportgroup.com${pathname} وأرغب في حجز رحلة.`
     : `Hello Bahrain Transport Group! I am on this page: https://bahraintransportgroup.com${pathname} and I would like to book a ride.`;
-  const whatsappLink = `https://wa.me/97334427708?text=${encodeURIComponent(whatsappMsg)}`;
+  const whatsappLink = `https://wa.me/97335319157?text=${encodeURIComponent(whatsappMsg)}`;
   return (
     <section className="py-20 relative overflow-hidden">
       <div className="absolute inset-0">
@@ -63,9 +63,9 @@ export function CTASection({ locale = 'en' }: CTASectionProps) {
             transition={{ delay: 0.4 }}
             className="flex flex-col sm:flex-row gap-4 justify-center"
           >
-            <GradientButton href="tel:+97334427708" variant="primary" external>
+            <GradientButton href="tel:+97335319157" variant="primary" external>
               <Phone className="w-5 h-5 mr-2" />
-              {isArabic ? 'اتصل: 3442 7708 973+' : 'Call: +973 3442 7708'}
+              {isArabic ? 'اتصل: 3531 9157 973+' : 'Call: +973 3531 9157'}
             </GradientButton>
             <GradientButton
               href={whatsappLink}
@@ -73,7 +73,7 @@ export function CTASection({ locale = 'en' }: CTASectionProps) {
               external
             >
               <MessageCircle className="w-5 h-5 mr-2" />
-              {isArabic ? 'واتساب: 3442 7708 973+' : 'WhatsApp: +973 3442 7708'}
+              {isArabic ? 'واتساب: 3531 9157 973+' : 'WhatsApp: +973 3531 9157'}
             </GradientButton>
           </motion.div>
         </motion.div>

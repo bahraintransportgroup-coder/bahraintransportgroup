@@ -120,7 +120,7 @@ export default async function ServiceLocationIntersection(props: Props) {
 
                     <div className="flex justify-center md:justify-start">
                         <GradientButton
-                            href={`https://wa.me/97334427708?text=Hello! I want to book ${service.name} in ${location.name}`}
+                            href={`https://wa.me/97335319157?text=Hello! I want to book ${service.name} in ${location.name}`}
                             variant="whatsapp"
                             className="w-full md:w-auto px-12 py-4 text-lg font-bold"
                             external

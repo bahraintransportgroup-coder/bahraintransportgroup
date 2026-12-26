@@ -149,7 +149,7 @@ export default function CausewayTollPricePage() {
                         </p>
 
                         <div className="flex justify-center mb-16">
-                            <GradientButton href="https://wa.me/97334427708?text=Hello%21%20I%20am%20reading%20the%20King%20Fahd%20Causeway%20toll%20guide%20and%20would%20like%20a%20fixed%20quote%20across%20the%20causeway." variant="whatsapp" className="w-full sm:w-auto text-lg px-8 py-4" external>
+                            <GradientButton href="https://wa.me/97335319157?text=Hello%21%20I%20am%20reading%20the%20King%20Fahd%20Causeway%20toll%20guide%20and%20would%20like%20a%20fixed%20quote%20across%20the%20causeway." variant="whatsapp" className="w-full sm:w-auto text-lg px-8 py-4" external>
                                 Get a Fixed Causeway Quote on WhatsApp
                             </GradientButton>
                         </div>

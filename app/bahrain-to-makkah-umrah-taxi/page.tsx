@@ -14,7 +14,7 @@ export const metadata: Metadata = generateSEO({
 });
 
 export default function CompactRoutePage() {
-    const whatsappLink = "https://wa.me/97334427708?text=I%20want%20to%20book%20an%20Umrah%20chauffeur%20service%20from%20Bahrain%20to%20Makkah.%20Please%20provide%20a%20fixed%20quote.";
+    const whatsappLink = "https://wa.me/97335319157?text=I%20want%20to%20book%20an%20Umrah%20chauffeur%20service%20from%20Bahrain%20to%20Makkah.%20Please%20provide%20a%20fixed%20quote.";
 
     return (
         <div className="bg-white">

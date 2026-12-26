@@ -13,8 +13,8 @@ export const metadata: Metadata = generateSEO({
 });
 
 const contactInfo = [
-    { icon: Phone, title: 'اتصل بنا', details: '+973 3442 7708', link: 'tel:+97334427708' },
-    { icon: MessageCircle, title: 'واتساب', details: '+973 3442 7708', link: 'https://wa.me/97334427708?text=' + encodeURIComponent('مرحباً! أنا في صفحة التواصل وأرغب في حجز تاكسي.') },
+    { icon: Phone, title: 'اتصل بنا', details: '+973 3531 9157', link: 'tel:+97335319157' },
+    { icon: MessageCircle, title: 'واتساب', details: '+973 3531 9157', link: 'https://wa.me/97335319157?text=' + encodeURIComponent('مرحباً! أنا في صفحة التواصل وأرغب في حجز تاكسي.') },
     { icon: Mail, title: 'البريد الإلكتروني', details: 'info@bahraintransportgroup.com', link: 'mailto:info@bahraintransportgroup.com' },
     { icon: MapPin, title: 'الموقع', details: 'المنامة، البحرين', link: '#map' },
 ];
@@ -107,22 +107,22 @@ export default function ArabicContactPage() {
                                 </p>
                                 <div className="flex flex-col sm:flex-row gap-3">
                                     <GradientButton
-                                        href="tel:+97334427708"
+                                        href="tel:+97335319157"
                                         variant="primary"
                                         className="w-full sm:w-auto h-12 px-8"
                                         external
                                     >
                                         <Phone className="w-5 h-5 ml-2" />
-                                        اتصل: 3442 7708 973+
+                                        اتصل: 3531 9157 973+
                                     </GradientButton>
                                     <GradientButton
-                                        href={'https://wa.me/97334427708?text=' + encodeURIComponent('مرحباً! أنا في صفحة التواصل وأرغب في حجز تاكسي.')}
+                                        href={'https://wa.me/97335319157?text=' + encodeURIComponent('مرحباً! أنا في صفحة التواصل وأرغب في حجز تاكسي.')}
                                         variant="whatsapp"
                                         className="w-full sm:w-auto h-12 px-8"
                                         external
                                     >
                                         <MessageCircle className="w-5 h-5 ml-2" />
-                                        واتساب: +973 3442 7708
+                                        واتساب: +973 3531 9157
                                     </GradientButton>
                                 </div>
                             </FloatingCard>

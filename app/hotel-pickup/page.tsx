@@ -47,7 +47,7 @@ const hotelAreas = [
 
 export default function HotelPickupPage() {
     const whatsappMsg = `Hello Bahrain Transport Group! I would like to book a hotel pickup/drop-off. My hotel is: `;
-    const whatsappLink = `https://wa.me/97334427708?text=${encodeURIComponent(whatsappMsg)}`;
+    const whatsappLink = `https://wa.me/97335319157?text=${encodeURIComponent(whatsappMsg)}`;
 
     const faqs = [
         {

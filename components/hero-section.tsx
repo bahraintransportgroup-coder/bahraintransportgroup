@@ -14,7 +14,7 @@ interface HeroSectionProps {
 export function HeroSection({ title, description }: HeroSectionProps) {
   const pathname = usePathname();
   const whatsappMsg = `Hello Bahrain Transport Group! I am on this page: https://bahraintransportgroup.com${pathname} and I would like to book a ride.`;
-  const whatsappLink = `https://wa.me/97334427708?text=${encodeURIComponent(whatsappMsg)}`;
+  const whatsappLink = `https://wa.me/97335319157?text=${encodeURIComponent(whatsappMsg)}`;
   return (
     <section className="relative min-h-[90vh] flex items-center justify-center overflow-hidden pt-20">
       <HeroBackgroundSlider />

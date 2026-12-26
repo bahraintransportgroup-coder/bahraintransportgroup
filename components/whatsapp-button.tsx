@@ -6,7 +6,7 @@ export function WhatsAppButton() {
     return (
         <div className="fixed bottom-6 right-6 z-50 flex flex-col items-end gap-3">
             <a
-                href="tel:+97334427708"
+                href="tel:+97335319157"
                 className="flex items-center justify-center w-14 h-14 bg-gradient-to-r from-amber-500 to-orange-600 text-white rounded-full shadow-[0_4px_14px_0_rgba(251,146,60,0.5)] hover:scale-110 hover:shadow-[0_6px_20px_rgba(251,146,60,0.4)] transition-all duration-300 group"
                 aria-label="Call us"
             >
@@ -17,7 +17,7 @@ export function WhatsAppButton() {
                 <Phone className="w-6 h-6" />
             </a>
             <a
-                href="https://wa.me/97334427708"
+                href="https://wa.me/97335319157"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center justify-center w-14 h-14 bg-[#25D366] text-white rounded-full shadow-[0_4px_14px_0_rgba(37,211,102,0.39)] hover:bg-[#128C7E] hover:scale-110 hover:shadow-[0_6px_20px_rgba(37,211,102,0.23)] transition-all duration-300 group"

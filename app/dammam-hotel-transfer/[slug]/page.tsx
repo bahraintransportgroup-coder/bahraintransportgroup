@@ -35,7 +35,7 @@ export default async function DammamHotelTransferPage(props: Props) {
     const hotel = getDammamHotelBySlug(params.slug);
     if (!hotel) notFound();
 
-    const whatsappLink = `https://wa.me/97334427708?text=${encodeURIComponent(`I want to book a taxi between ${hotel.name} (Dammam) and Bahrain. Please provide a fixed quote.`)}`;
+    const whatsappLink = `https://wa.me/97335319157?text=${encodeURIComponent(`I want to book a taxi between ${hotel.name} (Dammam) and Bahrain. Please provide a fixed quote.`)}`;
 
     return (
         <div className="bg-white">
@@ -104,13 +104,13 @@ export default async function DammamHotelTransferPage(props: Props) {
                                 Message us your travel date and time, pickup point ({hotel.name}), and destination in Bahrain for an instant fixed quote.
                             </p>
                             <div className="flex flex-col gap-3">
-                                <GradientButton href="tel:+97334427708" variant="primary" className="w-full justify-center" external>
+                                <GradientButton href="tel:+97335319157" variant="primary" className="w-full justify-center" external>
                                     <Phone className="w-5 h-5 mr-2" />
-                                    Call: +973 3442 7708
+                                    Call: +973 3531 9157
                                 </GradientButton>
                                 <GradientButton href={whatsappLink} variant="whatsapp" className="w-full justify-center" external>
                                     <MessageCircle className="w-5 h-5 mr-2" />
-                                    WhatsApp: +973 3442 7708
+                                    WhatsApp: +973 3531 9157
                                 </GradientButton>
                             </div>
                         </div>

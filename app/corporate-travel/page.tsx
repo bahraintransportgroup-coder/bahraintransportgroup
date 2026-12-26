@@ -40,7 +40,7 @@ const features = [
 ];
 
 export default function CorporateTravelPage() {
-    const whatsappLink = `https://wa.me/97334427708?text=${encodeURIComponent('Hello Bahrain Transport Group! I would like to discuss corporate transportation services for my company.')}`;
+    const whatsappLink = `https://wa.me/97335319157?text=${encodeURIComponent('Hello Bahrain Transport Group! I would like to discuss corporate transportation services for my company.')}`;
 
     return (
         <div className="bg-white">

@@ -39,7 +39,7 @@ export default async function SchoolTransferPage(props: Props) {
 
     const isUni = school.type !== 'International School';
 
-    const whatsappLink = `https://wa.me/97334427708?text=${encodeURIComponent(
+    const whatsappLink = `https://wa.me/97335319157?text=${encodeURIComponent(
         `Hello Bahrain Transport Group! I am interested in a taxi transfer for ${school.name} (${school.area}, Bahrain). Can I get a fixed quote?`
     )}`;
 
@@ -111,13 +111,13 @@ export default async function SchoolTransferPage(props: Props) {
                         Message us with your pickup point and preferred timing for a fixed quote — no obligation, no surge pricing.
                     </p>
                     <div className="flex flex-col sm:flex-row gap-3">
-                        <GradientButton href="tel:+97334427708" variant="primary" external>
+                        <GradientButton href="tel:+97335319157" variant="primary" external>
                             <Phone className="w-5 h-5 mr-2" />
-                            Call: +973 3442 7708
+                            Call: +973 3531 9157
                         </GradientButton>
                         <GradientButton href={whatsappLink} variant="whatsapp" external>
                             <MessageCircle className="w-5 h-5 mr-2" />
-                            WhatsApp: +973 3442 7708
+                            WhatsApp: +973 3531 9157
                         </GradientButton>
                     </div>
                 </div>

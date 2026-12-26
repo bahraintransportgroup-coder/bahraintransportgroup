@@ -47,7 +47,7 @@ const useCases = [
 
 export default function ChauffeurServicePage() {
     const whatsappMsg = `Hello Bahrain Transport Group! I would like to hire a private chauffeur. My preferred date/duration is: `;
-    const whatsappLink = `https://wa.me/97334427708?text=${encodeURIComponent(whatsappMsg)}`;
+    const whatsappLink = `https://wa.me/97335319157?text=${encodeURIComponent(whatsappMsg)}`;
 
     const faqs = [
         {

@@ -152,7 +152,7 @@ export function getSemanticEntityGraph(url: string, faqs?: FAQ[], breadcrumbs?: 
       contactPoint: {
         '@type': 'ContactPoint',
         contactType: 'customer service',
-        telephone: '+973-3442-7708',
+        telephone: '+973-3531-9157',
         availableLanguage: ['English', 'Arabic'],
       },
       sameAs: [
@@ -172,7 +172,7 @@ export function getSemanticEntityGraph(url: string, faqs?: FAQ[], breadcrumbs?: 
       name: 'Bahrain Transport Group',
       image: 'https://bahraintransportgroup.com/favicon.svg',
       url: 'https://bahraintransportgroup.com',
-      telephone: '+973-3442-7708',
+      telephone: '+973-3531-9157',
       priceRange: 'BHD',
       knowsAbout: [
         'Airport Transfers in Bahrain',

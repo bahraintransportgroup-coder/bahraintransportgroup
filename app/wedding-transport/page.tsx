@@ -46,7 +46,7 @@ const eventTypes = [
 
 export default function WeddingTransportPage() {
     const whatsappMsg = `Hello Bahrain Transport Group! I would like to book Wedding/Event transport. My event date is: `;
-    const whatsappLink = `https://wa.me/97334427708?text=${encodeURIComponent(whatsappMsg)}`;
+    const whatsappLink = `https://wa.me/97335319157?text=${encodeURIComponent(whatsappMsg)}`;
 
     const faqs = [
         {

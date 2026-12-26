@@ -85,8 +85,8 @@ export function Footer({ locale = 'en' }: FooterProps) {
                   <Phone className="w-5 h-5 text-amber-600 mt-0.5 flex-shrink-0" />
                   <div>
                     <p className="text-slate-500 text-xs uppercase tracking-tighter">الهاتف / واتساب (24/7)</p>
-                    <a href="https://wa.me/97334427708" className="text-slate-900 font-bold hover:text-amber-600 transition-colors text-sm" dir="ltr">
-                      +973 3442 7708
+                    <a href="https://wa.me/97335319157" className="text-slate-900 font-bold hover:text-amber-600 transition-colors text-sm" dir="ltr">
+                      +973 3531 9157
                     </a>
                   </div>
                 </li>
@@ -270,8 +270,8 @@ export function Footer({ locale = 'en' }: FooterProps) {
                 <Phone className="w-5 h-5 text-amber-600 mt-0.5 flex-shrink-0" />
                 <div>
                   <p className="text-slate-500 text-xs uppercase tracking-tighter">Phone / WhatsApp (24/7)</p>
-                  <a href="https://wa.me/97334427708" className="text-slate-900 font-bold hover:text-amber-600 transition-colors text-sm" itemProp="telephone">
-                    +973 3442 7708
+                  <a href="https://wa.me/97335319157" className="text-slate-900 font-bold hover:text-amber-600 transition-colors text-sm" itemProp="telephone">
+                    +973 3531 9157
                   </a>
                 </div>
               </li>
