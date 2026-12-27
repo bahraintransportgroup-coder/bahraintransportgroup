@@ -1,6 +1,6 @@
 import './globals.css';
 import type { Metadata } from 'next';
-import { Inter, Cairo } from 'next/font/google';
+import { Inter, Cairo, Marcellus } from 'next/font/google';
 import { headers } from 'next/headers';
 import { Navbar } from '@/components/navbar';
 import { Footer } from '@/components/footer';
@@ -12,6 +12,7 @@ import { InternalLinks } from '@/components/internal-links';
 import { CookieConsent } from '@/components/cookie-consent';
 
 const inter = Inter({ subsets: ['latin'] });
+const marcellus = Marcellus({ subsets: ['latin'], weight: '400', variable: '--font-display' });
 const cairo = Cairo({ subsets: ['arabic', 'latin'] });
 
 export const metadata: Metadata = {
@@ -57,7 +58,7 @@ export default async function RootLayout(
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
         <StructuredData />
       </head>
-      <body className={`${isArabic ? cairo.className : inter.className} bg-background text-foreground antialiased`}>
+      <body className={`${isArabic ? cairo.className : inter.className} ${marcellus.variable} bg-background text-foreground antialiased`}>
         <div id="site-header-container">
           <Navbar locale={locale} />
         </div>
@@ -70,7 +71,7 @@ export default async function RootLayout(
         </div>
         <Toaster position="top-right" theme="light" />
 
-        <WhatsAppButton />
+        <WhatsAppButton locale={locale} />
         <CookieConsent />
       </body>
     </html>

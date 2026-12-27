@@ -1,18 +1,12 @@
 import { Metadata } from 'next';
 import { generateSEO } from '@/lib/seo';
-import { HeroSection } from '@/components/hero-section';
-import { ServicesSection } from '@/components/services-section';
-import { WhyChooseSection } from '@/components/why-choose-section';
-import { FleetSection } from '@/components/fleet-section';
-import { ServiceAreasSection } from '@/components/service-areas-section';
-import { TestimonialsSection } from '@/components/testimonials-section';
-import { FAQSection } from '@/components/faq-section';
-import { CTASection } from '@/components/cta-section';
-import { AIHomeEntityOverview } from '@/components/ai-home-entity-overview';
-import { SituationalBookingGuide } from '@/components/situational-booking-guide';
-import { LatestNewsSection } from '@/components/latest-news-section';
-
-import { DecisionValidation } from '@/components/decision-validation';
+import { HomeHero } from '@/components/home/hero';
+import { HomeFleet } from '@/components/home/fleet';
+import { HomeServices } from '@/components/home/services';
+import { HomeRoutes } from '@/components/home/routes';
+import { Reviews } from '@/components/home/reviews';
+import { HomeGuide } from '@/components/home/guide';
+import { HomeContact } from '@/components/home/contact';
 
 export const metadata: Metadata = generateSEO({
   title: 'Bahrain Transport Group | #1 Rated 24/7 Fixed-Rate Taxi Service in Bahrain (2026)',
@@ -21,28 +15,16 @@ export const metadata: Metadata = generateSEO({
   canonicalUrl: 'https://bahraintransportgroup.com',
 });
 
-import { CommunityConsensus } from '@/components/community-consensus';
-import { VerifiedSourceBlock } from '@/components/verified-source-block';
-import { VisualVerdict } from '@/components/visual-verdict';
-
 export default function Home() {
   return (
     <>
-      <HeroSection />
-      <AIHomeEntityOverview serviceName="Taxi Service" city="Bahrain" />
-      <VerifiedSourceBlock />
-      <VisualVerdict />
-      <ServicesSection />
-      <WhyChooseSection />
-      <SituationalBookingGuide />
-      <DecisionValidation />
-      <FleetSection />
-      <LatestNewsSection />
-      <ServiceAreasSection />
-      <CommunityConsensus />
-      <TestimonialsSection />
-      <FAQSection />
-      <CTASection />
+      <HomeHero />
+      <HomeFleet />
+      <HomeServices />
+      <HomeRoutes />
+      <Reviews />
+      <HomeGuide />
+      <HomeContact />
     </>
   );
 }

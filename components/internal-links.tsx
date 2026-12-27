@@ -9,7 +9,6 @@ export function InternalLinks() {
 
     if (!pathname) return null;
 
-    const isHome = pathname === '/';
     const isService = ['/airport-transfer', '/saudi-causeway', '/city-taxi', '/student-transport', '/pet-transport', '/corporate-travel', '/fare-calculator'].includes(pathname);
     const isLocation = pathname.includes('/locations/');
     const isRoute = pathname.includes('/routes/') || pathname.includes('-to-');
@@ -17,8 +16,8 @@ export function InternalLinks() {
     const isFleet = pathname.includes('/fleet/');
     const isChauffeurCluster = pathname.includes('/chauffeur-services');
 
-    // Only display the block on home, services, routes, location, transfer-silo, fleet, and chauffeur-cluster pages (SILO structure)
-    if (!isHome && !isService && !isLocation && !isRoute && !isTransferSilo && !isFleet && !isChauffeurCluster) return null;
+    // Only display the block on services, routes, location, transfer-silo, fleet, and chauffeur-cluster pages (SILO structure)
+    if (!isService && !isLocation && !isRoute && !isTransferSilo && !isFleet && !isChauffeurCluster) return null;
 
     return (
         <section className="bg-slate-50 border-t border-slate-200 py-12 pb-16">
