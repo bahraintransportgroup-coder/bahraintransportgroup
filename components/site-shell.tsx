@@ -30,15 +30,14 @@ export function SiteShell({ locale, children }: { locale: 'en' | 'ar'; children:
         <main id="main-content-area" className="min-h-screen">
           {children}
         </main>
-        {/* English-only links; the Arabic footer already lists the Arabic pages */}
-        {!isArabic && <InternalLinks />}
+        <InternalLinks locale={locale} />
         <div id="site-footer-container">
           <Footer locale={locale} />
         </div>
         <Toaster position="top-right" theme="light" />
 
         <WhatsAppButton locale={locale} />
-        <CookieConsent />
+        <CookieConsent locale={locale} />
       </body>
     </html>
   );

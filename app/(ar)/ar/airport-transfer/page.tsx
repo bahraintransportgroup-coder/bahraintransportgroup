@@ -1,5 +1,6 @@
 import { TripInfo } from '@/components/trip-info';
 import { StructuredData } from '@/components/structured-data';
+import { GuideSections } from '@/components/arabic-guide';
 import { Metadata } from 'next';
 import { generateSEO } from '@/lib/seo';
 import { Plane, Clock, Shield, Luggage, MapPin, CheckCircle } from 'lucide-react';
@@ -27,6 +28,8 @@ export default function ArabicAirportTransferPage() {
     const faqs = [
         { q: 'هل يمكنكم استقبالي من داخل صالة الوصول في مطار البحرين؟', a: 'نعم، يقف سائقنا داخل صالة الوصول حاملاً لوحة باسمك، ويتابع رحلتك لضمان وصوله في الوقت المناسب حتى لو تأخرت الرحلة.' },
         { q: 'هل السعر يشمل رسوم الانتظار والركن؟', a: 'نعم، سعرنا ثابت 100% ويشمل جميع رسوم الانتظار والركن في المطار، بدون أي مفاجآت عند الوصول.' },
+    { q: 'متى يجب أن أحجز توصيل المطار؟', a: 'ننصح بالحجز قبل 24 ساعة على الأقل، ونقبل الحجوزات العاجلة حسب التوفر.' },
+    { q: 'ماذا يحدث إذا تأخرت رحلتي إلى البحرين؟', a: 'نتابع رقم الرحلة ونعدل موعد الاستقبال تلقائياً دون رسوم إضافية. والانتظار مجاني لمدة 45 دقيقة من وقت الهبوط.' },
     ];
 
     return (
@@ -107,7 +110,15 @@ export default function ArabicAirportTransferPage() {
             </section>
 
             <div className="mx-auto max-w-7xl px-4 pt-20 sm:px-6 lg:px-8">
-              <TripInfo locale="ar" />
+              <GuideSections sections={[
+  { heading: 'كيف تتم الخدمة؟', list: [['1. احجز', 'أرسل رقم الرحلة وعنوان الوجهة وعدد الركاب والحقائب.'], ['2. نتابع الرحلة', 'نراقب موعد الهبوط ونعدل وقت الاستقبال إذا تغير.'], ['3. لقاء السائق', 'ينتظرك في صالة الوصول ومعه لوحة باسمك ويساعدك في الحقائب.'], ['4. إلى وجهتك', 'سيارة مكيفة ونظيفة إلى الفندق أو المنزل أو السعودية مباشرة.']] },
+  { heading: 'سيارة محجوزة أم تطبيق عند الوصول؟', table: { head: ['المقارنة', 'تطبيقات التوصيل', 'السيارة المحجوزة'], rows: [['السعر', 'يتغير حسب الطلب', 'ثابت قبل السفر'], ['مكان اللقاء', 'خارج الصالة', 'داخل صالة الوصول'], ['تأخر الرحلة', 'تطلب سيارة بعد الوصول', 'يتغير الموعد مع الرحلة'], ['الحقائب الكثيرة', 'حسب السيارة القريبة', 'تختار سيارة تتسع لها']] } },
+  { heading: 'الوصول ليلاً أو السفر بمفردك', text: 'نرسل لك اسم السائق ورقم السيارة عبر واتساب قبل الموعد، فتعرف من ينتظرك. السعر نفسه في كل الأوقات، ولا توجد زيادة ليلية.' },
+  { heading: 'من المطار إلى أين؟', links: [{ href: '/ar/bahrain-hotel-transfer', label: 'فنادق البحرين' }, { href: '/ar/airports', label: 'كل مطارات البحرين' }, { href: '/ar/bahrain-to-khobar-taxi', label: 'الخبر' }, { href: '/ar/bahrain-to-dammam-taxi', label: 'الدمام' }, { href: '/ar/manama-to-riyadh-taxi', label: 'الرياض' }, { href: '/ar/saudi-arabia-airports', label: 'مطارات السعودية' }] },
+  { heading: 'أدلة مفيدة', links: [{ href: '/ar/blog/bahrain-airport-taxi-pickup-guide', label: 'أين تجد التاكسي في المطار؟' }, { href: '/ar/blog/bahrain-taxi-prices', label: 'أسعار التاكسي في البحرين' }, { href: '/ar/blog/uber-vs-careem-vs-btg-bahrain', label: 'مقارنة أوبر وكريم والسائق الخاص' }] },
+]} />
+<div className="h-16" />
+<TripInfo locale="ar" />
             </div>
 
             <CTASection locale="ar" />

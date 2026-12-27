@@ -1,4 +1,5 @@
 import { TripInfo } from '@/components/trip-info';
+import { GuideSections } from '@/components/arabic-guide';
 import { Metadata } from 'next';
 import { generateSEO } from '@/lib/seo';
 import { Clock, DollarSign, MapPin, Zap, Shield, ThumbsUp } from 'lucide-react';
@@ -81,7 +82,22 @@ export default function ArabicCityTaxiPage() {
             </section>
 
             <div className="mx-auto max-w-7xl px-4 pt-20 sm:px-6 lg:px-8">
-              <TripInfo locale="ar" />
+              <GuideSections
+  sections={[
+    { heading: 'المناطق التي نغطيها', list: [['المنامة', 'السيف والمنطقة الدبلوماسية والعدلية والجفير، للتسوق والاجتماعات والمطاعم.'], ['المحرق', 'المدينة القديمة وعراد والحد وديار المحرق ومنطقة المطار.'], ['الرفاع', 'الرفاع الشرقي والغربي ورفاع فيوز وعالي، للتنقل اليومي والمدارس والمواعيد الطبية.'], ['المنطقة الشمالية', 'البديع وسار والجنبية وباربار، وكذلك جزر أمواج.']] },
+    { heading: 'رحلات مطلوبة', list: [['من المنامة', 'إلى المحرق والمطار والرفاع.'], ['من السيف', 'إلى الرفاع والبديع والمنطقة الدبلوماسية.'], ['من سار وأمواج', 'إلى الجفير والسيف ومجمع سيتي سنتر.'], ['من مدينة عيسى', 'إلى العدلية ووسط المنامة.']] },
+    { heading: 'صفحات المناطق', links: [{ href: '/ar/locations/manama', label: 'تاكسي في المنامة' }, { href: '/ar/locations/muharraq', label: 'تاكسي في المحرق' }, { href: '/ar/locations/riffa', label: 'تاكسي في الرفاع' }, { href: '/ar/locations', label: 'كل مناطق البحرين' }] },
+    { heading: 'أدلة مفيدة', links: [{ href: '/ar/blog/bahrain-taxi-prices', label: 'كم تكلفة التاكسي؟' }, { href: '/ar/blog/uber-vs-taxi-bahrain', label: 'أوبر أم التاكسي المحلي؟' }, { href: '/ar/blog/top-5-best-taxi-companies-bahrain', label: 'شركات التاكسي في البحرين' }] },
+  ]}
+  faqs={[
+    ['كم سعر التاكسي داخل البحرين؟', 'يعتمد على المسافة والسيارة. أرسل مكان الانطلاق والوجهة على واتساب ونعطيك سعراً ثابتاً لا يتغير مع الزحام.'],
+    ['هل أوبر أرخص من التاكسي؟', 'قد يكون أرخص في رحلة قصيرة وقت الهدوء، لكن السعر يرتفع مع زيادة الطلب. السعر الثابت أوضح في أوقات الذروة والرحلات المخطط لها.'],
+    ['هل يمكن حجز رحلة يومية إلى العمل؟', 'نعم. أخبرنا بالأوقات والعنوان ونعطيك سعراً أسبوعياً أو شهرياً.'],
+    ['هل السعر للشخص أم للسيارة؟', 'للسيارة كاملة، حتى عدد مقاعدها.'],
+  ]}
+/>
+<div className="h-16" />
+<TripInfo locale="ar" />
             </div>
 
             <CTASection locale="ar" />

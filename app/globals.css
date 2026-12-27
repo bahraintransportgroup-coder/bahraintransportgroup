@@ -71,3 +71,8 @@ input[type="time"] {
 :focus-visible {
   outline-color: #7d5f24;
 }
+
+/* Arabic letters and marks need more room between lines than the Latin display sizes give */
+[lang='ar'] :is(h1, h2, h3) {
+  line-height: 1.4;
+}

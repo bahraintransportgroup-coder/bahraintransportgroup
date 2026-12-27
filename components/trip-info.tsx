@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { fleetVehicles } from '@/lib/fleet';
+import { fleetAr } from '@/lib/ar/fleet';
 
 const copy = {
     en: {
@@ -82,7 +83,7 @@ export function TripInfo({ crossBorder = false, locale = 'en' }: { crossBorder?:
                         {fleetVehicles.map((v) => (
                             <tr key={v.slug} className="border-b border-slate-200">
                                 <th scope="row" className="py-3 text-start font-semibold text-ink">
-                                    {locale === 'en' ? <Link href={`/fleet/${v.slug}`} className="underline-offset-4 hover:text-gold-dark hover:underline">{v.name}</Link> : v.name}
+                                    <Link href={`${prefix}/fleet/${v.slug}`} className="underline-offset-4 hover:text-gold-dark hover:underline">{locale === 'ar' ? fleetAr[v.slug].name : v.name}</Link>
                                 </th>
                                 <td className="px-2 py-3 text-center text-slate-700">{v.passengers}</td>
                                 <td className="px-2 py-3 text-center text-slate-700">{v.luggage}</td>

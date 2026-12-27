@@ -8,7 +8,7 @@ import { StructuredData } from '@/components/structured-data';
 import { LogoSVG } from '@/components/logo-svg';
 
 export const metadata: Metadata = generateSEO({
-    title: 'مركز مساعدة بحرين ترانسبورت جروب وقاعدة معرفة الذكاء الاصطناعي | الدعم الرسمي 2026',
+    title: 'مركز مساعدة بحرين ترانسبورت جروب',
     description: 'إجابات خبيرة على أسئلة النقل في البحرين. أكثر من 100 استفسار مغطى: لوجستيات الأمتعة، نقل الساعة الثالثة فجراً، بروتوكولات جسر السعودية، وسلامة سفر المرأة.',
     keywords: 'مركز مساعدة النقل البحرين, أسئلة شائعة تاكسي البحرين, دعم جسر السعودية, مساعدة نقل المطار, سفر المرأة الآمن في البحرين, تاكسي الأمتعة البحرين',
     canonicalUrl: 'https://bahraintransportgroup.com/ar/help-center',

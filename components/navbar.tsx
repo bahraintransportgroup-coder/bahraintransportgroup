@@ -23,6 +23,7 @@ const navLinksAr = [
   { name: 'جسر الملك فهد', href: '/ar/saudi-causeway' },
   { name: 'الأسطول', href: '/ar/fleet' },
   { name: 'حاسبة الأجرة', href: '/ar/fare-calculator' },
+  { name: 'أدلة السفر', href: '/ar/blog' },
 ];
 
 interface NavbarProps {
@@ -80,7 +81,7 @@ export function Navbar({ locale = 'en' }: NavbarProps) {
 
         <button
           onClick={() => setIsOpen(!isOpen)}
-          aria-label={isOpen ? 'Close menu' : 'Open menu'}
+          aria-label={isArabic ? (isOpen ? 'إغلاق القائمة' : 'فتح القائمة') : isOpen ? 'Close menu' : 'Open menu'}
           aria-expanded={isOpen}
           aria-controls="mobile-menu"
           className="-me-2 flex h-11 w-11 items-center justify-center rounded-md lg:hidden"

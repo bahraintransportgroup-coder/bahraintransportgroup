@@ -210,7 +210,7 @@ export function BookingForm({ locale = 'en' }: BookingFormProps) {
 
         <div>
           <label className="block text-sm font-semibold mb-2 text-ink">{tr.serviceType}</label>
-          <Select
+          <Select dir={locale === 'ar' ? 'rtl' : 'ltr'}
             required
             value={formData.service_type}
             onValueChange={(value) => setFormData({ ...formData, service_type: value })}
@@ -272,7 +272,7 @@ export function BookingForm({ locale = 'en' }: BookingFormProps) {
 
         <div>
           <label className="block text-sm font-semibold mb-2 text-ink">{tr.passengers}</label>
-          <Select
+          <Select dir={locale === 'ar' ? 'rtl' : 'ltr'}
             value={formData.passengers}
             onValueChange={(value) => setFormData({ ...formData, passengers: value })}
           >

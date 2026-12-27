@@ -13,7 +13,7 @@ interface Testimonial {
 }
 
 /** Approved customer reviews. Renders nothing until there are real ones to show. */
-export function Reviews() {
+export function Reviews({ locale = 'en' }: { locale?: 'en' | 'ar' }) {
   const [reviews, setReviews] = useState<Testimonial[]>([]);
 
   useEffect(() => {
@@ -38,11 +38,11 @@ export function Reviews() {
   return (
     <section className="bg-sand py-20 lg:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <h2 className="[text-wrap:balance] font-display text-4xl text-ink lg:text-5xl">What passengers say</h2>
+        <h2 className="[text-wrap:balance] font-display text-4xl text-ink lg:text-5xl">{locale === 'ar' ? 'ماذا يقول الركاب' : 'What passengers say'}</h2>
         <div className="mt-12 grid gap-10 lg:grid-cols-3">
           {reviews.map((r) => (
             <figure key={r.id} className="border-t-2 border-gold pt-6">
-              <div className="flex gap-1" role="img" aria-label={`${r.rating} out of 5 stars`}>
+              <div className="flex gap-1" role="img" aria-label={locale === 'ar' ? `${r.rating} من 5 نجوم` : `${r.rating} out of 5 stars`}>
                 {Array.from({ length: r.rating }, (_, i) => (
                   <Star key={i} className="h-4 w-4 fill-gold text-gold" aria-hidden="true" />
                 ))}

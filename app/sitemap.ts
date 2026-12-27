@@ -15,6 +15,7 @@ import { getAllSaudiCitySlugs } from '@/lib/saudi-cities';
 import { getAllFleetVehicleSlugs } from '@/lib/fleet';
 import { getAllClusterSlugs } from '@/lib/chauffeur-clusters';
 import { getAllGccCityLocationSlugs } from '@/lib/gcc-cities';
+import { arabicDataPaths } from '@/lib/ar/pages';
 
 // Date of the last site-wide content change (schema, booking terms and guides).
 const LAST_MODIFIED = '2026-12-27';
@@ -166,6 +167,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
         '/ar/wedding-transport',
         '/ar/privacy-policy',
         '/ar/terms-and-conditions',
+        '/ar/blog/king-fahd-causeway-toll-price-2026',
+        '/ar/blog/bahrain-airport-taxi-pickup-guide',
+        ...arabicDataPaths.map((path) => `/ar/${path}`),
     ].map((route) => ({
         url: `${baseUrl}${route}/`,
         lastModified: LAST_MODIFIED,

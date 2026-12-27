@@ -54,7 +54,8 @@ export function generateSEO({
   canonicalUrl,
   ogImage = '/og-image.jpg',
 }: SEOProps): Metadata {
-  const siteName = 'Bahrain Transport Group';
+  const isArabic = /\/ar(\/|$)/.test(canonicalUrl ?? '');
+  const siteName = isArabic ? 'بحرين ترانسبورت جروب' : 'Bahrain Transport Group';
   const fullTitle = fitTitle(title, siteName);
   description = fitDescription(description);
   const localeAlternates = canonicalUrl ? getLocaleAlternates(canonicalUrl) : null;
@@ -77,7 +78,7 @@ export function generateSEO({
           alt: title,
         },
       ],
-      locale: 'en_BH',
+      locale: isArabic ? 'ar_BH' : 'en_BH',
       type: 'website',
       url: canonicalUrl,
     },

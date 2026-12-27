@@ -1,3 +1,4 @@
+import { GuideSections } from '@/components/arabic-guide';
 import { Metadata } from 'next';
 import { generateSEO } from '@/lib/seo';
 import { Phone, Mail, MapPin, MessageCircle, Clock } from 'lucide-react';
@@ -111,7 +112,7 @@ export default function ArabicContactPage() {
                                         external
                                     >
                                         <Phone className="w-5 h-5 ml-2" />
-                                        اتصل: 3531 9157 973+
+                                        اتصل <span dir="ltr" className="me-1.5 whitespace-nowrap">+973 3531 9157</span>
                                     </GradientButton>
                                     <GradientButton
                                         href={'https://wa.me/97335319157?text=' + encodeURIComponent('مرحباً! أنا في صفحة التواصل وأرغب في حجز تاكسي.')}
@@ -120,7 +121,7 @@ export default function ArabicContactPage() {
                                         external
                                     >
                                         <MessageCircle className="w-5 h-5 ml-2" />
-                                        واتساب: +973 3531 9157
+                                        واتساب <span dir="ltr" className="me-1.5 whitespace-nowrap">+973 3531 9157</span>
                                     </GradientButton>
                                 </div>
                             </FloatingCard>
@@ -129,7 +130,21 @@ export default function ArabicContactPage() {
                 </div>
             </section>
 
-            <section id="map" className="py-20 bg-sand">
+            <section className="mx-auto max-w-5xl px-4 py-16 sm:px-6 lg:px-8">
+<GuideSections
+  sections={[
+    { heading: 'ماذا ترسل عند الحجز؟', list: [['الرحلة', 'مكان الانطلاق والوجهة، والتاريخ والوقت.'], ['المسافرون', 'عدد الركاب والحقائب، وعمر الأطفال إذا احتجت إلى مقاعد لهم.'], ['المطار', 'رقم الرحلة لنتابع موعد الوصول.']] },
+    { heading: 'جهات رسمية مفيدة', text: 'هذه مواقع مستقلة عنا، ونذكرها للتأكد من القواعد والمواعيد: وزارة المواصلات والاتصالات في البحرين (mtt.gov.bh)، والمؤسسة العامة لجسر الملك فهد (kfca.sa)، ومطار البحرين الدولي (bahrainairport.bh).' },
+  ]}
+  faqs={[
+    ['هل الخدمة مناسبة لامرأة تسافر بمفردها ليلاً؟', 'نعم. نرسل لك اسم السائق ورقم السيارة عبر واتساب قبل الموعد، ويمكنك مشاركتهما مع العائلة.'],
+    ['هل أدفع أكثر إذا تأخرت رحلتي؟', 'لا. نتابع الرحلة ونعدل الموعد دون رسوم إضافية.'],
+    ['هل تتوفر مقاعد للأطفال؟', 'نعم، مقاعد ISOFIX دون رسوم إضافية. اذكر عمر الطفل عند الحجز.'],
+    ['هل يمكن الدفع بالريال السعودي أو الدولار؟', 'نعم. السعر بالدينار البحريني، ويقبل السائق الريال والدولار والبطاقات إذا طلبت ذلك عند الحجز.'],
+  ]}
+/>
+</section>
+<section id="map" className="py-20 bg-sand">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     <div className="text-center mb-12">
                         <h2 className="text-4xl mb-4 font-display">

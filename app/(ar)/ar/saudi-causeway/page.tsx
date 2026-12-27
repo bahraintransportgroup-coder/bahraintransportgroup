@@ -1,5 +1,6 @@
 import { TripInfo } from '@/components/trip-info';
 import { StructuredData } from '@/components/structured-data';
+import { GuideSections } from '@/components/arabic-guide';
 import { Metadata } from 'next';
 import { generateSEO } from '@/lib/seo';
 import { Car, Clock, Shield, DollarSign, Map } from 'lucide-react';
@@ -111,7 +112,14 @@ export default function ArabicSaudiCausewayPage() {
             </section>
 
             <div className="mx-auto max-w-7xl px-4 pt-20 sm:px-6 lg:px-8">
-              <TripInfo crossBorder locale="ar" />
+              <GuideSections sections={[
+  { heading: 'كيف تتم الرحلة عبر الجسر؟', list: [['1. الاستقبال', 'من باب منزلك أو فندقك أو المطار، في البحرين أو السعودية.'], ['2. العبور', 'في السيارة نفسها. لا تبديل عند الجسر ولا حمل للحقائب.'], ['3. الحدود', 'يرشدك السائق إلى خطوات الجوازات والجمارك.'], ['4. الوصول', 'إلى العنوان الذي أرسلته بالضبط.']] },
+  { heading: 'سيارة خاصة أم تاكسي عادي؟', table: { head: ['المقارنة', 'تاكسي عادي أو تطبيق', 'سيارة خاصة معنا'], rows: [['عند الحدود', 'قد تحتاج إلى تغيير السيارة', 'تبقى في السيارة نفسها'], ['رسوم الجسر', 'تدفعها منفصلة', 'مشمولة في السعر'], ['الزحام', 'قد يزيد السعر', 'السعر لا يتغير']] } },
+  { heading: 'الوجهات', links: [{ href: '/ar/bahrain-to-khobar-taxi', label: 'من البحرين إلى الخبر' }, { href: '/ar/khobar-to-bahrain-taxi', label: 'من الخبر إلى البحرين' }, { href: '/ar/bahrain-to-dammam-taxi', label: 'من البحرين إلى الدمام' }, { href: '/ar/manama-to-riyadh-taxi', label: 'من البحرين إلى الرياض' }, { href: '/ar/saudi-city-transfer', label: 'كل المدن السعودية' }, { href: '/ar/saudi-to-bahrain-taxi', label: 'من السعودية إلى البحرين' }] },
+  { heading: 'أدلة مفيدة', links: [{ href: '/ar/blog/king-fahd-causeway-toll-price-2026', label: 'رسوم الجسر 2026' }, { href: '/ar/blog/saudi-visa-king-fahad-causeway', label: 'التأشيرة والمستندات' }, { href: '/ar/blog/bahrain-to-riyadh-flight-vs-taxi', label: 'الرياض: بالطائرة أم بالسيارة؟' }] },
+]} />
+<div className="h-16" />
+<TripInfo crossBorder locale="ar" />
             </div>
 
             <CTASection locale="ar" />

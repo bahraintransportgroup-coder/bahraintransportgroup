@@ -15,10 +15,13 @@ interface TransferPageProps {
   sections: { heading: string; text: string; link?: { href: string; label: string } }[];
   faqs: { question: string; answer: string }[];
   related: { heading: string; links: { href: string; label: string }[] };
+  /** Trips that cross the Causeway also show toll, border and document terms */
+  crossBorder?: boolean;
+  locale?: 'en' | 'ar';
 }
 
 /** Shared layout for single-destination pages: booking box first, then facts, details and FAQs. */
-export function TransferPage({ breadcrumbs, title, intro, defaultPickup, defaultDropoff, facts, sections, faqs, related }: TransferPageProps) {
+export function TransferPage({ breadcrumbs, title, intro, defaultPickup, defaultDropoff, facts, sections, faqs, related, crossBorder = true, locale = 'en' }: TransferPageProps) {
   const schema = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
@@ -34,25 +37,25 @@ export function TransferPage({ breadcrumbs, title, intro, defaultPickup, default
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
       <div className="bg-white pt-[72px]">
         <div className="mx-auto max-w-7xl px-4 pt-8 sm:px-6 lg:px-8">
-          <Breadcrumbs items={breadcrumbs} />
+          <Breadcrumbs items={breadcrumbs} locale={locale} />
         </div>
       </div>
 
       <section className="bg-ink text-white">
         <div className="mx-auto grid max-w-7xl gap-10 px-4 py-12 sm:px-6 lg:grid-cols-2 lg:items-center lg:gap-16 lg:px-8 lg:py-16">
           <div>
-            <h1 className="font-display text-4xl leading-[1.12] [text-wrap:balance] lg:text-5xl">{title}</h1>
+            <h1 className="font-display text-4xl leading-[1.12] [text-wrap:balance] lg:text-5xl rtl:leading-[1.3]">{title}</h1>
             <p className="mt-5 max-w-xl text-lg leading-relaxed text-slate-200">{intro}</p>
             <dl className="mt-8 border-t border-ink-line">
               {facts.map((f) => (
                 <div key={f.label} className="flex justify-between gap-6 border-b border-ink-line py-3">
                   <dt className="text-slate-300">{f.label}</dt>
-                  <dd className="text-right font-semibold">{f.value}</dd>
+                  <dd className="text-end font-semibold">{f.value}</dd>
                 </div>
               ))}
             </dl>
           </div>
-          <QuickBooking defaultPickup={defaultPickup} defaultDropoff={defaultDropoff} />
+          <QuickBooking defaultPickup={defaultPickup} defaultDropoff={defaultDropoff} locale={locale} />
         </div>
       </section>
 
@@ -72,7 +75,7 @@ export function TransferPage({ breadcrumbs, title, intro, defaultPickup, default
             ))}
           </div>
           <div>
-            <h2 className="font-display text-2xl text-ink lg:text-3xl">Common questions</h2>
+            <h2 className="font-display text-2xl text-ink lg:text-3xl">{locale === 'ar' ? 'أسئلة شائعة' : 'Common questions'}</h2>
             <div className="mt-5 border-t border-slate-200">
               {faqs.map((f) => (
                 <details key={f.question} className="group border-b border-slate-200">
@@ -88,14 +91,14 @@ export function TransferPage({ breadcrumbs, title, intro, defaultPickup, default
         </div>
 
         <div className="mx-auto mt-16 max-w-7xl px-4 sm:px-6 lg:px-8">
-          <TripInfo crossBorder />
+          <TripInfo crossBorder={crossBorder} locale={locale} />
           <h2 className="font-display text-2xl text-ink lg:text-3xl">{related.heading}</h2>
           <ul className="mt-5 grid border-t border-slate-200 sm:grid-cols-2 sm:gap-x-8 lg:grid-cols-3">
             {related.links.map((l) => (
               <li key={l.href} className="border-b border-slate-200">
                 <Link href={l.href} className="group flex items-center justify-between gap-4 py-4 text-ink hover:text-gold-dark">
                   {l.label}
-                  <ArrowRight className="h-5 w-5 shrink-0 text-gold-dark" aria-hidden="true" />
+                  <ArrowRight className="h-5 w-5 shrink-0 text-gold-dark rtl:rotate-180" aria-hidden="true" />
                 </Link>
               </li>
             ))}
@@ -103,7 +106,7 @@ export function TransferPage({ breadcrumbs, title, intro, defaultPickup, default
         </div>
       </section>
 
-      <HomeContact />
+      <HomeContact locale={locale} />
     </>
   );
 }

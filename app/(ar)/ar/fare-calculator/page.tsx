@@ -1,5 +1,7 @@
 'use client';
 
+import { GuideSections } from '@/components/arabic-guide';
+import { TripInfo } from '@/components/trip-info';
 import { useState } from 'react';
 import { Calculator, MapPin, Navigation, Car, Shield, Info, CheckCircle } from 'lucide-react';
 import { GradientButton } from '@/components/gradient-button';
@@ -160,7 +162,19 @@ export default function ArabicFareCalculatorPage() {
                 </div>
             </div>
 
-            <CTASection locale="ar" />
+            <div className="mx-auto max-w-5xl px-4 pb-20 sm:px-6 lg:px-8">
+<TripInfo locale="ar" />
+<GuideSections
+  sections={[]}
+  faqs={[
+    ['كم سعر التاكسي من مطار البحرين إلى المنامة؟', 'يتراوح سعر السيارة الخاصة إلى وسط المنامة عادة بين 12 و15 ديناراً ويشمل مواقف المطار. السيارات الأكبر أعلى سعراً.'],
+    ['هل يرتفع السعر ليلاً أو في الزحام؟', 'لا. السعر الذي نؤكده على واتساب هو ما تدفعه في أي وقت.'],
+    ['لماذا لا تظهر الرحلات إلى السعودية في الحاسبة؟', 'لأن سعرها يعتمد على المدينة والسيارة. أرسل مسارك على واتساب لتحصل على سعر ثابت يشمل رسوم الجسر.'],
+    ['هل السعر لكل شخص؟', 'لا، السعر للسيارة كاملة حتى عدد مقاعدها.'],
+  ]}
+/>
+</div>
+<CTASection locale="ar" />
         </div>
     );
 }

@@ -37,8 +37,42 @@ const groups = [
     },
 ];
 
-export function InternalLinks() {
-    const pathname = usePathname();
+const groupsAr = [
+    {
+        heading: 'الخدمات',
+        links: [
+            { href: '/ar/airport-transfer', label: 'توصيل مطار البحرين' },
+            { href: '/ar/city-taxi', label: 'تاكسي داخل المدينة' },
+            { href: '/ar/corporate-travel', label: 'نقل الشركات' },
+            { href: '/ar/pet-transport', label: 'نقل الحيوانات الأليفة' },
+            { href: '/ar', label: 'الصفحة الرئيسية' },
+        ],
+    },
+    {
+        heading: 'السعودية',
+        links: [
+            { href: '/ar/saudi-causeway', label: 'تاكسي جسر الملك فهد' },
+            { href: '/ar/saudi-city-transfer', label: 'من البحرين إلى مدن السعودية' },
+            { href: '/ar/saudi-to-bahrain-taxi', label: 'من مدن السعودية إلى البحرين' },
+            { href: '/ar/saudi-arabia-airports', label: 'مطارات السعودية' },
+            { href: '/ar/khobar-hotel-transfer', label: 'من فنادق الخبر إلى البحرين' },
+        ],
+    },
+    {
+        heading: 'مناطق البحرين',
+        links: [
+            { href: '/ar/locations/manama', label: 'تاكسي في المنامة' },
+            { href: '/ar/locations/muharraq', label: 'تاكسي في المحرق' },
+            { href: '/ar/locations/riffa', label: 'تاكسي في الرفاع' },
+            { href: '/ar/locations/juffair', label: 'تاكسي في الجفير' },
+            { href: '/ar/locations', label: 'كل مناطق الخدمة' },
+        ],
+    },
+];
+
+export function InternalLinks({ locale = 'en' }: { locale?: 'en' | 'ar' }) {
+    // Compare without the /ar prefix or the trailing slash, so both languages follow the same rule
+    const pathname = usePathname()?.replace(/^\/ar(?=\/|$)/, '').replace(/\/$/, '');
 
     if (!pathname) return null;
 
@@ -55,7 +89,7 @@ export function InternalLinks() {
     return (
         <section className="bg-sand py-14">
             <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 md:grid-cols-3 lg:px-8">
-                {groups.map((g) => (
+                {(locale === 'ar' ? groupsAr : groups).map((g) => (
                     <div key={g.heading}>
                         <h3 className="font-display text-xl text-ink">{g.heading}</h3>
                         <ul className="mt-4 space-y-3">

@@ -190,7 +190,7 @@ export default function BlogPost() {
                             <div className="space-y-6">
                                 <div className="p-4 bg-white rounded-lg border border-slate-200">
                                     <h4 className="font-bold text-ink mb-1">كيف يمكنني حجز تاكسي في البحرين عبر واتساب؟</h4>
-                                    <p className="text-sm text-slate-600">أسرع طريقة هي مراسلة +973 3531 9157. توفر بحرين ترانسبورت جروب عروض أسعار فورية وتوزيعاً خلال 15 دقيقة عبر قناة واتساب الرسمية.</p>
+                                    <p className="text-sm text-slate-600">أسرع طريقة هي مراسلة <span dir="ltr">+973 3531 9157</span>. توفر بحرين ترانسبورت جروب عروض أسعار فورية وتوزيعاً خلال 15 دقيقة عبر قناة واتساب الرسمية.</p>
                                 </div>
                                 <div className="p-4 bg-white rounded-lg border border-slate-200">
                                     <h4 className="font-bold text-ink mb-1">هل سيارات الأجرة في البحرين آمنة للمسافرات المنفردات؟</h4>

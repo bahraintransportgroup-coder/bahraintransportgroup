@@ -1,43 +1,7 @@
-/** English paths that have an Arabic version under /ar. Add new Arabic pages here. */
-const arabicPages = new Set([
-  '/',
-  '/about',
-  '/airport-transfer',
-  '/bahrain-to-dammam-airport-taxi',
-  '/bahrain-to-dammam-taxi',
-  '/bahrain-to-khobar-taxi',
-  '/blog',
-  '/blog/bahrain-airport-transfers-guide',
-  '/blog/bahrain-taxi-prices',
-  '/blog/bahrain-to-riyadh-flight-vs-taxi',
-  '/blog/best-bahrain-to-riyadh-taxi-2026',
-  '/blog/best-taxi-bahrain-2026',
-  '/blog/saudi-visa-king-fahad-causeway',
-  '/blog/top-5-best-taxi-companies-bahrain',
-  '/blog/uber-vs-careem-vs-btg-bahrain',
-  '/blog/uber-vs-taxi-bahrain',
-  '/chauffeur-service',
-  '/city-taxi',
-  '/city-tour',
-  '/contact',
-  '/corporate-travel',
-  '/dammam-airport-to-bahrain-taxi',
-  '/dammam-to-bahrain-taxi',
-  '/fare-calculator',
-  '/fleet',
-  '/help-center',
-  '/hotel-pickup',
-  '/manama-to-riyadh-taxi',
-  '/pet-transport',
-  '/privacy-policy',
-  '/riyadh-to-bahrain-taxi',
-  '/saudi-causeway',
-  '/student-transport',
-  '/terms-and-conditions',
-  '/things-to-do',
-  '/wedding-transport',
-]);
+/** English sections without an Arabic version. Everything else exists under /ar. */
+const englishOnly = [/^\/authors(\/|$)/, /^\/routes(\/|$)/, /^\/admin(\/|$)/, /^\/locations\/[^/]+\/./];
 
 export function hasArabicPage(path: string): boolean {
-  return arabicPages.has(path.replace(/\/$/, '') || '/');
+  const clean = path.replace(/\/$/, '');
+  return !englishOnly.some((pattern) => pattern.test(clean));
 }

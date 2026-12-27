@@ -17,6 +17,7 @@ export const metadata: Metadata = generateSEO({
 const vehicles = [
   {
     name: 'سيدان اقتصادية',
+    slug: 'toyota-camry',
     model: 'Toyota Camry (أحدث موديل)',
     passengers: 4,
     luggage: 3,
@@ -26,6 +27,7 @@ const vehicles = [
   },
   {
     name: 'سيدان مريحة',
+    slug: 'hyundai-sonata',
     model: 'Hyundai Sonata (أحدث موديل)',
     passengers: 4,
     luggage: 3,
@@ -35,6 +37,7 @@ const vehicles = [
   },
   {
     name: 'فان عائلي',
+    slug: 'kia-carnival',
     model: 'Kia Carnival (7 مقاعد)',
     passengers: 7,
     luggage: 5,
@@ -44,6 +47,7 @@ const vehicles = [
   },
   {
     name: 'SUV فاخرة',
+    slug: 'gmc-yukon',
     model: 'GMC Yukon V8',
     passengers: 6,
     luggage: 6,
@@ -53,6 +57,7 @@ const vehicles = [
   },
   {
     name: 'سيارة VIP سوداء',
+    slug: 'mercedes-e-class',
     model: 'Mercedes-Benz E-Class / BMW 5 Series',
     passengers: 4,
     luggage: 3,
@@ -458,8 +463,8 @@ export default function FleetPageAr() {
                     </div>
 
                     <div className="mt-auto pt-4">
-                      <GradientButton href="/ar/contact" variant="primary" className="w-full">
-                        احجز هذه المركبة
+                      <GradientButton href={`/ar/fleet/${vehicle.slug}`} variant="primary" className="w-full">
+                        التفاصيل والحجز
                       </GradientButton>
                     </div>
                   </div>
