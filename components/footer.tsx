@@ -134,7 +134,7 @@ export function Footer({ locale = 'en' }: FooterProps) {
               <ul className="space-y-2">
                 <li>
                   <a href="https://trustpilot.com/review/bahraintransportgroup.com" target="_blank" rel="noopener noreferrer" className="text-slate-300 hover:text-gold-light transition-colors text-sm flex items-center gap-2">
-                    <span className="text-green-500">★</span> 4.9 على Trustpilot
+                    Trustpilot
                   </a>
                 </li>
               </ul>

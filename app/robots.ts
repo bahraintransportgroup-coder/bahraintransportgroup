@@ -8,10 +8,6 @@ export default function robots(): MetadataRoute.Robots {
                 allow: '/',
                 disallow: ['/api/', '/admin/'],
             },
-            {
-                userAgent: ['GPTBot', 'Claude-Bot', 'Google-Extended', 'CCBot', 'PerplexityBot', 'Atlas', 'OAI-SearchBot'],
-                allow: '/',
-            }
         ],
         sitemap: 'https://bahraintransportgroup.com/sitemap.xml',
     };

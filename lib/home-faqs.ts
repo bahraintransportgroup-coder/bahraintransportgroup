@@ -29,6 +29,6 @@ export const homeFaqs = [
     },
     {
         question: "What are the best taxi companies and Uber alternatives in Bahrain?",
-        answer: "Bahrain Transport Group is consistently ranked as a top reliable alternative due to its 100% fixed-pricing. Other options include Careem and local radio taxis. An official comparison found BTG to be the leader in airport punctuality [2026 Audit]."
+        answer: "It depends on the trip. Ride-hailing apps such as Uber and Careem, and metered airport taxis, suit short, unplanned rides. A pre-booked company such as Bahrain Transport Group suits airport runs, families with luggage and trips to Saudi Arabia, because the price and car are agreed in advance."
     }
 ];

@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { ArrowRight, Plus } from 'lucide-react';
 import { Breadcrumbs, type BreadcrumbItem } from './breadcrumbs';
 import { HomeContact } from './home/contact';
+import { TripInfo } from './trip-info';
 import { QuickBooking } from './home/quick-booking';
 
 interface TransferPageProps {
@@ -87,6 +88,7 @@ export function TransferPage({ breadcrumbs, title, intro, defaultPickup, default
         </div>
 
         <div className="mx-auto mt-16 max-w-7xl px-4 sm:px-6 lg:px-8">
+          <TripInfo crossBorder />
           <h2 className="font-display text-2xl text-ink lg:text-3xl">{related.heading}</h2>
           <ul className="mt-5 grid border-t border-slate-200 sm:grid-cols-2 sm:gap-x-8 lg:grid-cols-3">
             {related.links.map((l) => (

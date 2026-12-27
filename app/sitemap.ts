@@ -12,9 +12,11 @@ import { getAllHeritageVenueSlugs } from '@/lib/heritage-venues';
 import { getAllSchoolSlugs } from '@/lib/schools';
 import { getAllGoldenTriangleLocationSlugs } from '@/lib/saudi-golden-triangle';
 import { getAllSaudiCitySlugs } from '@/lib/saudi-cities';
+import { getAllFleetVehicleSlugs } from '@/lib/fleet';
+import { getAllClusterSlugs } from '@/lib/chauffeur-clusters';
 import { getAllGccCityLocationSlugs } from '@/lib/gcc-cities';
 
-// Date of the last site-wide content change (contact number in navbar, footer and schema).
+// Date of the last site-wide content change (schema, booking terms and guides).
 const LAST_MODIFIED = '2026-12-27';
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -40,6 +42,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
         '/blog/uber-vs-careem-vs-btg-bahrain',
         '/blog/saudi-visa-king-fahad-causeway',
         '/blog/bahrain-to-riyadh-flight-vs-taxi',
+        '/blog/king-fahd-causeway-toll-price-2026',
+        '/blog/bahrain-airport-taxi-pickup-guide',
+        '/chauffeur-services',
         '/help-center',
         '/bahrain-to-dammam-taxi',
         '/dammam-to-bahrain-taxi',
@@ -59,9 +64,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
         '/privacy-policy',
         '/terms-and-conditions',
         '/airports',
-        '/routes/bahrain-to-dammam-taxi',
-        '/routes/bahrain-to-khobar-taxi',
-        '/routes/manama-to-riyadh-taxi',
         '/saudi-arabia-airports',
         '/bahrain-to-riyadh-airport-taxi',
         '/bahrain-to-qassim-airport-taxi',
@@ -114,6 +116,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
         '/bahrain-embassy-transfer',
         '/bahrain-heritage-transfer',
         '/school-transfer',
+        ...getAllFleetVehicleSlugs().map((slug) => `/fleet/${slug}`),
+        ...getAllClusterSlugs().map((slug) => `/chauffeur-services/${slug}`),
     ].map((route) => ({
         url: `${baseUrl}${route}/`,
         lastModified: LAST_MODIFIED,

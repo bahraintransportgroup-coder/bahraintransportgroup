@@ -24,7 +24,7 @@ export function InternalLinks() {
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div className="text-center mb-8">
                     <h3 className="text-2xl font-bold text-slate-900">Explore Bahrain Transport Group</h3>
-                    <p className="text-slate-500 mt-2 text-sm">Discover our top-rated transportation services across the Kingdom.</p>
+                    <p className="text-slate-500 mt-2 text-sm">Airport, city and Saudi Arabia trips, 24 hours a day.</p>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
@@ -40,18 +40,18 @@ export function InternalLinks() {
                                 <Link href="/" className="text-slate-600 hover:text-amber-600 transition-colors flex items-center before:content-['›'] before:text-amber-500 before:mr-2 before:text-lg font-medium">
                                     Bahrain Transport Group
                                 </Link>
-                                <p className="text-xs text-slate-400 ml-5 mt-1">Our official home for all bookings & schedules.</p>
+                                <p className="text-xs text-slate-400 ml-5 mt-1">Book a ride or see all services.</p>
                             </li>
                             <li>
                                 <Link href="/" className="text-slate-600 hover:text-amber-600 transition-colors flex items-center before:content-['›'] before:text-amber-500 before:mr-2 before:text-lg font-medium">
                                     Reliable Taxi Bahrain
                                 </Link>
-                                <p className="text-xs text-slate-400 ml-5 mt-1">Return to the top rated local cab service platform.</p>
+                                <p className="text-xs text-slate-400 ml-5 mt-1">Prices, cars and booking.</p>
                             </li>
                             {(isLocation || isRoute || isService || isTransferSilo || isFleet || isChauffeurCluster) && (
                                 <li className="pt-2">
                                     <Link href="/locations" className="text-amber-600 font-medium hover:underline flex items-center before:content-['›'] before:text-amber-500 before:mr-2 before:text-lg">
-                                        View All Target Locations
+                                        View all service areas
                                     </Link>
                                 </li>
                             )}

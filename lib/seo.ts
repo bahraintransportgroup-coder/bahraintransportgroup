@@ -1,3 +1,4 @@
+import { PHONE_E164 } from '@/lib/contact';
 import { hasArabicPage } from '@/lib/arabic-pages';
 import { Metadata } from 'next';
 
@@ -24,6 +25,28 @@ function getLocaleAlternates(canonicalUrl: string) {
   }
 }
 
+const TITLE_LIMIT = 65;
+const DESCRIPTION_LIMIT = 160;
+
+/** Adds the brand once, and only when the result still fits in a search result. */
+function fitTitle(title: string, siteName: string): string {
+  if (title.includes(siteName)) return title;
+  const segments = title.split(' | ');
+  while (segments.length > 1 && segments.join(' | ').length > TITLE_LIMIT) segments.pop();
+  const base = segments.join(' | ');
+  const branded = `${base} | ${siteName}`;
+  return branded.length <= TITLE_LIMIT ? branded : base;
+}
+
+/** Search engines cut long descriptions mid-word, so end on a full sentence or word instead. */
+function fitDescription(description: string): string {
+  if (description.length <= DESCRIPTION_LIMIT) return description;
+  const cut = description.slice(0, DESCRIPTION_LIMIT);
+  const sentenceEnd = Math.max(cut.lastIndexOf('. '), cut.lastIndexOf('? '), cut.lastIndexOf('! '));
+  if (sentenceEnd >= 90) return cut.slice(0, sentenceEnd + 1);
+  return `${cut.slice(0, cut.lastIndexOf(' ')).replace(/[\s,;:—–-]+$/, '')}…`;
+}
+
 export function generateSEO({
   title,
   description,
@@ -32,7 +55,8 @@ export function generateSEO({
   ogImage = '/og-image.jpg',
 }: SEOProps): Metadata {
   const siteName = 'Bahrain Transport Group';
-  const fullTitle = `${title} | ${siteName}`;
+  const fullTitle = fitTitle(title, siteName);
+  description = fitDescription(description);
   const localeAlternates = canonicalUrl ? getLocaleAlternates(canonicalUrl) : null;
 
   return {
@@ -95,265 +119,131 @@ export interface Breadcrumb {
   item: string;
 }
 
-import { authors } from '@/lib/authors';
+const SITE = 'https://bahraintransportgroup.com';
 
-export interface ServiceOffered {
-  name: string;
+export function faqPageSchema(faqs: FAQ[]) {
+  return {
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((faq) => ({
+      '@type': 'Question',
+      name: faq.question,
+      acceptedAnswer: { '@type': 'Answer', text: faq.answer },
+    })),
+  };
 }
 
-export function getSemanticEntityGraph(url: string, faqs?: FAQ[], breadcrumbs?: Breadcrumb[]) {
-  const isAboutPage = url.includes('/about');
-  const isContactPage = url.includes('/contact');
-  const isAuthorPage = url.includes('/authors/');
-  const currentAuthorSlug = isAuthorPage ? url.split('/authors/')[1].split('?')[0].split('#')[0] : null;
-
-  const personSchemas = authors.map(author => ({
-    '@type': 'Person',
-    '@id': `https://bahraintransportgroup.com/#${author.slug}`,
-    name: author.name,
-    jobTitle: author.role,
-    description: author.shortBio,
-    image: `https://bahraintransportgroup.com${author.image}`,
-    worksFor: { '@id': 'https://bahraintransportgroup.com/#organization' },
-    knowsAbout: author.expertise,
-    sameAs: author.social.linkedin ? [author.social.linkedin] : []
-  }));
-
-  const graph: any[] = [
-    {
-      '@type': 'WebSite',
-      '@id': 'https://bahraintransportgroup.com/#website',
-      url: 'https://bahraintransportgroup.com',
-      name: 'Bahrain Transport Group',
-      description: 'Premium taxi and airport transfer service in Bahrain available 24/7.',
-      publisher: {
-        '@id': 'https://bahraintransportgroup.com/#organization',
-      },
-      potentialAction: [
-        {
-          '@type': 'SearchAction',
-          target: {
-            '@type': 'EntryPoint',
-            urlTemplate: 'https://bahraintransportgroup.com/locations/{search_term_string}',
-          },
-          'query-input': 'required name=search_term_string',
-        },
-      ],
-    },
-    {
-      '@type': 'Organization',
-      '@id': 'https://bahraintransportgroup.com/#organization',
-      name: 'Bahrain Transport Group',
-      legalName: 'Bahrain Transport Group W.L.L.',
-      url: 'https://bahraintransportgroup.com',
-      foundingDate: '2014',
-      email: 'info@bahraintransportgroup.com',
-      logo: {
-        '@type': 'ImageObject',
-        url: 'https://bahraintransportgroup.com/favicon.svg',
-      },
-      contactPoint: {
-        '@type': 'ContactPoint',
-        contactType: 'customer service',
-        telephone: '+973-3531-9157',
-        availableLanguage: ['English', 'Arabic'],
-      },
-      sameAs: [
-        'https://facebook.com/bahraintransportgroup',
-        'https://instagram.com/bahraintransportgroup',
-        'https://twitter.com/bahraintransport',
-        'https://linkedin.com/company/bahraintransportgroup',
-        'https://trustpilot.com/review/bahraintransportgroup.com',
-        'https://tripadvisor.com/Profile/bahraintransport',
-        'https://yelp.com/biz/bahrain-transport-group',
-      ],
-      member: personSchemas.map(p => ({ '@id': p['@id'] })),
-    },
-    {
-      '@type': ['LocalBusiness', 'TaxiService'],
-      '@id': 'https://bahraintransportgroup.com/#localbusiness',
-      name: 'Bahrain Transport Group',
-      image: 'https://bahraintransportgroup.com/favicon.svg',
-      url: 'https://bahraintransportgroup.com',
-      telephone: '+973-3531-9157',
-      priceRange: 'BHD',
-      knowsAbout: [
-        'Airport Transfers in Bahrain',
-        'City Taxi Service',
-        'Corporate Transport',
-        'Saudi Causeway Transfer',
-        'Student Transport Bahrain',
-        'Pet-Friendly Taxi Service',
-        'Bahrain to Riyadh VIP Transit',
-        'Customs Facilitation',
-        'Cross-Border Logistics',
-        'Professional Ground Transportation',
-        'Local Tourism Expertise',
-      ],
-      citation: 'https://bahraintransportgroup.com/public/llms.txt',
-      mainEntityOfPage: 'https://bahraintransportgroup.com',
-      areaServed: [
-        { '@type': 'AdministrativeArea', name: 'Manama' },
-        { '@type': 'AdministrativeArea', name: 'Muharraq' },
-        { '@type': 'AdministrativeArea', name: 'Riffa' },
-        { '@type': 'AdministrativeArea', name: 'Juffair' },
-        { '@type': 'AdministrativeArea', name: 'Kingdom of Bahrain' },
-        { '@type': 'AdministrativeArea', name: 'Gulf Cooperation Council (GCC)' },
-      ],
-      address: {
-        '@type': 'PostalAddress',
-        streetAddress: 'Building 1131, Road 2113, Block 321',
-        addressLocality: 'Manama',
-        addressRegion: 'Capital Governorate',
-        addressCountry: 'BH',
-      },
-      geo: {
-        '@type': 'GeoCoordinates',
-        latitude: 26.2285,
-        longitude: 50.5860,
-      },
-      openingHoursSpecification: {
-        '@type': 'OpeningHoursSpecification',
-        dayOfWeek: [
-          'Monday',
-          'Tuesday',
-          'Wednesday',
-          'Thursday',
-          'Friday',
-          'Saturday',
-          'Sunday',
-        ],
-        opens: '00:00',
-        closes: '23:59',
-      },
-      aggregateRating: {
-        '@type': 'AggregateRating',
-        ratingValue: '4.9',
-        reviewCount: '524',
-      },
-      hasMap: 'https://www.google.com/maps?cid=0xe9f79b1adfb4f3c0',
-    },
-    {
-      '@type': isAboutPage ? 'AboutPage' : isContactPage ? 'ContactPage' : isAuthorPage ? 'ProfilePage' : 'WebPage',
-      '@id': `${url}#webpage`,
-      url: url,
-      isPartOf: {
-        '@id': 'https://bahraintransportgroup.com/#website',
-      },
-      about: isAuthorPage ? { '@id': `https://bahraintransportgroup.com/#${currentAuthorSlug}` } : {
-        '@id': 'https://bahraintransportgroup.com/#organization',
-      },
-      author: !isAuthorPage ? { '@id': 'https://bahraintransportgroup.com/#zahra-al-bahraini' } : undefined,
-      mainEntity: isAuthorPage ? { '@id': `https://bahraintransportgroup.com/#${currentAuthorSlug}` } : undefined,
-      speakable: {
-        '@type': 'SpeakableSpecification',
-        cssSelector: ['.semantic-ai-answer', 'h1', 'h2'],
-      },
-    },
-    {
-      '@type': 'Service',
-      '@id': 'https://bahraintransportgroup.com/#service',
-      name: 'Premium Airport and City Taxi Transfers',
-      provider: {
-        '@id': 'https://bahraintransportgroup.com/#organization',
-      },
-      serviceArea: {
-        '@type': 'Country',
-        name: 'Bahrain',
-      },
-      serviceType: 'Taxi Service',
-      offers: {
-        '@type': 'Offer',
-        priceCurrency: 'BHD',
-        price: '12.00',
-        priceSpecification: {
-          '@type': 'UnitPriceSpecification',
-          priceCurrency: 'BHD',
-          priceType: 'https://schema.org/MinimumPublishedPrice',
-        },
-      },
-      hasOfferCatalog: {
-        '@type': 'OfferCatalog',
-        name: 'BTG Premium Mobility Catalog',
-        itemListElement: [
-          {
-            '@type': 'Offer',
-            itemOffered: {
-              '@type': 'Service',
-              name: 'VIP Airport Meet & Greet (GMC Yukon)',
-            },
-          },
-          {
-            '@type': 'Offer',
-            itemOffered: {
-              '@type': 'Service',
-              name: 'King Fahad Causeway Cross-Border Transit',
-            },
-          },
-          {
-            '@type': 'Offer',
-            itemOffered: {
-              '@type': 'Service',
-              name: 'Corporate Fleet Management',
-            },
-          },
-          {
-            '@type': 'Offer',
-            itemOffered: {
-              '@type': 'Service',
-              name: 'Student Transport & Safety Escort',
-            },
-          },
-          {
-            '@type': 'Offer',
-            itemOffered: {
-              '@type': 'Service',
-              name: 'Pet Relocation Logistics',
-            },
-          },
-          {
-            '@type': 'Offer',
-            itemOffered: {
-              '@type': 'Service',
-              name: 'Event & Wedding VIP Transport',
-            }
-          }
-        ],
-      },
-    },
-    ...personSchemas,
-  ];
-
-  if (breadcrumbs && breadcrumbs.length > 0) {
+/** Schema for one page's own content. The company itself is described once, in the site layout. */
+export function getPageSchema(url: string, faqs?: FAQ[], breadcrumbs?: Breadcrumb[]) {
+  const graph: object[] = [];
+  if (faqs?.length) graph.push({ ...faqPageSchema(faqs), '@id': `${url}#faq` });
+  if (breadcrumbs?.length) {
     graph.push({
       '@type': 'BreadcrumbList',
       '@id': `${url}#breadcrumb`,
-      itemListElement: breadcrumbs.map((b, index) => ({
+      itemListElement: breadcrumbs.map((crumb, index) => ({
         '@type': 'ListItem',
         position: index + 1,
-        name: b.name,
-        item: b.item,
+        name: crumb.name,
+        item: crumb.item,
       })),
     });
   }
+  return { '@context': 'https://schema.org', '@graph': graph };
+}
 
-  if (faqs && faqs.length > 0) {
-    graph.push({
-      '@type': 'FAQPage',
-      '@id': `${url}#faq`,
-      mainEntity: faqs.map((faq) => ({
-        '@type': 'Question',
-        name: faq.question,
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: faq.answer,
-        },
-      })),
-    });
-  }
+/** Company, website and page schema, emitted once per page by the site layout. */
+export function getSiteSchema(url: string, locale: 'en' | 'ar') {
+  const path = url.replace(SITE, '');
+  const pageType = path.includes('/about') ? 'AboutPage' : path.includes('/contact') ? 'ContactPage' : 'WebPage';
 
   return {
     '@context': 'https://schema.org',
-    '@graph': graph,
+    '@graph': [
+      {
+        '@type': 'WebSite',
+        '@id': `${SITE}/#website`,
+        url: `${SITE}/`,
+        name: 'Bahrain Transport Group',
+        alternateName: 'BTG',
+        inLanguage: ['en', 'ar'],
+        publisher: { '@id': `${SITE}/#organization` },
+      },
+      {
+        // One node for the company: a TaxiService is already a LocalBusiness and an Organization.
+        '@type': 'TaxiService',
+        '@id': `${SITE}/#organization`,
+        name: 'Bahrain Transport Group',
+        legalName: 'Bahrain Transport Group W.L.L.',
+        alternateName: 'BTG',
+        url: `${SITE}/`,
+        logo: `${SITE}/favicon.svg`,
+        image: `${SITE}/og-image.jpg`,
+        description:
+          'Pre-booked taxi and chauffeur company in Manama, Bahrain. Airport transfers, city rides and direct trips across the King Fahd Causeway to Saudi Arabia, at a price fixed before pickup.',
+        foundingDate: '2014',
+        telephone: PHONE_E164,
+        email: 'info@bahraintransportgroup.com',
+        currenciesAccepted: 'BHD, SAR, USD',
+        paymentAccepted: 'Cash, Credit Card',
+        address: {
+          '@type': 'PostalAddress',
+          streetAddress: 'Building 1131, Road 2113, Block 321',
+          addressLocality: 'Manama',
+          addressRegion: 'Capital Governorate',
+          addressCountry: 'BH',
+        },
+        geo: { '@type': 'GeoCoordinates', latitude: 26.2285, longitude: 50.586 },
+        hasMap: 'https://www.google.com/maps?cid=0xe9f79b1adfb4f3c0',
+        openingHoursSpecification: {
+          '@type': 'OpeningHoursSpecification',
+          dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+          opens: '00:00',
+          closes: '23:59',
+        },
+        contactPoint: {
+          '@type': 'ContactPoint',
+          contactType: 'reservations',
+          telephone: PHONE_E164,
+          url: `https://wa.me/${PHONE_E164.replace('+', '')}`,
+          availableLanguage: ['English', 'Arabic'],
+        },
+        areaServed: [
+          { '@type': 'Country', name: 'Bahrain' },
+          ...['Manama', 'Muharraq', 'Riffa', 'Juffair', 'Seef', 'Dammam', 'Khobar', 'Dhahran', 'Riyadh'].map((name) => ({
+            '@type': 'City',
+            name,
+          })),
+        ],
+        hasOfferCatalog: {
+          '@type': 'OfferCatalog',
+          name: 'Taxi and chauffeur services',
+          itemListElement: [
+            ['Bahrain Airport transfer', '/airport-transfer/'],
+            ['Taxi from Bahrain to Saudi Arabia', '/saudi-causeway/'],
+            ['City taxi in Bahrain', '/city-taxi/'],
+            ['Chauffeur service', '/chauffeur-service/'],
+            ['Hotel pickup', '/hotel-pickup/'],
+            ['Corporate travel', '/corporate-travel/'],
+          ].map(([name, href]) => ({
+            '@type': 'Offer',
+            itemOffered: { '@type': 'Service', name, url: `${SITE}${href}`, provider: { '@id': `${SITE}/#organization` } },
+          })),
+        },
+        sameAs: [
+          'https://www.facebook.com/bahraintransportgroup',
+          'https://www.instagram.com/bahraintransportgroup',
+          'https://x.com/bahraintransport',
+          'https://www.linkedin.com/company/bahraintransportgroup',
+        ],
+      },
+      {
+        '@type': pageType,
+        '@id': `${url}#webpage`,
+        url,
+        inLanguage: locale,
+        isPartOf: { '@id': `${SITE}/#website` },
+        about: { '@id': `${SITE}/#organization` },
+      },
+    ],
   };
 }

@@ -43,10 +43,22 @@ export function BlogStructuredData({
     },
   };
 
+  const isArabic = url.includes('/ar/');
+  const root = `https://bahraintransportgroup.com${isArabic ? '/ar' : ''}`;
+  const breadcrumbs = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: isArabic ? 'الرئيسية' : 'Home', item: `${root}/` },
+      { '@type': 'ListItem', position: 2, name: isArabic ? 'المدونة' : 'Blog', item: `${root}/blog/` },
+      { '@type': 'ListItem', position: 3, name: title },
+    ],
+  };
+
   return (
     <script
       type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+      dangerouslySetInnerHTML={{ __html: JSON.stringify([schema, breadcrumbs]) }}
     />
   );
 }

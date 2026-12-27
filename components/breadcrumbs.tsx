@@ -8,17 +8,19 @@ export interface BreadcrumbItem {
 
 const DOMAIN = 'https://bahraintransportgroup.com';
 
-export function Breadcrumbs({ items }: { items: BreadcrumbItem[] }) {
+export function Breadcrumbs({ items, locale = 'en' }: { items: BreadcrumbItem[]; locale?: 'en' | 'ar' }) {
+    const home = locale === 'ar' ? { label: 'الرئيسية', href: '/ar' } : { label: 'Home', href: '/' };
     const jsonLd = {
         '@context': 'https://schema.org',
         '@type': 'BreadcrumbList',
         itemListElement: [
-            { '@type': 'ListItem', position: 1, name: 'Home', item: DOMAIN },
+            { '@type': 'ListItem', position: 1, name: home.label, item: `${DOMAIN}${home.href}` },
             ...items.map((item, i) => ({
                 '@type': 'ListItem',
                 position: i + 2,
                 name: item.label,
-                item: item.href ? `${DOMAIN}${item.href}` : `${DOMAIN}#${item.label}`,
+                // The last crumb is the current page, so it needs no link
+                ...(item.href && { item: `${DOMAIN}${item.href}` }),
             })),
         ],
     };
@@ -27,10 +29,10 @@ export function Breadcrumbs({ items }: { items: BreadcrumbItem[] }) {
         <>
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
             <nav aria-label="Breadcrumb" className="flex items-center flex-wrap gap-x-1.5 gap-y-1 text-xs text-slate-500 mb-8">
-                <Link href="/" className="hover:text-amber-600 transition-colors">Home</Link>
+                <Link href={home.href} className="hover:text-amber-600 transition-colors">{home.label}</Link>
                 {items.map((item, i) => (
                     <span key={i} className="flex items-center gap-1.5">
-                        <ChevronRight className="w-3 h-3 text-slate-300 shrink-0" />
+                        <ChevronRight className="w-3 h-3 text-slate-300 shrink-0 rtl:rotate-180" />
                         {item.href ? (
                             <Link href={item.href} className="hover:text-amber-600 transition-colors">{item.label}</Link>
                         ) : (
