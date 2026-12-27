@@ -16,11 +16,11 @@ export default function NotFound() {
     return (
         <div className="bg-white min-h-[80vh] flex items-center justify-center pt-20">
             <div className="max-w-xl mx-auto px-4 text-center">
-                <div className="w-24 h-24 bg-amber-100 rounded-full flex items-center justify-center mx-auto mb-8 shadow-inner">
-                    <MapPin className="w-12 h-12 text-amber-600" />
+                <div className="w-24 h-24 bg-sand rounded-full flex items-center justify-center mx-auto mb-8">
+                    <MapPin className="w-12 h-12 text-gold-dark" />
                 </div>
                 <h1 className="text-7xl font-bold text-slate-900 mb-4 tracking-tighter">404</h1>
-                <h2 className="text-3xl font-bold bg-gradient-to-r from-amber-600 to-orange-700 bg-clip-text text-transparent mb-6">
+                <h2 className="text-3xl font-display text-ink mb-6">
                     Destination Not Found
                 </h2>
                 <p className="text-xl text-slate-600 mb-10 leading-relaxed">

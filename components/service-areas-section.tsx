@@ -8,7 +8,7 @@ import { GradientButton } from './gradient-button';
 
 export function ServiceAreasSection() {
   return (
-    <section className="py-24 relative overflow-hidden bg-slate-50 border-b border-slate-100">
+    <section className="py-24 relative overflow-hidden bg-sand border-b border-slate-200">
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
@@ -18,12 +18,12 @@ export function ServiceAreasSection() {
           className="text-center md:text-left mb-16 md:mb-24"
         >
           <div className="flex items-center justify-center md:justify-start gap-4 mb-4">
-            <span className="bg-amber-100 text-amber-600 p-2 rounded-xl">
+            <span className="bg-white text-gold-dark p-2 rounded-lg">
               <Map className="w-8 h-8" />
             </span>
           </div>
-          <h2 className="text-4xl md:text-5xl font-extrabold mb-6 tracking-tight">
-            <span className="bg-gradient-to-r from-amber-600 to-orange-700 bg-clip-text text-transparent">
+          <h2 className="text-4xl md:text-5xl mb-6 font-display">
+            <span className="text-gold-dark">
               Service Areas
             </span>
           </h2>
@@ -44,7 +44,7 @@ export function ServiceAreasSection() {
             >
               <div className="flex items-center gap-4 mb-6">
                 <span className="text-3xl leading-none">{gov.emoji}</span>
-                <h3 className="text-2xl font-bold text-slate-900 group-hover:text-amber-700 transition-colors">{gov.name}</h3>
+                <h3 className="text-2xl font-bold text-ink group-hover:text-gold-dark transition-colors">{gov.name}</h3>
               </div>
 
               <div className="grid grid-cols-2 gap-y-4 gap-x-4">
@@ -54,8 +54,8 @@ export function ServiceAreasSection() {
                     href={`/locations/${location.slug}`}
                     className="flex items-center gap-3 group/link hover:pl-2 transition-all p-2 rounded-lg hover:bg-white"
                   >
-                    <MapPin className="w-4 h-4 text-amber-500 flex-shrink-0" />
-                    <span className="text-base text-slate-600 group-hover/link:text-amber-700 transition-colors font-medium truncate">
+                    <MapPin className="w-4 h-4 text-gold-dark flex-shrink-0" />
+                    <span className="text-base text-slate-600 group-hover/link:text-gold-dark transition-colors font-medium truncate">
                       {location.name}
                     </span>
                   </Link>
@@ -63,7 +63,7 @@ export function ServiceAreasSection() {
                 {gov.locations.length > 3 && (
                   <Link
                     href="/locations"
-                    className="flex items-center gap-2 p-2 rounded-lg hover:bg-white transition-all text-amber-600 font-medium text-base hover:pl-4"
+                    className="flex items-center gap-2 p-2 rounded-lg hover:bg-white transition-all text-gold-dark font-medium text-base hover:pl-4"
                   >
                     + {gov.locations.length - 3} more Locations
                     <ChevronRight className="w-4 h-4" />
@@ -80,7 +80,7 @@ export function ServiceAreasSection() {
           viewport={{ once: true }}
           className="text-center md:text-left pt-6"
         >
-          <GradientButton href="/locations" variant="primary" className="shadow-none">
+          <GradientButton href="/locations" variant="primary">
             View All Covered Areas
           </GradientButton>
         </motion.div>

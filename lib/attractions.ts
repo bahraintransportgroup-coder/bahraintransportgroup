@@ -26,8 +26,8 @@ export const attractionCategories: AttractionCategory[] = [
         title: 'Historic & Cultural Highlights',
         emoji: '🏛️',
         icon: Landmark,
-        color: 'from-amber-500 to-orange-600',
-        badgeColor: 'bg-amber-500/10 border-amber-500/20 text-amber-400',
+        color: 'from-ink to-ink-light',
+        badgeColor: 'border-gold bg-white text-gold-dark',
         attractions: [
             {
                 name: 'Bahrain National Museum',
@@ -71,7 +71,7 @@ export const attractionCategories: AttractionCategory[] = [
         emoji: '🛍️',
         icon: ShoppingBag,
         color: 'from-rose-500 to-pink-600',
-        badgeColor: 'bg-rose-500/10 border-rose-500/20 text-rose-400',
+        badgeColor: 'border-gold bg-white text-gold-dark',
         attractions: [
             {
                 name: 'Bab el-Bahrain & Manama Souq',
@@ -95,7 +95,7 @@ export const attractionCategories: AttractionCategory[] = [
         emoji: '🌞',
         icon: Sun,
         color: 'from-cyan-500 to-teal-600',
-        badgeColor: 'bg-cyan-500/10 border-cyan-500/20 text-cyan-400',
+        badgeColor: 'border-gold bg-white text-gold-dark',
         attractions: [
             {
                 name: 'Hawar Islands',
@@ -124,7 +124,7 @@ export const attractionCategories: AttractionCategory[] = [
         emoji: '🎢',
         icon: Ticket,
         color: 'from-violet-500 to-purple-600',
-        badgeColor: 'bg-violet-500/10 border-violet-500/20 text-violet-400',
+        badgeColor: 'border-gold bg-white text-gold-dark',
         attractions: [
             {
                 name: 'Lost Paradise of Dilmun Waterpark',
@@ -152,8 +152,8 @@ export const attractionCategories: AttractionCategory[] = [
         title: 'Unique Experiences',
         emoji: '🐪',
         icon: Sparkles,
-        color: 'from-amber-600 to-yellow-500',
-        badgeColor: 'bg-yellow-500/10 border-yellow-500/20 text-yellow-400',
+        color: 'from-ink to-ink-light',
+        badgeColor: 'border-gold bg-white text-gold-dark',
         attractions: [
             {
                 name: 'Tree of Life',

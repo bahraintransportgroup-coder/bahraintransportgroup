@@ -66,46 +66,44 @@ export default async function LandmarkTransferPage(props: Props) {
 
     return (
         <div className="bg-white">
-            <main className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+            <main className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-[104px] pb-20">
                 <Breadcrumbs items={[{ label: 'Landmarks', href: '/bahrain-landmark-transfer' }, { label: landmark.name }]} />
-                <header className="mb-12 text-center">
-                    <div className="inline-flex items-center justify-center p-3 bg-amber-100 rounded-full mb-6">
-                        <LandmarkIcon className="w-8 h-8 text-amber-700" />
-                    </div>
-                    <span className="inline-block px-3 py-1 bg-slate-100 text-slate-600 rounded-full text-xs font-bold uppercase tracking-widest mb-4">{landmark.area}, Bahrain</span>
-                    <h1 className="text-4xl md:text-5xl font-bold mb-6 text-slate-900">
-                        {landmark.name} <span className="text-amber-600">Taxi</span>
+                <header className="page-band mb-12">
+                    
+                    <span className="inline-block text-xs font-bold mb-4 text-gold">{landmark.area}, Bahrain</span>
+                    <h1 className="max-w-3xl text-4xl leading-[1.12] [text-wrap:balance] lg:text-5xl mb-6 text-white font-display">
+                        {landmark.name} <span className="text-gold">Taxi</span>
                     </h1>
-                    <p className="text-xl text-slate-600 max-w-2xl mx-auto">
+                    <p className="max-w-2xl text-lg text-slate-200">
                         {landmark.description} Fixed-rate pickup and drop-off, 24/7.
                     </p>
                 </header>
 
                 <div className="grid md:grid-cols-2 gap-8 mb-12">
-                    <div className="bg-slate-50 p-8 rounded-3xl border border-slate-100">
-                        <h2 className="text-2xl font-bold mb-6 flex items-center gap-2">
-                            <LandmarkIcon className="w-6 h-6 text-amber-600" />
+                    <div className="bg-sand p-8 rounded-lg border border-slate-200">
+                        <h2 className="text-2xl mb-6 flex items-center gap-2 font-display">
+                            <LandmarkIcon className="w-6 h-6 text-gold-dark" />
                             Getting There
                         </h2>
                         <ul className="space-y-4">
                             <li className="flex items-start gap-3">
-                                <CheckCircle className="w-5 h-5 text-green-600 mt-1 flex-shrink-0" />
+                                <CheckCircle className="w-5 h-5 text-gold-dark mt-1 flex-shrink-0" />
                                 <div>
-                                    <span className="font-bold text-slate-900 block">Fixed Fare, No Surprises</span>
+                                    <span className="font-bold text-ink block">Fixed Fare, No Surprises</span>
                                     <span className="text-sm text-slate-600">Agreed price before you travel, regardless of traffic or event-day congestion.</span>
                                 </div>
                             </li>
                             <li className="flex items-start gap-3">
-                                <CheckCircle className="w-5 h-5 text-green-600 mt-1 flex-shrink-0" />
+                                <CheckCircle className="w-5 h-5 text-gold-dark mt-1 flex-shrink-0" />
                                 <div>
-                                    <span className="font-bold text-slate-900 block">From Anywhere in Bahrain</span>
+                                    <span className="font-bold text-ink block">From Anywhere in Bahrain</span>
                                     <span className="text-sm text-slate-600">Pickup from your hotel, home, or Bahrain International Airport.</span>
                                 </div>
                             </li>
                             <li className="flex items-start gap-3">
-                                <CheckCircle className="w-5 h-5 text-green-600 mt-1 flex-shrink-0" />
+                                <CheckCircle className="w-5 h-5 text-gold-dark mt-1 flex-shrink-0" />
                                 <div>
-                                    <span className="font-bold text-slate-900 block">24/7 Dispatch</span>
+                                    <span className="font-bold text-ink block">24/7 Dispatch</span>
                                     <span className="text-sm text-slate-600">Available for early starts, late finishes, or event-day scheduling.</span>
                                 </div>
                             </li>
@@ -113,12 +111,12 @@ export default async function LandmarkTransferPage(props: Props) {
                     </div>
 
                     <div className="flex flex-col justify-center">
-                        <div className="bg-slate-900 text-white p-8 rounded-3xl">
-                            <div className="flex items-center gap-2 text-amber-500 mb-2 font-bold uppercase tracking-widest text-xs">
+                        <div className="bg-ink text-white p-8 rounded-lg">
+                            <div className="flex items-center gap-2 text-gold mb-2 font-bold text-xs">
                                 <DollarSign className="w-4 h-4" /> Fixed Rate Guarantee
                             </div>
                             <h3 className="text-3xl font-bold mb-4">Book in 60 Seconds</h3>
-                            <p className="text-slate-400 mb-8 text-sm leading-relaxed">
+                            <p className="text-slate-300 mb-8 text-sm leading-relaxed">
                                 Message us your pickup point and time for an instant fixed quote to {landmark.name}.
                             </p>
                             <div className="flex flex-col gap-3">
@@ -138,18 +136,18 @@ export default async function LandmarkTransferPage(props: Props) {
                 {content && (
                     <>
                         <section className="prose prose-slate max-w-none mb-12">
-                            <h2 className="text-3xl font-bold text-slate-900 mb-6 font-display">Getting to {landmark.name}</h2>
+                            <h2 className="text-3xl text-ink mb-6 font-display">Getting to {landmark.name}</h2>
                             <p className="text-lg leading-relaxed text-slate-700">{content.intro}</p>
                         </section>
 
                         <TripInfo />
 
                         <section className="mb-20">
-                            <h2 className="text-3xl font-bold text-slate-900 mb-8 font-display text-center">Frequently Asked Questions</h2>
+                            <h2 className="text-3xl text-ink mb-8 font-display text-center">Frequently Asked Questions</h2>
                             <FaqGrid>
                                 {content.faqs.map((faq, i) => (
-                                    <div key={i} className="bg-slate-50 p-6 rounded-2xl border border-slate-100">
-                                        <h4 className="font-bold text-slate-900 mb-2">{faq.q}</h4>
+                                    <div key={i} className="bg-sand p-6 rounded-lg border border-slate-200">
+                                        <h4 className="font-bold text-ink mb-2">{faq.q}</h4>
                                         <p className="text-sm text-slate-600">{faq.a}</p>
                                     </div>
                                 ))}
@@ -158,8 +156,8 @@ export default async function LandmarkTransferPage(props: Props) {
                     </>
                 )}
 
-                <div className="text-center text-sm text-slate-400">
-                    <div className="inline-flex items-center gap-2 uppercase tracking-widest font-bold">
+                <div className="text-center text-sm text-slate-600">
+                    <div className="inline-flex items-center gap-2 font-bold">
                         <Clock className="w-4 h-4" /> 24/7 Availability
                         <span className="mx-4 text-slate-200">|</span>
                         <Shield className="w-4 h-4" /> Ministry Approved

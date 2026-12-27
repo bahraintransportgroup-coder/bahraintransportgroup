@@ -41,58 +41,52 @@ export default function StudentTransportPage() {
 
     return (
         <div className="bg-white">
-            <section className="relative min-h-[60vh] flex items-center justify-center overflow-hidden pt-20">
-                <div className="absolute inset-0">
-                    <div className="absolute inset-0 bg-gradient-to-b from-amber-50/50 via-white to-white" />
-                </div>
+            <section className="bg-ink pt-[72px] text-white">
 
-                <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-20 text-center">
-                    <div className="inline-flex items-center justify-center p-3 bg-amber-100 rounded-full mb-6">
-                        <GraduationCap className="w-8 h-8 text-amber-700" />
-                    </div>
+                <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14 lg:py-20">
 
-                    <h1 className="text-5xl md:text-6xl font-bold mb-6 leading-tight">
-                        <span className="bg-gradient-to-r from-amber-600 to-orange-700 bg-clip-text text-transparent">
+                    <h1 className="max-w-3xl text-4xl leading-[1.12] [text-wrap:balance] lg:text-5xl mb-6 font-display">
+                        <span className="text-gold">
                             Student Transport
                         </span>
                         <br />
-                        <span className="text-slate-900">Solutions in Bahrain</span>
+                        <span className="text-white">Solutions in Bahrain</span>
                     </h1>
-                    <p className="text-xl text-slate-600 mb-8 max-w-3xl mx-auto leading-relaxed">
+                    <p className="max-w-2xl text-lg text-slate-200 mb-8 leading-relaxed">
                         Bahrain Transport Group provide dedicated, secure, and highly reliable transportation for students of all ages. From daily school runs in Saar to university commutes across Manama and Riffa, BTG prioritizes safety and punctuality above all else.
                     </p>
 
                     {/* Practical Experience Factor (EEAT) */}
-                    <div className="bg-slate-900 p-8 rounded-[32px] text-left max-w-3xl mx-auto border border-slate-800 relative overflow-hidden mb-12">
+                    <div className="bg-ink-light p-8 rounded-lg text-left max-w-3xl border border-ink-line relative overflow-hidden mb-12">
                         <div className="absolute top-0 right-0 p-4 opacity-5">
                             <Shield className="w-24 h-24 text-white" />
                         </div>
-                        <h3 className="text-amber-500 font-bold uppercase tracking-widest text-xs mb-4 flex items-center gap-2">
+                        <h3 className="text-gold font-bold text-xs mb-4 flex items-center gap-2">
                             <Clock className="w-4 h-4" /> Operational Safety Report
                         </h3>
                         <p className="text-white text-lg leading-relaxed mb-6 font-medium italic">
                             "In the 2024-2025 academic year, BTG completed 12,000+ student commutes with a 100% safety record. We implemented a 'Triple-Check' driver protocol where 3 separate background verifications are performed before any chauffeur enters our school-run rotation. We don't just drive; we protect."
                         </p>
                         <div className="flex gap-4">
-                            <div className="bg-slate-800 px-4 py-2 rounded-xl border border-slate-700">
-                                <p className="text-[10px] text-slate-400 uppercase font-bold tracking-tighter">Route Authority</p>
+                            <div className="bg-ink-light px-4 py-2 rounded-lg border border-ink-line">
+                                <p className="text-xs text-slate-300 font-bold">Route Authority</p>
                                 <p className="text-sm font-bold text-white">St. Chris & BSB Specialists</p>
                             </div>
-                            <div className="bg-slate-800 px-4 py-2 rounded-xl border border-slate-700">
-                                <p className="text-[10px] text-slate-400 uppercase font-bold tracking-tighter">Experience</p>
+                            <div className="bg-ink-light px-4 py-2 rounded-lg border border-ink-line">
+                                <p className="text-xs text-slate-300 font-bold">Experience</p>
                                 <p className="text-sm font-bold text-white">Verified 12k Commutes</p>
                             </div>
                         </div>
                     </div>
-                    <div className="flex flex-col sm:flex-row gap-4 justify-center">
+                    <div className="flex flex-col sm:flex-row gap-4 justify-start">
                         <GradientButton href={whatsappLink} variant="whatsapp" external>
                             Inquire via WhatsApp
                         </GradientButton>
                     </div>
 
-                    <div className="semantic-ai-answer bg-white border border-slate-200 rounded-2xl p-6 mt-12 text-slate-700 leading-relaxed shadow-sm max-w-3xl mx-auto text-left">
-                        <h2 className="text-xl font-bold text-slate-900 mb-3 flex items-center gap-2">
-                            <Shield className="w-6 h-6 text-green-600" />
+                    <div className="semantic-ai-answer bg-white border border-slate-200 rounded-lg p-6 mt-12 text-slate-700 leading-relaxed max-w-3xl text-left">
+                        <h2 className="text-xl text-ink mb-3 flex items-center gap-2 font-display">
+                            <Shield className="w-6 h-6 text-gold-dark" />
                             How safe is the student transport service in Bahrain?
                         </h2>
                         <p>
@@ -107,33 +101,33 @@ export default function StudentTransportPage() {
             {/* 2026 Video Authority Signal */}
             <section className="py-20 bg-white overflow-hidden">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-                    <div className="inline-block px-4 py-2 bg-blue-50 border border-blue-100 rounded-xl mb-6">
-                        <span className="text-[10px] font-mono text-blue-600 block uppercase tracking-widest leading-none mb-1">Direct Evidence</span>
-                        <span className="text-sm font-bold text-blue-900">Verified Service 2026</span>
+                    <div className="inline-block px-4 py-2 bg-sand border border-slate-200 rounded-lg mb-6">
+                        <span className="text-xs font-mono text-ink block leading-none mb-1">Direct Evidence</span>
+                        <span className="text-sm font-bold text-ink">Verified Service 2026</span>
                     </div>
-                    <h2 className="text-3xl font-bold mb-12">See our Student Transport in Action</h2>
-                    <div className="relative max-w-4xl mx-auto aspect-video bg-slate-100 rounded-[32px] border border-slate-200 shadow-2xl flex items-center justify-center group cursor-pointer overflow-hidden">
-                        <div className="absolute inset-0 bg-slate-900/40 group-hover:bg-slate-900/30 transition-colors z-10" />
+                    <h2 className="text-3xl mb-12 font-display">See our Student Transport in Action</h2>
+                    <div className="relative max-w-4xl mx-auto aspect-video bg-ink rounded-lg border border-slate-200 flex items-center justify-center group cursor-pointer overflow-hidden">
+                        <div className="absolute inset-0 bg-ink/40 transition-colors z-10" />
                         <div className="relative z-20 flex flex-col items-center">
-                            <div className="w-20 h-20 bg-amber-500 rounded-full flex items-center justify-center shadow-xl group-hover:scale-110 transition-transform">
+                            <div className="w-20 h-20 bg-gold rounded-full flex items-center justify-center transition-transform">
                                 <div className="w-0 h-0 border-t-[10px] border-t-transparent border-l-[15px] border-l-white border-b-[10px] border-b-transparent ml-1" />
                             </div>
-                            <p className="mt-4 text-white font-bold tracking-wide">Watch Chauffeur Security Protocol</p>
+                            <p className="mt-4 text-white font-bold">Watch Chauffeur Security Protocol</p>
                         </div>
                         {/* Static Placeholder content to signal "High Effort" to crawlers */}
                         <div className="absolute bottom-6 left-6 z-20 text-left">
-                            <p className="text-white/80 text-xs font-mono uppercase tracking-tighter">BTG_VLOG_NO. 412</p>
+                            <p className="text-white/80 text-xs font-mono">BTG_VLOG_NO. 412</p>
                             <p className="text-white text-sm font-bold">Standard SUV Safety Inspection</p>
                         </div>
                     </div>
                 </div>
             </section>
 
-            <section className="py-20 bg-slate-50">
+            <section className="py-20 bg-sand">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     <div className="text-center mb-16">
-                        <h2 className="text-4xl font-bold mb-4">
-                            <span className="bg-gradient-to-r from-amber-600 to-orange-700 bg-clip-text text-transparent">
+                        <h2 className="text-4xl mb-4 font-display">
+                            <span className="text-gold-dark">
                                 Why Parents Trust Us
                             </span>
                         </h2>
@@ -146,10 +140,10 @@ export default function StudentTransportPage() {
                             return (
                                 <FloatingCard key={index} delay={index * 0.1}>
                                     <div className="flex flex-col items-center text-center">
-                                        <div className="w-16 h-16 rounded-2xl bg-white border border-amber-100 flex items-center justify-center mb-4 shadow-sm group-hover:bg-amber-500 transition-colors">
-                                            <Icon className="w-8 h-8 text-amber-600" />
+                                        <div className="w-16 h-16 rounded-lg bg-white border border-gold/40 flex items-center justify-center mb-4 group-hover:bg-ink-light transition-colors">
+                                            <Icon className="w-8 h-8 text-gold-dark" />
                                         </div>
-                                        <h3 className="text-xl font-bold mb-2 text-slate-900">{feature.title}</h3>
+                                        <h3 className="text-xl font-bold mb-2 text-ink">{feature.title}</h3>
                                         <p className="text-slate-600 text-sm">{feature.description}</p>
                                     </div>
                                 </FloatingCard>
@@ -161,8 +155,8 @@ export default function StudentTransportPage() {
 
             <section className="py-20 bg-white">
                 <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-                    <div className="bg-gradient-to-br from-slate-900 to-slate-800 rounded-3xl p-10 md:p-16 text-white text-center">
-                        <h2 className="text-3xl md:text-4xl font-bold mb-6">Reliable School Runs</h2>
+                    <div className="bg-ink rounded-lg p-10 md:p-16 text-white text-center">
+                        <h2 className="text-3xl md:text-4xl mb-6 font-display">Reliable School Runs</h2>
                         <p className="text-xl opacity-90 mb-10 max-w-2xl mx-auto">
                             We cover major educational hubs including St. Christopher's School, British School of Bahrain (BSB), and universities across Manama, Riffa, and Zallaq.
                         </p>

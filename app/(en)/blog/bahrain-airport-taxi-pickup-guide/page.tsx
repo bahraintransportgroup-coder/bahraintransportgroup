@@ -24,34 +24,34 @@ export default function AirportPickupGuidePage() {
                 datePublished="2026-08-06"
                 dateModified="2026-08-06"
             />
-            <article className="pt-24 pb-16">
+            <article className="pt-[72px] pb-16">
                 <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-                    <header className="mb-12 border-b border-slate-200 pb-8 text-center">
-                        <span className="inline-block px-3 py-1 bg-amber-100 text-amber-800 text-xs font-semibold rounded-full uppercase tracking-wider mb-4">
+                    <header className="page-band mb-12">
+                        <span className="inline-block text-xs font-semibold mb-4 text-gold">
                             Airport Tips
                         </span>
-                        <h1 className="text-4xl md:text-5xl font-bold text-slate-900 mb-6 leading-tight">
+                        <h1 className="max-w-3xl text-4xl leading-[1.12] [text-wrap:balance] lg:text-5xl text-white mb-6 font-display">
                             Bahrain Airport (BAH) Taxi Pickup Guide <br />
-                            <span className="text-amber-600">Where to Go, What It Costs</span>
+                            <span className="text-gold">Where to Go, What It Costs</span>
                         </h1>
-                        <p className="text-lg text-slate-600 mb-8">
+                        <p className="max-w-2xl text-lg text-slate-200 mb-8">
                             Landing at Bahrain International Airport and not sure where the taxi rank is, or whether to queue for a metered cab? Here's exactly how it works, and a faster alternative.
                         </p>
 
-                        <div className="flex items-center justify-center gap-4 text-left border-t border-b border-slate-100 py-4 max-w-2xl mx-auto">
-                            <div className="w-12 h-12 rounded-full overflow-hidden bg-slate-200">
+                        <div className="flex items-center justify-start gap-4 border-t border-b border-ink-line py-4 max-w-2xl">
+                            <div className="w-12 h-12 rounded-full overflow-hidden bg-sand">
                                 <img src="/favicon.svg" alt="Bahrain Transport Group Editorial Team" className="w-full h-full object-cover" />
                             </div>
                             <div>
-                                <p className="font-bold text-slate-900 text-sm">By Bahrain Transport Group Operations</p>
-                                <p className="text-xs text-slate-500">Logistics Experts & Airport Meet-and-Greet Team (10+ Years Experience)</p>
+                                <p className="font-bold text-white text-sm">By Bahrain Transport Group Operations</p>
+                                <p className="text-xs text-slate-200">Logistics Experts & Airport Meet-and-Greet Team (10+ Years Experience)</p>
                             </div>
                         </div>
                     </header>
 
-                    <div className="bg-gradient-to-r from-amber-50 to-orange-50 border border-amber-100 rounded-2xl p-6 mb-12">
-                        <h2 className="text-lg font-bold text-slate-900 mb-3 flex items-center gap-2">
-                            <Clock className="w-5 h-5 text-amber-600" />
+                    <div className="bg-sand border border-gold/40 rounded-lg p-6 mb-12">
+                        <h2 className="text-lg text-ink mb-3 flex items-center gap-2 font-display">
+                            <Clock className="w-5 h-5 text-gold-dark" />
                             TL;DR: Key Takeaways
                         </h2>
                         <ul className="space-y-2 text-slate-700 text-sm list-disc pl-5">
@@ -62,9 +62,9 @@ export default function AirportPickupGuidePage() {
                         </ul>
                     </div>
 
-                    <div className="semantic-ai-answer bg-slate-50 border border-slate-200 rounded-2xl p-6 mb-12 shadow-sm">
-                        <h2 className="text-xl font-bold text-slate-900 flex items-center gap-2 mb-3">
-                            <Plane className="w-6 h-6 text-amber-600" />
+                    <div className="semantic-ai-answer bg-sand border border-slate-200 rounded-lg p-6 mb-12">
+                        <h2 className="text-xl text-ink flex items-center gap-2 mb-3 font-display">
+                            <Plane className="w-6 h-6 text-gold-dark" />
                             The Short Answer: Where Do I Find a Taxi at BAH?
                         </h2>
                         <p className="text-slate-700 leading-relaxed mb-4">
@@ -73,7 +73,7 @@ export default function AirportPickupGuidePage() {
                     </div>
 
                     <div className="prose prose-lg prose-slate max-w-none">
-                        <h2 className="text-3xl font-bold text-slate-900 mt-12 mb-6">Option 1: The Official Taxi Rank</h2>
+                        <h2 className="text-3xl text-ink mt-12 mb-6 font-display">Option 1: The Official Taxi Rank</h2>
                         <p className="text-slate-600 mb-6">
                             Bahrain International Airport's arrivals level holds baggage claim and the security check, with ground transport — including the taxi rank — just outside the terminal building. Three operators run from Car Park B, and information boards with footmarks guide you there from Baggage Reclaim.
                         </p>
@@ -81,41 +81,41 @@ export default function AirportPickupGuidePage() {
                         <FloatingCard delay={0.1} className="mb-10 bg-white">
                             <ul className="space-y-4 mb-0 pl-0 list-none">
                                 <li className="flex items-start gap-3">
-                                    <div className="mt-1 flex-shrink-0 text-amber-500"><MapPin className="w-5 h-5" /></div>
+                                    <div className="mt-1 flex-shrink-0 text-gold-dark"><MapPin className="w-5 h-5" /></div>
                                     <div>
-                                        <strong className="text-slate-900 block">Location:</strong>
+                                        <strong className="text-ink block">Location:</strong>
                                         <span className="text-sm text-slate-600">Car Park B, a short walk from the Baggage Reclaim exit — follow the signage rather than the general car park signs.</span>
                                     </div>
                                 </li>
                                 <li className="flex items-start gap-3">
-                                    <div className="mt-1 flex-shrink-0 text-amber-500"><DollarSign className="w-5 h-5" /></div>
+                                    <div className="mt-1 flex-shrink-0 text-gold-dark"><DollarSign className="w-5 h-5" /></div>
                                     <div>
-                                        <strong className="text-slate-900 block">Metered Pricing:</strong>
+                                        <strong className="text-ink block">Metered Pricing:</strong>
                                         <span className="text-sm text-slate-600">BHD 2.000 initial charge plus a BHD 2.000 pickup fee, then the standard per-kilometre meter rate applies for the rest of the trip.</span>
                                     </div>
                                 </li>
                                 <li className="flex items-start gap-3">
-                                    <div className="mt-1 flex-shrink-0 text-amber-500"><Clock className="w-5 h-5" /></div>
+                                    <div className="mt-1 flex-shrink-0 text-gold-dark"><Clock className="w-5 h-5" /></div>
                                     <div>
-                                        <strong className="text-slate-900 block">Wait Times:</strong>
+                                        <strong className="text-ink block">Wait Times:</strong>
                                         <span className="text-sm text-slate-600">Usually short outside peak arrival banks, but there's no way to guarantee a car is waiting the moment you land.</span>
                                     </div>
                                 </li>
                             </ul>
                         </FloatingCard>
 
-                        <h2 className="text-3xl font-bold text-slate-900 mt-12 mb-6">Option 2: Pre-Booked Fixed-Rate Meet-and-Greet</h2>
+                        <h2 className="text-3xl text-ink mt-12 mb-6 font-display">Option 2: Pre-Booked Fixed-Rate Meet-and-Greet</h2>
                         <p className="text-slate-600 mb-6">
                             The alternative is arranging your ride before you land. With Bahrain Transport Group, you send your flight number in advance, and a driver tracks the flight and is waiting inside the arrivals hall with a name board — no walk to Car Park B, no meter running while you find a car, and no fare surprises.
                         </p>
 
-                        <div className="overflow-x-auto mb-12 rounded-2xl border border-slate-200">
+                        <div className="overflow-x-auto mb-12 rounded-lg border border-slate-200">
                             <table className="min-w-full divide-y divide-slate-200 text-left">
-                                <thead className="bg-slate-50">
+                                <thead className="bg-sand">
                                     <tr>
-                                        <th className="px-6 py-4 text-sm font-bold text-slate-900">Factor</th>
-                                        <th className="px-6 py-4 text-sm font-bold text-slate-900">Official Taxi Rank</th>
-                                        <th className="px-6 py-4 text-sm font-bold text-slate-900">BTG Meet-and-Greet</th>
+                                        <th className="px-6 py-4 text-sm font-bold text-ink">Factor</th>
+                                        <th className="px-6 py-4 text-sm font-bold text-ink">Official Taxi Rank</th>
+                                        <th className="px-6 py-4 text-sm font-bold text-ink">BTG Meet-and-Greet</th>
                                     </tr>
                                 </thead>
                                 <tbody className="bg-white divide-y divide-slate-200">
@@ -143,9 +143,9 @@ export default function AirportPickupGuidePage() {
                             </table>
                         </div>
 
-                        <h2 className="text-3xl font-bold text-slate-900 mt-12 mb-6">Book Your Airport Pickup</h2>
+                        <h2 className="text-3xl text-ink mt-12 mb-6 font-display">Book Your Airport Pickup</h2>
                         <p className="text-slate-600 mb-8">
-                            Whether you're heading to a <Link href="/bahrain-hotel-transfer" className="text-amber-600 font-semibold hover:text-amber-700">Manama hotel</Link>, straight on to a <Link href="/bahrain-business-transfer" className="text-amber-600 font-semibold hover:text-amber-700">business meeting</Link>, or continuing across the <Link href="/saudi-causeway" className="text-amber-600 font-semibold hover:text-amber-700">King Fahad Causeway</Link>, send us your flight number for a fixed quote before you take off.
+                            Whether you're heading to a <Link href="/bahrain-hotel-transfer" className="text-gold-dark font-semibold hover:text-gold-dark">Manama hotel</Link>, straight on to a <Link href="/bahrain-business-transfer" className="text-gold-dark font-semibold hover:text-gold-dark">business meeting</Link>, or continuing across the <Link href="/saudi-causeway" className="text-gold-dark font-semibold hover:text-gold-dark">King Fahad Causeway</Link>, send us your flight number for a fixed quote before you take off.
                         </p>
 
                         <div className="flex justify-center mb-16">
@@ -154,8 +154,8 @@ export default function AirportPickupGuidePage() {
                             </GradientButton>
                         </div>
 
-                        <div className="bg-slate-50 border border-slate-200 rounded-2xl p-6 flex gap-3 items-start">
-                            <Info className="w-5 h-5 text-amber-600 flex-shrink-0 mt-0.5" />
+                        <div className="bg-sand border border-slate-200 rounded-lg p-6 flex gap-3 items-start">
+                            <Info className="w-5 h-5 text-gold-dark flex-shrink-0 mt-0.5" />
                             <p className="text-sm text-slate-600">
                                 Airport layout, taxi operators, and metered rates are set by the relevant Bahrain authorities and can change — this guide reflects the general process as of 2026.
                             </p>

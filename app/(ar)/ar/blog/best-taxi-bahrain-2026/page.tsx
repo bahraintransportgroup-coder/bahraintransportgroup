@@ -51,29 +51,29 @@ export default function BestTaxi2026() {
                 datePublished="2026-02-01"
                 dateModified="2026-06-22"
             />
-            <article className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-24">
-                <header className="mb-16 text-center">
-                    <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-100 text-amber-700 text-xs font-bold uppercase tracking-widest mb-4">
+            <article className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-[72px] pb-20">
+                <header className="page-band mb-12">
+                    <div className="inline-flex items-center gap-2 text-xs font-bold mb-4 text-gold">
                         <Award className="w-4 h-4" /> دليلنا
                     </div>
-                    <h1 className="text-4xl md:text-5xl font-bold text-slate-900 mb-6">
-                        أفضل تاكسي في البحرين: <span className="text-amber-600">مقارنة 3 خيارات</span>
+                    <h1 className="max-w-3xl text-4xl leading-[1.12] [text-wrap:balance] lg:text-5xl text-white mb-6 font-display">
+                        أفضل تاكسي في البحرين: <span className="text-gold">مقارنة 3 خيارات</span>
                     </h1>
-                    <p className="text-xl text-slate-600 leading-relaxed max-w-3xl mx-auto italic">
+                    <p className="max-w-2xl text-lg text-slate-200 leading-relaxed italic">
                         سيارة محجوزة مسبقاً أو تاكسي بالعداد أو تطبيق نقل: كيف يعمل كل خيار ومتى تختاره.
                     </p>
                 </header>
 
-                <div className="bg-slate-900 text-white rounded-[40px] p-8 mb-20 shadow-2xl relative overflow-hidden">
+                <div className="bg-ink text-white rounded-lg p-8 mb-20 relative overflow-hidden">
                     <div className="relative z-10 flex flex-col md:flex-row items-center gap-8">
                         <div className="flex-1">
-                            <h2 className="text-3xl font-bold mb-4">الإجابة المختصرة</h2>
+                            <h2 className="text-3xl mb-4 font-display">الإجابة المختصرة</h2>
                             <p className="text-slate-300 mb-6 leading-relaxed">
                                 للمشاوير القصيرة داخل المدينة استخدم تطبيقاً أو تاكسي بالعداد. وللمطار أو العائلات مع الأمتعة أو الرحلات إلى السعودية احجز سيارة مسبقاً بسعر ثابت. نحن ندير <strong>بحرين ترانسبورت جروب</strong>، فاقرأ تقييمنا لخدمتنا على هذا الأساس.
                             </p>
                             <div className="flex flex-wrap gap-4">
-                                <div className="flex items-center gap-2 bg-slate-800 px-4 py-2 rounded-xl text-sm border border-slate-700">
-                                    <Shield className="w-4 h-4 text-green-400" /> سعر ثابت
+                                <div className="flex items-center gap-2 bg-ink-light px-4 py-2 rounded-lg text-sm border border-ink-line">
+                                    <Shield className="w-4 h-4 text-gold" /> سعر ثابت
                                 </div>
                             </div>
                         </div>
@@ -82,13 +82,13 @@ export default function BestTaxi2026() {
 
                 <div className="space-y-12 mb-20">
                     {rankings.map((company) => (
-                        <div key={company.rank} className="border border-slate-100 rounded-[40px] p-8 hover:shadow-xl transition-all bg-white group">
+                        <div key={company.rank} className="border border-slate-200 rounded-lg p-8 transition-all bg-white group">
                             <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-8">
                                 <div className="flex items-center gap-4">
-                                    <span className="text-5xl font-black text-slate-100 group-hover:text-amber-100 transition-colors">0{company.rank}</span>
+                                    <span className="text-5xl font-semibold text-slate-100 group-hover:text-gold-dark transition-colors">0{company.rank}</span>
                                     <div>
-                                        <h3 className="text-2xl font-bold text-slate-900">{company.name}</h3>
-                                        <span className="text-sm font-bold text-amber-600 uppercase tracking-tight">{company.badge}</span>
+                                        <h3 className="text-2xl font-bold text-ink">{company.name}</h3>
+                                        <span className="text-sm font-bold text-gold-dark">{company.badge}</span>
                                     </div>
                                 </div>
                             </div>
@@ -97,18 +97,18 @@ export default function BestTaxi2026() {
 
                             <div className="grid md:grid-cols-2 gap-8 mb-8">
                                 <div className="space-y-3">
-                                    <h4 className="font-bold text-slate-900 uppercase text-xs tracking-widest flex items-center gap-2">
-                                        <CheckCircle className="w-4 h-4 text-green-500" /> نقاط القوة الأساسية
+                                    <h4 className="font-bold text-ink text-xs flex items-center gap-2">
+                                        <CheckCircle className="w-4 h-4 text-gold-dark" /> نقاط القوة الأساسية
                                     </h4>
                                     <ul className="space-y-2">
                                         {company.pros.map((pro, i) => (
-                                            <li key={i} className="text-sm text-slate-500 flex items-center gap-2">• {pro}</li>
+                                            <li key={i} className="text-sm text-slate-600 flex items-center gap-2">• {pro}</li>
                                         ))}
                                     </ul>
                                 </div>
-                                <div className="bg-amber-50 rounded-2xl p-6 border border-amber-100">
-                                    <h4 className="font-bold text-amber-900 uppercase text-xs tracking-widest flex items-center gap-2 mb-3 italic">
-                                        <MessageSquare className="w-4 h-4 text-amber-600" /> ضع في اعتبارك
+                                <div className="bg-sand rounded-lg p-6 border border-gold/40">
+                                    <h4 className="font-bold text-ink text-xs flex items-center gap-2 mb-3 italic">
+                                        <MessageSquare className="w-4 h-4 text-gold-dark" /> ضع في اعتبارك
                                     </h4>
                                     <ul className="space-y-2 text-sm text-slate-600">
                                         {company.cons.map((con, i) => (
@@ -127,8 +127,8 @@ export default function BestTaxi2026() {
                     ))}
                 </div>
 
-                <section className="bg-slate-50 rounded-[40px] p-10 border border-slate-100">
-                    <h2 className="text-3xl font-bold text-slate-900 mb-6">كيف قارنّا</h2>
+                <section className="bg-sand rounded-lg p-10 border border-slate-200">
+                    <h2 className="text-3xl text-ink mb-6 font-display">كيف قارنّا</h2>
                     <div className="prose prose-slate max-w-none">
                         <p>
                             قارنّا طريقة عمل كل خيار: كيفية الحجز، وطريقة تحديد السعر، ووجود سائق يستقبلك في صالة الوصول، وإمكانية عبور جسر الملك فهد بسيارة واحدة. هذا دليلنا الخاص وليس تصنيفاً مستقلاً.

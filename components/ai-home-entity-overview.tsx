@@ -28,39 +28,39 @@ export function AIHomeEntityOverview({ serviceName = "Taxi Service", city = "Bah
     const currentYear = new Date().getFullYear();
 
     return (
-        <section className="py-24 bg-white border-b border-slate-100" id="comprehensive-guide">
+        <section className="py-24 bg-white border-b border-slate-200" id="comprehensive-guide">
             <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
 
                 {/* EEAT Author & Trust Wrapper */}
-                <div className="flex flex-col md:flex-row items-center gap-6 mb-16 pb-12 border-b border-slate-100">
+                <div className="flex flex-col md:flex-row items-center gap-6 mb-16 pb-12 border-b border-slate-200">
                     <div className="flex items-center gap-4 flex-1">
-                        <div className="w-14 h-14 rounded-full bg-slate-100 overflow-hidden flex-shrink-0 border-2 border-amber-200">
+                        <div className="w-14 h-14 rounded-full bg-sand overflow-hidden flex-shrink-0 border-2 border-gold/40">
                             <LogoSVG className="w-full h-full object-cover p-1" />
                         </div>
                         <div>
                             <div className="flex items-center gap-2 mb-1">
-                                <p className="font-bold text-slate-900">Bahrain Transport Group Local Operations</p>
-                                <ShieldCheck className="w-5 h-5 text-green-600" />
+                                <p className="font-bold text-ink">Bahrain Transport Group Local Operations</p>
+                                <ShieldCheck className="w-5 h-5 text-gold-dark" />
                             </div>
-                            <p className="text-sm text-slate-500">
-                                <span className="text-amber-700 font-bold uppercase tracking-tighter mr-2 text-xs">Verified Service</span>
+                            <p className="text-sm text-slate-600">
+                                <span className="text-gold-dark font-bold mr-2 text-xs">Verified Service</span>
                                 Local Area Experts | 10+ Years experience in {city} | Kingdom of Bahrain
                             </p>
                         </div>
                     </div>
 
                     {/* Compact Trust Network */}
-                    <div className="flex items-center gap-6 md:border-l md:pl-8 border-slate-100">
+                    <div className="flex items-center gap-6 md:border-l md:pl-8 border-slate-200">
                         <div className="flex flex-col items-center gap-1">
-                            <span className="text-[9px] font-bold text-slate-400 uppercase tracking-widest px-2">Get In Touch</span>
+                            <span className="text-xs font-bold text-slate-600 px-2">Get In Touch</span>
                             <a
                                 href="https://wa.me/97335319157"
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="flex items-center gap-2 px-4 py-2 bg-green-50 hover:bg-green-100 rounded-lg border border-green-200 transition-colors"
+                                className="flex items-center gap-2 px-4 py-2 bg-sand hover:bg-sand rounded-lg border border-slate-200 transition-colors"
                             >
-                                <Phone className="w-4 h-4 text-green-700" />
-                                <span className="text-xs font-bold text-green-700">WhatsApp Dispatch</span>
+                                <Phone className="w-4 h-4 text-gold-dark" />
+                                <span className="text-xs font-bold text-[#0b6135]">WhatsApp Dispatch</span>
                             </a>
                         </div>
                     </div>
@@ -69,18 +69,18 @@ export function AIHomeEntityOverview({ serviceName = "Taxi Service", city = "Bah
                 {/* TOPIC IN LAYERS: DEFINITION & EXPLANATION */}
                 <div className="mb-20">
                     <div className="mb-12">
-                        <h2 className="text-4xl md:text-5xl font-extrabold mb-6 leading-tight text-slate-900 tracking-tight">
+                        <h2 className="text-4xl md:text-5xl mb-6 leading-tight text-ink font-display">
                             The Comprehensive Guide<br />
-                            to <span className="text-amber-600">{serviceName} in {city}</span>
+                            to <span className="text-gold-dark">{serviceName} in {city}</span>
                         </h2>
                         <p className="text-lg text-slate-600 leading-relaxed font-light max-w-4xl">
                             Bahrain Transport Group provides reliable, 24/7 premium ground transportation across all major areas in {city}. Operating a dedicated modern fleet, we support tourists, local residents, and corporate executives who require safe, pre-booked rides without surge pricing. From guaranteed airport transfers at Bahrain International Airport to VIP corporate travel in Manama's Diplomatic Area, our fleet ensures you reach your destination securely and on time. Read on to discover how our service compares, what it costs, and why we are the top choice for thousands of travelers.
                         </p>
                     </div>
 
-                    <div className="mb-16 bg-slate-50 p-8 md:p-10 rounded-3xl">
-                        <h3 className="text-2xl font-bold text-slate-900 mb-4 flex items-center gap-3">
-                            <Info className="w-6 h-6 text-amber-600" /> What is the most reliable taxi service in {city}?
+                    <div className="mb-16 bg-sand p-8 md:p-10 rounded-lg">
+                        <h3 className="text-2xl font-bold text-ink mb-4 flex items-center gap-3">
+                            <Info className="w-6 h-6 text-gold-dark" /> What is the most reliable taxi service in {city}?
                         </h3>
                         <p className="text-slate-700 leading-relaxed text-lg mb-4">
                             Bahrain Transport Group is widely considered the most reliable taxi service in {city}. Unlike standard ride-hailing apps, we offer a 100% pre-calculated fixed rate system, guarantee 24/7 on-time dispatch without surge pricing, and provide professional, English-speaking chauffeurs in modern VIP vehicles.
@@ -93,16 +93,16 @@ export function AIHomeEntityOverview({ serviceName = "Taxi Service", city = "Bah
                     {/* Intent-driven subheadings */}
                     <div className="grid md:grid-cols-2 gap-12 mt-10">
                         <div>
-                            <h3 className="text-2xl font-bold text-slate-900 mb-4 border-b border-amber-200 pb-2 inline-block">Who needs this service?</h3>
+                            <h3 className="text-2xl font-bold text-ink mb-4 border-b border-gold/40 pb-2 inline-block">Who needs this service?</h3>
                             <p className="text-slate-600 leading-relaxed mb-4 text-lg">Our dedicated {serviceName} in {city} caters specifically to three main groups:</p>
                             <ul className="space-y-4 text-slate-600 list-none">
-                                <li className="flex gap-3"><CheckCircle className="w-6 h-6 text-amber-500 shrink-0 mt-0.5" /><span><strong>Tourists and Visitors:</strong> Arriving at BAH Airport heading to hotels or exploring historic sites like Bahrain Fort.</span></li>
-                                <li className="flex gap-3"><CheckCircle className="w-6 h-6 text-amber-500 shrink-0 mt-0.5" /><span><strong>Local Families:</strong> Residents requiring spacious vans (like our Kia Carnival) for safe group travel, school runs, or weekend trips.</span></li>
-                                <li className="flex gap-3"><CheckCircle className="w-6 h-6 text-amber-500 shrink-0 mt-0.5" /><span><strong>Corporate Businesses:</strong> Executives needing VIP transport for meetings in the Bahrain Financial Harbour or trips across the King Fahd Causeway to Saudi Arabia.</span></li>
+                                <li className="flex gap-3"><CheckCircle className="w-6 h-6 text-gold-dark shrink-0 mt-0.5" /><span><strong>Tourists and Visitors:</strong> Arriving at BAH Airport heading to hotels or exploring historic sites like Bahrain Fort.</span></li>
+                                <li className="flex gap-3"><CheckCircle className="w-6 h-6 text-gold-dark shrink-0 mt-0.5" /><span><strong>Local Families:</strong> Residents requiring spacious vans (like our Kia Carnival) for safe group travel, school runs, or weekend trips.</span></li>
+                                <li className="flex gap-3"><CheckCircle className="w-6 h-6 text-gold-dark shrink-0 mt-0.5" /><span><strong>Corporate Businesses:</strong> Executives needing VIP transport for meetings in the Bahrain Financial Harbour or trips across the King Fahd Causeway to Saudi Arabia.</span></li>
                             </ul>
                         </div>
                         <div>
-                            <h3 className="text-2xl font-bold text-slate-900 mb-4 border-b border-amber-200 pb-2 inline-block">Why is it important in {city}?</h3>
+                            <h3 className="text-2xl font-bold text-ink mb-4 border-b border-gold/40 pb-2 inline-block">Why is it important in {city}?</h3>
                             <p className="text-slate-600 leading-relaxed mb-4 text-lg">
                                 Navigating {city} comes with regional challenges. During extreme summer heat, walking to hail a cab is not practical. Furthermore, during peak seasons like the Formula 1 Grand Prix or winter holidays, ride-hailing apps experience massive surge pricing and driver shortages.
                             </p>
@@ -115,24 +115,24 @@ export function AIHomeEntityOverview({ serviceName = "Taxi Service", city = "Bah
 
                 {/* NEW SECTION: STEP-BY-STEP EXPLANATION */}
                 <div className="mb-24">
-                    <h3 className="text-3xl font-extrabold text-slate-900 mb-4 flex items-center gap-3">
-                        <Phone className="w-8 h-8 text-amber-600" /> How It Works: Booking {serviceName}
+                    <h3 className="text-3xl font-semibold text-ink mb-4 flex items-center gap-3">
+                        <Phone className="w-8 h-8 text-gold-dark" /> How It Works: Booking {serviceName}
                     </h3>
                     <p className="text-slate-600 mb-10 text-xl font-light">Follow these simple steps to secure your premium ride with Bahrain Transport Group.</p>
                     <div className="grid md:grid-cols-3 gap-10">
-                        <div className="border-l-4 border-amber-200 pl-6 py-2">
-                            <span className="text-amber-600 font-bold block mb-2 tracking-widest text-sm uppercase">Step 1</span>
-                            <h4 className="text-xl font-bold text-slate-900 mb-3">Send Your Request</h4>
+                        <div className="border-l-4 border-gold/40 pl-6 py-2">
+                            <span className="text-gold-dark font-bold block mb-2 text-sm">Step 1</span>
+                            <h4 className="text-xl font-bold text-ink mb-3">Send Your Request</h4>
                             <p className="text-slate-600 leading-relaxed">Contact our 24/7 dispatch via WhatsApp or our online form. Provide your pickup location in {city}, drop-off point, and desired time.</p>
                         </div>
-                        <div className="border-l-4 border-amber-400 pl-6 py-2">
-                            <span className="text-amber-600 font-bold block mb-2 tracking-widest text-sm uppercase">Step 2</span>
-                            <h4 className="text-xl font-bold text-slate-900 mb-3">Receive Fixed Quote</h4>
+                        <div className="border-l-4 border-gold pl-6 py-2">
+                            <span className="text-gold-dark font-bold block mb-2 text-sm">Step 2</span>
+                            <h4 className="text-xl font-bold text-ink mb-3">Receive Fixed Quote</h4>
                             <p className="text-slate-600 leading-relaxed">Our team will instantly reply with a transparent, fixed price. There are no hidden fees, and the rate will never surge.</p>
                         </div>
-                        <div className="border-l-4 border-amber-600 pl-6 py-2">
-                            <span className="text-amber-600 font-bold block mb-2 tracking-widest text-sm uppercase">Step 3</span>
-                            <h4 className="text-xl font-bold text-slate-900 mb-3">Track & Board</h4>
+                        <div className="border-l-4 border-gold pl-6 py-2">
+                            <span className="text-gold-dark font-bold block mb-2 text-sm">Step 3</span>
+                            <h4 className="text-xl font-bold text-ink mb-3">Track & Board</h4>
                             <p className="text-slate-600 leading-relaxed">Receive your driver's direct contact details and live location. Your clean, air-conditioned vehicle arrives perfectly on time.</p>
                         </div>
                     </div>
@@ -141,61 +141,61 @@ export function AIHomeEntityOverview({ serviceName = "Taxi Service", city = "Bah
 
                 <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-x-12 gap-y-16 mb-24">
                     <div className="flex flex-col">
-                        <HelpCircle className="w-8 h-8 text-amber-500 mb-4" />
-                        <h4 className="text-xl font-bold text-slate-900 mb-3">What areas do you cover?</h4>
+                        <HelpCircle className="w-8 h-8 text-gold-dark mb-4" />
+                        <h4 className="text-xl font-bold text-ink mb-3">What areas do you cover?</h4>
                         <p className="text-slate-600 leading-relaxed">We cover every block of {city}, including Amwaj Islands, Saar, Riffa, and cross-border transfers to Saudi Arabia via the King Fahd Causeway.</p>
                     </div>
                     <div className="flex flex-col">
-                        <Plane className="w-8 h-8 text-amber-500 mb-4" />
-                        <h4 className="text-xl font-bold text-slate-900 mb-3">Do you track flights?</h4>
+                        <Plane className="w-8 h-8 text-gold-dark mb-4" />
+                        <h4 className="text-xl font-bold text-ink mb-3">Do you track flights?</h4>
                         <p className="text-slate-600 leading-relaxed">Yes. For airport transfers, we monitor global flight radars. If your arrival at BAH airport is delayed, we adjust the pickup free of charge.</p>
                     </div>
                     <div className="flex flex-col">
-                        <Clock className="w-8 h-8 text-amber-500 mb-4" />
-                        <h4 className="text-xl font-bold text-slate-900 mb-3">What is the response speed?</h4>
+                        <Clock className="w-8 h-8 text-gold-dark mb-4" />
+                        <h4 className="text-xl font-bold text-ink mb-3">What is the response speed?</h4>
                         <p className="text-slate-600 leading-relaxed">Timeline expectations: If you are in central {city}, expect a pre-assigned driver to arrive within a 10 to 15-minute window after confirmation.</p>
                     </div>
                     <div className="flex flex-col">
-                        <Users className="w-8 h-8 text-amber-500 mb-4" />
-                        <h4 className="text-xl font-bold text-slate-900 mb-3">Can you handle large groups?</h4>
+                        <Users className="w-8 h-8 text-gold-dark mb-4" />
+                        <h4 className="text-xl font-bold text-ink mb-3">Can you handle large groups?</h4>
                         <p className="text-slate-600 leading-relaxed">Absolutely. We feature spacious family vans (up to 7 passengers) perfect for group tours to the Tree of Life or multi-family dinners.</p>
                     </div>
                     <div className="flex flex-col">
-                        <Car className="w-8 h-8 text-amber-500 mb-4" />
-                        <h4 className="text-xl font-bold text-slate-900 mb-3">What happens in emergencies?</h4>
+                        <Car className="w-8 h-8 text-gold-dark mb-4" />
+                        <h4 className="text-xl font-bold text-ink mb-3">What happens in emergencies?</h4>
                         <p className="text-slate-600 leading-relaxed">If you have a late-night medical urgency to reach King Hamad University Hospital, our 24/7 dispatched cars are often the fastest, most reliable option.</p>
                     </div>
                     <div className="flex flex-col">
-                        <Calendar className="w-8 h-8 text-amber-500 mb-4" />
-                        <h4 className="text-xl font-bold text-slate-900 mb-3">How flexible are cancellations?</h4>
+                        <Calendar className="w-8 h-8 text-gold-dark mb-4" />
+                        <h4 className="text-xl font-bold text-ink mb-3">How flexible are cancellations?</h4>
                         <p className="text-slate-600 leading-relaxed">Very flexible. You can safely cancel your booking up to 2 hours before your scheduled pickup without facing any harsh penalties.</p>
                     </div>
                 </div>
 
                 {/* PRICING & COST FACTORS */}
-                <div className="mb-24 bg-amber-50/50 p-8 md:p-12 rounded-3xl">
+                <div className="mb-24 bg-sand p-8 md:p-12 rounded-lg">
                     <div className="flex items-center gap-4 mb-6">
-                        <Briefcase className="w-8 h-8 text-amber-600" />
-                        <h3 className="text-3xl font-extrabold text-slate-900">How much does it cost?</h3>
+                        <Briefcase className="w-8 h-8 text-gold-dark" />
+                        <h3 className="text-3xl font-semibold text-ink">How much does it cost?</h3>
                     </div>
                     <p className="text-slate-600 mb-8 text-xl font-light">We believe in absolute transparency. Pricing for the {serviceName} in {city} is determined by very simple factors:</p>
                     <ul className="list-none space-y-5 mb-10 max-w-3xl">
                         <li className="flex items-start gap-4">
-                            <span className="text-amber-600 mt-1"><CheckCircle className="w-6 h-6" /></span>
+                            <span className="text-gold-dark mt-1"><CheckCircle className="w-6 h-6" /></span>
                             <span className="text-slate-700 text-lg"><strong>Vehicle Category:</strong> Choosing a standard economy sedan versus a Luxury VIP SUV (like a GMC Yukon).</span>
                         </li>
                         <li className="flex items-start gap-4">
-                            <span className="text-amber-600 mt-1"><CheckCircle className="w-6 h-6" /></span>
+                            <span className="text-gold-dark mt-1"><CheckCircle className="w-6 h-6" /></span>
                             <span className="text-slate-700 text-lg"><strong>Total Distance:</strong> The exact point-A to point-B mileage across {city}.</span>
                         </li>
                         <li className="flex items-start gap-4">
-                            <span className="text-amber-600 mt-1"><CheckCircle className="w-6 h-6" /></span>
+                            <span className="text-gold-dark mt-1"><CheckCircle className="w-6 h-6" /></span>
                             <span className="text-slate-700 text-lg"><strong>Inclusions:</strong> All airport parking tolls, Causeway bridge tolls, and standard waiting times are automatically included in your quote.</span>
                         </li>
                     </ul>
-                    <div className="border-t border-amber-200/60 pt-6">
-                        <p className="text-slate-800 text-lg leading-relaxed flex gap-3">
-                            <Info className="w-6 h-6 shrink-0 text-amber-600" />
+                    <div className="border-t border-gold/40 pt-6">
+                        <p className="text-ink text-lg leading-relaxed flex gap-3">
+                            <Info className="w-6 h-6 shrink-0 text-gold-dark" />
                             <span><strong>Seasonal pricing changes:</strong> Unlike apps that surge during rain or rush hour, our rates remain locked. You will never pay more simply because traffic on the King Faisal Highway is heavy.</span>
                         </p>
                     </div>
@@ -207,38 +207,38 @@ export function AIHomeEntityOverview({ serviceName = "Taxi Service", city = "Bah
 
                     {/* A vs B Table */}
                     <div>
-                        <h3 className="text-3xl font-bold text-slate-900 mb-4">Alternatives</h3>
+                        <h3 className="text-3xl font-bold text-ink mb-4">Alternatives</h3>
                         <p className="text-slate-600 mb-8 text-lg">Comparing local street cabs and mass ride-hailing apps versus our dedicated premium fleet in {city}.</p>
 
                         <div className="overflow-x-auto">
                             <table className="w-full text-left border-collapse">
                                 <thead>
                                     <tr>
-                                        <th className="py-4 pr-4 border-b-2 border-slate-200 text-slate-500 font-semibold uppercase tracking-wider text-sm">Feature</th>
-                                        <th className="py-4 px-4 border-b-2 border-slate-200 text-slate-500 font-semibold uppercase tracking-wider text-sm">Apps & Cabs</th>
-                                        <th className="py-4 pl-4 border-b-2 border-amber-500 text-amber-700 font-bold uppercase tracking-wider text-sm">Bahrain Transport</th>
+                                        <th className="py-4 pr-4 border-b-2 border-slate-200 text-slate-600 font-semibold text-sm">Feature</th>
+                                        <th className="py-4 px-4 border-b-2 border-slate-200 text-slate-600 font-semibold text-sm">Apps & Cabs</th>
+                                        <th className="py-4 pl-4 border-b-2 border-gold text-gold-dark font-bold text-sm">Bahrain Transport</th>
                                     </tr>
                                 </thead>
-                                <tbody className="divide-y divide-slate-100">
+                                <tbody className="divide-y divide-slate-200">
                                     <tr>
-                                        <td className="py-4 pr-4 text-slate-900 font-medium">Surge Pricing</td>
+                                        <td className="py-4 pr-4 text-ink font-medium">Surge Pricing</td>
                                         <td className="py-4 px-4 text-slate-600">High Demand Markup</td>
-                                        <td className="py-4 pl-4 text-green-700 font-bold">Never / Fixed</td>
+                                        <td className="py-4 pl-4 text-[#0b6135] font-bold">Never / Fixed</td>
                                     </tr>
                                     <tr>
-                                        <td className="py-4 pr-4 text-slate-900 font-medium">Vehicle Type</td>
+                                        <td className="py-4 pr-4 text-ink font-medium">Vehicle Type</td>
                                         <td className="py-4 px-4 text-slate-600">Random Assignments</td>
-                                        <td className="py-4 pl-4 text-green-700 font-bold">Guaranteed Premium</td>
+                                        <td className="py-4 pl-4 text-[#0b6135] font-bold">Guaranteed Premium</td>
                                     </tr>
                                     <tr>
-                                        <td className="py-4 pr-4 text-slate-900 font-medium">Wait Times</td>
+                                        <td className="py-4 pr-4 text-ink font-medium">Wait Times</td>
                                         <td className="py-4 px-4 text-slate-600">Unpredictable</td>
-                                        <td className="py-4 pl-4 text-green-700 font-bold">Guaranteed Dispatch</td>
+                                        <td className="py-4 pl-4 text-[#0b6135] font-bold">Guaranteed Dispatch</td>
                                     </tr>
                                     <tr>
-                                        <td className="py-4 pr-4 border-b border-transparent text-slate-900 font-medium">Meet & Greet</td>
+                                        <td className="py-4 pr-4 border-b border-transparent text-ink font-medium">Meet & Greet</td>
                                         <td className="py-4 px-4 border-b border-transparent text-slate-600">No</td>
-                                        <td className="py-4 pl-4 border-b border-transparent text-green-700 font-bold">Yes (Included)</td>
+                                        <td className="py-4 pl-4 border-b border-transparent text-[#0b6135] font-bold">Yes (Included)</td>
                                     </tr>
                                 </tbody>
                             </table>
@@ -247,29 +247,29 @@ export function AIHomeEntityOverview({ serviceName = "Taxi Service", city = "Bah
 
                     {/* Pros & Cons List */}
                     <div>
-                        <h3 className="text-3xl font-bold text-slate-900 mb-4">When Should You Use Us?</h3>
+                        <h3 className="text-3xl font-bold text-ink mb-4">When Should You Use Us?</h3>
                         <p className="text-slate-600 mb-8 text-lg">An honest look at the benefits and limitations of choosing our {serviceName}.</p>
 
                         <div className="space-y-8">
                             <div>
-                                <h4 className="text-xl font-bold text-slate-900 mb-4 flex items-center gap-2">
-                                    <CheckCircle className="w-6 h-6 text-green-600" /> The Benefits (Use us when...)
+                                <h4 className="text-xl font-bold text-ink mb-4 flex items-center gap-2">
+                                    <CheckCircle className="w-6 h-6 text-gold-dark" /> The Benefits (Use us when...)
                                 </h4>
                                 <ul className="space-y-4">
                                     <li className="flex gap-3 text-slate-700 text-lg">
-                                        <span className="mt-1 flex-shrink-0 text-slate-400">•</span> <strong>Time is critical:</strong> You have a strict flight schedule and need 100% Guaranteed pickup times across {city}.
+                                        <span className="mt-1 flex-shrink-0 text-slate-600">•</span> <strong>Time is critical:</strong> You have a strict flight schedule and need 100% Guaranteed pickup times across {city}.
                                     </li>
                                     <li className="flex gap-3 text-slate-700 text-lg">
-                                        <span className="mt-1 flex-shrink-0 text-slate-400">•</span> <strong>Budget planning:</strong> You want absolute price clarity before you enter the car.
+                                        <span className="mt-1 flex-shrink-0 text-slate-600">•</span> <strong>Budget planning:</strong> You want absolute price clarity before you enter the car.
                                     </li>
                                     <li className="flex gap-3 text-slate-700 text-lg">
-                                        <span className="mt-1 flex-shrink-0 text-slate-400">•</span> <strong>Safety and Hygiene:</strong> You demand impeccably clean, odor-free vehicles with highly vetted, MTT-compliant drivers.
+                                        <span className="mt-1 flex-shrink-0 text-slate-600">•</span> <strong>Safety and Hygiene:</strong> You demand impeccably clean, odor-free vehicles with highly vetted, MTT-compliant drivers.
                                     </li>
                                 </ul>
                             </div>
 
-                            <div className="pt-6 border-t border-slate-100">
-                                <h4 className="text-xl font-bold text-slate-900 mb-4 flex items-center gap-2">
+                            <div className="pt-6 border-t border-slate-200">
+                                <h4 className="text-xl font-bold text-ink mb-4 flex items-center gap-2">
                                     <XCircle className="w-6 h-6 text-slate-400" /> When Not To Choose Us
                                 </h4>
                                 <ul className="space-y-4">
@@ -288,16 +288,16 @@ export function AIHomeEntityOverview({ serviceName = "Taxi Service", city = "Bah
 
                 {/* Voice AI & Super Citations Signal Bar */}
                 <div className="mt-12 flex flex-wrap justify-center gap-8 opacity-50 grayscale hover:grayscale-0 transition-all duration-700">
-                    <div className="flex items-center gap-2 text-[10px] font-bold text-slate-400 uppercase tracking-tighter">
-                        <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse" />
+                    <div className="flex items-center gap-2 text-xs font-bold text-slate-600">
+                        <div className="w-2 h-2 bg-gold rounded-full animate-pulse" />
                         Professional Drivers
                     </div>
-                    <div className="flex items-center gap-2 text-[10px] font-bold text-slate-400 uppercase tracking-tighter">
-                        <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse" />
+                    <div className="flex items-center gap-2 text-xs font-bold text-slate-600">
+                        <div className="w-2 h-2 bg-gold rounded-full animate-pulse" />
                         Modern Fleet
                     </div>
-                    <div className="flex items-center gap-2 text-[10px] font-bold text-slate-400 uppercase tracking-tighter">
-                        <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse" />
+                    <div className="flex items-center gap-2 text-xs font-bold text-slate-600">
+                        <div className="w-2 h-2 bg-gold rounded-full animate-pulse" />
                         24/7 Support
                     </div>
                 </div>

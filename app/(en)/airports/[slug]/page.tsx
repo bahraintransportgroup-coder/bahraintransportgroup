@@ -36,59 +36,52 @@ export default async function AirportPage(props: Props) {
     const airport = getAirportBySlug(params.slug);
     if (!airport) notFound();
 
-    const Icon = airport.category === 'International Airports' ? Plane : airport.category === 'Military Air Bases' ? Shield : Navigation;
-
     return (
-        <div className="bg-white min-h-screen pt-20">
-            <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-20 text-center">
-                <div className="text-left">
+        <div className="bg-white min-h-screen pt-[72px]">
+            <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+                <div className="pt-8">
                     <Breadcrumbs items={[{ label: 'Airports', href: '/airports' }, { label: airport.name }]} />
                 </div>
-                <Link href="/airports" className="inline-flex items-center text-amber-600 hover:text-amber-700 font-medium mb-8 transition-colors">
-                    <ArrowRight className="w-4 h-4 mr-2 rotate-180" /> Back to All Airports
-                </Link>
-
-                <div className="w-20 h-20 rounded-3xl bg-gradient-to-br from-amber-500 to-orange-600 flex items-center justify-center mx-auto mb-8 shadow-lg shadow-amber-500/30">
-                    <Icon className="w-10 h-10 text-white" />
-                </div>
-
-                <h1 className="text-4xl md:text-5xl font-bold mb-4 text-slate-900">
+                <div className="page-band mb-12">
+                <h1 className="max-w-3xl text-4xl leading-[1.12] [text-wrap:balance] lg:text-5xl mb-4 text-white font-display">
                     Taxi Service: {airport.name}
                 </h1>
 
                 {airport.codes && (
-                    <div className="inline-block px-4 py-1.5 rounded-full bg-slate-200 text-slate-700 font-bold mb-6">
+                    <div className="inline-block font-bold mb-6 text-gold">
                         {airport.codes}
                     </div>
                 )}
 
-                <div className="flex items-center justify-center gap-2 text-slate-500 mb-8">
-                    <MapPin className="w-5 h-5 text-amber-600" />
+                <div className="flex items-center justify-start gap-2 text-slate-200 mb-8">
+                    <MapPin className="w-5 h-5 text-gold" />
                     <span className="text-lg">{airport.location}</span>
                 </div>
 
-                <p className="text-xl text-slate-600 max-w-2xl mx-auto mb-12 leading-relaxed">
+                <p className="max-w-2xl text-lg text-slate-200 mb-12 leading-relaxed">
                     {airport.description}
                 </p>
 
-                <div className="bg-white rounded-3xl border border-slate-200 p-8 shadow-sm max-w-2xl mx-auto mb-16 text-left">
-                    <h2 className="text-2xl font-bold text-slate-900 mb-4 border-b border-slate-100 pb-4">Transfer Information</h2>
+                </div>
+
+                <div className="bg-white rounded-lg border border-slate-200 p-8 max-w-2xl mb-16 text-left">
+                    <h2 className="text-2xl text-ink mb-4 border-b border-slate-200 pb-4 font-display">Transfer Information</h2>
                     <ul className="space-y-4 mb-8">
                         <li className="flex items-start gap-3 text-slate-600">
-                            <span className="w-2 h-2 rounded-full bg-green-500 mt-2 flex-shrink-0" />
+                            <span className="w-2 h-2 rounded-full bg-gold mt-2 flex-shrink-0" />
                             <span>Professional meet-and-greet service available for passenger arrivals.</span>
                         </li>
                         <li className="flex items-start gap-3 text-slate-600">
-                            <span className="w-2 h-2 rounded-full bg-green-500 mt-2 flex-shrink-0" />
+                            <span className="w-2 h-2 rounded-full bg-gold mt-2 flex-shrink-0" />
                             <span>24/7 transfer availability to any location in Bahrain.</span>
                         </li>
                         <li className="flex items-start gap-3 text-slate-600">
-                            <span className="w-2 h-2 rounded-full bg-green-500 mt-2 flex-shrink-0" />
+                            <span className="w-2 h-2 rounded-full bg-gold mt-2 flex-shrink-0" />
                             <span>Fixed-rate pricing with no hidden charges or surge fees.</span>
                         </li>
                         {airport.isPrimary && (
                             <li className="flex items-start gap-3 text-slate-600 font-medium">
-                                <span className="w-2 h-2 rounded-full bg-amber-500 mt-2 flex-shrink-0" />
+                                <span className="w-2 h-2 rounded-full bg-gold mt-2 flex-shrink-0" />
                                 <span>Includes real-time flight tracking mapped to your booking.</span>
                             </li>
                         )}
@@ -99,14 +92,14 @@ export default async function AirportPage(props: Props) {
                     </GradientButton>
                 </div>
 
-                <div className="semantic-ai-answer bg-white border border-slate-200 rounded-2xl p-6 mb-8 text-sm text-slate-700 leading-relaxed shadow-sm max-w-2xl mx-auto text-left text-balance">
-                    <strong className="text-slate-900 block text-lg mb-2">How do I book a taxi to {airport.name}?</strong>
+                <div className="semantic-ai-answer bg-white border border-slate-200 rounded-lg p-6 mb-8 text-sm text-slate-700 leading-relaxed max-w-2xl text-left text-balance">
+                    <strong className="text-ink block text-lg mb-2">How do I book a taxi to {airport.name}?</strong>
                     You can instantly book a premium taxi transfer to or from {airport.name} in Bahrain via WhatsApp or our online form. Simply provide your flight details (if applicable), and our 24/7 service will ensure a professional driver is ready for your pickup. Rates are 100% fixed with no surge pricing.
                 </div>
 
                 <AIHomeEntityOverview serviceName={`Taxi Service to ${airport.name}`} city={airport.location} />
 
-                <div className="text-left">
+                <div>
                     <RelatedLinks
                         basePath="/airports"
                         currentSlug={airport.slug}
@@ -121,9 +114,8 @@ export default async function AirportPage(props: Props) {
                         ]}
                     />
                 </div>
-
-                <CTASection />
             </div>
+            <CTASection />
         </div>
     );
 }

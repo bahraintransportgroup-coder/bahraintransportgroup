@@ -36,7 +36,7 @@ const vehicles = [
 
 export function FleetSection() {
   return (
-    <section className="py-24 relative overflow-hidden bg-white border-b border-slate-100">
+    <section className="py-24 relative overflow-hidden bg-white border-b border-slate-200">
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col md:flex-row justify-between items-end mb-16 md:mb-24 gap-6">
@@ -46,8 +46,8 @@ export function FleetSection() {
             viewport={{ once: true }}
             className="text-left"
           >
-            <h2 className="text-4xl md:text-5xl font-extrabold mb-4 tracking-tight">
-              <span className="bg-gradient-to-r from-amber-600 to-orange-700 bg-clip-text text-transparent">
+            <h2 className="text-4xl md:text-5xl mb-4 font-display">
+              <span className="text-gold-dark">
                 Our Fleet
               </span>
             </h2>
@@ -60,7 +60,7 @@ export function FleetSection() {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
           >
-            <GradientButton href="/fleet" variant="primary" className="shadow-none">
+            <GradientButton href="/fleet" variant="primary">
               View All Vehicles
             </GradientButton>
           </motion.div>
@@ -74,20 +74,20 @@ export function FleetSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: index * 0.1 }}
-              className="group cursor-pointer border-b-2 border-transparent hover:border-amber-500 pb-6 transition-all"
+              className="group cursor-pointer border-b-2 border-transparent hover:border-gold pb-6 transition-all"
             >
-              <div className="relative h-40 mb-6 rounded-2xl overflow-hidden bg-slate-50 group-hover:bg-amber-50/50 transition-colors flex items-center justify-center border border-slate-100">
-                <Car className="w-16 h-16 text-amber-500/30 group-hover:text-amber-500/60 transition-colors group-hover:scale-110 duration-500" />
+              <div className="relative h-40 mb-6 rounded-lg overflow-hidden bg-sand group-hover:bg-sand transition-colors flex items-center justify-center border border-slate-200">
+                <Car className="w-16 h-16 text-gold-dark group-hover:text-gold-dark transition-colors duration-500" />
               </div>
-              <h3 className="text-2xl font-bold mb-1 text-slate-900 group-hover:text-amber-700 transition-colors">{vehicle.name}</h3>
-              <p className="text-amber-600 text-base mb-6 font-medium">{vehicle.model}</p>
+              <h3 className="text-2xl font-bold mb-1 text-ink group-hover:text-gold-dark transition-colors">{vehicle.name}</h3>
+              <p className="text-gold-dark text-base mb-6 font-medium">{vehicle.model}</p>
 
-              <div className="flex w-full items-center gap-6 text-sm border-t border-slate-100 pt-4">
-                <div className="flex items-center space-x-2 text-slate-500 font-medium">
+              <div className="flex w-full items-center gap-6 text-sm border-t border-slate-200 pt-4">
+                <div className="flex items-center space-x-2 text-slate-600 font-medium">
                   <Users className="w-5 h-5 text-slate-400" />
                   <span>{vehicle.passengers} Seats</span>
                 </div>
-                <div className="flex items-center space-x-2 text-slate-500 font-medium">
+                <div className="flex items-center space-x-2 text-slate-600 font-medium">
                   <Briefcase className="w-5 h-5 text-slate-400" />
                   <span>{vehicle.luggage} Bags</span>
                 </div>

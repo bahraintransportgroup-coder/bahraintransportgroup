@@ -16,41 +16,41 @@ export default function KhobarRoutePage() {
 
     return (
         <div className="bg-white">
-            <main className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
-                <header className="mb-12 text-center">
-                    <h1 className="text-4xl md:text-5xl font-bold mb-6 text-slate-900">
-                        Bahrain to <span className="text-amber-600">Khobar</span> Taxi
+            <main className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-[72px] pb-20">
+                <header className="page-band mb-12">
+                    <h1 className="max-w-3xl text-4xl leading-[1.12] [text-wrap:balance] lg:text-5xl mb-6 text-white font-display">
+                        Bahrain to <span className="text-gold">Khobar</span> Taxi
                     </h1>
-                    <p className="text-xl text-slate-600 max-w-2xl mx-auto">
+                    <p className="max-w-2xl text-lg text-slate-200">
                         Premium fixed-rate transfers between Bahrain and Khobar. No switches, no hidden fees, just seamless cross-border mobility.
                     </p>
                 </header>
 
                 <div className="grid md:grid-cols-2 gap-8 mb-12">
-                    <div className="bg-slate-50 p-8 rounded-3xl border border-slate-100">
-                        <h2 className="text-2xl font-bold mb-6 flex items-center gap-2">
-                            <Car className="w-6 h-6 text-amber-600" />
+                    <div className="bg-sand p-8 rounded-lg border border-slate-200">
+                        <h2 className="text-2xl mb-6 flex items-center gap-2 font-display">
+                            <Car className="w-6 h-6 text-gold-dark" />
                             The Khobar Advantage
                         </h2>
                         <ul className="space-y-4">
                             <li className="flex items-start gap-3">
-                                <CheckCircle className="w-5 h-5 text-green-600 mt-1 flex-shrink-0" />
+                                <CheckCircle className="w-5 h-5 text-gold-dark mt-1 flex-shrink-0" />
                                 <div>
-                                    <span className="font-bold text-slate-900 block">Zero-Switch Standard</span>
+                                    <span className="font-bold text-ink block">Zero-Switch Standard</span>
                                     <span className="text-sm text-slate-600">Stay in your comfortable BTG vehicle across the entire King Fahad Causeway.</span>
                                 </div>
                             </li>
                             <li className="flex items-start gap-3">
-                                <CheckCircle className="w-5 h-5 text-green-600 mt-1 flex-shrink-0" />
+                                <CheckCircle className="w-5 h-5 text-gold-dark mt-1 flex-shrink-0" />
                                 <div>
-                                    <span className="font-bold text-slate-900 block">Fixed Quote Policy</span>
+                                    <span className="font-bold text-ink block">Fixed Quote Policy</span>
                                     <span className="text-sm text-slate-600">The price we quote on WhatsApp is exactly what you pay. No meter stress.</span>
                                 </div>
                             </li>
                             <li className="flex items-start gap-3">
-                                <CheckCircle className="w-5 h-5 text-green-600 mt-1 flex-shrink-0" />
+                                <CheckCircle className="w-5 h-5 text-gold-dark mt-1 flex-shrink-0" />
                                 <div>
-                                    <span className="font-bold text-slate-900 block">Causeway Experts</span>
+                                    <span className="font-bold text-ink block">Causeway Experts</span>
                                     <span className="text-sm text-slate-600">Our drivers are vetted for cross-border transit, handling all border island paperwork.</span>
                                 </div>
                             </li>
@@ -58,12 +58,12 @@ export default function KhobarRoutePage() {
                     </div>
 
                     <div className="flex flex-col justify-center">
-                        <div className="bg-slate-900 text-white p-8 rounded-3xl shadow-xl">
-                            <div className="flex items-center gap-2 text-amber-500 mb-2 font-bold uppercase tracking-widest text-xs">
+                        <div className="bg-ink text-white p-8 rounded-lg">
+                            <div className="flex items-center gap-2 text-gold mb-2 font-bold text-xs">
                                 <Shield className="w-4 h-4" /> Secure Your Transfer
                             </div>
                             <h3 className="text-3xl font-bold mb-4">Instant Khobar Booking</h3>
-                            <p className="text-slate-400 mb-8 text-sm leading-relaxed">
+                            <p className="text-slate-300 mb-8 text-sm leading-relaxed">
                                 Don't gamble with app drivers who might cancel at the border. Book a professional transfer with a 99.4% punctuality rate.
                             </p>
                             <GradientButton href={whatsappLink} variant="whatsapp" className="w-full justify-center" external>
@@ -74,7 +74,7 @@ export default function KhobarRoutePage() {
                 </div>
 
                 <section className="prose prose-slate max-w-none mb-12">
-                    <h2 className="text-3xl font-bold text-slate-900 mb-6">Seamless Bahrain to Khobar Transit</h2>
+                    <h2 className="text-3xl text-ink mb-6 font-display">Seamless Bahrain to Khobar Transit</h2>
                     <p className="text-lg leading-relaxed text-slate-700">
                         Whether you are heading to Khobar for a business meeting at the <strong>Khobar Corniche</strong>, a weekend at <strong>Al Rashid Mall</strong>, or returning to your residence in the Eastern Province, our Bahrain to Khobar taxi service is designed for maximum efficiency.
                     </p>
@@ -83,8 +83,8 @@ export default function KhobarRoutePage() {
                     </p>
                 </section>
 
-                <div className="border-t border-slate-100 pt-12 text-center text-sm text-slate-400">
-                    <div className="inline-flex items-center gap-2 uppercase tracking-widest font-bold">
+                <div className="border-t border-slate-200 pt-12 text-center text-sm text-slate-600">
+                    <div className="inline-flex items-center gap-2 font-bold">
                         <Clock className="w-4 h-4" /> 24/7 Availability
                         <span className="mx-4 text-slate-200">|</span>
                         <Shield className="w-4 h-4" /> Ministry Approved

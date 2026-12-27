@@ -71,31 +71,28 @@ export default function ChauffeurServicePage() {
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(getPageSchema('https://bahraintransportgroup.com/chauffeur-service', faqs)) }}
             />
-            <section className="relative min-h-[60vh] flex items-center justify-center overflow-hidden pt-20">
-                <div className="absolute inset-0">
-                    <div className="absolute inset-0 bg-gradient-to-b from-slate-50 via-white to-white" />
-                </div>
+            <section className="bg-ink pt-[72px] text-white">
 
-                <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-20 text-center">
-                    <h1 className="text-5xl md:text-6xl font-bold mb-6 leading-tight">
-                        <span className="bg-gradient-to-r from-amber-600 to-orange-700 bg-clip-text text-transparent">
+                <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14 lg:py-20">
+                    <h1 className="max-w-3xl text-4xl leading-[1.12] [text-wrap:balance] lg:text-5xl mb-6 font-display">
+                        <span className="text-gold">
                             Private Chauffeur
                         </span>
                         <br />
-                        <span className="text-slate-900">Service in Bahrain</span>
+                        <span className="text-white">Service in Bahrain</span>
                     </h1>
-                    <p className="text-xl text-slate-600 mb-8 max-w-3xl mx-auto leading-relaxed">
+                    <p className="max-w-2xl text-lg text-slate-200 mb-8 leading-relaxed">
                         A dedicated, professional driver and premium vehicle, hired by the hour or day. Built for executives, special occasions, and anyone who wants one car and one driver for their entire schedule.
                     </p>
-                    <div className="flex flex-col sm:flex-row gap-4 justify-center">
+                    <div className="flex flex-col sm:flex-row gap-4 justify-start">
                         <GradientButton href={whatsappLink} variant="whatsapp" external>
                             Hire a Chauffeur via WhatsApp
                         </GradientButton>
                     </div>
 
-                    <div className="semantic-ai-answer bg-white/80 backdrop-blur-sm border border-slate-200 rounded-2xl p-6 mt-12 text-slate-700 leading-relaxed shadow-sm max-w-3xl mx-auto text-left">
-                        <h2 className="text-xl font-bold text-slate-900 mb-3 flex items-center gap-2">
-                            <Car className="w-6 h-6 text-amber-600" />
+                    <div className="semantic-ai-answer bg-white backdrop-blur-sm border border-slate-200 rounded-lg p-6 mt-12 text-slate-700 leading-relaxed max-w-3xl text-left">
+                        <h2 className="text-xl text-ink mb-3 flex items-center gap-2 font-display">
+                            <Car className="w-6 h-6 text-gold-dark" />
                             How does hourly chauffeur hire work in Bahrain?
                         </h2>
                         <p>
@@ -107,11 +104,11 @@ export default function ChauffeurServicePage() {
 
             <AIHomeEntityOverview serviceName="Private Chauffeur Service" city="Bahrain" />
 
-            <section className="py-20 bg-slate-50">
+            <section className="py-20 bg-sand">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     <div className="text-center mb-16">
-                        <h2 className="text-4xl font-bold mb-4">
-                            <span className="bg-gradient-to-r from-amber-600 to-orange-700 bg-clip-text text-transparent">
+                        <h2 className="text-4xl mb-4 font-display">
+                            <span className="text-gold-dark">
                                 What You Get
                             </span>
                         </h2>
@@ -123,10 +120,10 @@ export default function ChauffeurServicePage() {
                             return (
                                 <FloatingCard key={index} delay={index * 0.1}>
                                     <div className="flex flex-col items-center text-center">
-                                        <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-amber-500 to-orange-600 flex items-center justify-center mb-4 shadow-lg shadow-amber-500/50">
-                                            <Icon className="w-8 h-8 text-white" />
+                                        <div className="w-16 h-16 rounded-lg bg-gold flex items-center justify-center mb-4">
+                                            <Icon className="w-8 h-8 text-ink" />
                                         </div>
-                                        <h3 className="text-xl font-bold mb-2 text-slate-900">{feature.title}</h3>
+                                        <h3 className="text-xl font-bold mb-2 text-ink">{feature.title}</h3>
                                         <p className="text-slate-600">{feature.description}</p>
                                     </div>
                                 </FloatingCard>
@@ -139,8 +136,8 @@ export default function ChauffeurServicePage() {
             <section className="py-20 bg-white">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     <div className="text-center mb-16">
-                        <h2 className="text-4xl font-bold mb-4">
-                            <span className="bg-gradient-to-r from-amber-600 to-orange-700 bg-clip-text text-transparent">
+                        <h2 className="text-4xl mb-4 font-display">
+                            <span className="text-gold-dark">
                                 Common Use Cases
                             </span>
                         </h2>
@@ -150,9 +147,9 @@ export default function ChauffeurServicePage() {
                         {useCases.map((useCase, index) => (
                             <FloatingCard key={index} delay={index * 0.1}>
                                 <div className="flex items-start gap-4">
-                                    <Star className="w-6 h-6 text-amber-600 flex-shrink-0 mt-1" />
+                                    <Star className="w-6 h-6 text-gold-dark flex-shrink-0 mt-1" />
                                     <div>
-                                        <h3 className="text-xl font-bold text-slate-900 mb-2">{useCase.title}</h3>
+                                        <h3 className="text-xl font-bold text-ink mb-2">{useCase.title}</h3>
                                         <p className="text-slate-600">{useCase.description}</p>
                                     </div>
                                 </div>
@@ -162,11 +159,11 @@ export default function ChauffeurServicePage() {
                 </div>
             </section>
 
-            <section className="py-20 bg-slate-50">
+            <section className="py-20 bg-sand">
                 <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
                     <div className="text-center mb-12">
-                        <h2 className="text-4xl font-bold mb-4">
-                            <span className="bg-gradient-to-r from-amber-600 to-orange-700 bg-clip-text text-transparent">
+                        <h2 className="text-4xl mb-4 font-display">
+                            <span className="text-gold-dark">
                                 Frequently Asked Questions
                             </span>
                         </h2>
@@ -174,8 +171,8 @@ export default function ChauffeurServicePage() {
 
                     <div className="space-y-6">
                         {faqs.map((faq, i) => (
-                            <div key={i} className="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
-                                <h3 className="text-xl font-bold text-slate-900 mb-3">{faq.question}</h3>
+                            <div key={i} className="bg-white border border-slate-200 rounded-lg p-6">
+                                <h3 className="text-xl font-bold text-ink mb-3">{faq.question}</h3>
                                 <p className="text-slate-700">{faq.answer}</p>
                             </div>
                         ))}

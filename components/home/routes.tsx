@@ -49,6 +49,9 @@ export function HomeRoutes() {
             <Link href="/saudi-city-transfer" className="font-semibold text-gold-light underline underline-offset-4 hover:text-white">
               See all Saudi cities
             </Link>
+            <Link href="/saudi-to-bahrain-taxi" className="mt-3 block font-semibold text-gold-light underline underline-offset-4 hover:text-white sm:ms-8 sm:mt-0 sm:inline">
+              Saudi Arabia to Bahrain
+            </Link>
           </li>
         </ul>
       </div>

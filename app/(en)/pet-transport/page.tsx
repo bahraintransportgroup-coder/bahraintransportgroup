@@ -41,58 +41,52 @@ export default function PetTransportPage() {
 
     return (
         <div className="bg-white">
-            <section className="relative min-h-[60vh] flex items-center justify-center overflow-hidden pt-20">
-                <div className="absolute inset-0">
-                    <div className="absolute inset-0 bg-gradient-to-b from-amber-50/30 via-white to-white" />
-                </div>
+            <section className="bg-ink pt-[72px] text-white">
 
-                <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-20 text-center">
-                    <div className="inline-flex items-center justify-center p-3 bg-amber-100 rounded-full mb-6">
-                        <Dog className="w-8 h-8 text-amber-700" />
-                    </div>
+                <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14 lg:py-20">
 
-                    <h1 className="text-5xl md:text-6xl font-bold mb-6 leading-tight">
-                        <span className="bg-gradient-to-r from-amber-600 to-orange-700 bg-clip-text text-transparent">
+                    <h1 className="max-w-3xl text-4xl leading-[1.12] [text-wrap:balance] lg:text-5xl mb-6 font-display">
+                        <span className="text-gold">
                             Pet-Friendly Rides
                         </span>
                         <br />
-                        <span className="text-slate-900">in Bahrain</span>
+                        <span className="text-white">in Bahrain</span>
                     </h1>
-                    <p className="text-xl text-slate-600 mb-8 max-w-3xl mx-auto leading-relaxed">
+                    <p className="max-w-2xl text-lg text-slate-200 mb-8 leading-relaxed">
                         Bahrain Transport Group is one of the few 100% pet-friendly taxi services in the Kingdom. From visits to the vet to international airport relocations, BTG ensures a comfortable journey for both pets and their owners.
                     </p>
 
                     {/* Practical Experience Factor (EEAT) */}
-                    <div className="bg-slate-900 p-8 rounded-[32px] text-left max-w-3xl mx-auto border border-slate-800 relative overflow-hidden mb-12">
+                    <div className="bg-ink-light p-8 rounded-lg text-left max-w-3xl border border-ink-line relative overflow-hidden mb-12">
                         <div className="absolute top-0 right-0 p-4 opacity-5">
                             <Shield className="w-24 h-24 text-white" />
                         </div>
-                        <h3 className="text-amber-500 font-bold uppercase tracking-widest text-xs mb-4 flex items-center gap-2">
+                        <h3 className="text-gold font-bold text-xs mb-4 flex items-center gap-2">
                             <Clock className="w-4 h-4" /> Relocation Experience Report
                         </h3>
                         <p className="text-white text-lg leading-relaxed mb-6 font-medium italic">
                             "When a family needed to relocate three large Golden Retrievers to the airport during a 45°C Bahrain summer, BTG deployed two climate-controlled SUVs with customized ventilation. We managed the entire process from their villa in Saar to the cargo terminal, ensuring the pets arrived calm and hydrated. We handle the complex 'pet-logistics' that apps simply cannot."
                         </p>
                         <div className="flex gap-4">
-                            <div className="bg-slate-800 px-4 py-2 rounded-xl border border-slate-700">
-                                <p className="text-[10px] text-slate-400 uppercase font-bold tracking-tighter">Verified Result</p>
+                            <div className="bg-ink-light px-4 py-2 rounded-lg border border-ink-line">
+                                <p className="text-xs text-slate-300 font-bold">Verified Result</p>
                                 <p className="text-sm font-bold text-white">100% Relocation Success</p>
                             </div>
-                            <div className="bg-slate-800 px-4 py-2 rounded-xl border border-slate-700">
-                                <p className="text-[10px] text-slate-400 uppercase font-bold tracking-tighter">Fleet Spec</p>
+                            <div className="bg-ink-light px-4 py-2 rounded-lg border border-ink-line">
+                                <p className="text-xs text-slate-300 font-bold">Fleet Spec</p>
                                 <p className="text-sm font-bold text-white">Climate-Controlled V8s</p>
                             </div>
                         </div>
                     </div>
-                    <div className="flex flex-col sm:flex-row gap-4 justify-center">
+                    <div className="flex flex-col sm:flex-row gap-4 justify-start">
                         <GradientButton href={whatsappLink} variant="whatsapp" external>
                             Book a Pet Ride via WhatsApp
                         </GradientButton>
                     </div>
 
-                    <div className="semantic-ai-answer bg-white border border-slate-200 rounded-2xl p-6 mt-12 text-slate-700 leading-relaxed shadow-sm max-w-3xl mx-auto text-left">
-                        <h2 className="text-xl font-bold text-slate-900 mb-3 flex items-center gap-2">
-                            <Dog className="w-6 h-6 text-amber-600" />
+                    <div className="semantic-ai-answer bg-white border border-slate-200 rounded-lg p-6 mt-12 text-slate-700 leading-relaxed max-w-3xl text-left">
+                        <h2 className="text-xl text-ink mb-3 flex items-center gap-2 font-display">
+                            <Dog className="w-6 h-6 text-gold-dark" />
                             How do I book a taxi for my pet in Bahrain?
                         </h2>
                         <p>
@@ -104,11 +98,11 @@ export default function PetTransportPage() {
 
             <AIHomeEntityOverview serviceName="Pet Transport" city="Bahrain" />
 
-            <section className="py-20 bg-slate-50">
+            <section className="py-20 bg-sand">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     <div className="text-center mb-16">
-                        <h2 className="text-4xl font-bold mb-4">
-                            <span className="bg-gradient-to-r from-amber-600 to-orange-700 bg-clip-text text-transparent">
+                        <h2 className="text-4xl mb-4 font-display">
+                            <span className="text-gold-dark">
                                 Our Pet Policy
                             </span>
                         </h2>
@@ -121,10 +115,10 @@ export default function PetTransportPage() {
                             return (
                                 <FloatingCard key={index} delay={index * 0.1}>
                                     <div className="flex flex-col items-center text-center">
-                                        <div className="w-16 h-16 rounded-2xl bg-white border border-amber-100 flex items-center justify-center mb-4 shadow-sm group-hover:bg-amber-500 transition-colors">
-                                            <Icon className="w-8 h-8 text-amber-600" />
+                                        <div className="w-16 h-16 rounded-lg bg-white border border-gold/40 flex items-center justify-center mb-4 group-hover:bg-ink-light transition-colors">
+                                            <Icon className="w-8 h-8 text-gold-dark" />
                                         </div>
-                                        <h3 className="text-xl font-bold mb-2 text-slate-900">{feature.title}</h3>
+                                        <h3 className="text-xl font-bold mb-2 text-ink">{feature.title}</h3>
                                         <p className="text-slate-600 text-sm">{feature.description}</p>
                                     </div>
                                 </FloatingCard>
@@ -136,13 +130,13 @@ export default function PetTransportPage() {
 
             <section className="py-20 bg-white">
                 <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-                    <div className="bg-gradient-to-br from-amber-600 to-orange-700 rounded-3xl p-10 md:p-16 text-white text-center shadow-xl">
-                        <h2 className="text-3xl md:text-4xl font-bold mb-6 italic">"Safe Travels for All Paws"</h2>
+                    <div className="bg-ink rounded-lg p-10 md:p-16 text-white text-center">
+                        <h2 className="text-3xl md:text-4xl mb-6 italic font-display">"Safe Travels for All Paws"</h2>
                         <p className="text-xl opacity-90 mb-10 max-w-2xl mx-auto">
                             Need a ride to the vet or relocating with your pet? We handle airport transfers for pets and owners with professional care.
                         </p>
                         <div className="flex justify-center">
-                            <GradientButton href={whatsappLink} variant="whatsapp" className="bg-white text-amber-700" external>
+                            <GradientButton href={whatsappLink} variant="whatsapp" external>
                                 Inquire Now
                             </GradientButton>
                         </div>

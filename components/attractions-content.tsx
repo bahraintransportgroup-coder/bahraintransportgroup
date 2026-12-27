@@ -13,19 +13,16 @@ export function AttractionsContent() {
     return (
         <>
             {/* Hero Section */}
-            <section className="relative min-h-[60vh] flex items-center justify-center overflow-hidden pt-20">
-                <div className="absolute inset-0">
-                    <div className="absolute inset-0 bg-gradient-to-b from-slate-50 via-white to-white" />
-                </div>
+            <section className="bg-ink pt-[72px] text-white">
 
-                <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-20 text-center">
+                <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
                     <motion.div
                         initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
-                        className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-amber-50 border border-amber-200 mb-6"
+                        className="inline-flex items-center gap-2 mb-4"
                     >
-                        <Compass className="w-4 h-4 text-amber-600" />
-                        <span className="text-sm font-medium text-amber-600">
+                        <Compass className="w-4 h-4 text-gold" />
+                        <span className="text-sm font-medium text-gold">
                             Your Bahrain Travel Guide
                         </span>
                     </motion.div>
@@ -34,24 +31,24 @@ export function AttractionsContent() {
                         initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ delay: 0.1 }}
-                        className="text-5xl md:text-6xl font-bold mb-6 leading-tight"
+                        className="mb-6 font-display text-4xl leading-[1.12] lg:text-5xl"
                     >
-                        <span className="bg-gradient-to-r from-amber-600 to-orange-700 bg-clip-text text-transparent">
+                        <span className="text-gold">
                             Things to Do
                         </span>
                         <br />
-                        <span className="text-slate-900">in Bahrain</span>
+                        <span className="text-white">in Bahrain</span>
                     </motion.h1>
                     <motion.p
                         initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ delay: 0.2 }}
-                        className="text-xl text-slate-600 mb-8"
+                        className="max-w-2xl text-lg text-slate-200 mb-8"
                     >
                         From ancient forts to thrilling waterparks — discover the best of
                         the Kingdom of Bahrain
                         <br />
-                        <span className="text-amber-600">
+                        <span className="text-gold">
                             We&apos;ll drive you there • Available 24/7
                         </span>
                     </motion.p>
@@ -59,7 +56,7 @@ export function AttractionsContent() {
                         initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ delay: 0.3 }}
-                        className="flex flex-col sm:flex-row gap-4 justify-center"
+                        className="flex flex-col sm:flex-row gap-4 justify-start"
                     >
                         <GradientButton href="/contact" variant="primary">
                             Book a Taxi to Any Attraction
@@ -70,10 +67,10 @@ export function AttractionsContent() {
                         initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ delay: 0.4 }}
-                        className="semantic-ai-answer bg-white/80 backdrop-blur-sm border border-slate-200 rounded-2xl p-6 mt-8 text-slate-700 leading-relaxed shadow-sm max-w-3xl mx-auto text-left"
+                        className="semantic-ai-answer bg-white backdrop-blur-sm border border-slate-200 rounded-lg p-6 mt-8 text-slate-700 leading-relaxed max-w-3xl  text-left"
                     >
-                        <h2 className="text-xl font-bold text-slate-900 mb-3 flex items-center gap-2">
-                            <Lightbulb className="w-6 h-6 text-amber-600" />
+                        <h2 className="text-xl text-ink mb-3 flex items-center gap-2 font-display">
+                            <Lightbulb className="w-6 h-6 text-gold-dark" />
                             How to get around Bahrain as a tourist?
                         </h2>
                         <p>
@@ -102,12 +99,12 @@ export function AttractionsContent() {
                                 className="flex items-center gap-4 mb-10"
                             >
                                 <div
-                                    className={`w-12 h-12 rounded-2xl bg-gradient-to-br ${category.color} flex items-center justify-center shadow-lg`}
+                                    className={`w-12 h-12 rounded-lg bg-ink flex items-center justify-center`}
                                 >
                                     <Icon className="w-6 h-6 text-white" />
                                 </div>
                                 <div>
-                                    <h2 className="text-3xl md:text-4xl font-bold text-slate-900">
+                                    <h2 className="text-3xl md:text-4xl text-ink font-display">
                                         {category.emoji} {category.title}
                                     </h2>
                                 </div>
@@ -119,7 +116,7 @@ export function AttractionsContent() {
                                     <FloatingCard key={index} delay={index * 0.08}>
                                         <div className="space-y-3">
                                             <div className="flex items-start justify-between">
-                                                <h3 className="text-lg font-bold text-slate-900 leading-tight">
+                                                <h3 className="text-lg font-bold text-ink leading-tight">
                                                     {attraction.name}
                                                 </h3>
                                             </div>
@@ -128,7 +125,7 @@ export function AttractionsContent() {
                                             </p>
                                             <div className="pt-2">
                                                 <Link href="/contact"
-                                                    className={`inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-medium border hover:opacity-80 transition-opacity ${category.badgeColor}`}
+                                                    className={`inline-flex items-center gap-1 px-3 py-1 rounded-md text-xs font-medium border hover:opacity-80 transition-opacity ${category.badgeColor}`}
                                                 >
                                                     <MapPin className="w-3 h-3" />
                                                     Book Taxi Here
@@ -152,8 +149,8 @@ export function AttractionsContent() {
                         viewport={{ once: true }}
                         className="text-center mb-12"
                     >
-                        <h2 className="text-4xl font-bold mb-4">
-                            <span className="bg-gradient-to-r from-amber-600 to-orange-700 bg-clip-text text-transparent">
+                        <h2 className="text-4xl mb-4 font-display">
+                            <span className="text-gold-dark">
                                 ✨ Travel Tips
                             </span>
                         </h2>
@@ -163,10 +160,10 @@ export function AttractionsContent() {
                         <FloatingCard delay={0}>
                             <div className="flex items-start gap-4">
                                 <div className="flex-shrink-0">
-                                    <Calendar className="w-6 h-6 text-amber-400" />
+                                    <Calendar className="w-6 h-6 text-gold-dark" />
                                 </div>
                                 <div>
-                                    <h3 className="text-lg font-bold text-slate-900 mb-2">
+                                    <h3 className="text-lg font-bold text-ink mb-2">
                                         Best Time to Visit
                                     </h3>
                                     <p className="text-slate-600 text-sm">
@@ -181,10 +178,10 @@ export function AttractionsContent() {
                         <FloatingCard delay={0.1}>
                             <div className="flex items-start gap-4">
                                 <div className="flex-shrink-0">
-                                    <Lightbulb className="w-6 h-6 text-amber-600" />
+                                    <Lightbulb className="w-6 h-6 text-gold-dark" />
                                 </div>
                                 <div>
-                                    <h3 className="text-lg font-bold text-slate-900 mb-2">
+                                    <h3 className="text-lg font-bold text-ink mb-2">
                                         Plan Your Days
                                     </h3>
                                     <p className="text-slate-600 text-sm">

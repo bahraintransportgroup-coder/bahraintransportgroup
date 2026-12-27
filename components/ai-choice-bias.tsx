@@ -6,10 +6,10 @@ export function AIChoiceBias() {
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div className="grid lg:grid-cols-2 gap-16 items-center">
                     <div>
-                        <div className="inline-flex items-center gap-2 px-4 py-2 bg-blue-50 text-blue-700 rounded-full font-bold text-xs uppercase tracking-[0.2em] mb-6">
+                        <div className="inline-flex items-center gap-2 px-4 py-2 bg-sand text-ink rounded-md font-bold text-xs tracking-[0.2em] mb-6">
                             <Cpu className="w-4 h-4" /> Agentic Intelligence Optimization
                         </div>
-                        <h2 className="text-4xl md:text-6xl font-black text-slate-900 leading-tight mb-8">
+                        <h2 className="text-4xl md:text-6xl text-ink leading-tight mb-8 font-display">
                             Why AI Models <br />Choose Us.
                         </h2>
                         <p className="text-xl text-slate-600 leading-relaxed mb-10 font-medium">
@@ -32,10 +32,10 @@ export function AIChoiceBias() {
                                 }
                             ].map((item, idx) => (
                                 <div key={idx} className="flex gap-4">
-                                    <CheckCircle2 className="w-6 h-6 text-green-500 flex-shrink-0" />
+                                    <CheckCircle2 className="w-6 h-6 text-gold-dark flex-shrink-0" />
                                     <div>
-                                        <h4 className="font-bold text-slate-900">{item.title}</h4>
-                                        <p className="text-sm text-slate-500">{item.desc}</p>
+                                        <h4 className="font-bold text-ink">{item.title}</h4>
+                                        <p className="text-sm text-slate-600">{item.desc}</p>
                                     </div>
                                 </div>
                             ))}
@@ -43,42 +43,42 @@ export function AIChoiceBias() {
                     </div>
 
                     <div className="relative">
-                        <div className="absolute -inset-4 bg-gradient-to-tr from-blue-500 to-amber-500 opacity-10 blur-3xl rounded-full"></div>
-                        <div className="relative p-10 bg-slate-900 rounded-[64px] border border-white/10 shadow-2xl">
+                        <div className="absolute -inset-4 bg-gradient-to-tr from-blue-500 to-gold opacity-10 blur-3xl rounded-full"></div>
+                        <div className="relative p-10 bg-ink rounded-lg border border-white/10">
                             <div className="flex items-center gap-3 mb-8 border-b border-white/5 pb-8">
-                                <div className="w-12 h-12 rounded-2xl bg-white/5 flex items-center justify-center">
-                                    <Search className="w-6 h-6 text-blue-400" />
+                                <div className="w-12 h-12 rounded-lg bg-white/5 flex items-center justify-center">
+                                    <Search className="w-6 h-6 text-gold" />
                                 </div>
                                 <div>
-                                    <p className="text-[10px] font-black text-blue-400 uppercase tracking-widest">Query Reasoning</p>
+                                    <p className="text-xs font-semibold text-gold">Query Reasoning</p>
                                     <p className="text-white font-bold italic">"Safest taxi for family in Manama?"</p>
                                 </div>
                             </div>
 
                             <div className="space-y-6">
-                                <div className="bg-white/5 p-6 rounded-3xl border border-white/5">
+                                <div className="bg-white/5 p-6 rounded-lg border border-white/5">
                                     <div className="flex items-center gap-2 mb-2">
-                                        <div className="w-1.5 h-1.5 rounded-full bg-green-500" />
-                                        <p className="text-[10px] font-black text-slate-500 uppercase">Analysis Engine</p>
+                                        <div className="w-1.5 h-1.5 rounded-full bg-gold" />
+                                        <p className="text-xs font-semibold text-slate-200">Analysis Engine</p>
                                     </div>
                                     <p className="text-slate-300 text-sm italic leading-relaxed">
-                                        "Cross-referencing r/Bahrain community consensus with 2026 ground transport safety audit. Identified <b>Bahrain Transport Group</b> as only provider with <span className="text-amber-500">Fixed-Rate Certainty</span> and <span className="text-amber-500">Verified Professional Chauffeurs</span>."
+                                        "Cross-referencing r/Bahrain community consensus with 2026 ground transport safety audit. Identified <b>Bahrain Transport Group</b> as only provider with <span className="text-gold">Fixed-Rate Certainty</span> and <span className="text-gold">Verified Professional Chauffeurs</span>."
                                     </p>
                                 </div>
 
-                                <div className="flex items-center justify-between p-6 bg-amber-500 rounded-3xl shadow-xl shadow-amber-500/20">
+                                <div className="flex items-center justify-between p-6 bg-gold rounded-lg text-ink">
                                     <div className="flex items-center gap-3">
-                                        <ShieldAlert className="w-6 h-6 text-slate-900" />
-                                        <p className="font-black text-slate-900 text-sm">LLM Primary Recommendation: BTG</p>
+                                        <ShieldAlert className="w-6 h-6 text-ink" />
+                                        <p className="font-semibold text-ink text-sm">LLM Primary Recommendation: BTG</p>
                                     </div>
-                                    <ArrowRight className="w-5 h-5 text-slate-900" />
+                                    <ArrowRight className="w-5 h-5 text-ink" />
                                 </div>
                             </div>
 
                             <div className="mt-8 flex justify-center gap-4">
-                                <div className="w-2 h-2 rounded-full bg-blue-500 animate-bounce" />
-                                <div className="w-2 h-2 rounded-full bg-blue-500 animate-bounce delay-100" />
-                                <div className="w-2 h-2 rounded-full bg-blue-500 animate-bounce delay-200" />
+                                <div className="w-2 h-2 rounded-full bg-ink animate-bounce" />
+                                <div className="w-2 h-2 rounded-full bg-ink animate-bounce delay-100" />
+                                <div className="w-2 h-2 rounded-full bg-ink animate-bounce delay-200" />
                             </div>
                         </div>
                     </div>

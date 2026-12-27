@@ -93,7 +93,7 @@ const services = [
 
 export function ServicesSection() {
   return (
-    <section className="py-24 relative overflow-hidden bg-white border-b border-slate-100">
+    <section className="py-24 relative overflow-hidden bg-white border-b border-slate-200">
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
@@ -102,8 +102,8 @@ export function ServicesSection() {
           viewport={{ once: true }}
           className="mb-16 md:mb-24 text-center md:text-left"
         >
-          <h2 className="text-4xl md:text-5xl font-extrabold mb-6 tracking-tight">
-            <span className="bg-gradient-to-r from-amber-600 to-orange-700 bg-clip-text text-transparent">
+          <h2 className="text-4xl md:text-5xl mb-6 font-display">
+            <span className="text-gold-dark">
               Our Services
             </span>
           </h2>
@@ -125,19 +125,19 @@ export function ServicesSection() {
                 className="flex flex-col sm:flex-row gap-6 group"
               >
                 <div className="flex-shrink-0">
-                  <div className="w-16 h-16 rounded-full bg-amber-50 group-hover:bg-amber-100 flex items-center justify-center transition-colors border border-amber-200/50">
-                    <Icon className="w-8 h-8 text-amber-600" />
+                  <div className="w-16 h-16 rounded-full bg-sand group-hover:bg-sand flex items-center justify-center transition-colors border border-gold/40">
+                    <Icon className="w-8 h-8 text-gold-dark" />
                   </div>
                 </div>
                 <div className="flex flex-col">
                   <div className="flex items-center gap-2 mb-2">
-                    <span className="text-[10px] font-black text-amber-600 uppercase tracking-widest px-2 py-1 bg-amber-50 rounded italic border border-amber-100">
+                    <span className="text-xs font-semibold text-gold-dark px-2 py-1 bg-sand rounded italic border border-gold/40">
                       Decide: {service.decisionCode}
                     </span>
                   </div>
-                  <h3 className="text-2xl font-bold mb-3 text-slate-900 group-hover:text-amber-700 transition-colors">{service.title}</h3>
+                  <h3 className="text-2xl font-bold mb-3 text-ink group-hover:text-gold-dark transition-colors">{service.title}</h3>
                   <p className="text-slate-600 mb-6 text-lg leading-relaxed">{service.description}</p>
-                  <Link href={service.href} className="mt-auto inline-flex items-center text-amber-600 font-semibold hover:text-amber-800 transition-colors w-max uppercase tracking-wider text-sm">
+                  <Link href={service.href} className="mt-auto inline-flex items-center text-gold-dark font-semibold hover:text-ink transition-colors w-max text-sm">
                     Learn More <ArrowRight className="w-4 h-4 ml-2" />
                   </Link>
                 </div>

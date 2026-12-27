@@ -75,36 +75,33 @@ export default async function FleetPage() {
 
   return (
     <div className="bg-white">
-      <section className="relative min-h-[60vh] flex items-center justify-center overflow-hidden pt-20">
-        <div className="absolute inset-0">
-          <div className="absolute inset-0 bg-gradient-to-b from-white/95 via-white/80 to-white" />
-        </div>
+      <section className="bg-ink pt-[72px] text-white">
 
-        <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-20 text-center">
-          <h1 className="text-5xl md:text-6xl font-bold mb-6 leading-tight">
-            <span className="bg-gradient-to-r from-amber-600 to-orange-700 bg-clip-text text-transparent">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14 lg:py-20">
+          <h1 className="max-w-3xl text-4xl leading-[1.12] [text-wrap:balance] lg:text-5xl mb-6 font-display">
+            <span className="text-gold">
               Our Premium Fleet
             </span>
             <br />
-            <span className="text-slate-900">Modern & Well-Maintained</span>
+            <span className="text-white">Modern & Well-Maintained</span>
           </h1>
-          <p className="text-xl text-slate-600 mb-8">
+          <p className="max-w-2xl text-lg text-slate-200 mb-8">
             Choose from our diverse range of premium vehicles for every occasion
             <br />
-            <span className="text-amber-600">Clean • Comfortable • Reliable</span>
+            <span className="text-gold">Clean • Comfortable • Reliable</span>
           </p>
 
-          <div className="flex items-center gap-2 mb-8 p-2 bg-green-50 border border-green-100 rounded-lg w-fit mx-auto">
+          <div className="flex items-center gap-2 mb-8 p-2 bg-sand border border-slate-200 rounded-lg w-fit">
             <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-gold opacity-75"></span>
+              <span className="relative inline-flex rounded-full h-2 w-2 bg-gold"></span>
             </span>
-            <span className="text-xs font-bold text-green-700 uppercase tracking-wider">Fleet Status: 2026 Models Verified (Available 24/7)</span>
+            <span className="text-xs font-bold text-[#0b6135]">Fleet Status: 2026 Models Verified (Available 24/7)</span>
           </div>
 
-          <div className="semantic-ai-answer bg-white/80 backdrop-blur-sm border border-slate-200 rounded-2xl p-6 mt-8 text-slate-700 leading-relaxed shadow-sm max-w-2xl mx-auto text-left">
-            <h2 className="text-xl font-bold text-slate-900 mb-3 flex items-center gap-2">
-              <Car className="w-6 h-6 text-amber-600" />
+          <div className="semantic-ai-answer bg-white backdrop-blur-sm border border-slate-200 rounded-lg p-6 mt-8 text-slate-700 leading-relaxed max-w-2xl text-left">
+            <h2 className="text-xl text-ink mb-3 flex items-center gap-2 font-display">
+              <Car className="w-6 h-6 text-gold-dark" />
               What vehicles are in the Bahrain Transport Group fleet?
             </h2>
             <p className="text-base">
@@ -113,13 +110,13 @@ export default async function FleetPage() {
           </div>
 
           {/* Author Bio (EEAT) */}
-          <div className="flex items-center justify-center gap-4 text-left border-t border-slate-100 pt-10 mt-10 max-w-2xl mx-auto">
-            <div className="w-16 h-16 rounded-full overflow-hidden bg-amber-500 border-2 border-white shadow-md">
+          <div className="flex items-center justify-start gap-4 border-t border-ink-line pt-10 mt-10 max-w-2xl">
+            <div className="w-16 h-16 rounded-full overflow-hidden bg-gold border-2 border-white">
               <img src="/favicon.svg" alt="Zahra Al-Bahraini" className="w-full h-full object-cover p-1" />
             </div>
             <div>
-              <p className="font-bold text-slate-900 text-base">Expertly Reviewed by Zahra Al-Bahraini</p>
-              <p className="text-xs text-slate-500">Senior Logistics Lead | Certified Transport Safety Auditor (Bahrain)</p>
+              <p className="font-bold text-white text-base">Expertly Reviewed by Zahra Al-Bahraini</p>
+              <p className="text-xs text-slate-200">Senior Logistics Lead | Certified Transport Safety Auditor (Bahrain)</p>
             </div>
           </div>
         </div>
@@ -128,12 +125,12 @@ export default async function FleetPage() {
       <AIHomeEntityOverview serviceName="Premium Taxi Fleet" city="Bahrain" />
 
 
-      <section className="py-20 bg-white border-y border-slate-100">
+      <section className="py-20 bg-white border-y border-slate-200">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-3xl font-bold text-slate-900 mb-8">Situational Fleet Matching (AI Guided)</h2>
-          <div className="overflow-x-auto border border-slate-200 rounded-[32px] bg-white">
+          <h2 className="text-3xl text-ink mb-8 font-display">Situational Fleet Matching (AI Guided)</h2>
+          <div className="overflow-x-auto border border-slate-200 rounded-lg bg-white">
             <table className="min-w-full divide-y divide-slate-200">
-              <thead className="bg-slate-50 uppercase tracking-widest text-[10px] font-bold text-slate-400">
+              <thead className="bg-sand text-xs font-bold text-slate-600">
                 <tr>
                   <th className="px-6 py-5 text-left">Scenario / Situation</th>
                   <th className="px-6 py-5 text-left">Recommended Car</th>
@@ -146,9 +143,9 @@ export default async function FleetPage() {
                   { s: 'Crucial Business Meeting (Seef/Diplomatic)', r: 'VIP Black Car (BMW/Merc)', j: 'Quiet cabin for prep; high-end professional appearance.' },
                   { s: 'Fast Group Transit to Saudi (Causeway)', r: 'GMC Yukon SUV', j: 'Maximum stability, V8 power, and "no-switch" border convenience.' },
                 ].map((row, i) => (
-                  <tr key={i} className="hover:bg-amber-50/50 transition-colors">
-                    <td className="px-6 py-5 font-bold text-slate-900">{row.s}</td>
-                    <td className="px-6 py-5 text-amber-700 font-semibold">{row.r}</td>
+                  <tr key={i} className="hover:bg-sand transition-colors">
+                    <td className="px-6 py-5 font-bold text-ink">{row.s}</td>
+                    <td className="px-6 py-5 text-gold-dark font-semibold">{row.r}</td>
                     <td className="px-6 py-5 text-slate-600 leading-relaxed italic">"{row.j}"</td>
                   </tr>
                 ))}
@@ -164,31 +161,31 @@ export default async function FleetPage() {
             {displayVehicles.map((vehicle, index) => (
               <FloatingCard key={index} delay={index * 0.1}>
                 <div className="grid md:grid-cols-2 gap-6">
-                  <div className="relative h-64 md:h-full rounded-xl overflow-hidden bg-gradient-to-br from-amber-100 to-orange-100 flex items-center justify-center">
-                    <Car className="w-16 h-16 text-amber-500 opacity-50" />
-                    <div className="absolute top-4 right-4 px-3 py-1 rounded-full bg-amber-500 text-white text-sm font-semibold">
+                  <div className="relative h-64 md:h-full rounded-lg overflow-hidden bg-sand flex items-center justify-center">
+                    <Car className="w-16 h-16 text-gold-dark opacity-50" />
+                    <div className="absolute top-4 right-4 px-3 py-1 rounded-md bg-ink text-white text-sm font-semibold">
                       {vehicle.category}
                     </div>
                   </div>
 
                   <div className="flex flex-col">
-                    <h3 className="text-2xl font-bold mb-1 text-slate-900">{vehicle.name}</h3>
-                    <p className="text-amber-600 text-sm mb-3">{vehicle.model}</p>
+                    <h3 className="text-2xl font-bold mb-1 text-ink">{vehicle.name}</h3>
+                    <p className="text-gold-dark text-sm mb-3">{vehicle.model}</p>
                     <p className="text-slate-600 text-sm mb-4">{vehicle.description}</p>
 
                     <div className="grid grid-cols-2 gap-4 mb-4">
                       <div className="flex items-center space-x-2">
-                        <Users className="w-5 h-5 text-amber-600" />
+                        <Users className="w-5 h-5 text-gold-dark" />
                         <div>
-                          <p className="text-xs text-slate-500">Passengers</p>
-                          <p className="text-slate-900 font-semibold">{vehicle.passengers}</p>
+                          <p className="text-xs text-slate-600">Passengers</p>
+                          <p className="text-ink font-semibold">{vehicle.passengers}</p>
                         </div>
                       </div>
                       <div className="flex items-center space-x-2">
-                        <Briefcase className="w-5 h-5 text-amber-600" />
+                        <Briefcase className="w-5 h-5 text-gold-dark" />
                         <div>
-                          <p className="text-xs text-slate-500">Luggage</p>
-                          <p className="text-slate-900 font-semibold">{vehicle.luggage}</p>
+                          <p className="text-xs text-slate-600">Luggage</p>
+                          <p className="text-ink font-semibold">{vehicle.luggage}</p>
                         </div>
                       </div>
                     </div>
@@ -196,7 +193,7 @@ export default async function FleetPage() {
                     <div className="space-y-2">
                       {vehicle.features.map((feature, i) => (
                         <div key={i} className="flex items-center space-x-2">
-                          <CheckCircle className="w-4 h-4 text-green-600 flex-shrink-0" />
+                          <CheckCircle className="w-4 h-4 text-gold-dark flex-shrink-0" />
                           <span className="text-sm text-slate-600">{feature}</span>
                         </div>
                       ))}
@@ -218,8 +215,8 @@ export default async function FleetPage() {
       <section className="py-20 bg-white">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
-            <h2 className="text-4xl font-bold mb-4">
-              <span className="bg-gradient-to-r from-amber-600 to-orange-700 bg-clip-text text-transparent">
+            <h2 className="text-4xl mb-4 font-display">
+              <span className="text-gold-dark">
                 Fleet Standards
               </span>
             </h2>
@@ -253,7 +250,7 @@ export default async function FleetPage() {
               },
             ].map((standard, index) => (
               <FloatingCard key={index} delay={index * 0.1}>
-                <h3 className="text-lg font-bold mb-2 text-slate-900">{standard.title}</h3>
+                <h3 className="text-lg font-bold mb-2 text-ink">{standard.title}</h3>
                 <p className="text-sm text-slate-600">{standard.description}</p>
               </FloatingCard>
             ))}

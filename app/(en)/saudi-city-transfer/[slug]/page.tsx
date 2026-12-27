@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return generateSEO({
     title: `Bahrain to ${city.name} Taxi`,
     description: `Private taxi from Bahrain Airport, hotels and homes to ${city.name}, ${city.region}. About ${city.km.toLocaleString('en')} km by road in one car, at a price fixed before you travel.`,
-    keywords: `bahrain to ${city.name.toLowerCase()} taxi, bahrain airport to ${city.name.toLowerCase()}, ${city.name.toLowerCase()} to bahrain taxi`,
+    keywords: `bahrain to ${city.name.toLowerCase()} taxi, bahrain airport to ${city.name.toLowerCase()}, manama to ${city.name.toLowerCase()} taxi`,
     canonicalUrl: `https://bahraintransportgroup.com/saudi-city-transfer/${city.slug}`,
   });
 }
@@ -34,13 +34,13 @@ export default async function SaudiCityPage({ params }: Props) {
   const nearest = saudiCities
     .filter((c) => c.slug !== city.slug)
     .sort((a, b) => Number(b.region === city.region) - Number(a.region === city.region) || Math.abs(a.km - city.km) - Math.abs(b.km - city.km))
-    .slice(0, 5);
+    .slice(0, 4);
 
   return (
     <TransferPage
       breadcrumbs={[{ label: 'Saudi Cities', href: '/saudi-city-transfer' }, { label: city.name }]}
       title={`Bahrain to ${city.name} by taxi`}
-      intro={`A private car from Bahrain Airport, your hotel or your home to any address in ${city.name}. The return trip to Bahrain works the same way.`}
+      intro={`A private car from Bahrain Airport, your hotel or your home to any address in ${city.name}. The same car and driver take you across the border.`}
       defaultDropoff={city.name}
       facts={[
         { label: 'Region', value: city.region },
@@ -74,7 +74,7 @@ export default async function SaudiCityPage({ params }: Props) {
       ]}
       related={{
         heading: 'Other Saudi cities',
-        links: [...nearest.map((c) => ({ href: `/saudi-city-transfer/${c.slug}`, label: `Bahrain to ${c.name}` })), { href: '/saudi-city-transfer', label: 'All Saudi cities' }],
+        links: [{ href: `/saudi-to-bahrain-taxi/${city.slug}`, label: `${city.name} to Bahrain (return)` }, ...nearest.map((c) => ({ href: `/saudi-city-transfer/${c.slug}`, label: `Bahrain to ${c.name}` })), { href: '/saudi-city-transfer', label: 'All Saudi cities' }],
       }}
     />
   );

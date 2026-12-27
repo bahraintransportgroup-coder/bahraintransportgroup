@@ -23,19 +23,17 @@ const categoryOrder: ChauffeurCategory[] = ['business', 'personal', 'duration'];
 export default function ChauffeurServicesPillarPage() {
     return (
         <div className="bg-white">
-            <section className="relative min-h-[50vh] flex items-center justify-center overflow-hidden pt-20">
-                <div className="absolute inset-0">
-                    <div className="absolute inset-0 bg-gradient-to-b from-slate-50 via-white to-white" />
-                </div>
-                <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-20 text-center">
-                    <h1 className="text-5xl md:text-6xl font-bold mb-6 leading-tight">
-                        <span className="bg-gradient-to-r from-amber-600 to-orange-700 bg-clip-text text-transparent">
+            <section className="bg-ink pt-[72px] text-white">
+                
+                <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14 lg:py-20">
+                    <h1 className="max-w-3xl text-4xl leading-[1.12] [text-wrap:balance] lg:text-5xl mb-6 font-display">
+                        <span className="text-gold">
                             Chauffeur Services
                         </span>
                         <br />
-                        <span className="text-slate-900">in Bahrain</span>
+                        <span className="text-white">in Bahrain</span>
                     </h1>
-                    <p className="text-xl text-slate-600 max-w-3xl mx-auto leading-relaxed">
+                    <p className="max-w-2xl text-lg text-slate-200 leading-relaxed">
                         Every way to hire a dedicated chauffeur — for a company, a family, a wedding, or just a few hours in the city. Find the right one below.
                     </p>
                 </div>
@@ -45,26 +43,26 @@ export default function ChauffeurServicesPillarPage() {
                 const Icon = categoryIcons[category];
                 const entries = chauffeurClusters.filter((c) => c.category === category);
                 return (
-                    <section key={category} className="py-16 border-t border-slate-100">
+                    <section key={category} className="py-16 border-t border-slate-200">
                         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
                             <div className="flex items-center gap-3 mb-10">
-                                <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-500 to-orange-600 flex items-center justify-center shadow-lg shadow-amber-500/30">
-                                    <Icon className="w-6 h-6 text-white" />
+                                <div className="w-12 h-12 rounded-lg bg-gold flex items-center justify-center">
+                                    <Icon className="w-6 h-6 text-ink" />
                                 </div>
-                                <h2 className="text-3xl font-bold text-slate-900">{categoryLabels[category]}</h2>
+                                <h2 className="text-3xl text-ink font-display">{categoryLabels[category]}</h2>
                             </div>
                             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                                 {entries.map((entry) => (
                                     <Link
                                         key={entry.slug}
                                         href={`/chauffeur-services/${entry.slug}`}
-                                        className="group bg-slate-50 hover:bg-amber-50 border border-slate-100 hover:border-amber-200 rounded-2xl p-5 transition-colors flex flex-col justify-between"
+                                        className="group bg-sand hover:bg-sand border border-slate-200 hover:border-gold/40 rounded-lg p-5 transition-colors flex flex-col justify-between"
                                     >
                                         <div>
-                                            <h3 className="font-bold text-slate-900 group-hover:text-amber-700 mb-2">{entry.name}</h3>
-                                            <p className="text-xs text-slate-500 leading-relaxed">{entry.tagline}</p>
+                                            <h3 className="font-bold text-ink group-hover:text-gold-dark mb-2">{entry.name}</h3>
+                                            <p className="text-xs text-slate-600 leading-relaxed">{entry.tagline}</p>
                                         </div>
-                                        <ArrowRight className="w-4 h-4 text-slate-300 group-hover:text-amber-500 mt-4" />
+                                        <ArrowRight className="w-4 h-4 text-slate-300 group-hover:text-gold-dark mt-4" />
                                     </Link>
                                 ))}
                             </div>
@@ -73,12 +71,12 @@ export default function ChauffeurServicesPillarPage() {
                 );
             })}
 
-            <section className="py-12 bg-slate-50 border-t border-slate-100">
+            <section className="py-12 bg-sand border-t border-slate-200">
                 <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-                    <Car className="w-8 h-8 text-amber-600 mx-auto mb-4" />
+                    <Car className="w-8 h-8 text-gold-dark mx-auto mb-4" />
                     <p className="text-slate-600">
                         Not sure which one fits? Message us your need and we'll point you to the right service — or start with our{' '}
-                        <Link href="/chauffeur-service" className="text-amber-600 font-semibold hover:text-amber-700">general Chauffeur Service page</Link>.
+                        <Link href="/chauffeur-service" className="text-gold-dark font-semibold hover:text-gold-dark">general Chauffeur Service page</Link>.
                     </p>
                 </div>
             </section>

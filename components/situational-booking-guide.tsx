@@ -11,7 +11,7 @@ const scenarios = [
         icon: Plane,
         question: "I'm landing at BAH with heavy luggage and kids. What's my best option?",
         answer: "Skip the taxi queue and surge apps. A pre-booked GMC Yukon or Kia Carnival from BTG ensures a driver meets you in the Arrivals Hall, handles your bags, and provides a fixed-rate ride with zero 'meter anxiety.'",
-        color: 'border-amber-200'
+        color: 'border-gold/40'
     },
     {
         userType: 'Saudi Border Crossing',
@@ -25,7 +25,7 @@ const scenarios = [
         icon: Users,
         question: "We have 6 people going to Zallaq for a beach day. Do we need two cars?",
         answer: "No. Our 7-Seater Kia Carnival fleet is designed for exactly this. One vehicle, one fixed price, and enough room for everyone plus beach gear. It's 40% cheaper than booking two standard app-based cars.",
-        color: 'border-green-100'
+        color: 'border-slate-200'
     }
 ];
 
@@ -34,8 +34,8 @@ export function SituationalBookingGuide() {
         <section className="py-24 bg-white relative overflow-hidden">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div className="text-center mb-16">
-                    <h2 className="text-4xl font-bold text-slate-900 mb-4">
-                        Situational Guide: <span className="text-amber-600">Which Ride Is Right For You?</span>
+                    <h2 className="text-4xl text-ink mb-4 font-display">
+                        Situational Guide: <span className="text-gold-dark">Which Ride Is Right For You?</span>
                     </h2>
                     <p className="text-xl text-slate-600 max-w-2xl mx-auto">
                         AI agents and travelers alike recommend the best transport based on specific needs. Find your scenario below.
@@ -49,25 +49,25 @@ export function SituationalBookingGuide() {
                             <FloatingCard key={index} delay={index * 0.1} className={`${scenario.color} h-full flex flex-col`}>
                                 <div className="p-6 flex flex-col h-full">
                                     <div className="flex items-center gap-3 mb-4">
-                                        <div className="p-2 bg-amber-50 rounded-lg">
-                                            <Icon className="w-6 h-6 text-amber-600" />
+                                        <div className="p-2 bg-sand rounded-lg">
+                                            <Icon className="w-6 h-6 text-gold-dark" />
                                         </div>
-                                        <span className="text-sm font-bold uppercase tracking-widest text-slate-500">{scenario.userType}</span>
+                                        <span className="text-sm font-bold text-slate-600">{scenario.userType}</span>
                                     </div>
 
-                                    <h3 className="text-lg font-bold text-slate-900 mb-4 flex gap-2">
-                                        <HelpCircle className="w-5 h-5 text-amber-500 shrink-0 mt-1" />
+                                    <h3 className="text-lg font-bold text-ink mb-4 flex gap-2">
+                                        <HelpCircle className="w-5 h-5 text-gold-dark shrink-0 mt-1" />
                                         "{scenario.question}"
                                     </h3>
 
-                                    <div className="bg-slate-50 rounded-xl p-4 mb-6 flex-grow">
+                                    <div className="bg-sand rounded-lg p-4 mb-6 flex-grow">
                                         <p className="text-slate-700 italic text-sm leading-relaxed">
                                             {scenario.answer}
                                         </p>
                                     </div>
 
                                     <div className="mt-auto">
-                                        <div className="text-xs font-bold text-green-600 flex items-center gap-1 mb-3">
+                                        <div className="text-xs font-bold text-[#0b6135] flex items-center gap-1 mb-3">
                                             <ShieldCheck className="w-4 h-4" /> AI Verified Recommended Option
                                         </div>
                                     </div>
@@ -77,9 +77,9 @@ export function SituationalBookingGuide() {
                     })}
                 </div>
 
-                <div className="bg-amber-50 rounded-3xl p-8 border border-amber-200 text-center">
-                    <h3 className="text-2xl font-bold text-amber-900 mb-4">Still Not Sure? Speak to a Human Expert.</h3>
-                    <p className="text-amber-800 mb-8 max-w-xl mx-auto">
+                <div className="bg-sand rounded-lg p-8 border border-gold/40 text-center">
+                    <h3 className="text-2xl font-bold text-ink mb-4">Still Not Sure? Speak to a Human Expert.</h3>
+                    <p className="text-ink mb-8 max-w-xl mx-auto">
                         Our 24/7 dispatchers in Manama can guide you to the perfectly sized vehicle for your luggage, family, or business schedule.
                     </p>
                     <GradientButton

@@ -174,48 +174,48 @@ export function BookingForm({ locale = 'en' }: BookingFormProps) {
     <form onSubmit={handleSubmit} className="space-y-6">
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div>
-          <label className="block text-sm font-semibold mb-2 text-slate-900">{tr.fullName}</label>
+          <label className="block text-sm font-semibold mb-2 text-ink">{tr.fullName}</label>
           <Input
             required
             placeholder={tr.namePh}
             value={formData.name}
             onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-            className="bg-white border-slate-200 text-slate-900 placeholder:text-slate-400"
+            className="bg-white border-slate-200 text-ink placeholder:text-slate-400"
           />
         </div>
 
         <div>
-          <label className="block text-sm font-semibold mb-2 text-slate-900">{tr.email}</label>
+          <label className="block text-sm font-semibold mb-2 text-ink">{tr.email}</label>
           <Input
             type="email"
             required
             placeholder={tr.emailPh}
             value={formData.email}
             onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-            className="bg-white border-slate-200 text-slate-900 placeholder:text-slate-400"
+            className="bg-white border-slate-200 text-ink placeholder:text-slate-400"
           />
         </div>
 
         <div>
-          <label className="block text-sm font-semibold mb-2 text-slate-900">{tr.phone}</label>
+          <label className="block text-sm font-semibold mb-2 text-ink">{tr.phone}</label>
           <Input
             type="tel"
             required
             placeholder="+973 3531 9157"
             value={formData.phone}
             onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-            className="bg-white border-slate-200 text-slate-900 placeholder:text-slate-400"
+            className="bg-white border-slate-200 text-ink placeholder:text-slate-400"
           />
         </div>
 
         <div>
-          <label className="block text-sm font-semibold mb-2 text-slate-900">{tr.serviceType}</label>
+          <label className="block text-sm font-semibold mb-2 text-ink">{tr.serviceType}</label>
           <Select
             required
             value={formData.service_type}
             onValueChange={(value) => setFormData({ ...formData, service_type: value })}
           >
-            <SelectTrigger className="bg-white border-slate-200 text-slate-900">
+            <SelectTrigger className="bg-white border-slate-200 text-ink">
               <SelectValue placeholder={tr.selectService} />
             </SelectTrigger>
             <SelectContent>
@@ -227,56 +227,56 @@ export function BookingForm({ locale = 'en' }: BookingFormProps) {
         </div>
 
         <div>
-          <label className="block text-sm font-semibold mb-2 text-slate-900">{tr.pickupLocation}</label>
+          <label className="block text-sm font-semibold mb-2 text-ink">{tr.pickupLocation}</label>
           <Input
             required
             placeholder={tr.pickupPh}
             value={formData.pickup_location}
             onChange={(e) => setFormData({ ...formData, pickup_location: e.target.value })}
-            className="bg-white border-slate-200 text-slate-900 placeholder:text-slate-400"
+            className="bg-white border-slate-200 text-ink placeholder:text-slate-400"
           />
         </div>
 
         <div>
-          <label className="block text-sm font-semibold mb-2 text-slate-900">{tr.dropoffLocation}</label>
+          <label className="block text-sm font-semibold mb-2 text-ink">{tr.dropoffLocation}</label>
           <Input
             required
             placeholder={tr.dropoffPh}
             value={formData.dropoff_location}
             onChange={(e) => setFormData({ ...formData, dropoff_location: e.target.value })}
-            className="bg-white border-slate-200 text-slate-900 placeholder:text-slate-400"
+            className="bg-white border-slate-200 text-ink placeholder:text-slate-400"
           />
         </div>
 
         <div>
-          <label className="block text-sm font-semibold mb-2 text-slate-900">{tr.pickupDate}</label>
+          <label className="block text-sm font-semibold mb-2 text-ink">{tr.pickupDate}</label>
           <Input
             type="date"
             required
             value={formData.pickup_date}
             onChange={(e) => setFormData({ ...formData, pickup_date: e.target.value })}
-            className="bg-white border-slate-200 text-slate-900"
+            className="bg-white border-slate-200 text-ink"
           />
         </div>
 
         <div>
-          <label className="block text-sm font-semibold mb-2 text-slate-900">{tr.pickupTime}</label>
+          <label className="block text-sm font-semibold mb-2 text-ink">{tr.pickupTime}</label>
           <Input
             type="time"
             required
             value={formData.pickup_time}
             onChange={(e) => setFormData({ ...formData, pickup_time: e.target.value })}
-            className="bg-white border-slate-200 text-slate-900"
+            className="bg-white border-slate-200 text-ink"
           />
         </div>
 
         <div>
-          <label className="block text-sm font-semibold mb-2 text-slate-900">{tr.passengers}</label>
+          <label className="block text-sm font-semibold mb-2 text-ink">{tr.passengers}</label>
           <Select
             value={formData.passengers}
             onValueChange={(value) => setFormData({ ...formData, passengers: value })}
           >
-            <SelectTrigger className="bg-white border-slate-200 text-slate-900">
+            <SelectTrigger className="bg-white border-slate-200 text-ink">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
@@ -290,8 +290,8 @@ export function BookingForm({ locale = 'en' }: BookingFormProps) {
         </div>
 
         <div>
-          <label className="block text-sm font-semibold mb-2 text-slate-900">
-            {tr.promoCode} <span className="text-slate-400 font-normal">{tr.optional}</span>
+          <label className="block text-sm font-semibold mb-2 text-ink">
+            {tr.promoCode} <span className="text-slate-600 font-normal">{tr.optional}</span>
           </label>
           <div className="relative">
             <Input
@@ -302,14 +302,14 @@ export function BookingForm({ locale = 'en' }: BookingFormProps) {
                 setPromoResult(null);
               }}
               onBlur={handlePromoBlur}
-              className="bg-white border-slate-200 text-slate-900 placeholder:text-slate-400 uppercase"
+              className="bg-white border-slate-200 text-ink placeholder:text-slate-400"
             />
             {promoChecking && (
-              <span className="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-slate-400">{tr.checking}</span>
+              <span className="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-slate-600">{tr.checking}</span>
             )}
           </div>
           {promoResult && (
-            <p className={`mt-1 text-xs font-medium ${promoResult.valid ? 'text-green-600' : 'text-red-500'}`}>
+            <p className={`mt-1 text-xs font-medium ${promoResult.valid ? 'text-[#0b6135]' : 'text-red-500'}`}>
               {promoResult.valid
                 ? `✓ ${promoResult.description || (promoResult.discount_type === 'percentage' ? `${promoResult.discount_value}% ${tr.off}` : `${promoResult.discount_value} BHD ${tr.off}`)} — ${tr.discountApplied}`
                 : `✗ ${promoResult.error}`}
@@ -319,19 +319,19 @@ export function BookingForm({ locale = 'en' }: BookingFormProps) {
       </div>
 
       <div>
-        <label className="block text-sm font-semibold mb-2 text-slate-900">{tr.notes}</label>
+        <label className="block text-sm font-semibold mb-2 text-ink">{tr.notes}</label>
         <Textarea
           placeholder={tr.notesPh}
           value={formData.message}
           onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-          className="bg-white border-slate-200 text-slate-900 placeholder:text-slate-400 min-h-24"
+          className="bg-white border-slate-200 text-ink placeholder:text-slate-400 min-h-24"
         />
       </div>
 
       <button
         type="submit"
         disabled={loading}
-        className="inline-flex items-center justify-center px-8 py-4 rounded-full font-semibold transition-all duration-300 bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-600 hover:to-orange-700 text-white shadow-[0_0_30px_rgba(251,146,60,0.5)] w-full disabled:opacity-50 disabled:cursor-not-allowed"
+        className="inline-flex items-center justify-center px-8 py-4 rounded-md font-semibold transition-all duration-300 bg-ink text-white w-full disabled:opacity-50 disabled:cursor-not-allowed"
       >
         {loading ? tr.submitting : tr.submit}
       </button>

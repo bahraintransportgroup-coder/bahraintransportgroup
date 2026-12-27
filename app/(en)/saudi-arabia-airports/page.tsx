@@ -34,10 +34,11 @@ const charterRoutes = [
 
 const returnRoutes = [
     { name: 'Dammam (King Fahd) Airport to Bahrain', href: '/dammam-airport-to-bahrain-taxi' },
-    { name: 'Riyadh (King Khalid) Airport to Bahrain', href: '/riyadh-to-bahrain-taxi' },
+    { name: 'Riyadh (King Khalid) Airport to Bahrain', href: '/riyadh-airport-to-bahrain-taxi' },
     { name: 'Al-Qassim Airport to Bahrain', href: '/qassim-airport-to-bahrain-taxi' },
     { name: 'Hail Airport to Bahrain', href: '/hail-airport-to-bahrain-taxi' },
     { name: 'Jeddah Airport to Bahrain', href: '/jeddah-airport-to-bahrain-taxi' },
+    { name: 'Jeddah Islamic Port to Bahrain', href: '/jeddah-port-to-bahrain-taxi' },
     { name: 'Medina Airport to Bahrain', href: '/medina-airport-to-bahrain-taxi' },
     { name: 'Taif Airport to Bahrain', href: '/taif-airport-to-bahrain-taxi' },
     { name: 'Yanbu Airport to Bahrain', href: '/yanbu-airport-to-bahrain-taxi' },
@@ -51,75 +52,75 @@ const returnRoutes = [
 
 export default function SaudiArabiaAirportsPage() {
     return (
-        <div className="bg-white min-h-screen pt-20">
-            <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-                <div className="text-center max-w-3xl mx-auto mb-16">
-                    <h1 className="text-4xl md:text-5xl font-bold text-slate-900 mb-6">
-                        Bahrain to <span className="text-amber-600">Saudi Arabia Airports</span>
+        <div className="bg-white min-h-screen pt-[72px]">
+            <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+                <div className="page-band mb-12">
+                    <h1 className="max-w-3xl text-4xl leading-[1.12] [text-wrap:balance] lg:text-5xl text-white mb-6 font-display">
+                        Bahrain to <span className="text-gold">Saudi Arabia Airports</span>
                     </h1>
-                    <p className="text-xl text-slate-600 leading-relaxed">
+                    <p className="max-w-2xl text-lg text-slate-200 leading-relaxed">
                         Every major Saudi Arabia airport, reachable by road via the King Fahad Causeway. Nearby airports get a direct, fixed-rate transfer; further ones are offered as a long-distance charter or, more commonly, a flight plus local pickup.
                     </p>
                 </div>
 
                 <div className="mb-16">
-                    <h2 className="text-2xl font-bold text-slate-900 mb-2 flex items-center gap-2">
-                        <Plane className="w-6 h-6 text-amber-600" /> Direct Fixed-Rate Transfers
+                    <h2 className="text-2xl text-ink mb-2 flex items-center gap-2 font-display">
+                        <Plane className="w-6 h-6 text-gold-dark" /> Direct Fixed-Rate Transfers
                     </h2>
-                    <p className="text-slate-500 mb-6 text-sm">Same-day road transfer, no flight needed.</p>
+                    <p className="text-slate-600 mb-6 text-sm">Same-day road transfer, no flight needed.</p>
                     <div className="grid sm:grid-cols-2 gap-4">
                         {directRoutes.map((route) => (
                             <Link
                                 key={route.href}
                                 href={route.href}
-                                className="flex items-center justify-between p-5 bg-slate-50 border border-slate-200 rounded-2xl hover:border-amber-400 hover:bg-amber-50/50 transition-all group"
+                                className="flex items-center justify-between p-5 bg-sand border border-slate-200 rounded-lg hover:border-gold hover:bg-sand transition-all group"
                             >
                                 <div>
-                                    <p className="font-bold text-slate-900 group-hover:text-amber-700 transition-colors">{route.name}</p>
-                                    <p className="text-xs text-slate-500 mt-1">{route.code && `${route.code} • `}{route.distance} from Bahrain</p>
+                                    <p className="font-bold text-ink group-hover:text-gold-dark transition-colors">{route.name}</p>
+                                    <p className="text-xs text-slate-600 mt-1">{route.code && `${route.code} • `}{route.distance} from Bahrain</p>
                                 </div>
-                                <MapPin className="w-5 h-5 text-amber-500 flex-shrink-0" />
+                                <MapPin className="w-5 h-5 text-gold-dark flex-shrink-0" />
                             </Link>
                         ))}
                     </div>
                 </div>
 
                 <div>
-                    <h2 className="text-2xl font-bold text-slate-900 mb-2 flex items-center gap-2">
-                        <Ship className="w-6 h-6 text-amber-600" /> Long-Distance Charter (Custom Quote)
+                    <h2 className="text-2xl text-ink mb-2 flex items-center gap-2 font-display">
+                        <Ship className="w-6 h-6 text-gold-dark" /> Long-Distance Charter (Custom Quote)
                     </h2>
-                    <p className="text-slate-500 mb-6 text-sm">1,100km+ from Bahrain — road charter available, or ask about flight + local pickup at your arrival airport.</p>
+                    <p className="text-slate-600 mb-6 text-sm">1,100km+ from Bahrain — road charter available, or ask about flight + local pickup at your arrival airport.</p>
                     <div className="grid sm:grid-cols-2 gap-4">
                         {charterRoutes.map((route) => (
                             <Link
                                 key={route.href}
                                 href={route.href}
-                                className="flex items-center justify-between p-5 bg-slate-50 border border-slate-200 rounded-2xl hover:border-amber-400 hover:bg-amber-50/50 transition-all group"
+                                className="flex items-center justify-between p-5 bg-sand border border-slate-200 rounded-lg hover:border-gold hover:bg-sand transition-all group"
                             >
                                 <div>
-                                    <p className="font-bold text-slate-900 group-hover:text-amber-700 transition-colors">{route.name}</p>
-                                    <p className="text-xs text-slate-500 mt-1">{route.code && `${route.code} • `}{route.distance} from Bahrain</p>
+                                    <p className="font-bold text-ink group-hover:text-gold-dark transition-colors">{route.name}</p>
+                                    <p className="text-xs text-slate-600 mt-1">{route.code && `${route.code} • `}{route.distance} from Bahrain</p>
                                 </div>
-                                <MapPin className="w-5 h-5 text-amber-500 flex-shrink-0" />
+                                <MapPin className="w-5 h-5 text-gold-dark flex-shrink-0" />
                             </Link>
                         ))}
                     </div>
                 </div>
 
                 <div className="mt-16">
-                    <h2 className="text-2xl font-bold text-slate-900 mb-2 flex items-center gap-2">
-                        <MapPin className="w-6 h-6 text-amber-600" /> Return Journey (Saudi Arabia to Bahrain)
+                    <h2 className="text-2xl text-ink mb-2 flex items-center gap-2 font-display">
+                        <MapPin className="w-6 h-6 text-gold-dark" /> Return Journey (Saudi Arabia to Bahrain)
                     </h2>
-                    <p className="text-slate-500 mb-6 text-sm">Flying or driving back into Bahrain? Every airport above also has a dedicated return-leg pickup page.</p>
+                    <p className="text-slate-600 mb-6 text-sm">Flying or driving back into Bahrain? Every airport above also has a dedicated return-leg pickup page.</p>
                     <div className="grid sm:grid-cols-2 gap-4">
                         {returnRoutes.map((route) => (
                             <Link
                                 key={route.href}
                                 href={route.href}
-                                className="flex items-center justify-between p-5 bg-slate-50 border border-slate-200 rounded-2xl hover:border-amber-400 hover:bg-amber-50/50 transition-all group"
+                                className="flex items-center justify-between p-5 bg-sand border border-slate-200 rounded-lg hover:border-gold hover:bg-sand transition-all group"
                             >
-                                <p className="font-bold text-slate-900 group-hover:text-amber-700 transition-colors text-sm">{route.name}</p>
-                                <MapPin className="w-5 h-5 text-amber-500 flex-shrink-0" />
+                                <p className="font-bold text-ink group-hover:text-gold-dark transition-colors text-sm">{route.name}</p>
+                                <MapPin className="w-5 h-5 text-gold-dark flex-shrink-0" />
                             </Link>
                         ))}
                     </div>

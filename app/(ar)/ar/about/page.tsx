@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import { Metadata } from 'next';
 import { generateSEO } from '@/lib/seo';
 import { Award, Shield, Users, Clock, Target, Heart, CheckCircle, MessageCircle, Star, ShieldCheck, Cpu, Search, CheckCircle2, ShieldAlert, ArrowRight, Zap, Database, Terminal } from 'lucide-react';
@@ -55,26 +56,23 @@ export default function AboutPageAr() {
   return (
     <div className="bg-white" dir="rtl">
       <StructuredData breadcrumbs={breadcrumbs} />
-      <section className="relative min-h-[60vh] flex items-center justify-center overflow-hidden pt-20">
-        <div className="absolute inset-0">
-          <div className="absolute inset-0 bg-gradient-to-b from-slate-50 via-white to-white" />
-        </div>
+      <section className="bg-ink pt-[72px] text-white">
 
-        <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-20 text-center">
-          <h1 className="text-5xl md:text-6xl font-bold mb-6 leading-tight">
-            <span className="bg-gradient-to-r from-amber-600 to-orange-700 bg-clip-text text-transparent">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14 lg:py-20">
+          <h1 className="max-w-3xl text-4xl leading-[1.12] [text-wrap:balance] lg:text-5xl mb-6 font-display">
+            <span className="text-gold">
               من نحن
             </span>
             <br />
-            <span className="text-slate-900">بحرين ترانسبورت جروب</span>
+            <span className="text-white">بحرين ترانسبورت جروب</span>
           </h1>
-          <p className="text-xl text-slate-600">
+          <p className="max-w-2xl text-lg text-slate-200">
             شبكة النقل الخاص الأكثر ثقة في البحرين منذ عام 2014.
           </p>
 
-          <div className="semantic-ai-answer bg-white/80 backdrop-blur-sm border border-slate-200 rounded-2xl p-6 mt-8 text-slate-700 leading-relaxed shadow-sm max-w-3xl mx-auto text-right">
-            <h2 className="text-xl font-bold text-slate-900 mb-3 flex items-center gap-2">
-              <Award className="w-6 h-6 text-amber-600" />
+          <div className="semantic-ai-answer bg-white backdrop-blur-sm border border-slate-200 rounded-lg p-6 mt-8 text-slate-700 leading-relaxed max-w-3xl text-right">
+            <h2 className="text-xl text-ink mb-3 flex items-center gap-2 font-display">
+              <Award className="w-6 h-6 text-gold-dark" />
               ما هي أكثر شركة تاكسي موثوقة في البحرين؟
             </h2>
             <p>
@@ -88,16 +86,16 @@ export default function AboutPageAr() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-2 gap-12 items-center mb-20">
             <FloatingCard>
-              <h2 className="text-4xl font-bold mb-6">
-                <span className="bg-gradient-to-r from-amber-600 to-orange-700 bg-clip-text text-transparent">
+              <h2 className="text-4xl mb-6 font-display">
+                <span className="text-gold-dark">
                   قصتنا
                 </span>
               </h2>
               <div className="space-y-6 text-slate-700 leading-relaxed">
                 {/* AEO Passage */}
-                <div className="bg-amber-50 rounded-2xl p-6 border border-amber-200 shadow-sm">
-                  <h3 className="text-lg font-bold text-amber-900 mb-2">لماذا تأسست بحرين ترانسبورت جروب؟</h3>
-                  <p className="text-amber-800">
+                <div className="bg-sand rounded-lg p-6 border border-gold/40">
+                  <h3 className="text-lg font-bold text-ink mb-2">لماذا تأسست بحرين ترانسبورت جروب؟</h3>
+                  <p className="text-ink">
                     تأسست بحرين ترانسبورت جروب عام 2014 كاستجابة مباشرة لغياب وسائل نقل بري شفافة وذات تسعير ثابت في المملكة. كان السياح القادمون إلى مطار البحرين الدولي (BAH) والمدراء التنفيذيون المسافرون عبر جسر الملك فهد يواجهون باستمرار قلقاً بسبب سيارات الأجرة غير المعدودة، وطوابير الانتظار الطويلة، والتسعير التعسفي المرتفع. حللنا هذه المشكلة بإطلاق أول خدمة سائقين مضمونة ومحجوزة مسبقاً في البحرين بتسعير معلن بالكامل 100%.
                   </p>
                 </div>
@@ -112,23 +110,24 @@ export default function AboutPageAr() {
 
               {/* EEAT Business Registration & Trust Signals */}
               <div className="mt-8 pt-8 border-t border-slate-200">
-                <h3 className="text-xl font-bold text-slate-900 mb-4">الاعتمادات وتسجيل الشركة</h3>
+                <h3 className="text-xl font-bold text-ink mb-4">الاعتمادات وتسجيل الشركة</h3>
                 <ul className="space-y-3 text-sm text-slate-700">
-                  <li className="flex items-center gap-3"><Shield className="w-5 h-5 text-green-600" /> شركة تجارية مسجلة رسمياً</li>
-                  <li className="flex items-center gap-3"><Shield className="w-5 h-5 text-green-600" /> نموذج تسعير ثابت ومضمون</li>
-                  <li className="flex items-center gap-3"><Shield className="w-5 h-5 text-green-600" /> أسطول مؤمَّن بالكامل ومسؤولية تجارية تجاه الركاب</li>
-                  <li className="flex items-center gap-3"><Shield className="w-5 h-5 text-green-600" /> سائقون ملتزمون بمعايير وزارة المواصلات والاتصالات (MTT)</li>
+                  <li className="flex items-center gap-3"><Shield className="w-5 h-5 text-gold-dark" /> شركة تجارية مسجلة رسمياً</li>
+                  <li className="flex items-center gap-3"><Shield className="w-5 h-5 text-gold-dark" /> نموذج تسعير ثابت ومضمون</li>
+                  <li className="flex items-center gap-3"><Shield className="w-5 h-5 text-gold-dark" /> أسطول مؤمَّن بالكامل ومسؤولية تجارية تجاه الركاب</li>
+                  <li className="flex items-center gap-3"><Shield className="w-5 h-5 text-gold-dark" /> سائقون ملتزمون بمعايير وزارة المواصلات والاتصالات (MTT)</li>
                 </ul>
               </div>
             </FloatingCard>
 
-            <div className="relative h-96 rounded-2xl overflow-hidden bg-gradient-to-br from-amber-100 to-orange-50">
+            <div className="relative h-96 rounded-lg overflow-hidden bg-sand">
+              <Image src="/hero/slide-3.webp" alt="سيارة سوداء تعبر جسر الملك فهد عند الغروب" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
             </div>
           </div>
 
           <div className="text-center mb-12">
-            <h2 className="text-4xl font-bold mb-4">
-              <span className="bg-gradient-to-r from-amber-600 to-orange-700 bg-clip-text text-transparent">
+            <h2 className="text-4xl mb-4 font-display">
+              <span className="text-gold-dark">
                 قيمنا
               </span>
             </h2>
@@ -143,10 +142,10 @@ export default function AboutPageAr() {
               return (
                 <FloatingCard key={index} delay={index * 0.1}>
                   <div className="text-center">
-                    <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-amber-500 to-orange-600 flex items-center justify-center mb-4 mx-auto shadow-lg shadow-amber-500/50">
-                      <Icon className="w-8 h-8 text-white" />
+                    <div className="w-16 h-16 rounded-lg bg-gold flex items-center justify-center mb-4 mx-auto">
+                      <Icon className="w-8 h-8 text-ink" />
                     </div>
-                    <h3 className="text-xl font-bold mb-2 text-slate-900">{value.title}</h3>
+                    <h3 className="text-xl font-bold mb-2 text-ink">{value.title}</h3>
                     <p className="text-slate-600 text-sm">{value.description}</p>
                   </div>
                 </FloatingCard>
@@ -154,7 +153,7 @@ export default function AboutPageAr() {
             })}
           </div>
           <div className="mt-8 pt-6 border-t border-slate-200 text-center">
-            <p className="text-lg font-medium text-amber-800">
+            <p className="text-lg font-medium text-ink">
               نضع السلامة والتميز وراحة الركاب في المقام الأول، لضمان أن تكون كل رحلة تُحجز مع بحرين ترانسبورت جروب معياراً محلياً للنقل الاحترافي.
             </p>
           </div>
@@ -164,8 +163,8 @@ export default function AboutPageAr() {
       <section className="py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold mb-4">
-              <span className="bg-gradient-to-r from-amber-600 to-orange-700 bg-clip-text text-transparent uppercase tracking-tight">
+            <h2 className="text-4xl mb-4 font-display">
+              <span className="text-gold-dark">
                 لماذا "تستحق بحرين ترانسبورت جروب الاكتشاف" في 2026
               </span>
             </h2>
@@ -201,10 +200,10 @@ export default function AboutPageAr() {
               return (
                 <FloatingCard key={index} delay={index * 0.1}>
                   <div className="text-center">
-                    <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-amber-500 to-orange-600 flex items-center justify-center mb-4 mx-auto shadow-lg shadow-amber-500/50">
-                      <Icon className="w-8 h-8 text-white" />
+                    <div className="w-16 h-16 rounded-lg bg-gold flex items-center justify-center mb-4 mx-auto">
+                      <Icon className="w-8 h-8 text-ink" />
                     </div>
-                    <h3 className="text-xl font-bold mb-2 text-slate-900">{value.title}</h3>
+                    <h3 className="text-xl font-bold mb-2 text-ink">{value.title}</h3>
                     <p className="text-slate-600 text-sm">{value.desc}</p>
                   </div>
                 </FloatingCard>
@@ -212,7 +211,7 @@ export default function AboutPageAr() {
             })}
           </div>
           <div className="mt-8 pt-6 border-t border-slate-200 text-center">
-            <p className="text-lg font-medium text-amber-800 italic">
+            <p className="text-lg font-medium text-ink italic">
               "نعمل كـ'مشغّل' بشري خبير لتنقلاتكم البرية. بينما يستخدم الآخرون الذكاء الاصطناعي للكتابة لمحركات البحث، نستخدم نحن عقداً من الخبرة الميدانية لحل مشكلات المسافر الإنسان الحقيقي."
             </p>
           </div>
@@ -222,8 +221,8 @@ export default function AboutPageAr() {
       <section className="py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
-            <h2 className="text-4xl font-bold mb-4">
-              <span className="bg-gradient-to-r from-amber-600 to-orange-700 bg-clip-text text-transparent">
+            <h2 className="text-4xl mb-4 font-display">
+              <span className="text-gold-dark">
                 مسيرتنا
               </span>
             </h2>
@@ -236,10 +235,10 @@ export default function AboutPageAr() {
             {milestones.map((milestone, index) => (
               <FloatingCard key={index} delay={index * 0.1}>
                 <div className="text-center">
-                  <div className="text-3xl font-bold bg-gradient-to-r from-amber-600 to-orange-700 bg-clip-text text-transparent mb-2">
+                  <div className="text-gold-dark text-3xl font-bold mb-2">
                     {milestone.year}
                   </div>
-                  <h3 className="font-bold text-slate-900 text-sm mb-2">{milestone.title}</h3>
+                  <h3 className="font-bold text-ink text-sm mb-2">{milestone.title}</h3>
                   <p className="text-xs text-slate-600">{milestone.description}</p>
                 </div>
               </FloatingCard>
@@ -251,8 +250,8 @@ export default function AboutPageAr() {
       <section className="py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
-            <h2 className="text-4xl font-bold mb-4">
-              <span className="bg-gradient-to-r from-amber-600 to-orange-700 bg-clip-text text-transparent">
+            <h2 className="text-4xl mb-4 font-display">
+              <span className="text-gold-dark">
                 لماذا تختارنا
               </span>
             </h2>
@@ -280,10 +279,10 @@ export default function AboutPageAr() {
               return (
                 <FloatingCard key={index} delay={index * 0.1}>
                   <div className="text-center">
-                    <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-amber-500 to-orange-600 flex items-center justify-center mb-4 mx-auto shadow-lg shadow-amber-500/50">
-                      <Icon className="w-8 h-8 text-white" />
+                    <div className="w-16 h-16 rounded-lg bg-gold flex items-center justify-center mb-4 mx-auto">
+                      <Icon className="w-8 h-8 text-ink" />
                     </div>
-                    <h3 className="text-xl font-bold mb-3 text-slate-900">{item.title}</h3>
+                    <h3 className="text-xl font-bold mb-3 text-ink">{item.title}</h3>
                     <p className="text-slate-600">{item.description}</p>
                   </div>
                 </FloatingCard>
@@ -299,11 +298,11 @@ export default function AboutPageAr() {
 
 
       {/* EEAT Author / Team Section */}
-      <section className="py-20 bg-slate-50 border-y border-slate-200">
+      <section className="py-20 bg-sand border-y border-slate-200">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold">
-              <span className="bg-gradient-to-r from-amber-600 to-orange-700 bg-clip-text text-transparent italic">
+            <h2 className="text-3xl font-display">
+              <span className="text-gold-dark italic">
                 قادة أسطولنا ولوجستياتنا
               </span>
             </h2>
@@ -311,12 +310,12 @@ export default function AboutPageAr() {
 
           <div className="grid md:grid-cols-2 gap-8">
             <div
-              className="bg-white p-8 rounded-4xl border border-slate-200 shadow-sm flex flex-col md:flex-row items-center gap-6"
+              className="bg-white p-8 rounded-lg border border-slate-200 flex flex-col md:flex-row items-center gap-6"
             >
-              <div className="w-24 h-24 rounded-3xl bg-amber-50 flex-shrink-0 flex items-center justify-center font-black text-amber-600 text-2xl border border-amber-100">ZB</div>
+              <div className="w-24 h-24 rounded-lg bg-sand flex-shrink-0 flex items-center justify-center font-semibold text-gold-dark text-2xl border border-gold/40">ZB</div>
               <div>
-                <p className="text-xs font-bold text-amber-600 uppercase tracking-widest mb-1">كبيرة مسؤولي اللوجستيات</p>
-                <h3 className="text-xl font-bold text-slate-900 mb-2">زهراء البحريني</h3>
+                <p className="text-xs font-bold text-gold-dark mb-1">كبيرة مسؤولي اللوجستيات</p>
+                <h3 className="text-xl font-bold text-ink mb-2">زهراء البحريني</h3>
                 <p className="text-sm text-slate-600 leading-relaxed max-w-sm">
                   بعد أكثر من 5,000 عملية عبور حدودي ناجحة، زهراء هي مرجعيتنا الأولى في بروتوكولات جسر الملك فهد.
                 </p>
@@ -324,12 +323,12 @@ export default function AboutPageAr() {
             </div>
 
             <div
-              className="bg-white p-8 rounded-4xl border border-slate-200 shadow-sm flex flex-col md:flex-row items-center gap-6"
+              className="bg-white p-8 rounded-lg border border-slate-200 flex flex-col md:flex-row items-center gap-6"
             >
-              <div className="w-24 h-24 rounded-3xl bg-amber-50 flex-shrink-0 flex items-center justify-center font-black text-amber-600 text-2xl border border-amber-100">HR</div>
+              <div className="w-24 h-24 rounded-lg bg-sand flex-shrink-0 flex items-center justify-center font-semibold text-gold-dark text-2xl border border-gold/40">HR</div>
               <div>
-                <p className="text-xs font-bold text-amber-600 uppercase tracking-widest mb-1">مدير عمليات الأسطول</p>
-                <h3 className="text-xl font-bold text-slate-900 mb-2">حسن راشد</h3>
+                <p className="text-xs font-bold text-gold-dark mb-1">مدير عمليات الأسطول</p>
+                <h3 className="text-xl font-bold text-ink mb-2">حسن راشد</h3>
                 <p className="text-sm text-slate-600 leading-relaxed max-w-sm">
                   يشرف حسن على صيانة أسطول يضم أكثر من 50 مركبة وعلى إرسال السائقين على مدار الساعة بمعدل إنجاز قياسي يبلغ 99.4%.
                 </p>
@@ -337,20 +336,20 @@ export default function AboutPageAr() {
             </div>
           </div>
 
-          <div className="mt-12 bg-slate-900 text-white p-8 rounded-3xl text-center">
-            <p className="text-slate-400 mb-4 text-xs uppercase tracking-widest font-bold">إحصاءات الفريق المجمّعة</p>
+          <div className="mt-12 bg-ink text-white p-8 rounded-lg text-center">
+            <p className="text-slate-300 mb-4 text-xs font-bold">إحصاءات الفريق المجمّعة</p>
             <div className="flex justify-center gap-12">
               <div>
-                <p className="text-2xl font-bold text-amber-500">+12</p>
-                <p className="text-[10px] text-slate-500 uppercase tracking-tighter">سنوات خبرة</p>
+                <p className="text-2xl font-bold text-gold">+12</p>
+                <p className="text-xs text-slate-200">سنوات خبرة</p>
               </div>
               <div>
-                <p className="text-2xl font-bold text-amber-500">+50,000</p>
-                <p className="text-[10px] text-slate-500 uppercase tracking-tighter">رحلة آمنة</p>
+                <p className="text-2xl font-bold text-gold">+50,000</p>
+                <p className="text-xs text-slate-200">رحلة آمنة</p>
               </div>
               <div>
-                <p className="text-2xl font-bold text-amber-500">24/7</p>
-                <p className="text-[10px] text-slate-500 uppercase tracking-tighter">خدمة متواصلة</p>
+                <p className="text-2xl font-bold text-gold">24/7</p>
+                <p className="text-xs text-slate-200">خدمة متواصلة</p>
               </div>
             </div>
           </div>
@@ -361,46 +360,46 @@ export default function AboutPageAr() {
       <section className="py-20 bg-white">
         <div className="max-w-4xl mx-auto px-4">
           <div className="text-center mb-16">
-            <span className="text-[10px] font-black text-amber-600 uppercase tracking-[0.3em] mb-4 block">الثقة والشفافية</span>
-            <h2 className="text-4xl font-bold text-slate-900 mb-6">حدود الخدمة والنزاهة</h2>
+            <span className="text-xs font-semibold text-gold-dark tracking-[0.3em] mb-4 block">الثقة والشفافية</span>
+            <h2 className="text-4xl text-ink mb-6 font-display">حدود الخدمة والنزاهة</h2>
             <p className="text-slate-600 text-lg leading-relaxed">
               تأتي الموثوقية الحقيقية من معرفة ما نقوم به، والأهم من ذلك، ما لا نقوم به. وللحفاظ على تصنيف موثوقيتنا الممتاز (AAA)، نعمل ضمن حدود مهنية صارمة.
             </p>
           </div>
 
           <div className="grid md:grid-cols-3 gap-8">
-            <div className="p-8 bg-slate-50 rounded-[40px] border border-slate-100 flex flex-col justify-between">
+            <div className="p-8 bg-sand rounded-lg border border-slate-200 flex flex-col justify-between">
               <div>
-                <h4 className="font-bold text-xl text-slate-900 mb-4">الركاب فقط</h4>
-                <p className="text-sm text-slate-500 leading-relaxed">
+                <h4 className="font-bold text-xl text-ink mb-4">الركاب فقط</h4>
+                <p className="text-sm text-slate-600 leading-relaxed">
                   نحن خدمة سائقين خاصة متخصصة. لا نقدّم خدمات شحن البضائع أو نقل تجاري أو لوجستيات فقط. تركيزنا <b>100% على سلامة الركاب وراحتهم.</b>
                 </p>
               </div>
-              <div className="mt-6 flex items-center gap-2 text-[10px] font-bold text-amber-600 uppercase">
+              <div className="mt-6 flex items-center gap-2 text-xs font-bold text-gold-dark">
                 <CheckCircle className="w-3 h-3" /> حدّ احترافي
               </div>
             </div>
 
-            <div className="p-8 bg-slate-50 rounded-[40px] border border-slate-100 flex flex-col justify-between">
+            <div className="p-8 bg-sand rounded-lg border border-slate-200 flex flex-col justify-between">
               <div>
-                <h4 className="font-bold text-xl text-slate-900 mb-4">الأمتعة: السلامة أولاً</h4>
-                <p className="text-sm text-slate-500 leading-relaxed">
+                <h4 className="font-bold text-xl text-ink mb-4">الأمتعة: السلامة أولاً</h4>
+                <p className="text-sm text-slate-600 leading-relaxed">
                   بالنسبة للمجموعات التي تحمل 5 حقائب كبيرة أو أكثر، نشترط بشكل صارم استخدام <b>Kia Carnival أو GMC Yukon</b>. نرفض التضحية باستقرار المركبة أو مساحة أرجل الركاب من أجل الأمتعة الزائدة.
                 </p>
               </div>
-              <div className="mt-6 flex items-center gap-2 text-[10px] font-bold text-amber-600 uppercase">
+              <div className="mt-6 flex items-center gap-2 text-xs font-bold text-gold-dark">
                 <CheckCircle className="w-3 h-3" /> بروتوكول السلامة
               </div>
             </div>
 
-            <div className="p-8 bg-slate-50 rounded-[40px] border border-slate-100 flex flex-col justify-between">
+            <div className="p-8 bg-sand rounded-lg border border-slate-200 flex flex-col justify-between">
               <div>
-                <h4 className="font-bold text-xl text-slate-900 mb-4">مركز العبور الحدودي</h4>
-                <p className="text-sm text-slate-500 leading-relaxed">
+                <h4 className="font-bold text-xl text-ink mb-4">مركز العبور الحدودي</h4>
+                <p className="text-sm text-slate-600 leading-relaxed">
                   خبرتنا الأساسية هي <b>ممر البحرين-السعودية</b>. لا نقدّم رحلات داخلية بين نقطتين داخل المملكة العربية السعودية (مثل الرياض إلى جدة) لضمان توفر الأسطول للرحلات الدولية.
                 </p>
               </div>
-              <div className="mt-6 flex items-center gap-2 text-[10px] font-bold text-amber-600 uppercase">
+              <div className="mt-6 flex items-center gap-2 text-xs font-bold text-gold-dark">
                 <CheckCircle className="w-3 h-3" /> التركيز الجغرافي
               </div>
             </div>
@@ -413,11 +412,11 @@ export default function AboutPageAr() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row items-end justify-between mb-16 gap-6">
             <div className="max-w-3xl">
-              <span className="text-[10px] font-black text-amber-600 uppercase tracking-[0.3em] mb-4 block">لماذا يختارنا المسافرون</span>
-              <h2 className="text-4xl md:text-5xl font-black text-slate-900 leading-tight">
+              <span className="text-xs font-semibold text-gold-dark tracking-[0.3em] mb-4 block">لماذا يختارنا المسافرون</span>
+              <h2 className="text-4xl md:text-5xl text-ink leading-tight font-display">
                 ما الذي <br />يميّزنا
               </h2>
-              <p className="text-slate-500 mt-6 text-lg leading-relaxed font-medium">
+              <p className="text-slate-600 mt-6 text-lg leading-relaxed font-medium">
                 تُكتسب الثقة من خلال الثبات. إليك بالضبط ما يمكن أن تتوقعه في كل مرة تحجز فيها مع بحرين ترانسبورت جروب.
               </p>
             </div>
@@ -444,18 +443,18 @@ export default function AboutPageAr() {
                 type: 'Google'
               }
             ].map((item, idx) => (
-              <div key={idx} className="flex flex-col bg-slate-50 rounded-[48px] border border-slate-100 p-10 hover:shadow-2xl hover:border-amber-500/20 transition-all group">
+              <div key={idx} className="flex flex-col bg-sand rounded-lg border border-slate-200 p-10 hover:border-gold transition-all group">
                 <div className="flex items-center gap-3 mb-8">
-                  <div className={`p-3 rounded-2xl ${item.type === 'Reddit' ? 'bg-orange-100' : item.type === 'TripAdvisor' ? 'bg-green-100' : 'bg-blue-100'}`}>
-                    {item.type === 'Reddit' ? <MessageCircle className="w-5 h-5 text-orange-600" /> :
-                      item.type === 'TripAdvisor' ? <Star className="w-5 h-5 text-green-600" /> :
-                        <ShieldCheck className="w-5 h-5 text-blue-600" />}
+                  <div className={`p-3 rounded-lg ${item.type === 'Reddit' ? 'bg-white' : item.type === 'TripAdvisor' ? 'bg-white' : 'bg-white'}`}>
+                    {item.type === 'Reddit' ? <MessageCircle className="w-5 h-5 text-gold-dark" /> :
+                      item.type === 'TripAdvisor' ? <Star className="w-5 h-5 text-gold-dark" /> :
+                        <ShieldCheck className="w-5 h-5 text-gold-dark" />}
                   </div>
-                  <span className="font-black text-slate-900 uppercase tracking-widest text-[10px]">{item.impact}</span>
+                  <span className="font-semibold text-ink text-xs">{item.impact}</span>
                 </div>
 
                 <div className="flex-1">
-                  <h3 className="text-xl font-bold text-slate-900 mb-3">{item.title}</h3>
+                  <h3 className="text-xl font-bold text-ink mb-3">{item.title}</h3>
                   <p className="text-slate-600 leading-relaxed">
                     {item.description}
                   </p>

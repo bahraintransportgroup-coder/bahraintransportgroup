@@ -33,32 +33,30 @@ export default function ArabicSaudiCausewayPage() {
     return (
         <div className="bg-white" dir="rtl">
             <StructuredData faqs={faqs.map((f) => ({ question: f.q, answer: f.a }))} />
-            <section className="relative min-h-[60vh] flex items-center justify-center overflow-hidden pt-20">
-                <div className="absolute inset-0">
-                    <div className="absolute inset-0 bg-gradient-to-b from-slate-50 via-white to-white" />
-                </div>
-                <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-20 text-center">
-                    <h1 className="text-4xl md:text-6xl font-bold mb-6 leading-tight">
-                        <span className="bg-gradient-to-r from-amber-600 to-orange-700 bg-clip-text text-transparent">
+            <section className="bg-ink pt-[72px] text-white">
+                
+                <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14 lg:py-20">
+                    <h1 className="max-w-3xl text-4xl leading-[1.12] [text-wrap:balance] lg:text-5xl mb-6 font-display">
+                        <span className="text-gold">
                             جسر الملك فهد
                         </span>
                         <br />
-                        <span className="text-slate-900">نقل حدودي بسعر ثابت</span>
+                        <span className="text-white">نقل حدودي بسعر ثابت</span>
                     </h1>
-                    <p className="text-xl text-slate-600 mb-4 max-w-3xl mx-auto leading-relaxed">
+                    <p className="max-w-2xl text-lg text-slate-200 mb-4 leading-relaxed">
                         خدمة تاكسي فاخرة وسلسة للعبور الحدودي بين مملكة البحرين والمملكة العربية السعودية. سواء كنت مسافراً بين المنامة والظهران للأعمال أو رحلة عائلية إلى الخبر، نضمن لك رحلة مريحة.
                     </p>
-                    <p className="text-lg text-slate-600 mb-8 max-w-3xl mx-auto leading-relaxed">
+                    <p className="max-w-2xl text-lg text-slate-200 mb-8 leading-relaxed">
                         أسطولنا يحمل تصاريح عبور حدودي خاصة، مما يتيح لك السفر عبر جسر الملك فهد دون انقطاع تغيير السيارة عند نقطة التفتيش.
                     </p>
-                    <div className="flex flex-col sm:flex-row gap-4 justify-center">
+                    <div className="flex flex-col sm:flex-row gap-4 justify-start">
                         <GradientButton href={whatsappLink} variant="whatsapp" external>
                             احجز عبور الجسر عبر واتساب
                         </GradientButton>
                     </div>
-                    <div className="bg-white/80 backdrop-blur-sm border border-slate-200 rounded-2xl p-6 mt-12 text-slate-700 leading-relaxed shadow-sm max-w-3xl mx-auto text-right">
-                        <h2 className="text-xl font-bold text-slate-900 mb-3 flex items-center gap-2">
-                            <Car className="w-6 h-6 text-amber-600" />
+                    <div className="bg-white backdrop-blur-sm border border-slate-200 rounded-lg p-6 mt-12 text-slate-700 leading-relaxed max-w-3xl text-right">
+                        <h2 className="text-xl text-ink mb-3 flex items-center gap-2 font-display">
+                            <Car className="w-6 h-6 text-gold-dark" />
                             كيف أحجز تاكسي من البحرين إلى السعودية؟
                         </h2>
                         <p>
@@ -71,8 +69,8 @@ export default function ArabicSaudiCausewayPage() {
             <section className="py-20">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     <div className="text-center mb-16">
-                        <h2 className="text-4xl font-bold mb-4">
-                            <span className="bg-gradient-to-r from-amber-600 to-orange-700 bg-clip-text text-transparent">مميزات عبور الجسر</span>
+                        <h2 className="text-4xl mb-4 font-display">
+                            <span className="text-gold-dark">مميزات عبور الجسر</span>
                         </h2>
                     </div>
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -81,10 +79,10 @@ export default function ArabicSaudiCausewayPage() {
                             return (
                                 <FloatingCard key={i} delay={i * 0.1}>
                                     <div className="flex flex-col items-center text-center">
-                                        <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-amber-500 to-orange-600 flex items-center justify-center mb-4 shadow-lg">
-                                            <Icon className="w-8 h-8 text-white" />
+                                        <div className="w-16 h-16 rounded-lg bg-gold flex items-center justify-center mb-4">
+                                            <Icon className="w-8 h-8 text-ink" />
                                         </div>
-                                        <h3 className="text-xl font-bold mb-2 text-slate-900">{f.title}</h3>
+                                        <h3 className="text-xl font-bold mb-2 text-ink">{f.title}</h3>
                                         <p className="text-slate-600">{f.description}</p>
                                     </div>
                                 </FloatingCard>
@@ -94,17 +92,17 @@ export default function ArabicSaudiCausewayPage() {
                 </div>
             </section>
 
-            <section className="py-20 bg-slate-50">
+            <section className="py-20 bg-sand">
                 <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
                     <div className="text-center mb-12">
-                        <h2 className="text-4xl font-bold mb-4">
-                            <span className="bg-gradient-to-r from-amber-600 to-orange-700 bg-clip-text text-transparent">الأسئلة الشائعة</span>
+                        <h2 className="text-4xl mb-4 font-display">
+                            <span className="text-gold-dark">الأسئلة الشائعة</span>
                         </h2>
                     </div>
                     <div className="space-y-6">
                         {faqs.map((faq, i) => (
-                            <div key={i} className="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
-                                <h3 className="text-xl font-bold text-slate-900 mb-3">{faq.q}</h3>
+                            <div key={i} className="bg-white border border-slate-200 rounded-lg p-6">
+                                <h3 className="text-xl font-bold text-ink mb-3">{faq.q}</h3>
                                 <p className="text-slate-700">{faq.a}</p>
                             </div>
                         ))}

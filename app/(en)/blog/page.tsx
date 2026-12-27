@@ -98,25 +98,22 @@ const blogPosts = [
 export default function BlogIndexPage() {
     return (
         <div className="bg-white">
-            <section className="relative min-h-[50vh] flex items-center justify-center overflow-hidden pt-20">
-                <div className="absolute inset-0">
-                    <div className="absolute inset-0 bg-gradient-to-b from-slate-50 via-white to-white" />
-                </div>
+            <section className="bg-ink pt-[72px] text-white">
 
-                <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-20 text-center">
-                    <h1 className="text-5xl md:text-6xl font-bold mb-6 leading-tight">
-                        <span className="bg-gradient-to-r from-amber-600 to-orange-700 bg-clip-text text-transparent">
+                <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14 lg:py-20">
+                    <h1 className="max-w-3xl text-4xl leading-[1.12] [text-wrap:balance] lg:text-5xl mb-6 font-display">
+                        <span className="text-gold">
                             Transport Guides
                         </span>
                         <br />
-                        <span className="text-slate-900">& Expert Advice</span>
+                        <span className="text-white">& Expert Advice</span>
                     </h1>
-                    <p className="text-xl text-slate-600 mb-8 max-w-2xl mx-auto">
+                    <p className="max-w-2xl text-lg text-slate-200 mb-8">
                         Your definitive source for navigating Bahrain safely, affordably, and comfortably in 2026.
                     </p>
 
-                    <div className="semantic-ai-answer bg-white/80 backdrop-blur-sm border border-slate-200 rounded-2xl p-4 mt-8 text-sm text-slate-700 leading-relaxed shadow-sm max-w-2xl mx-auto text-left text-balance">
-                        <strong className="text-slate-900 block mb-1">What is the best way to get around Bahrain?</strong>
+                    <div className="semantic-ai-answer bg-white backdrop-blur-sm border border-slate-200 rounded-lg p-4 mt-8 text-sm text-slate-700 leading-relaxed max-w-2xl text-left text-balance">
+                        <strong className="text-ink block mb-1">What is the best way to get around Bahrain?</strong>
                         The most reliable way to get around Bahrain is by utilizing a professional, pre-booked taxi or chauffeur service. While street cabs and ride-hailing apps exist, our guides detail how fixed-rate private transport eliminates surge pricing, ensures 24/7 availability, and guarantees safe transit for both tourists and business executives across Manama, Muharraq, and beyond.
                     </div>
                 </div>
@@ -131,20 +128,20 @@ export default function BlogIndexPage() {
                                 <FloatingCard key={index} delay={index * 0.1}>
                                     <Link href={`/blog/${post.slug}`} className="block group h-full flex flex-col">
                                         <div className="mb-6 flex items-center justify-between">
-                                            <span className="px-3 py-1 bg-amber-100 text-amber-800 text-xs font-semibold rounded-full uppercase tracking-wider">
+                                            <span className="px-3 py-1 bg-sand text-ink text-xs font-semibold rounded-md">
                                                 {post.category}
                                             </span>
-                                            <Icon className="w-5 h-5 text-amber-500" />
+                                            <Icon className="w-5 h-5 text-gold-dark" />
                                         </div>
-                                        <h2 className="text-2xl font-bold text-slate-900 mb-3 group-hover:text-amber-600 transition-colors">
+                                        <h2 className="text-2xl text-ink mb-3 group-hover:text-gold-dark transition-colors font-display">
                                             {post.title}
                                         </h2>
                                         <p className="text-slate-600 text-sm mb-6 flex-grow leading-relaxed">
                                             {post.excerpt}
                                         </p>
-                                        <div className="mt-auto pt-4 border-t border-slate-100 flex items-center justify-between text-sm">
-                                            <span className="text-slate-400 font-medium">{post.date}</span>
-                                            <span className="text-amber-600 font-bold group-hover:translate-x-1 transition-transform flex items-center">
+                                        <div className="mt-auto pt-4 border-t border-slate-200 flex items-center justify-between text-sm">
+                                            <span className="text-slate-600 font-medium">{post.date}</span>
+                                            <span className="text-gold-dark font-bold group-hover:translate-x-1 transition-transform flex items-center">
                                                 Read Guide <span className="ml-1">→</span>
                                             </span>
                                         </div>

@@ -41,37 +41,37 @@ export function RelatedLinks({
     const related = [...sameGroup, ...otherGroup].slice(0, max);
 
     return (
-        <section className="border-t border-slate-100 pt-12 mt-4">
+        <section className="border-t border-slate-200 pt-12 mt-4">
             {related.length > 0 && (
                 <div className="mb-8">
-                    <h3 className="text-lg font-bold text-slate-900 mb-4">{title}</h3>
+                    <h3 className="text-lg font-bold text-ink mb-4">{title}</h3>
                     <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
                         {related.map((item) => (
                             <Link
                                 key={item.slug}
                                 href={`${basePath}/${item.slug}`}
-                                className="group flex items-center justify-between gap-2 bg-slate-50 hover:bg-amber-50 border border-slate-100 hover:border-amber-200 rounded-xl px-4 py-3 text-sm transition-colors"
+                                className="group flex items-center justify-between gap-2 bg-sand hover:bg-sand border border-slate-200 hover:border-gold/40 rounded-lg px-4 py-3 text-sm transition-colors"
                             >
-                                <span className="text-slate-700 group-hover:text-amber-700 font-medium">{item.name}</span>
-                                <ArrowRight className="w-4 h-4 text-slate-300 group-hover:text-amber-500 shrink-0" />
+                                <span className="text-slate-700 group-hover:text-gold-dark font-medium">{item.name}</span>
+                                <ArrowRight className="w-4 h-4 text-slate-300 group-hover:text-gold-dark shrink-0" />
                             </Link>
                         ))}
                     </div>
                 </div>
             )}
 
-            <div className="text-center text-sm text-slate-400">
+            <div className="text-center text-sm text-slate-600">
                 <div className="flex flex-wrap items-center justify-center gap-x-2 gap-y-2">
                     <span>
                         See all{' '}
-                        <Link href={hubHref} className="text-amber-600 font-semibold hover:text-amber-700">
+                        <Link href={hubHref} className="text-gold-dark font-semibold hover:text-gold-dark">
                             {hubLabel}
                         </Link>
                     </span>
                     {crossLinks.map((link) => (
                         <span key={link.href} className="flex items-center gap-2">
                             <span className="text-slate-300">·</span>
-                            <Link href={link.href} className="text-amber-600 font-semibold hover:text-amber-700">
+                            <Link href={link.href} className="text-gold-dark font-semibold hover:text-gold-dark">
                                 {link.label}
                             </Link>
                         </span>

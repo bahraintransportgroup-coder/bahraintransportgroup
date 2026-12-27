@@ -21,63 +21,61 @@ export default function CompactRoutePage() {
 
     return (
         <div className="bg-white">
-            <main className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+            <main className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-[104px] pb-20">
                 <Breadcrumbs items={[{ label: 'Saudi Arabia airports', href: '/saudi-arabia-airports' }, { label: 'Hail Airport to Bahrain Taxi' }]} />
-                <header className="mb-12 text-center">
-                    <div className="inline-flex items-center justify-center p-3 bg-amber-100 rounded-full mb-6">
-                        <Plane className="w-8 h-8 text-amber-700" />
-                    </div>
-                    <h1 className="text-4xl md:text-5xl font-bold mb-6 text-slate-900">
-                        Hail Airport to <span className="text-amber-600">Bahrain</span> Taxi
+                <header className="page-band mb-12">
+                    
+                    <h1 className="max-w-3xl text-4xl leading-[1.12] [text-wrap:balance] lg:text-5xl mb-6 text-white font-display">
+                        Hail Airport to <span className="text-gold">Bahrain</span> Taxi
                     </h1>
-                    <p className="text-xl text-slate-600 max-w-2xl mx-auto">
+                    <p className="max-w-2xl text-lg text-slate-200">
                         A fixed-quote, long-distance pickup from Hail International Airport (HAS), approximately 950km to Bahrain.
                     </p>
                 </header>
 
                 <div className="grid md:grid-cols-2 gap-8 mb-12">
-                    <div className="bg-slate-50 p-8 rounded-3xl border border-slate-100 flex flex-col justify-between">
+                    <div className="bg-sand p-8 rounded-lg border border-slate-200 flex flex-col justify-between">
                         <div>
-                            <h2 className="text-2xl font-bold mb-6 flex items-center gap-2">
-                                <Plane className="w-6 h-6 text-amber-600" />
+                            <h2 className="text-2xl mb-6 flex items-center gap-2 font-display">
+                                <Plane className="w-6 h-6 text-gold-dark" />
                                 The Arrival Pickup Protocol
                             </h2>
                             <ul className="space-y-4">
                                 <li className="flex items-start gap-3">
-                                    <CheckCircle className="w-5 h-5 text-green-600 mt-1 flex-shrink-0" />
+                                    <CheckCircle className="w-5 h-5 text-gold-dark mt-1 flex-shrink-0" />
                                     <div>
-                                        <span className="font-bold text-slate-900 block">Flight Tracking</span>
+                                        <span className="font-bold text-ink block">Flight Tracking</span>
                                         <span className="text-sm text-slate-600">We monitor your HAS arrival time and adjust dispatch automatically for delays.</span>
                                     </div>
                                 </li>
                                 <li className="flex items-start gap-3">
-                                    <CheckCircle className="w-5 h-5 text-green-600 mt-1 flex-shrink-0" />
+                                    <CheckCircle className="w-5 h-5 text-gold-dark mt-1 flex-shrink-0" />
                                     <div>
-                                        <span className="font-bold text-slate-900 block">Direct, No-Switch Transit</span>
+                                        <span className="font-bold text-ink block">Direct, No-Switch Transit</span>
                                         <span className="text-sm text-slate-600">Same vehicle across the causeway into Bahrain, roughly 10 hours of driving.</span>
                                     </div>
                                 </li>
                                 <li className="flex items-start gap-3">
-                                    <CheckCircle className="w-5 h-5 text-green-600 mt-1 flex-shrink-0" />
+                                    <CheckCircle className="w-5 h-5 text-gold-dark mt-1 flex-shrink-0" />
                                     <div>
-                                        <span className="font-bold text-slate-900 block">Advance Booking Required</span>
+                                        <span className="font-bold text-ink block">Advance Booking Required</span>
                                         <span className="text-sm text-slate-600">We ask for at least 24-48 hours' notice to schedule a driver for this distance.</span>
                                     </div>
                                 </li>
                             </ul>
                         </div>
                         <div className="mt-8 pt-8 border-t border-slate-200">
-                            <p className="text-xs text-slate-400 italic">"We track your flight number so a delayed landing in Hail never leaves you waiting at an empty curb."</p>
+                            <p className="text-xs text-slate-600 italic">"We track your flight number so a delayed landing in Hail never leaves you waiting at an empty curb."</p>
                         </div>
                     </div>
 
                     <div className="flex flex-col justify-center">
-                        <div className="bg-slate-900 text-white p-8 rounded-3xl">
-                            <div className="flex items-center gap-2 text-amber-500 mb-2 font-bold uppercase tracking-widest text-xs">
+                        <div className="bg-ink text-white p-8 rounded-lg">
+                            <div className="flex items-center gap-2 text-gold mb-2 font-bold text-xs">
                                 <DollarSign className="w-4 h-4" /> Fixed Quote Guarantee
                             </div>
                             <h3 className="text-3xl font-bold mb-4">Request Your Quote</h3>
-                            <p className="text-slate-400 mb-8 text-sm leading-relaxed">
+                            <p className="text-slate-300 mb-8 text-sm leading-relaxed">
                                 Message us your flight details and we'll confirm a driver and a fixed price before you fly.
                             </p>
                             <GradientButton href={whatsappLink} variant="whatsapp" className="w-full justify-center" external>
@@ -88,7 +86,7 @@ export default function CompactRoutePage() {
                 </div>
 
                 <section className="prose prose-slate max-w-none mb-12">
-                    <h2 className="text-3xl font-bold text-slate-900 mb-6 font-display">How does the Hail Airport to Bahrain pickup work?</h2>
+                    <h2 className="text-3xl text-ink mb-6 font-display">How does the Hail Airport to Bahrain pickup work?</h2>
                     <p className="text-lg leading-relaxed text-slate-700">
                         Landing at <strong>Hail International Airport (HAS)</strong> without a pre-arranged ride can mean a long wait for transport licensed to cross into Bahrain. Our chauffeur meets your flight, tracks any delays, and drives the full ~950km route directly to your Bahrain destination in one dedicated vehicle.
                     </p>
@@ -97,27 +95,27 @@ export default function CompactRoutePage() {
                 <TripInfo crossBorder />
 
                 <section className="mb-20">
-                    <h2 className="text-3xl font-bold text-slate-900 mb-8 font-display text-center">Frequently Asked Questions</h2>
+                    <h2 className="text-3xl text-ink mb-8 font-display text-center">Frequently Asked Questions</h2>
                     <FaqGrid>
-                        <div className="bg-slate-50 p-6 rounded-2xl border border-slate-100">
-                            <h4 className="font-bold text-slate-900 mb-2">What happens if my flight into Hail is delayed?</h4>
+                        <div className="bg-sand p-6 rounded-lg border border-slate-200">
+                            <h4 className="font-bold text-ink mb-2">What happens if my flight into Hail is delayed?</h4>
                             <p className="text-sm text-slate-600">We track your flight number and adjust the pickup time automatically at no extra cost.</p>
                         </div>
-                        <div className="bg-slate-50 p-6 rounded-2xl border border-slate-100">
-                            <h4 className="font-bold text-slate-900 mb-2">Where does the driver meet me?</h4>
+                        <div className="bg-sand p-6 rounded-lg border border-slate-200">
+                            <h4 className="font-bold text-ink mb-2">Where does the driver meet me?</h4>
                             <p className="text-sm text-slate-600">Your chauffeur waits in the HAS arrivals hall with a name board, ready to help with luggage.</p>
                         </div>
                     </FaqGrid>
                 </section>
 
-                <div className="border-t border-slate-100 pt-12 text-center text-sm text-slate-400">
-                    <div className="inline-flex items-center gap-2 uppercase tracking-widest font-bold">
+                <div className="border-t border-slate-200 pt-12 text-center text-sm text-slate-600">
+                    <div className="inline-flex items-center gap-2 font-bold">
                         <Clock className="w-4 h-4" /> 24/7 Availability
                         <span className="mx-4 text-slate-200">|</span>
                         <Shield className="w-4 h-4" /> Ministry Approved
                     </div>
                     <p className="mt-6">
-                        Flying out instead? See our <Link href="/bahrain-to-hail-airport-taxi" className="text-amber-600 font-semibold hover:text-amber-700">Bahrain to Hail Airport taxi</Link> page.
+                        Flying out instead? See our <Link href="/bahrain-to-hail-airport-taxi" className="text-gold-dark font-semibold hover:text-gold-dark">Bahrain to Hail Airport taxi</Link> page.
                     </p>
                 </div>
 

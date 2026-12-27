@@ -38,7 +38,7 @@ const features = [
 
 export function WhyChooseSection() {
   return (
-    <section className="py-24 relative overflow-hidden bg-slate-50 border-b border-slate-100">
+    <section className="py-24 relative overflow-hidden bg-sand border-b border-slate-200">
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
@@ -47,8 +47,8 @@ export function WhyChooseSection() {
           viewport={{ once: true }}
           className="text-center mb-16 md:mb-24"
         >
-          <h2 className="text-4xl md:text-5xl font-extrabold mb-6 tracking-tight">
-            <span className="bg-gradient-to-r from-amber-600 to-orange-700 bg-clip-text text-transparent">
+          <h2 className="text-4xl md:text-5xl mb-6 font-display">
+            <span className="text-gold-dark">
               Why Choose Us
             </span>
           </h2>
@@ -70,13 +70,13 @@ export function WhyChooseSection() {
                 className="flex flex-col items-center text-center group"
               >
                 <div className="flex-shrink-0 mb-6 relative">
-                  <div className="absolute inset-0 bg-amber-200 rounded-full blur-xl opacity-0 group-hover:opacity-50 transition-opacity" />
-                  <div className="relative w-20 h-20 rounded-2xl bg-white flex items-center justify-center border border-amber-100 shadow-sm group-hover:-translate-y-1 transition-transform">
-                    <Icon className="w-10 h-10 text-amber-600" />
+                  
+                  <div className="relative w-20 h-20 rounded-lg bg-white flex items-center justify-center border border-gold/40 transition-transform">
+                    <Icon className="w-10 h-10 text-gold-dark" />
                   </div>
                 </div>
                 <div>
-                  <h3 className="text-2xl font-bold mb-3 text-slate-900 group-hover:text-amber-700 transition-colors">{feature.title}</h3>
+                  <h3 className="text-2xl font-bold mb-3 text-ink group-hover:text-gold-dark transition-colors">{feature.title}</h3>
                   <p className="text-slate-600 text-lg leading-relaxed">{feature.description}</p>
                 </div>
               </motion.div>

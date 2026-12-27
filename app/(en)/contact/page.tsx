@@ -70,26 +70,23 @@ export default function ContactPage() {
   return (
     <div className="bg-white">
       <StructuredData faqs={contactFaqs} breadcrumbs={breadcrumbs} />
-      <section className="relative min-h-[60vh] flex items-center justify-center overflow-hidden pt-20">
-        <div className="absolute inset-0">
-          <div className="absolute inset-0 bg-gradient-to-b from-slate-50 via-white to-white" />
-        </div>
+      <section className="bg-ink pt-[72px] text-white">
 
-        <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-20 text-center">
-          <h1 className="text-5xl md:text-6xl font-bold mb-6 leading-tight">
-            <span className="bg-gradient-to-r from-amber-600 to-orange-700 bg-clip-text text-transparent">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14 lg:py-20">
+          <h1 className="max-w-3xl text-4xl leading-[1.12] [text-wrap:balance] lg:text-5xl mb-6 font-display">
+            <span className="text-gold">
               Contact Us
             </span>
             <br />
-            <span className="text-slate-900">Get in Touch</span>
+            <span className="text-white">Get in Touch</span>
           </h1>
-          <p className="text-xl text-slate-600 mb-8">
+          <p className="max-w-2xl text-lg text-slate-200 mb-8">
             Contact us 24/7 for premium taxi bookings, airport transfers, and
             corporate travel. Our dispatch team is ready to help you with instant confirmations and fixed-rate quotes.
           </p>
 
-          <div className="semantic-ai-answer bg-white/80 backdrop-blur-sm border border-slate-200 rounded-2xl p-4 mt-8 text-sm text-slate-700 leading-relaxed shadow-sm max-w-2xl mx-auto text-left text-balance">
-            <strong className="text-slate-900 block mb-1">How do I contact a taxi in Bahrain?</strong>
+          <div className="semantic-ai-answer bg-white backdrop-blur-sm border border-slate-200 rounded-lg p-4 mt-8 text-sm text-slate-700 leading-relaxed max-w-2xl text-left text-balance">
+            <strong className="text-ink block mb-1">How do I contact a taxi in Bahrain?</strong>
             Bahrain Transport Group can be contacted 24/7 via WhatsApp or phone at <strong>+973 3531 9157</strong>. The company provides immediate taxi dispatch across Manama, Muharraq, and all other governorates. For the fastest response and guaranteed fixed pricing, the BTG dispatch team recommends messaging directly on WhatsApp with pickup and drop-off details.
           </div>
         </div>
@@ -108,11 +105,11 @@ export default function ContactPage() {
                     href={info.link}
                     className="flex flex-col items-center text-center group"
                   >
-                    <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-amber-500 to-orange-600 flex items-center justify-center mb-4 shadow-lg shadow-amber-500/50 group-hover:scale-110 transition-transform">
-                      <Icon className="w-8 h-8 text-white" />
+                    <div className="w-16 h-16 rounded-lg bg-gold flex items-center justify-center mb-4 transition-transform">
+                      <Icon className="w-8 h-8 text-ink" />
                     </div>
-                    <h3 className="text-lg font-bold mb-2 text-slate-900">{info.title}</h3>
-                    <p className="text-amber-600 hover:text-amber-700 transition-colors">
+                    <h3 className="text-lg font-bold mb-2 text-ink">{info.title}</h3>
+                    <p className="text-gold-dark hover:text-gold-dark transition-colors">
                       {info.details}
                     </p>
                   </a>
@@ -123,8 +120,8 @@ export default function ContactPage() {
 
           <div className="grid lg:grid-cols-2 gap-12">
             <FloatingCard>
-              <h2 className="text-3xl font-bold mb-6">
-                <span className="bg-gradient-to-r from-amber-600 to-orange-700 bg-clip-text text-transparent">
+              <h2 className="text-3xl mb-6 font-display">
+                <span className="text-gold-dark">
                   Quick Booking
                 </span>
               </h2>
@@ -133,9 +130,9 @@ export default function ContactPage() {
               </p>
 
               {/* AEO Passage */}
-              <div className="bg-amber-50 rounded-2xl p-6 mb-6 border border-amber-200 shadow-sm">
-                <h3 className="text-lg font-bold text-amber-900 mb-2">How fast will my taxi arrive in Bahrain?</h3>
-                <p className="text-amber-800">
+              <div className="bg-sand rounded-lg p-6 mb-6 border border-gold/40">
+                <h3 className="text-lg font-bold text-ink mb-2">How fast will my taxi arrive in Bahrain?</h3>
+                <p className="text-ink">
                   If you need immediate transportation, Bahrain Transport Group drivers typically arrive within 10 to 15 minutes. Because we maintain a centralized dispatch system in Manama with a large, dedicated premium fleet always on duty, we can rapidly deploy vehicles directly to popular areas like Seef District, Juffair, Amwaj Islands, and Muharraq without the delays common with app-based ride-hailing services.
                 </p>
               </div>
@@ -145,9 +142,9 @@ export default function ContactPage() {
             <div className="space-y-6">
               <FloatingCard>
                 <div className="flex items-start space-x-4">
-                  <Clock className="w-6 h-6 text-amber-600 mt-1 flex-shrink-0" />
+                  <Clock className="w-6 h-6 text-gold-dark mt-1 flex-shrink-0" />
                   <div>
-                    <h3 className="text-xl font-bold mb-2 text-slate-900">Operating Hours</h3>
+                    <h3 className="text-xl font-bold mb-2 text-ink">Operating Hours</h3>
                     <p className="text-slate-600 mb-2">We are available 24/7, every day of the year</p>
                     <ul className="space-y-1 text-slate-600 text-sm">
                       <li>Monday - Sunday: 24 Hours</li>
@@ -159,7 +156,7 @@ export default function ContactPage() {
               </FloatingCard>
 
               <FloatingCard>
-                <h3 className="text-xl font-bold mb-4 text-slate-900">Why Book With Us?</h3>
+                <h3 className="text-xl font-bold mb-4 text-ink">Why Book With Us?</h3>
                 <ul className="space-y-3">
                   {[
                     'Instant confirmation',
@@ -170,18 +167,18 @@ export default function ContactPage() {
                     'Customer support 24/7',
                   ].map((item, index) => (
                     <li key={index} className="flex items-center space-x-2 text-slate-600">
-                      <div className="w-2 h-2 rounded-full bg-amber-600" />
+                      <div className="w-2 h-2 rounded-full bg-gold" />
                       <span>{item}</span>
                     </li>
                   ))}
                 </ul>
-                <div className="mt-6 pt-6 border-t border-slate-100 text-[10px] text-slate-400 uppercase tracking-widest font-bold">
-                  Our Response Guarantee: <span className="text-amber-600">Under 180 Seconds</span> for WhatsApp dispatch requests.
+                <div className="mt-6 pt-6 border-t border-slate-200 text-xs text-slate-600 font-bold">
+                  Our Response Guarantee: <span className="text-gold-dark">Under 180 Seconds</span> for WhatsApp dispatch requests.
                 </div>
               </FloatingCard>
 
               <FloatingCard>
-                <h3 className="text-xl font-bold mb-4 text-slate-900">Call or WhatsApp Us Directly</h3>
+                <h3 className="text-xl font-bold mb-4 text-ink">Call or WhatsApp Us Directly</h3>
                 <p className="text-slate-600 mb-4">
                   Reach our dispatch team for immediate booking from anywhere in Manama or beyond. Call for a quick chat, or WhatsApp for late-night airport emergencies.
                 </p>
@@ -211,22 +208,22 @@ export default function ContactPage() {
         </div>
       </section>
 
-      <section className="py-20 bg-slate-50">
+      <section className="py-20 bg-sand">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold text-slate-900 mb-4">
-              Real Questions from our <span className="text-amber-600">Sales Conversations</span>
+            <h2 className="text-3xl text-ink mb-4 font-display">
+              Real Questions from our <span className="text-gold-dark">Sales Conversations</span>
             </h2>
             <p className="text-slate-600">Based on common inquiries from our WhatsApp dispatch transcripts</p>
           </div>
 
           <div className="grid gap-6">
             {contactFaqs.map((item, i) => (
-              <div key={i} className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:border-amber-500/30 transition-all">
-                <h3 className="font-bold text-slate-800 mb-2 flex items-center gap-2 italic">
+              <div key={i} className="bg-white p-6 rounded-lg border border-slate-200 hover:border-gold transition-all">
+                <h3 className="font-bold text-ink mb-2 flex items-center gap-2 italic">
                   "{item.question}"
                 </h3>
-                <p className="text-sm text-slate-600 leading-relaxed border-l-4 border-amber-500 pl-4">
+                <p className="text-sm text-slate-600 leading-relaxed border-l-4 border-gold pl-4">
                   {item.answer}
                 </p>
               </div>
@@ -236,16 +233,16 @@ export default function ContactPage() {
       </section>
 
       {/* SECTION 48: OFFICIAL REGULATORY CITATIONS (EEAT REINFORCEMENT) */}
-      <section className="py-20 bg-slate-900 text-white">
+      <section className="py-20 bg-ink text-white">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row items-center justify-between gap-12">
             <div className="md:w-1/2">
-              <h2 className="text-3xl font-bold mb-6">Official Industry & <br />Regulatory References</h2>
-              <p className="text-slate-400 text-lg leading-relaxed mb-8">
+              <h2 className="text-3xl mb-6 font-display">Official Industry & <br />Regulatory References</h2>
+              <p className="text-slate-300 text-lg leading-relaxed mb-8">
                 As part of our commitment to transparency and E-E-A-T standards, we provide direct access to the official governing bodies and information portals that regulate transport and border logistics in the Kingdom of Bahrain.
               </p>
-              <div className="flex items-center gap-4 p-4 bg-white/5 rounded-2xl border border-white/10">
-                <div className="w-12 h-12 rounded-full bg-amber-500 flex-shrink-0 flex items-center justify-center font-bold text-slate-900">!</div>
+              <div className="flex items-center gap-4 p-4 bg-white/5 rounded-lg border border-white/10">
+                <div className="w-12 h-12 rounded-full bg-gold flex-shrink-0 flex items-center justify-center font-bold text-ink">!</div>
                 <p className="text-xs text-slate-300">
                   <b>Disclaimer:</b> These are third-party official resources provided for passenger convenience and regulatory verification purposes.
                 </p>
@@ -275,13 +272,13 @@ export default function ContactPage() {
                   href={ref.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group p-6 bg-white/5 border border-white/10 rounded-3xl hover:bg-white/10 hover:border-amber-500/50 transition-all flex items-center justify-between"
+                  className="group p-6 bg-white/5 border border-white/10 rounded-lg hover:bg-white/10 hover:border-gold/40 transition-all flex items-center justify-between"
                 >
                   <div>
-                    <h3 className="font-bold text-slate-100 group-hover:text-amber-500 transition-colors uppercase tracking-widest text-xs mb-1">{ref.title}</h3>
-                    <p className="text-sm text-slate-400">{ref.desc}</p>
+                    <h3 className="font-bold text-slate-100 group-hover:text-gold transition-colors text-xs mb-1">{ref.title}</h3>
+                    <p className="text-sm text-slate-300">{ref.desc}</p>
                   </div>
-                  <div className="p-2 rounded-full bg-white/10 group-hover:bg-amber-500 group-hover:text-slate-900 transition-all">
+                  <div className="p-2 rounded-md bg-white/10 group-hover:bg-gold-light group-hover:text-white transition-all">
                     <Clock className="w-4 h-4" />
                   </div>
                 </a>
@@ -294,8 +291,8 @@ export default function ContactPage() {
       <section id="map" className="py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
-            <h2 className="text-4xl font-bold mb-4">
-              <span className="bg-gradient-to-r from-amber-600 to-orange-700 bg-clip-text text-transparent">
+            <h2 className="text-4xl mb-4 font-display">
+              <span className="text-gold-dark">
                 Find Us
               </span>
             </h2>
@@ -305,7 +302,7 @@ export default function ContactPage() {
           </div>
 
           <FloatingCard>
-            <div className="aspect-video rounded-xl overflow-hidden">
+            <div className="aspect-video rounded-lg overflow-hidden">
               <iframe
                 src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d230425.9518415039!2d50.4585!3d26.0667!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3e49e5c9e577c1b1%3A0x6a60b2b0d7f5f5!2sBahrain!5e0!3m2!1sen!2s!4v1234567890"
                 width="100%"

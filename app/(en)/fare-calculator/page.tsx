@@ -53,17 +53,15 @@ export default function FareCalculatorPage() {
     };
 
     return (
-        <div className="bg-slate-50 min-h-screen pt-20">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div className="bg-sand min-h-screen pt-[72px]">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
 
-                <div className="text-center max-w-3xl mx-auto mb-16">
-                    <div className="inline-flex items-center justify-center p-3 bg-amber-100 rounded-full mb-6">
-                        <Calculator className="w-8 h-8 text-amber-700" />
-                    </div>
-                    <h1 className="text-4xl md:text-5xl font-bold text-slate-900 mb-6">
-                        Bahrain Taxi <span className="text-amber-600">Fare Calculator</span>
+                <div className="page-band mb-12">
+                    
+                    <h1 className="max-w-3xl text-4xl leading-[1.12] [text-wrap:balance] lg:text-5xl text-white mb-6 font-display">
+                        Bahrain Taxi <span className="text-gold">Fare Calculator</span>
                     </h1>
-                    <p className="text-xl text-slate-600 leading-relaxed mb-4">
+                    <p className="max-w-2xl text-lg text-slate-200 leading-relaxed mb-4">
                         Tired of unpredictable surge pricing algorithms from ride-hailing apps? Get a quick estimate for your trip, then confirm the exact fixed price on WhatsApp.
                     </p>
                 </div>
@@ -71,22 +69,22 @@ export default function FareCalculatorPage() {
                 <div className="grid lg:grid-cols-12 gap-12 items-start">
                     {/* Calculator Form */}
                     <div className="lg:col-span-7">
-                        <FloatingCard className="border-slate-200 shadow-xl bg-white p-8">
-                            <h2 className="text-2xl font-bold text-slate-900 mb-8 flex items-center">
-                                <Navigation className="w-6 h-6 mr-3 text-amber-500" />
+                        <FloatingCard className="border-slate-200 bg-white p-8">
+                            <h2 className="text-2xl text-ink mb-8 flex items-center font-display">
+                                <Navigation className="w-6 h-6 mr-3 text-gold-dark" />
                                 Plan Your Transfer
                             </h2>
 
                             <div className="space-y-6">
                                 <div>
                                     <label htmlFor="pickup" className="block text-sm font-bold text-slate-700 mb-2 flex items-center">
-                                        <MapPin className="w-4 h-4 mr-2 text-green-600" aria-hidden="true" /> Pickup Location
+                                        <MapPin className="w-4 h-4 mr-2 text-gold-dark" aria-hidden="true" /> Pickup Location
                                     </label>
                                     <select
                                         id="pickup"
                                         value={pickup}
                                         onChange={(e) => setPickup(e.target.value)}
-                                        className="w-full p-4 rounded-xl border border-slate-300 bg-slate-50 focus:ring-2 focus:ring-amber-500 focus:border-amber-500 outline-none transition-all"
+                                        className="w-full p-4 rounded-lg border border-slate-300 bg-sand focus:ring-2 focus:ring-gold focus:border-gold outline-none transition-all"
                                     >
                                         <option value="" disabled>Select Pickup Point in Bahrain...</option>
                                         {locations.map(loc => (
@@ -103,7 +101,7 @@ export default function FareCalculatorPage() {
                                         id="dropoff"
                                         value={dropoff}
                                         onChange={(e) => setDropoff(e.target.value)}
-                                        className="w-full p-4 rounded-xl border border-slate-300 bg-slate-50 focus:ring-2 focus:ring-amber-500 focus:border-amber-500 outline-none transition-all"
+                                        className="w-full p-4 rounded-lg border border-slate-300 bg-sand focus:ring-2 focus:ring-gold focus:border-gold outline-none transition-all"
                                     >
                                         <option value="" disabled>Select Destination...</option>
                                         {locations.map(loc => (
@@ -114,13 +112,13 @@ export default function FareCalculatorPage() {
 
                                 <div>
                                     <label htmlFor="vehicle" className="block text-sm font-bold text-slate-700 mb-2 flex items-center">
-                                        <Car className="w-4 h-4 mr-2 text-blue-600" aria-hidden="true" /> Vehicle Category
+                                        <Car className="w-4 h-4 mr-2 text-gold-dark" aria-hidden="true" /> Vehicle Category
                                     </label>
                                     <select
                                         id="vehicle"
                                         value={vehicle}
                                         onChange={(e) => setVehicle(e.target.value)}
-                                        className="w-full p-4 rounded-xl border border-slate-300 bg-slate-50 focus:ring-2 focus:ring-amber-500 focus:border-amber-500 outline-none transition-all"
+                                        className="w-full p-4 rounded-lg border border-slate-300 bg-sand focus:ring-2 focus:ring-gold focus:border-gold outline-none transition-all"
                                     >
                                         {vehicles.map(v => (
                                             <option key={v.name} value={v.name}>{v.name}</option>
@@ -130,7 +128,7 @@ export default function FareCalculatorPage() {
 
                                 <button
                                     onClick={calculateFare}
-                                    className="w-full py-4 mt-4 bg-gradient-to-r from-slate-900 to-slate-800 text-white font-bold rounded-xl hover:shadow-lg hover:-translate-y-1 transition-all flex items-center justify-center gap-2"
+                                    className="w-full py-4 mt-4 bg-ink text-white font-bold rounded-lg transition-all flex items-center justify-center gap-2"
                                 >
                                     <Calculator className="w-5 h-5" /> Estimate My Fare
                                 </button>
@@ -141,9 +139,9 @@ export default function FareCalculatorPage() {
                     {/* Results / Value Prop */}
                     <div className="lg:col-span-5 space-y-8">
                         {estimatedFare !== null ? (
-                            <FloatingCard className="bg-gradient-to-br from-amber-500 to-orange-600 text-white border-0 shadow-2xl p-8 transform scale-105 transition-all">
+                            <FloatingCard className="bg-ink text-white border-0 p-8 transform scale-105 transition-all">
                                 <h3 className="text-xl font-bold mb-2 opacity-90">Estimated Fare</h3>
-                                <div className="text-6xl font-black mb-6 flex items-baseline gap-2">
+                                <div className="text-6xl font-semibold mb-6 flex items-baseline gap-2">
                                     <span className="text-3xl opacity-80">BHD</span> {estimatedFare}
                                 </div>
                                 <div className="space-y-3 mb-8 text-sm opacity-90">
@@ -154,23 +152,23 @@ export default function FareCalculatorPage() {
                                 <GradientButton
                                     href={`https://wa.me/97335319157?text=Hello!%20I%20used%20your%20fare%20calculator.%20I%20need%20a%20ride%20from%20${pickup}%20to%20${dropoff}%20in%20a%20${vehicle}.%20The%20estimate%20was%20BHD%20${estimatedFare}.`}
                                     variant="whatsapp"
-                                    className="w-full py-4 font-bold bg-white text-green-700 hover:bg-slate-50"
+                                    className="w-full py-4 font-bold bg-white text-gold-dark hover:bg-sand"
                                     external
                                 >
                                     Get My Fixed Price
                                 </GradientButton>
                             </FloatingCard>
                         ) : (
-                            <FloatingCard className="bg-amber-50 border-amber-200 text-amber-900 p-8 h-full flex flex-col justify-center items-center text-center">
-                                <Info className="w-12 h-12 mb-4 text-amber-500 opacity-50" />
+                            <FloatingCard className="bg-white border-gold/40 text-ink p-8 h-full flex flex-col justify-center items-center text-center">
+                                <Info className="w-12 h-12 mb-4 text-gold-dark opacity-50" />
                                 <h3 className="text-2xl font-bold mb-2">Awaiting Details</h3>
                                 <p className="opacity-80">Choose your pickup and drop-off to see an estimate.</p>
                             </FloatingCard>
                         )}
 
-                        <div className="semantic-ai-answer bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
-                            <h3 className="text-lg font-bold text-slate-900 mb-3 flex items-center gap-2">
-                                <Shield className="w-5 h-5 text-amber-600" />
+                        <div className="semantic-ai-answer bg-white p-6 rounded-lg border border-slate-200">
+                            <h3 className="text-lg font-bold text-ink mb-3 flex items-center gap-2">
+                                <Shield className="w-5 h-5 text-gold-dark" />
                                 How is the final price set?
                             </h3>
                             <p className="text-slate-600 text-sm leading-relaxed">

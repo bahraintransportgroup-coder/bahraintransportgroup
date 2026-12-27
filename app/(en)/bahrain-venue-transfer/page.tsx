@@ -20,16 +20,14 @@ const categoryOrder: { category: EntertainmentCategory; icon: typeof ShoppingBag
 
 export default function BahrainVenueTransferHubPage() {
     return (
-        <div className="bg-white min-h-screen pt-20">
-            <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-                <div className="text-center max-w-3xl mx-auto mb-16">
-                    <div className="inline-flex items-center justify-center p-3 bg-amber-100 rounded-full mb-6">
-                        <ShoppingBag className="w-8 h-8 text-amber-700" />
-                    </div>
-                    <h1 className="text-4xl md:text-5xl font-bold text-slate-900 mb-6">
-                        Bahrain Mall & <span className="text-amber-600">Entertainment Taxi</span>
+        <div className="bg-white min-h-screen pt-[72px]">
+            <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+                <div className="page-band mb-12">
+                    
+                    <h1 className="max-w-3xl text-4xl leading-[1.12] [text-wrap:balance] lg:text-5xl text-white mb-6 font-display">
+                        Bahrain Mall & <span className="text-gold">Entertainment Taxi</span>
                     </h1>
-                    <p className="text-xl text-slate-600 leading-relaxed">
+                    <p className="max-w-2xl text-lg text-slate-200 leading-relaxed">
                         Fixed-rate, doorstep pickup at every major Bahrain shopping mall, cinema, and amusement or water park — with onward transfers to your hotel, Bahrain International Airport, or across the King Fahad Causeway to Saudi Arabia.
                     </p>
                 </div>
@@ -40,21 +38,21 @@ export default function BahrainVenueTransferHubPage() {
 
                     return (
                         <div key={category} className="mb-14">
-                            <h2 className="text-2xl font-bold text-slate-900 mb-6 flex items-center gap-2">
-                                <Icon className="w-6 h-6 text-amber-600" /> {label}
+                            <h2 className="text-2xl text-ink mb-6 flex items-center gap-2 font-display">
+                                <Icon className="w-6 h-6 text-gold-dark" /> {label}
                             </h2>
                             <div className="grid sm:grid-cols-2 gap-4">
                                 {items.map((venue) => (
                                     <Link
                                         key={venue.slug}
                                         href={`/bahrain-venue-transfer/${venue.slug}`}
-                                        className="flex items-center justify-between p-5 bg-slate-50 border border-slate-200 rounded-2xl hover:border-amber-400 hover:bg-amber-50/50 transition-all group"
+                                        className="flex items-center justify-between p-5 bg-sand border border-slate-200 rounded-lg hover:border-gold hover:bg-sand transition-all group"
                                     >
                                         <div>
-                                            <p className="font-bold text-slate-900 group-hover:text-amber-700 transition-colors">{venue.name}</p>
-                                            <p className="text-xs text-slate-500 mt-1">{venue.area}, Bahrain</p>
+                                            <p className="font-bold text-ink group-hover:text-gold-dark transition-colors">{venue.name}</p>
+                                            <p className="text-xs text-slate-600 mt-1">{venue.area}, Bahrain</p>
                                         </div>
-                                        <MapPin className="w-5 h-5 text-amber-500 flex-shrink-0" />
+                                        <MapPin className="w-5 h-5 text-gold-dark flex-shrink-0" />
                                     </Link>
                                 ))}
                             </div>
@@ -62,7 +60,7 @@ export default function BahrainVenueTransferHubPage() {
                     );
                 })}
 
-                <p className="text-center text-slate-500 text-sm mt-8">
+                <p className="text-center text-slate-600 text-sm mt-8">
                     Venue not listed? Message us on WhatsApp with the name and we'll confirm a fixed quote.
                 </p>
             </div>

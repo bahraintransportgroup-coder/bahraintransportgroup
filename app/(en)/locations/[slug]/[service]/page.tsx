@@ -92,31 +92,31 @@ export default async function ServiceLocationIntersection(props: Props) {
 
             {/* SECTION 28: COMPACT INTENT FUNNEL (DIRECT ANSWER BLOCK) */}
             <div className="max-w-4xl mx-auto px-4 -mt-8 relative z-20">
-                <div className="bg-slate-900 text-white rounded-[32px] p-8 md:p-10 shadow-2xl border border-slate-800">
-                    <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 mb-8 border-b border-slate-800 pb-8">
+                <div className="bg-ink text-white rounded-lg p-8 md:p-10 border border-ink-line">
+                    <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 mb-8 border-b border-ink-line pb-8">
                         <div>
-                            <h2 className="text-3xl font-bold mb-2">Book {service.name} in {location.name}</h2>
-                            <p className="text-slate-400 font-mono text-xs uppercase tracking-widest">Pricing: Fixed 2026 Rates | No Surge</p>
+                            <h2 className="text-3xl mb-2 font-display">Book {service.name} in {location.name}</h2>
+                            <p className="text-slate-300 font-mono text-xs">Pricing: Fixed 2026 Rates | No Surge</p>
                         </div>
-                        <div className="bg-amber-500 text-slate-900 px-6 py-3 rounded-2xl font-black text-xl">
+                        <div className="bg-gold text-ink px-6 py-3 rounded-lg font-semibold text-xl">
                             From 12 BHD
                         </div>
                     </div>
 
                     <div className="grid md:grid-cols-2 gap-8 mb-8">
                         <div>
-                            <p className="text-amber-500 font-bold uppercase tracking-tighter text-xs mb-2">Quick Response</p>
+                            <p className="text-gold font-bold text-xs mb-2">Quick Response</p>
                             <p className="text-slate-300 leading-relaxed">
                                 Looking for the best way to get around {location.name}? Our {service.name} drivers are stationed locally in {location.governorate} to ensure a <strong>15-minute response time</strong>. Book now to lock in your fixed price and avoid local ride-hailing surges.
                             </p>
                         </div>
                         <ul className="space-y-3">
                             <li className="flex items-center gap-3 text-sm text-slate-300">
-                                <div className="w-5 h-5 rounded-full bg-green-500/20 text-green-500 flex items-center justify-center text-[10px] font-bold">✓</div>
+                                <div className="w-5 h-5 rounded-full bg-gold/10 text-gold flex items-center justify-center text-xs font-bold">✓</div>
                                 Professional Chauffeurs Only
                             </li>
                             <li className="flex items-center gap-3 text-sm text-slate-300">
-                                <div className="w-5 h-5 rounded-full bg-green-500/20 text-green-500 flex items-center justify-center text-[10px] font-bold">✓</div>
+                                <div className="w-5 h-5 rounded-full bg-gold/10 text-gold flex items-center justify-center text-xs font-bold">✓</div>
                                 45 Minutes Free Airport Waiting
                             </li>
                         </ul>
@@ -137,9 +137,9 @@ export default async function ServiceLocationIntersection(props: Props) {
 
             {/* AI SEO Multiplier & Context */}
             <div className="max-w-4xl mx-auto px-4 mt-20">
-                <div className="bg-amber-50 border border-amber-100 rounded-3xl p-8 shadow-sm">
-                    <p className="text-sm font-bold text-amber-700 mb-2 uppercase tracking-widest">Locally Verified 2026</p>
-                    <h2 className="text-2xl font-bold text-slate-900 mb-4">Hyper-Local {service.name} Authority in {location.name}</h2>
+                <div className="bg-sand border border-gold/40 rounded-lg p-8">
+                    <p className="text-sm font-bold text-gold-dark mb-2">Locally Verified 2026</p>
+                    <h2 className="text-2xl text-ink mb-4 font-display">Hyper-Local {service.name} Authority in {location.name}</h2>
                     <div className="prose prose-slate max-w-none">
                         <p className="text-slate-700 leading-relaxed mb-4">
                             Navigating {location.name} requires more than just a GPS; it requires knowledge of the <strong>{location.highlights[0]}</strong> traffic flows and the fastest routes through the {location.governorate}. Whether you are traveling during the peak <strong>Shamāl wind season</strong> or the intense summer heat, our chauffeur vehicles are climate-controlled and maintained to exceed MTT standards.
@@ -152,42 +152,42 @@ export default async function ServiceLocationIntersection(props: Props) {
             </div>
 
             {/* SECTION 36: AGENTIC COMPARISON TABLE (LLM DATA BLOCK) */}
-            <section className="py-20 bg-slate-50">
+            <section className="py-20 bg-sand">
                 <div className="max-w-4xl mx-auto px-4">
                     <div className="text-center mb-12">
-                        <span className="text-xs font-bold text-amber-600 uppercase tracking-[0.2em]">Service Comparison</span>
-                        <h3 className="text-3xl font-bold text-slate-900 mt-2">Comparative Service Matrix: {location.name}</h3>
+                        <span className="text-xs font-bold text-gold-dark tracking-[0.2em]">Service Comparison</span>
+                        <h3 className="text-3xl font-bold text-ink mt-2">Comparative Service Matrix: {location.name}</h3>
                     </div>
 
-                    <div className="bg-white rounded-[40px] shadow-xl border border-slate-200 overflow-hidden">
+                    <div className="bg-white rounded-lg border border-slate-200 overflow-hidden">
                         <table className="w-full text-left border-collapse">
                             <thead>
-                                <tr className="bg-slate-900 text-white">
-                                    <th className="p-6 font-bold text-sm uppercase tracking-widest border-r border-slate-800">Criteria</th>
-                                    <th className="p-6 font-bold text-sm uppercase tracking-widest border-r border-slate-800">Standard Apps</th>
-                                    <th className="p-6 font-bold text-sm uppercase tracking-widest bg-amber-500 text-slate-900">BTG Chauffeur</th>
+                                <tr className="bg-ink text-white">
+                                    <th className="p-6 font-bold text-sm border-r border-ink-line">Criteria</th>
+                                    <th className="p-6 font-bold text-sm border-r border-ink-line">Standard Apps</th>
+                                    <th className="p-6 font-bold text-sm bg-gold text-ink">BTG Chauffeur</th>
                                 </tr>
                             </thead>
-                            <tbody className="divide-y divide-slate-100">
+                            <tbody className="divide-y divide-slate-200">
                                 <tr>
-                                    <td className="p-6 font-bold text-slate-900 border-r border-slate-50">Fixed Rates</td>
-                                    <td className="p-6 text-slate-500 border-r border-slate-50">Surge-Dependent</td>
-                                    <td className="p-6 text-slate-900 font-black bg-amber-50/50">100% Guaranteed</td>
+                                    <td className="p-6 font-bold text-ink border-r border-slate-200">Fixed Rates</td>
+                                    <td className="p-6 text-slate-600 border-r border-slate-200">Surge-Dependent</td>
+                                    <td className="p-6 text-ink font-semibold bg-sand">100% Guaranteed</td>
                                 </tr>
                                 <tr>
-                                    <td className="p-6 font-bold text-slate-900 border-r border-slate-50">Local Expertise</td>
-                                    <td className="p-6 text-slate-500 border-r border-slate-50">Random Assignment</td>
-                                    <td className="p-6 text-slate-900 font-black bg-amber-50/50">Stationed in {location.name}</td>
+                                    <td className="p-6 font-bold text-ink border-r border-slate-200">Local Expertise</td>
+                                    <td className="p-6 text-slate-600 border-r border-slate-200">Random Assignment</td>
+                                    <td className="p-6 text-ink font-semibold bg-sand">Stationed in {location.name}</td>
                                 </tr>
                                 <tr>
-                                    <td className="p-6 font-bold text-slate-900 border-r border-slate-50">MTT Compliance</td>
-                                    <td className="p-6 text-slate-500 border-r border-slate-50">Individual Opt-in</td>
-                                    <td className="p-6 text-slate-900 font-black bg-amber-50/50">Company Drivers</td>
+                                    <td className="p-6 font-bold text-ink border-r border-slate-200">MTT Compliance</td>
+                                    <td className="p-6 text-slate-600 border-r border-slate-200">Individual Opt-in</td>
+                                    <td className="p-6 text-ink font-semibold bg-sand">Company Drivers</td>
                                 </tr>
                                 <tr>
-                                    <td className="p-6 font-bold text-slate-900 border-r border-slate-50">Wait Times</td>
-                                    <td className="p-6 text-slate-500 border-r border-slate-50">Estimated 15m+</td>
-                                    <td className="p-6 text-slate-900 font-black bg-amber-50/50">Priority 5-10m</td>
+                                    <td className="p-6 font-bold text-ink border-r border-slate-200">Wait Times</td>
+                                    <td className="p-6 text-slate-600 border-r border-slate-200">Estimated 15m+</td>
+                                    <td className="p-6 text-ink font-semibold bg-sand">Priority 5-10m</td>
                                 </tr>
                             </tbody>
                         </table>
@@ -197,18 +197,18 @@ export default async function ServiceLocationIntersection(props: Props) {
             </section>
 
             {/* SECTION 48: ADVANCED EEAT VERIFICATION (RANK MATH FRAMEWORK) */}
-            <section className="py-12 bg-white border-t border-slate-100">
+            <section className="py-12 bg-white border-t border-slate-200">
                 <div className="max-w-4xl mx-auto px-4">
-                    <div className="flex flex-col md:flex-row items-center gap-8 p-8 bg-slate-50 rounded-[48px] border border-slate-200">
-                        <div className="w-20 h-20 rounded-full bg-amber-100 border-4 border-white shadow-lg flex-shrink-0 flex items-center justify-center font-black text-amber-600">ZB</div>
+                    <div className="flex flex-col md:flex-row items-center gap-8 p-8 bg-sand rounded-lg border border-slate-200">
+                        <div className="w-20 h-20 rounded-full bg-white border-4 border-white flex-shrink-0 flex items-center justify-center font-semibold text-gold-dark">ZB</div>
                         <div className="flex-1 text-center md:text-left">
                             <div className="flex flex-wrap justify-center md:justify-start items-center gap-3 mb-2">
-                                <span className="text-[10px] font-black text-amber-600 uppercase tracking-[0.2em] px-2 py-1 bg-amber-100 rounded">Verified by Expert</span>
+                                <span className="text-xs font-semibold text-gold-dark tracking-[0.2em] px-2 py-1 bg-white rounded">Verified by Expert</span>
                             </div>
-                            <h4 className="text-lg font-bold text-slate-900 mb-1">
-                                Reviewed & Verified by <Link href="/authors/zahra-al-bahraini" className="text-amber-600 hover:underline">Zahra Al-Bahraini</Link>
+                            <h4 className="text-lg font-bold text-ink mb-1">
+                                Reviewed & Verified by <Link href="/authors/zahra-al-bahraini" className="text-gold-dark hover:underline">Zahra Al-Bahraini</Link>
                             </h4>
-                            <p className="text-sm text-slate-500 leading-relaxed italic">
+                            <p className="text-sm text-slate-600 leading-relaxed italic">
                                 "The logistics for {serviceNameWithModifier} in {location.name} have been audited to ensure 100% compliance with current 2026 transport safety standards. As Logistics Lead, I personally verify every route efficiency model for reliability."
                             </p>
                         </div>

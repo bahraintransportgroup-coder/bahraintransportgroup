@@ -71,34 +71,29 @@ export default function HotelPickupPage() {
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(getPageSchema('https://bahraintransportgroup.com/hotel-pickup', faqs)) }}
             />
-            <section className="relative min-h-[60vh] flex items-center justify-center overflow-hidden pt-20">
-                <div className="absolute inset-0">
-                    <div className="absolute inset-0 bg-gradient-to-b from-amber-50/30 via-white to-white" />
-                </div>
+            <section className="bg-ink pt-[72px] text-white">
 
-                <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-20 text-center">
-                    <div className="inline-flex items-center justify-center p-3 bg-amber-100 rounded-full mb-6">
-                        <Hotel className="w-8 h-8 text-amber-700" />
-                    </div>
-                    <h1 className="text-5xl md:text-6xl font-bold mb-6 leading-tight">
-                        <span className="bg-gradient-to-r from-amber-600 to-orange-700 bg-clip-text text-transparent">
+                <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14 lg:py-20">
+                    
+                    <h1 className="max-w-3xl text-4xl leading-[1.12] [text-wrap:balance] lg:text-5xl mb-6 font-display">
+                        <span className="text-gold">
                             Hotel Pickup
                         </span>
                         <br />
-                        <span className="text-slate-900">& Drop-Off Service</span>
+                        <span className="text-white">& Drop-Off Service</span>
                     </h1>
-                    <p className="text-xl text-slate-600 mb-8 max-w-3xl mx-auto leading-relaxed">
+                    <p className="max-w-2xl text-lg text-slate-200 mb-8 leading-relaxed">
                         Direct, uninterrupted transfers to and from any hotel in Bahrain, from Diplomatic Area business towers to Zallaq resorts and Amwaj Islands residences. No lobby waiting, no surge pricing.
                     </p>
-                    <div className="flex flex-col sm:flex-row gap-4 justify-center">
+                    <div className="flex flex-col sm:flex-row gap-4 justify-start">
                         <GradientButton href={whatsappLink} variant="whatsapp" external>
                             Book Hotel Transfer via WhatsApp
                         </GradientButton>
                     </div>
 
-                    <div className="semantic-ai-answer bg-white border border-slate-200 rounded-2xl p-6 mt-12 text-slate-700 leading-relaxed shadow-sm max-w-3xl mx-auto text-left">
-                        <h2 className="text-xl font-bold text-slate-900 mb-3 flex items-center gap-2">
-                            <Hotel className="w-6 h-6 text-amber-600" />
+                    <div className="semantic-ai-answer bg-white border border-slate-200 rounded-lg p-6 mt-12 text-slate-700 leading-relaxed max-w-3xl text-left">
+                        <h2 className="text-xl text-ink mb-3 flex items-center gap-2 font-display">
+                            <Hotel className="w-6 h-6 text-gold-dark" />
                             How do I book a hotel pickup in Bahrain?
                         </h2>
                         <p>
@@ -110,11 +105,11 @@ export default function HotelPickupPage() {
 
             <AIHomeEntityOverview serviceName="Hotel Pickup & Drop-Off" city="Bahrain" />
 
-            <section className="py-20 bg-slate-50">
+            <section className="py-20 bg-sand">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     <div className="text-center mb-16">
-                        <h2 className="text-4xl font-bold mb-4">
-                            <span className="bg-gradient-to-r from-amber-600 to-orange-700 bg-clip-text text-transparent">
+                        <h2 className="text-4xl mb-4 font-display">
+                            <span className="text-gold-dark">
                                 Why Hotels Recommend BTG
                             </span>
                         </h2>
@@ -126,10 +121,10 @@ export default function HotelPickupPage() {
                             return (
                                 <FloatingCard key={index} delay={index * 0.1}>
                                     <div className="flex flex-col items-center text-center">
-                                        <div className="w-16 h-16 rounded-2xl bg-white border border-amber-100 flex items-center justify-center mb-4 shadow-sm">
-                                            <Icon className="w-8 h-8 text-amber-600" />
+                                        <div className="w-16 h-16 rounded-lg bg-white border border-gold/40 flex items-center justify-center mb-4">
+                                            <Icon className="w-8 h-8 text-gold-dark" />
                                         </div>
-                                        <h3 className="text-xl font-bold mb-2 text-slate-900">{feature.title}</h3>
+                                        <h3 className="text-xl font-bold mb-2 text-ink">{feature.title}</h3>
                                         <p className="text-slate-600 text-sm">{feature.description}</p>
                                     </div>
                                 </FloatingCard>
@@ -142,8 +137,8 @@ export default function HotelPickupPage() {
             <section className="py-20 bg-white">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     <div className="text-center mb-16">
-                        <h2 className="text-4xl font-bold mb-4">
-                            <span className="bg-gradient-to-r from-amber-600 to-orange-700 bg-clip-text text-transparent">
+                        <h2 className="text-4xl mb-4 font-display">
+                            <span className="text-gold-dark">
                                 Hotel Zones We Cover
                             </span>
                         </h2>
@@ -153,9 +148,9 @@ export default function HotelPickupPage() {
                         {hotelAreas.map((area, index) => (
                             <FloatingCard key={index} delay={index * 0.1}>
                                 <div className="flex items-start gap-4">
-                                    <Star className="w-6 h-6 text-amber-600 flex-shrink-0 mt-1" />
+                                    <Star className="w-6 h-6 text-gold-dark flex-shrink-0 mt-1" />
                                     <div>
-                                        <h3 className="text-xl font-bold text-slate-900 mb-2">{area.name}</h3>
+                                        <h3 className="text-xl font-bold text-ink mb-2">{area.name}</h3>
                                         <p className="text-slate-600">{area.description}</p>
                                     </div>
                                 </div>
@@ -165,11 +160,11 @@ export default function HotelPickupPage() {
                 </div>
             </section>
 
-            <section className="py-20 bg-slate-50">
+            <section className="py-20 bg-sand">
                 <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
                     <div className="text-center mb-12">
-                        <h2 className="text-4xl font-bold mb-4">
-                            <span className="bg-gradient-to-r from-amber-600 to-orange-700 bg-clip-text text-transparent">
+                        <h2 className="text-4xl mb-4 font-display">
+                            <span className="text-gold-dark">
                                 Frequently Asked Questions
                             </span>
                         </h2>
@@ -177,8 +172,8 @@ export default function HotelPickupPage() {
 
                     <div className="space-y-6">
                         {faqs.map((faq, i) => (
-                            <div key={i} className="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
-                                <h3 className="text-xl font-bold text-slate-900 mb-3">{faq.question}</h3>
+                            <div key={i} className="bg-white border border-slate-200 rounded-lg p-6">
+                                <h3 className="text-xl font-bold text-ink mb-3">{faq.question}</h3>
                                 <p className="text-slate-700">{faq.answer}</p>
                             </div>
                         ))}
@@ -186,12 +181,12 @@ export default function HotelPickupPage() {
                 </div>
             </section>
 
-            <section className="pb-20 bg-slate-50">
+            <section className="pb-20 bg-sand">
                 <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
                     <p className="text-slate-600">
                         Staying at a specific property? See fixed-rate transfers by name for
-                        {' '}<Link href="/bahrain-hotel-transfer" className="text-amber-600 font-semibold hover:text-amber-700">every major Bahrain hotel</Link>
-                        {' '}or <Link href="/dammam-hotel-transfer" className="text-amber-600 font-semibold hover:text-amber-700">every major Dammam hotel</Link>.
+                        {' '}<Link href="/bahrain-hotel-transfer" className="text-gold-dark font-semibold hover:text-gold-dark">every major Bahrain hotel</Link>
+                        {' '}or <Link href="/dammam-hotel-transfer" className="text-gold-dark font-semibold hover:text-gold-dark">every major Dammam hotel</Link>.
                     </p>
                 </div>
             </section>

@@ -17,8 +17,8 @@ export function FAQSection() {
         <section className="py-20 bg-white">
             <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div className="text-center mb-16">
-                    <h2 className="text-4xl md:text-5xl font-bold mb-4">
-                        <span className="bg-gradient-to-r from-amber-600 to-orange-700 bg-clip-text text-transparent">
+                    <h2 className="text-4xl md:text-5xl mb-4 font-display">
+                        <span className="text-gold-dark">
                             Frequently Asked Questions
                         </span>
                     </h2>
@@ -53,17 +53,17 @@ export function FAQSection() {
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true }}
                             transition={{ delay: index * 0.1 }}
-                            className="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden"
+                            className="bg-white rounded-lg border border-slate-200 overflow-hidden"
                         >
                             <button
                                 onClick={() => toggleFAQ(index)}
                                 className="w-full px-6 py-6 text-left flex justify-between items-center focus:outline-none"
                             >
-                                <span className="font-semibold text-slate-900 text-lg pr-4 border-none">
+                                <span className="font-semibold text-ink text-lg pr-4 border-none">
                                     {faq.question}
                                 </span>
                                 <ChevronDown
-                                    className={`w-6 h-6 text-amber-600 transition-transform duration-300 flex-shrink-0 ${openIndex === index ? 'rotate-180' : ''
+                                    className={`w-6 h-6 text-gold-dark transition-transform duration-300 flex-shrink-0 ${openIndex === index ? 'rotate-180' : ''
                                         }`}
                                 />
                             </button>

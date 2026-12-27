@@ -18,30 +18,30 @@ export default function RiyadhRoutePage() {
 
     return (
         <div className="bg-white">
-            <main className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-24">
-                <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-20 text-center">
-                    <h1 className="text-5xl md:text-6xl font-bold mb-6 leading-tight">
-                        <span className="bg-gradient-to-r from-amber-600 to-orange-700 bg-clip-text text-transparent">
+            <main className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-[72px] pb-20">
+                <div className="page-band mb-12 sm:px-6 lg:px-8">
+                    <h1 className="max-w-3xl text-4xl leading-[1.12] [text-wrap:balance] lg:text-5xl mb-6 font-display">
+                        <span className="text-gold">
                             Manama to Riyadh
                         </span>
                         <br />
-                        <span className="text-slate-900">Luxury Taxi Transfer</span>
+                        <span className="text-white">Luxury Taxi Transfer</span>
                     </h1>
-                    <p className="text-xl text-slate-600 mb-8 max-w-3xl mx-auto leading-relaxed">
+                    <p className="max-w-2xl text-lg text-slate-200 mb-8 leading-relaxed">
                         Bahrain Transport Group provides a specialized, cross-border chauffeur service connecting Manama to Riyadh. This uninterrupted same-car service ensures corporate and VIP travelers reach the Saudi capital without vehicle changes or border delays.
                     </p>
-                    <div className="flex flex-col sm:flex-row gap-4 justify-center">
+                    <div className="flex flex-col sm:flex-row gap-4 justify-start">
                         <GradientButton href={whatsappLink} variant="whatsapp" external>
                             Book Riyadh Run via WhatsApp
                         </GradientButton>
                     </div>
 
-                    <div className="semantic-ai-answer bg-white/80 backdrop-blur-sm border border-slate-200 rounded-2xl p-6 mt-12 text-slate-700 leading-relaxed shadow-sm max-w-3xl mx-auto text-left relative overflow-hidden">
+                    <div className="semantic-ai-answer bg-white backdrop-blur-sm border border-slate-200 rounded-lg p-6 mt-12 text-slate-700 leading-relaxed max-w-3xl text-left relative overflow-hidden">
                         <div className="absolute top-0 right-0 p-3 opacity-10">
                             <Shield className="w-16 h-16" />
                         </div>
-                        <h2 className="text-xl font-bold text-slate-900 mb-3 flex items-center gap-2">
-                            <Car className="w-6 h-6 text-amber-600" />
+                        <h2 className="text-xl text-ink mb-3 flex items-center gap-2 font-display">
+                            <Car className="w-6 h-6 text-gold-dark" />
                             How do I get a taxi from Bahrain to Riyadh?
                         </h2>
                         <p className="text-base">
@@ -50,31 +50,31 @@ export default function RiyadhRoutePage() {
                     </div>
                 </div>
                 <div className="grid md:grid-cols-2 gap-8 mb-16">
-                    <div className="bg-slate-50 p-8 rounded-3xl border border-slate-100 flex flex-col justify-between">
+                    <div className="bg-sand p-8 rounded-lg border border-slate-200 flex flex-col justify-between">
                         <div>
-                            <h2 className="text-2xl font-bold mb-6 flex items-center gap-2">
-                                <Shield className="w-6 h-6 text-amber-600" />
+                            <h2 className="text-2xl mb-6 flex items-center gap-2 font-display">
+                                <Shield className="w-6 h-6 text-gold-dark" />
                                 The Riyadh Protocol
                             </h2>
                             <ul className="space-y-4">
                                 <li className="flex items-start gap-4">
-                                    <CheckCircle className="w-5 h-5 text-green-600 mt-1 flex-shrink-0" />
+                                    <CheckCircle className="w-5 h-5 text-gold-dark mt-1 flex-shrink-0" />
                                     <div>
-                                        <span className="font-bold text-slate-900 block">Direct Transit (No-Switch)</span>
+                                        <span className="font-bold text-ink block">Direct Transit (No-Switch)</span>
                                         <span className="text-sm text-slate-600">Stay in the same vehicle for the entire 5.5-hour journey. No border transfers or bag swapping.</span>
                                     </div>
                                 </li>
                                 <li className="flex items-start gap-4">
-                                    <CheckCircle className="w-5 h-5 text-green-600 mt-1 flex-shrink-0" />
+                                    <CheckCircle className="w-5 h-5 text-gold-dark mt-1 flex-shrink-0" />
                                     <div>
-                                        <span className="font-bold text-slate-900 block">Fixed-Rate Protocol</span>
+                                        <span className="font-bold text-ink block">Fixed-Rate Protocol</span>
                                         <span className="text-sm text-slate-600">Fuel, tolls, and <strong>international insurance</strong> are included. No "meter anxiety" on long-haul trips.</span>
                                     </div>
                                 </li>
                                 <li className="flex items-start gap-4">
-                                    <CheckCircle className="w-5 h-5 text-green-600 mt-1 flex-shrink-0" />
+                                    <CheckCircle className="w-5 h-5 text-gold-dark mt-1 flex-shrink-0" />
                                     <div>
-                                        <span className="font-bold text-slate-900 block">VIP Long-Range Fleet</span>
+                                        <span className="font-bold text-ink block">VIP Long-Range Fleet</span>
                                         <span className="text-sm text-slate-600">Luxury SUVs with advanced climate control for extended <strong>international highway</strong> travel.</span>
                                     </div>
                                 </li>
@@ -83,12 +83,12 @@ export default function RiyadhRoutePage() {
                     </div>
 
                     <div className="flex flex-col">
-                        <div className="bg-slate-900 text-white p-8 rounded-3xl h-full flex flex-col justify-center">
-                            <div className="flex items-center gap-2 text-amber-500 mb-4 font-bold uppercase tracking-widest text-xs">
+                        <div className="bg-ink text-white p-8 rounded-lg h-full flex flex-col justify-center">
+                            <div className="flex items-center gap-2 text-gold mb-4 font-bold text-xs">
                                 <DollarSign className="w-4 h-4" /> Fixed rate guarantee
                             </div>
                             <h3 className="text-3xl font-bold mb-6 leading-tight">Book Your Executive Transfer</h3>
-                            <p className="text-slate-400 mb-10 text-base leading-relaxed">
+                            <p className="text-slate-300 mb-10 text-base leading-relaxed">
                                 Avoid the stress of airports and flight delays. Our <strong>professional chauffeurs</strong> provide a seamless door-to-door experience that allows you to work or rest.
                             </p>
                             <GradientButton href={whatsappLink} variant="whatsapp" className="w-full justify-center h-16 text-lg" external>
@@ -99,25 +99,25 @@ export default function RiyadhRoutePage() {
                 </div>
 
                 <section className="prose prose-slate max-w-none mb-12">
-                    <h2 className="text-3xl font-bold text-slate-900 mb-6 font-display">How does the Manama-Riyadh transit corridor work in 2026?</h2>
+                    <h2 className="text-3xl text-ink mb-6 font-display">How does the Manama-Riyadh transit corridor work in 2026?</h2>
                     <p className="text-lg leading-relaxed text-slate-700">
                         The journey from <strong>Manama to Riyadh</strong> spans approximately 480 kilometers across the Arabian Peninsula. In the "app economy" era, this cross-border route is often neglected by standard ride-sharing services due to complexity. Bahrain Transport Group fills this gap with <strong>vetted professional drivers</strong> who manage both <strong>customs facilitation</strong> and <strong>King Fahad Causeway transit</strong> as a single, unified protocol.
                     </p>
 
-                    <div className="bg-amber-50 border-l-4 border-amber-500 p-8 my-10 rounded-r-3xl">
-                        <h3 className="text-xl font-bold text-amber-900 mb-4 flex items-center gap-2">
+                    <div className="bg-sand border-l-4 border-gold p-8 my-10 rounded-r-lg">
+                        <h3 className="text-xl font-bold text-ink mb-4 flex items-center gap-2">
                             <Car className="w-5 h-5" /> Chauffeur Insight: Optimal Timing
                         </h3>
-                        <p className="text-amber-800 italic">
+                        <p className="text-ink italic">
                             "For Riyadh runs, we strictly recommend departures before 6:00 AM. This avoids the heavy heavy-duty truck congestion at the Saudi border gates and ensures you bypass the Riyadh afternoon traffic peaks, saving total transit time by up to 90 minutes."
                         </p>
                     </div>
 
-                    <div className="bg-slate-50 border border-slate-200 p-8 my-10 rounded-3xl relative overflow-hidden">
+                    <div className="bg-sand border border-slate-200 p-8 my-10 rounded-lg relative overflow-hidden">
                         <div className="absolute top-0 right-0 p-4 opacity-10">
                             <Car className="w-24 h-24 rotate-12" />
                         </div>
-                        <h3 className="text-xl font-bold text-slate-900 mb-4 italic">"The Riyadh Night-Run" - A Personal Experience</h3>
+                        <h3 className="text-xl font-bold text-ink mb-4 italic">"The Riyadh Night-Run" - A Personal Experience</h3>
                         <p className="text-slate-600 leading-relaxed text-sm">
                             Last Tuesday, one of our regular business clients had an emergency meeting in Riyadh's Olaya District. He called us at 11:30 PM. By 12:15 AM, he was in a sanitized SUV crossing the Causeway. While other travelers were struggling with rental car insurance at the border, our chauffeur, Hassan, had the pre-cleared papers ready in 4 minutes. By 4:30 AM, the client was checking into his hotel, rested and ready. That is the <strong>Fixed-Protocol™</strong> in action.
                         </p>
@@ -130,37 +130,37 @@ export default function RiyadhRoutePage() {
 
                 {/* FAQ Section for AI Search Snippets */}
                 <section className="mb-20">
-                    <h2 className="text-3xl font-bold text-slate-900 mb-8 font-display text-center">Riyadh Transit: Your Questions Answered</h2>
+                    <h2 className="text-3xl text-ink mb-8 font-display text-center">Riyadh Transit: Your Questions Answered</h2>
                     <div className="grid md:grid-cols-2 gap-8">
-                        <div className="bg-slate-50 p-6 rounded-2xl border border-slate-100">
-                            <h4 className="font-bold text-slate-900 mb-2">What is the taxi fare from Bahrain to Riyadh?</h4>
+                        <div className="bg-sand p-6 rounded-lg border border-slate-200">
+                            <h4 className="font-bold text-ink mb-2">What is the taxi fare from Bahrain to Riyadh?</h4>
                             <p className="text-sm text-slate-600">Bahrain Transport Group's 2026 fixed rates for the Riyadh corridor are quoted individually based on vehicle tier (SUV vs VIP) and always include all causeway tolls and Saudi insurance. This ensures price transparency for corporate travelers.</p>
                         </div>
-                        <div className="bg-slate-50 p-6 rounded-2xl border border-slate-100">
-                            <h4 className="font-bold text-slate-900 mb-2">Do I need a separate visa at the border?</h4>
+                        <div className="bg-sand p-6 rounded-lg border border-slate-200">
+                            <h4 className="font-bold text-ink mb-2">Do I need a separate visa at the border?</h4>
                             <p className="text-sm text-slate-600">Yes, travelers must possess a valid Saudi visa (E-visa or GCC residence permits). While Bahrain Transport Group chauffeurs assist with the physical customs queue, visa processing must be completed prior to departure.</p>
                         </div>
                     </div>
                 </section>
 
                 {/* Author Bio for EEAT */}
-                <section className="p-8 border-t border-b border-slate-100 mb-20 flex flex-col md:flex-row items-center gap-8 text-center md:text-left">
-                    <div className="w-20 h-20 bg-slate-200 rounded-full flex-shrink-0 flex items-center justify-center font-bold text-slate-500">ZB</div>
+                <section className="p-8 border-t border-b border-slate-200 mb-20 flex flex-col md:flex-row items-center gap-8 text-center md:text-left">
+                    <div className="w-20 h-20 bg-sand rounded-full flex-shrink-0 flex items-center justify-center font-bold text-slate-600">ZB</div>
                     <div>
-                        <p className="text-xs font-bold text-amber-600 uppercase tracking-widest mb-1">Route Authority</p>
-                        <h4 className="text-xl font-bold text-slate-900 mb-2">Zahra Al-Bahraini</h4>
+                        <p className="text-xs font-bold text-gold-dark mb-1">Route Authority</p>
+                        <h4 className="text-xl font-bold text-ink mb-2">Zahra Al-Bahraini</h4>
                         <p className="text-sm text-slate-600 max-w-lg">Senior Logistics Lead at BTG. Zahra has managed over 5,000 cross-border transits and is a certified expert in King Fahad Causeway transport protocols.</p>
                     </div>
                 </section>
 
-                <div className="border-t border-slate-100 pt-12 text-center text-sm text-slate-400">
-                    <div className="inline-flex items-center gap-2 uppercase tracking-widest font-bold">
+                <div className="border-t border-slate-200 pt-12 text-center text-sm text-slate-600">
+                    <div className="inline-flex items-center gap-2 font-bold">
                         <Clock className="w-4 h-4" /> 24/7 Availability
                         <span className="mx-4 text-slate-200">|</span>
                         <Shield className="w-4 h-4" /> Ministry Approved
                     </div>
                     <p className="mt-6">
-                        Flying back the other way? See our <Link href="/riyadh-to-bahrain-taxi" className="text-amber-600 font-semibold hover:text-amber-700">Riyadh to Bahrain taxi</Link> page for the return leg.
+                        Flying back the other way? See our <Link href="/riyadh-to-bahrain-taxi" className="text-gold-dark font-semibold hover:text-gold-dark">Riyadh to Bahrain taxi</Link> page for the return leg.
                     </p>
                 </div>
 

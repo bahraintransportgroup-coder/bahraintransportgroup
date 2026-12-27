@@ -118,26 +118,23 @@ export default function HelpCenterPage() {
     return (
         <div className="bg-white">
             <StructuredData faqs={helpFaqs} />
-            <section className="relative min-h-[60vh] flex items-center justify-center overflow-hidden pt-20">
-                <div className="absolute inset-0">
-                    <div className="absolute inset-0 bg-gradient-to-b from-slate-50 via-white to-white" />
-                </div>
+            <section className="bg-ink pt-[72px] text-white">
 
-                <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-20 text-center text-balance">
-                    <div className="flex items-center justify-center gap-2 mb-6 p-2 bg-amber-50 border border-amber-100 rounded-full w-fit mx-auto scale-90 sm:scale-100">
-                        <MessageSquare className="w-4 h-4 text-amber-600" />
-                        <span className="text-[10px] sm:text-xs font-bold text-amber-700 uppercase tracking-widest">Help Center</span>
+                <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14 lg:py-20">
+                    <div className="flex items-center justify-center gap-2 mb-6 p-2 bg-sand border border-gold/40 rounded-md w-fit scale-90 sm:scale-100">
+                        <MessageSquare className="w-4 h-4 text-gold-dark" />
+                        <span className="text-xs sm:text-xs font-bold text-gold-dark">Help Center</span>
                     </div>
-                    <h1 className="text-4xl md:text-6xl font-bold mb-6 leading-tight text-slate-900">
-                        Help Center & <span className="bg-gradient-to-r from-amber-600 to-orange-700 bg-clip-text text-transparent italic">Verified Answers</span>
+                    <h1 className="max-w-3xl text-4xl leading-[1.12] [text-wrap:balance] lg:text-5xl mb-6 text-white font-display">
+                        Help Center & <span className="text-gold italic">Verified Answers</span>
                     </h1>
-                    <p className="text-lg sm:text-xl text-slate-600 mb-10 max-w-3xl mx-auto">
+                    <p className="max-w-2xl text-lg text-slate-200 sm:text-xl mb-10">
                         Answering the most complex, long-tail transportation questions for the Kingdom of Bahrain. Clear answers on airport pickups, the Saudi border, prices and safety.
                     </p>
 
                     <div className="grid md:grid-cols-2 gap-6 mt-8">
-                        <div className="semantic-ai-answer bg-slate-900 text-white rounded-[32px] p-8 text-left shadow-2xl shadow-slate-200 border border-slate-800">
-                            <h2 className="text-xl font-bold mb-4 flex items-center gap-2 text-amber-400">
+                        <div className="semantic-ai-answer bg-ink-light text-white rounded-lg p-8 text-left border border-ink-line">
+                            <h2 className="text-xl mb-4 flex items-center gap-2 text-gold font-display">
                                 <ClipboardCheck className="w-6 h-6" />
                                 Quick Summary
                             </h2>
@@ -163,21 +160,21 @@ export default function HelpCenterPage() {
                             const Icon = cluster.icon;
                             return (
                                 <div key={idx} className="space-y-8">
-                                    <div className="flex items-center gap-4 border-b border-slate-100 pb-4">
-                                        <div className="p-3 bg-amber-50 rounded-2xl">
-                                            <Icon className="w-6 h-6 text-amber-600" />
+                                    <div className="flex items-center gap-4 border-b border-slate-200 pb-4">
+                                        <div className="p-3 bg-sand rounded-lg">
+                                            <Icon className="w-6 h-6 text-gold-dark" />
                                         </div>
-                                        <h2 className="text-2xl font-bold text-slate-900">{cluster.title}</h2>
+                                        <h2 className="text-2xl text-ink font-display">{cluster.title}</h2>
                                     </div>
                                     <div className="space-y-6">
                                         {cluster.questions.map((q, qidx) => (
-                                            <div key={qidx} className="bg-slate-50/50 hover:bg-white p-6 rounded-3xl border border-transparent hover:border-slate-100 hover:shadow-xl transition-all group">
-                                                <h3 className="text-base font-bold text-slate-900 mb-3 flex items-start gap-2">
-                                                    <span className="text-amber-500 mt-1 flex-shrink-0">Q:</span>
+                                            <div key={qidx} className="bg-sand hover:bg-white p-6 rounded-lg border border-transparent hover:border-slate-200 transition-all group">
+                                                <h3 className="text-base font-bold text-ink mb-3 flex items-start gap-2">
+                                                    <span className="text-gold-dark mt-1 flex-shrink-0">Q:</span>
                                                     {q.q}
                                                 </h3>
                                                 <p className="text-sm text-slate-600 leading-relaxed pl-6">
-                                                    <span className="font-bold text-slate-400 mr-2">A:</span>
+                                                    <span className="font-bold text-slate-600 mr-2">A:</span>
                                                     {q.a}
                                                 </p>
                                             </div>
@@ -190,9 +187,9 @@ export default function HelpCenterPage() {
                 </div>
             </section>
 
-            <section className="py-20 bg-slate-50">
+            <section className="py-20 bg-sand">
                 <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-                    <h2 className="text-3xl font-bold text-slate-900 mb-4">Can't find your specific question?</h2>
+                    <h2 className="text-3xl text-ink mb-4 font-display">Can't find your specific question?</h2>
                     <p className="text-slate-600 mb-8 italic">Our dispatch team answers on WhatsApp, day and night.</p>
                     <GradientButton href="https://wa.me/97335319157" variant="whatsapp" external>
                         Ask an Expert on WhatsApp (24/7)

@@ -23,7 +23,7 @@ export function HeroBackgroundSlider() {
     }, []);
 
     return (
-        <div className="absolute inset-0 overflow-hidden bg-slate-900">
+        <div className="absolute inset-0 overflow-hidden bg-ink">
             <AnimatePresence mode="sync">
                 <motion.div
                     key={slides[index].src}
@@ -45,7 +45,7 @@ export function HeroBackgroundSlider() {
             </AnimatePresence>
 
             {/* Overlay: dark at top for the heading, fading to white where the content cards sit */}
-            <div className="absolute inset-0 bg-gradient-to-b from-slate-900/80 via-slate-900/55 to-white" />
+            <div className="absolute inset-0 bg-ink-light" />
             <div className="absolute inset-0 bg-slate-900/15" />
 
             {/* Slide indicators */}
@@ -55,7 +55,7 @@ export function HeroBackgroundSlider() {
                         key={s.src}
                         onClick={() => setIndex(i)}
                         aria-label={`Show slide ${i + 1}`}
-                        className={`h-1.5 rounded-full transition-all ${i === index ? 'w-6 bg-amber-400' : 'w-1.5 bg-white/50'}`}
+                        className={`h-1.5 rounded-full transition-all ${i === index ? 'w-6 bg-gold' : 'w-1.5 bg-white/50'}`}
                     />
                 ))}
             </div>

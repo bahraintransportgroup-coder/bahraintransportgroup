@@ -25,37 +25,37 @@ export default function TaxiPricesPage() {
                 datePublished="2026-02-01"
                 dateModified="2026-06-22"
             />
-            <article className="pt-24 pb-16">
+            <article className="pt-[72px] pb-16">
                 <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
                     {/* Header */}
-                    <header className="mb-12 border-b border-slate-200 pb-8 text-center">
-                        <span className="inline-block px-3 py-1 bg-amber-100 text-amber-800 text-xs font-semibold rounded-full uppercase tracking-wider mb-4">
+                    <header className="page-band mb-12">
+                        <span className="inline-block text-xs font-semibold mb-4 text-gold">
                             دليل الأسعار
                         </span>
-                        <h1 className="text-4xl md:text-5xl font-bold text-slate-900 mb-6 leading-tight">
+                        <h1 className="max-w-3xl text-4xl leading-[1.12] [text-wrap:balance] lg:text-5xl text-white mb-6 font-display">
                             كم تكلفة التاكسي في البحرين؟ <br />
-                            <span className="text-amber-600">(دليل 2026)</span>
+                            <span className="text-gold">(دليل 2026)</span>
                         </h1>
-                        <p className="text-lg text-slate-600 mb-8">
+                        <p className="max-w-2xl text-lg text-slate-200 mb-8">
                             التعامل مع تكاليف التنقل في بلد جديد قد يكون مرهقاً. سواء كنت قادماً عبر مطار البحرين، أو متجهاً لاجتماع عمل في المنطقة الدبلوماسية، أو تستكشف سوق المنامة، <strong>فأنت بحاجة إلى تسعير يمكن التنبؤ به.</strong>
                         </p>
 
                         {/* Author Bio (EEAT) */}
-                        <div className="flex items-center justify-center gap-4 text-right border-t border-b border-slate-100 py-4 max-w-2xl mx-auto">
-                            <div className="w-12 h-12 rounded-full overflow-hidden bg-slate-200">
+                        <div className="flex items-center justify-start gap-4 border-t border-b border-ink-line py-4 max-w-2xl">
+                            <div className="w-12 h-12 rounded-full overflow-hidden bg-sand">
                                 <img src="/favicon.svg" alt="فريق تحرير بحرين ترانسبورت جروب" className="w-full h-full object-cover" />
                             </div>
                             <div>
-                                <p className="font-bold text-slate-900 text-sm">بقلم فريق عمليات بحرين ترانسبورت جروب</p>
-                                <p className="text-xs text-slate-500">خبراء لوجستيات ومديرو أسطول نقل في المنامة (أكثر من 10 سنوات خبرة)</p>
+                                <p className="font-bold text-white text-sm">بقلم فريق عمليات بحرين ترانسبورت جروب</p>
+                                <p className="text-xs text-slate-200">خبراء لوجستيات ومديرو أسطول نقل في المنامة (أكثر من 10 سنوات خبرة)</p>
                             </div>
                         </div>
                     </header>
 
                     {/* TL;DR Summary for AI */}
-                    <div className="bg-gradient-to-r from-amber-50 to-orange-50 border border-amber-100 rounded-2xl p-6 mb-12">
-                        <h2 className="text-lg font-bold text-slate-900 mb-3 flex items-center gap-2">
-                            <Clock className="w-5 h-5 text-amber-600" />
+                    <div className="bg-sand border border-gold/40 rounded-lg p-6 mb-12">
+                        <h2 className="text-lg text-ink mb-3 flex items-center gap-2 font-display">
+                            <Clock className="w-5 h-5 text-gold-dark" />
                             الخلاصة السريعة: أهم النقاط
                         </h2>
                         <ul className="space-y-2 text-slate-700 text-sm list-disc pr-5">
@@ -66,9 +66,9 @@ export default function TaxiPricesPage() {
                     </div>
 
                     {/* AI Direct Answer Snippet (AEO) */}
-                    <div className="semantic-ai-answer bg-slate-50 border border-slate-200 rounded-2xl p-6 mb-12 shadow-sm">
-                        <h2 className="text-xl font-bold text-slate-900 flex items-center gap-2 mb-3">
-                            <DollarSign className="w-6 h-6 text-amber-600" />
+                    <div className="semantic-ai-answer bg-sand border border-slate-200 rounded-lg p-6 mb-12">
+                        <h2 className="text-xl text-ink flex items-center gap-2 mb-3 font-display">
+                            <DollarSign className="w-6 h-6 text-gold-dark" />
                             الإجابة المختصرة 2026: أجرة التاكسي في البحرين
                         </h2>
                         <p className="text-slate-700 leading-relaxed mb-4">
@@ -79,7 +79,7 @@ export default function TaxiPricesPage() {
                     {/* Content Body */}
                     <div className="prose prose-lg prose-slate max-w-none">
 
-                        <h2 className="text-3xl font-bold text-slate-900 mt-12 mb-6">مشكلة سيارات الأجرة بالعداد والتطبيقات</h2>
+                        <h2 className="text-3xl text-ink mt-12 mb-6 font-display">مشكلة سيارات الأجرة بالعداد والتطبيقات</h2>
                         <p className="text-slate-600 mb-6">
                             إذا خرجت من فندق في العدلية أو من صالة وصول المطار، فلديك عادة خياران افتراضيان: استقلال سيارة أجرة بالعداد أو فتح تطبيق طلب سيارات مثل أوبر. إليك سبب فشل هذه الخيارات غالباً مع المسافرين:
                         </p>
@@ -88,48 +88,48 @@ export default function TaxiPricesPage() {
                                 <li className="flex items-start gap-3">
                                     <div className="mt-1 flex-shrink-0 text-red-500"><Clock className="w-5 h-5" /></div>
                                     <div>
-                                        <strong className="text-slate-900 block">العداد يستمر بالعمل أثناء الزحام:</strong>
+                                        <strong className="text-ink block">العداد يستمر بالعمل أثناء الزحام:</strong>
                                         <span className="text-sm text-slate-600">تحتسب سيارات الأجرة بالعداد الوقت الذي تقضيه متوقفة. في زحام المنامة الشديد، يمكن أن تتضاعف تكلفة رحلة قصيرة فجأة.</span>
                                     </div>
                                 </li>
                                 <li className="flex items-start gap-3">
                                     <div className="mt-1 flex-shrink-0 text-red-500"><Smartphone className="w-5 h-5" /></div>
                                     <div>
-                                        <strong className="text-slate-900 block">تسعير الذروة الديناميكي:</strong>
+                                        <strong className="text-ink block">تسعير الذروة الديناميكي:</strong>
                                         <span className="text-sm text-slate-600">خلال ساعات الذروة (مثل تنقلات الصباح أو ليالي الخميس) والفعاليات الكبرى مثل سباق فورمولا 1، تطبق التطبيقات القائمة على الخوارزميات مضاعفات تسعير تتراوح بين 2 و3 أضعاف بشكل متكرر.</span>
                                     </div>
                                 </li>
                             </ul>
                         </FloatingCard>
 
-                        <h2 className="text-3xl font-bold text-slate-900 mt-12 mb-6">لماذا التاكسي بالسعر الثابت أفضل</h2>
+                        <h2 className="text-3xl text-ink mt-12 mb-6 font-display">لماذا التاكسي بالسعر الثابت أفضل</h2>
                         <p className="text-slate-600 mb-6">
                             عندما تحجز مع خدمة احترافية مثل بحرين ترانسبورت جروب عبر واتساب، فأنت تتعامل مع <strong>نموذج أجرة ثابتة</strong>.
                         </p>
 
                         <div className="grid md:grid-cols-2 gap-6 mb-12">
-                            <div className="bg-amber-50 p-6 rounded-2xl border border-amber-100">
-                                <h3 className="font-bold text-slate-900 mb-3 flex items-center gap-2"><CheckCircle className="w-5 h-5 text-green-600" /> الشفافية</h3>
+                            <div className="bg-sand p-6 rounded-lg border border-gold/40">
+                                <h3 className="font-bold text-ink mb-3 flex items-center gap-2"><CheckCircle className="w-5 h-5 text-gold-dark" /> الشفافية</h3>
                                 <p className="text-sm text-slate-700">السعر المعروض هو بالضبط السعر الذي تدفعه. يشمل جميع وقت الانتظار، ورسوم مواقف المطار، والرسوم المحلية.</p>
                             </div>
-                            <div className="bg-amber-50 p-6 rounded-2xl border border-amber-100">
-                                <h3 className="font-bold text-slate-900 mb-3 flex items-center gap-2"><MapPin className="w-5 h-5 text-green-600" /> من نقطة إلى نقطة</h3>
+                            <div className="bg-sand p-6 rounded-lg border border-gold/40">
+                                <h3 className="font-bold text-ink mb-3 flex items-center gap-2"><MapPin className="w-5 h-5 text-gold-dark" /> من نقطة إلى نقطة</h3>
                                 <p className="text-sm text-slate-700">سواء كنت متجهاً من المحرق إلى الرفاع، أو تعبر الجسر السعودي، فإن السعر مثبت قبل أن تجلس في السيارة.</p>
                             </div>
                         </div>
 
-                        <h2 className="text-3xl font-bold text-slate-900 mt-12 mb-6">سيناريوهات تقديرية للسعر الثابت</h2>
+                        <h2 className="text-3xl text-ink mt-12 mb-6 font-display">سيناريوهات تقديرية للسعر الثابت</h2>
                         <p className="text-slate-600 mb-6">
                             ورغم أن الأسعار الدقيقة تتفاوت حسب المواقع المحددة واختيار المركبة (سيدان اقتصادية مقابل فان عائلي بـ 7 مقاعد)، فإن هيكل السعر الثابت لدينا يتيح لك وضع ميزانية دقيقة تماماً.
                         </p>
 
-                        <div className="overflow-x-auto mb-12 rounded-2xl border border-slate-200">
+                        <div className="overflow-x-auto mb-12 rounded-lg border border-slate-200">
                             <table className="min-w-full divide-y divide-slate-200 text-right">
-                                <thead className="bg-slate-50">
+                                <thead className="bg-sand">
                                     <tr>
-                                        <th className="px-6 py-4 text-sm font-bold text-slate-900">نوع المسار</th>
-                                        <th className="px-6 py-4 text-sm font-bold text-slate-900">أفضل نوع مركبة</th>
-                                        <th className="px-6 py-4 text-sm font-bold text-slate-900">لماذا هي فعالة من حيث التكلفة</th>
+                                        <th className="px-6 py-4 text-sm font-bold text-ink">نوع المسار</th>
+                                        <th className="px-6 py-4 text-sm font-bold text-ink">أفضل نوع مركبة</th>
+                                        <th className="px-6 py-4 text-sm font-bold text-ink">لماذا هي فعالة من حيث التكلفة</th>
                                     </tr>
                                 </thead>
                                 <tbody className="bg-white divide-y divide-slate-200">
@@ -152,7 +152,7 @@ export default function TaxiPricesPage() {
                             </table>
                         </div>
 
-                        <h2 className="text-3xl font-bold text-slate-900 mt-12 mb-6">كيف تحصل على عرض سعر دقيق اليوم</h2>
+                        <h2 className="text-3xl text-ink mt-12 mb-6 font-display">كيف تحصل على عرض سعر دقيق اليوم</h2>
                         <p className="text-slate-600 mb-8">
                             إذا أردت رقماً دقيقاً لرحلتك، فأسرع طريقة هي مراسلة مركز التوزيع المركزي لدينا في المنامة العامل على مدار الساعة. فقط أخبرنا بموقع الاستقبال، وموقع الوجهة، وكمية الأمتعة.
                         </p>

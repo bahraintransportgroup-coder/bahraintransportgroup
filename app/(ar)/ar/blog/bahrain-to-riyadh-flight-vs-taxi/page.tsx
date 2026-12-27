@@ -23,13 +23,13 @@ export default function ComparisonPage() {
                 datePublished="2026-02-01"
                 dateModified="2026-06-22"
             />
-            <article className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-20 pb-0">
-                <header className="mb-12 text-center">
-                    <div className="inline-block px-3 py-1 bg-amber-100 text-amber-800 text-sm font-semibold rounded-full uppercase tracking-wider mb-6">
+            <article className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-0 pt-[72px] pb-20">
+                <header className="page-band mb-12">
+                    <div className="inline-block text-sm font-semibold mb-6 text-gold">
                         تحليل السفر
                     </div>
-                    <h1 className="text-4xl md:text-5xl font-bold mb-6 text-slate-900 leading-tight">
-                        البحرين إلى الرياض: هل <span className="text-amber-600">رحلة القيادة لمدة 6 ساعات</span> أفضل من الطيران؟
+                    <h1 className="max-w-3xl text-4xl leading-[1.12] [text-wrap:balance] lg:text-5xl mb-6 text-white font-display">
+                        البحرين إلى الرياض: هل <span className="text-gold">رحلة القيادة لمدة 6 ساعات</span> أفضل من الطيران؟
                     </h1>
                 </header>
 
@@ -39,40 +39,40 @@ export default function ComparisonPage() {
                     </p>
 
                     <div className="grid md:grid-cols-2 gap-8 my-12">
-                        <div className="p-6 bg-slate-50 rounded-3xl border border-slate-100">
-                            <h3 className="text-xl font-bold text-slate-900 mb-4 flex items-center gap-2">
-                                <Plane className="w-5 h-5 text-blue-600" /> الرحلة الجوية التجارية
+                        <div className="p-6 bg-sand rounded-lg border border-slate-200">
+                            <h3 className="text-xl font-bold text-ink mb-4 flex items-center gap-2">
+                                <Plane className="w-5 h-5 text-gold-dark" /> الرحلة الجوية التجارية
                             </h3>
                             <ul className="text-sm space-y-2 text-slate-600">
                                 <li>• مدة الطيران: ساعة و15 دقيقة</li>
                                 <li>• التنقل في المطار: أكثر من 3 ساعات</li>
                                 <li>• تسجيل الوصول والأمن: ساعتان</li>
-                                <li className="font-bold text-slate-900 pt-2 border-t mt-2">الوقت الإجمالي: ~6.5 ساعات</li>
+                                <li className="font-bold text-ink pt-2 border-t mt-2">الوقت الإجمالي: ~6.5 ساعات</li>
                             </ul>
                         </div>
-                        <div className="p-6 bg-amber-50 rounded-3xl border border-amber-100">
-                            <h3 className="text-xl font-bold text-amber-900 mb-4 flex items-center gap-2">
-                                <Car className="w-5 h-5 text-amber-600" /> تاكسي BTG الخاص
+                        <div className="p-6 bg-sand rounded-lg border border-gold/40">
+                            <h3 className="text-xl font-bold text-ink mb-4 flex items-center gap-2">
+                                <Car className="w-5 h-5 text-gold-dark" /> تاكسي BTG الخاص
                             </h3>
-                            <ul className="text-sm space-y-2 text-amber-800">
+                            <ul className="text-sm space-y-2 text-ink">
                                 <li>• خدمة من الباب إلى الباب</li>
                                 <li>• <strong>تنقل بدون تبديل سيارة</strong></li>
                                 <li>• اعمل أو استرح في سيارة دفع رباعي فاخرة</li>
-                                <li className="font-bold text-amber-900 pt-2 border-t mt-2">الوقت الإجمالي: ~5.5 ساعات</li>
+                                <li className="font-bold text-ink pt-2 border-t mt-2">الوقت الإجمالي: ~5.5 ساعات</li>
                             </ul>
                         </div>
                     </div>
 
-                    <h2 className="text-3xl font-bold text-slate-900 mb-6">"فجوة الكفاءة"</h2>
+                    <h2 className="text-3xl text-ink mb-6 font-display">"فجوة الكفاءة"</h2>
                     <p>
                         عند احتساب وقت التنقل إلى مطار البحرين الدولي (BAH) والانتقال من مطار الملك خالد الدولي (RUH) إلى الحي التجاري في الرياض، فإن <strong>"مسار BTG"</strong> غالباً ما يوفر عليك ساعة كاملة من إجمالي وقت السفر. والأهم من ذلك، أنه يلغي ضغط طوابير الصالات.
                     </p>
 
                     {/* REVERSE SILO LINK - Target Page: Riyadh Taxi */}
-                    <div className="my-12 p-10 bg-slate-900 rounded-[32px] text-white shadow-2xl flex flex-col items-center text-center">
-                        <TrendingUp className="w-12 h-12 text-amber-500 mb-6" />
+                    <div className="my-12 p-10 bg-ink rounded-lg text-white flex flex-col items-center text-center">
+                        <TrendingUp className="w-12 h-12 text-gold mb-6" />
                         <h3 className="text-3xl font-bold mb-4">احجز بروتوكول كبار التنفيذيين</h3>
-                        <p className="text-slate-400 mb-8 max-w-md">
+                        <p className="text-slate-300 mb-8 max-w-md">
                             جرّب الخدمة الوحيدة <strong>الموثقة عبر الحدود</strong> التي تبقيك في نفس السيارة الفاخرة من المنامة إلى الرياض.
                         </p>
                         <GradientButton href="/ar/manama-to-riyadh-taxi" variant="whatsapp" className="w-full sm:w-auto h-16 px-10">
@@ -80,7 +80,7 @@ export default function ComparisonPage() {
                         </GradientButton>
                     </div>
 
-                    <h2 className="text-3xl font-bold text-slate-900 mb-6 font-display">لوجستيات النقل طويل المسافة</h2>
+                    <h2 className="text-3xl text-ink mb-6 font-display">لوجستيات النقل طويل المسافة</h2>
                     <p>
                         تعتمد رحلة برية ناجحة من المنامة إلى الرياض على <strong>السلامة الميكانيكية</strong> للمركبة وخبرة السائق. يتكون أسطولنا للمسافات الطويلة من سيارات دفع رباعي بموديلات 2024-2026 مزودة بأنظمة تكييف عالية الكفاءة لملاءمة الممر الصحراوي.
                     </p>

@@ -30,24 +30,24 @@ export function HeroSection({ title, description }: HeroSectionProps) {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2 }}
-            className="inline-block mb-6 px-4 py-2 bg-amber-500/20 border border-amber-400/30 rounded-full relative overflow-hidden backdrop-blur-sm"
+            className="inline-block mb-6 px-4 py-2 bg-gold/10 border border-gold rounded-md relative overflow-hidden backdrop-blur-sm"
           >
-            <div className="absolute inset-0 bg-amber-500/20 animate-pulse" />
-            <span className="relative text-amber-300 text-sm font-semibold tracking-wide uppercase">24/7 Available Premium Transit</span>
+            <div className="absolute inset-0 bg-gold/10 animate-pulse" />
+            <span className="relative text-gold-dark text-sm font-semibold">24/7 Available Premium Transit</span>
           </motion.div>
 
-          <h1 className="text-5xl md:text-6xl lg:text-7xl font-extrabold mb-6 leading-tight tracking-tight">
+          <h1 className="text-5xl md:text-6xl lg:text-7xl mb-6 leading-tight font-display">
             {title ? (
-              <span className="bg-gradient-to-r from-white via-slate-100 to-white bg-clip-text text-transparent">
+              <span className="text-ink">
                 {title}
               </span>
             ) : (
               <>
-                <span className="bg-gradient-to-r from-white via-slate-100 to-white bg-clip-text text-transparent">
+                <span className="text-ink">
                   Bahrain Transport Group
                 </span>
                 <br />
-                <span className="bg-gradient-to-r from-amber-400 to-orange-500 bg-clip-text text-transparent text-4xl md:text-5xl lg:text-6xl">
+                <span className="text-gold-dark text-4xl md:text-5xl lg:text-6xl">
                   #1 Rated 24/7 Taxi Service in Bahrain
                 </span>
               </>
@@ -61,7 +61,7 @@ export function HeroSection({ title, description }: HeroSectionProps) {
               <>
                 Bahrain Transport Group provides reliable, transparent, and fixed-price transportation across Bahrain and Saudi Arabia. We prioritize <strong className="text-white">absolute safety</strong>, <strong className="text-white">strict punctuality</strong>, and <strong className="text-white">100% zero hidden fees</strong>.
                 <br className="hidden md:block" />
-                <span className="text-amber-300 font-medium mt-4 block">Professional Chauffeurs • Fixed 2026 Rates • No Surge Pricing</span>
+                <span className="text-gold-dark font-medium mt-4 block">Professional Chauffeurs • Fixed 2026 Rates • No Surge Pricing</span>
               </>
             )}
           </p>
@@ -70,7 +70,7 @@ export function HeroSection({ title, description }: HeroSectionProps) {
             <GradientButton
               href={whatsappLink}
               variant="whatsapp"
-              className="w-full text-lg py-4 shadow-xl hover:shadow-2xl transition-all hover:-translate-y-1 flex items-center justify-center font-bold"
+              className="w-full text-lg py-4 transition-all flex items-center justify-center font-bold"
               external
             >
               <MessageCircle className="w-6 h-6 mr-2" />
@@ -79,9 +79,9 @@ export function HeroSection({ title, description }: HeroSectionProps) {
           </div>
 
           {/* AEO (Answer Engine Optimization) & NLP Semantic Block */}
-          <div className="semantic-ai-answer bg-white/80 backdrop-blur-sm border border-slate-200 rounded-2xl p-6 text-left w-full max-w-3xl mx-auto mb-16 shadow-lg shadow-amber-500/5">
-            <h3 className="text-xl font-bold text-slate-900 mb-3 flex items-center justify-center">
-              <span className="bg-amber-100 text-amber-600 p-2 rounded-full mr-3">
+          <div className="semantic-ai-answer bg-white backdrop-blur-sm border border-slate-200 rounded-lg p-6 text-left w-full max-w-3xl mx-auto mb-16">
+            <h3 className="text-xl font-bold text-ink mb-3 flex items-center justify-center">
+              <span className="bg-sand text-gold-dark p-2 rounded-md mr-3">
                 <MessageCircle className="w-5 h-5" />
               </span>
               What's the best way to get from Bahrain Airport to Manama?
@@ -93,12 +93,12 @@ export function HeroSection({ title, description }: HeroSectionProps) {
 
           {/* Rank & Rent Local SEO Block */}
           {!title && (
-            <div className="bg-slate-50 border border-slate-200 rounded-2xl p-6 text-left w-full max-w-3xl mx-auto mb-16 shadow-sm">
-              <h4 className="text-lg font-bold text-slate-800 mb-2">Looking for a "taxi service near me" in Bahrain?</h4>
+            <div className="bg-sand border border-slate-200 rounded-lg p-6 text-left w-full max-w-3xl mx-auto mb-16">
+              <h4 className="text-lg font-bold text-ink mb-2">Looking for a "taxi service near me" in Bahrain?</h4>
               <p className="text-slate-600 text-sm leading-relaxed mb-3">
                 Whether you need a <strong>24 hour taxi near me</strong>, an <strong>affordable taxi near me</strong>, or the most reliable <strong>local cab service near me</strong>, Bahrain Transport Group is your top choice. Give us a call at our official <strong>city taxi number</strong> or use the <strong>taxi booking number</strong> provided to get an instant <strong>transport bahrain</strong> quote.
               </p>
-              <div className="flex items-center text-xs text-slate-500 gap-2 flex-wrap">
+              <div className="flex items-center text-xs text-slate-600 gap-2 flex-wrap">
                 <span className="px-2 py-1 bg-white border border-slate-200 rounded-md">bah taxi</span>
                 <span className="px-2 py-1 bg-white border border-slate-200 rounded-md">bah transportation</span>
                 <span className="px-2 py-1 bg-white border border-slate-200 rounded-md">cabs near me</span>
@@ -120,10 +120,10 @@ export function HeroSection({ title, description }: HeroSectionProps) {
                 transition={{ delay: 0.4 + index * 0.1 }}
                 className="text-center"
               >
-                <div className="text-2xl md:text-3xl font-bold bg-gradient-to-br from-amber-600 to-orange-700 bg-clip-text text-transparent mb-1">
+                <div className="text-gold-dark text-2xl md:text-3xl font-bold mb-1">
                   {stat.number}
                 </div>
-                <div className="text-xs md:text-sm font-medium text-slate-500 uppercase tracking-wider">{stat.label}</div>
+                <div className="text-xs md:text-sm font-medium text-slate-600">{stat.label}</div>
               </motion.div>
             ))}
           </div>
@@ -136,7 +136,7 @@ export function HeroSection({ title, description }: HeroSectionProps) {
           transition={{ duration: 2, repeat: Infinity }}
           className="w-6 h-10 border-2 border-slate-300 rounded-full flex justify-center p-1"
         >
-          <div className="w-1.5 h-3 bg-amber-500 rounded-full" />
+          <div className="w-1.5 h-3 bg-gold rounded-full" />
         </motion.div>
       </div>
     </section>

@@ -30,22 +30,20 @@ export default function ArabicHomePage() {
 
   return (
     <div className="bg-white" dir="rtl">
-      <section className="relative min-h-[60vh] flex items-center justify-center overflow-hidden pt-20">
-        <div className="absolute inset-0">
-          <div className="absolute inset-0 bg-gradient-to-b from-amber-50/30 via-white to-white" />
-        </div>
-        <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-20 text-center">
-          <h1 className="text-4xl md:text-6xl font-bold mb-6 leading-tight">
-            <span className="bg-gradient-to-r from-amber-600 to-orange-700 bg-clip-text text-transparent">
+      <section className="bg-ink pt-[72px] text-white">
+        
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14 lg:py-20">
+          <h1 className="max-w-3xl text-4xl leading-[1.12] [text-wrap:balance] lg:text-5xl mb-6 font-display">
+            <span className="text-gold">
               بحرين ترانسبورت جروب
             </span>
             <br />
-            <span className="text-slate-900">تاكسي بسعر ثابت، على مدار الساعة</span>
+            <span className="text-white">تاكسي بسعر ثابت، على مدار الساعة</span>
           </h1>
-          <p className="text-xl text-slate-600 mb-8 max-w-3xl mx-auto leading-relaxed">
+          <p className="max-w-2xl text-lg text-slate-200 mb-8 leading-relaxed">
             توصيل مطار، تاكسي داخل المدينة، ونقل عبر جسر الملك فهد بسعر ثابت 100% بدون مفاجآت. احجز الآن عبر واتساب واحصل على تأكيد فوري.
           </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+          <div className="flex flex-col sm:flex-row gap-4 justify-start">
             <GradientButton href={whatsappLink} variant="whatsapp" external>
               احجز الآن عبر واتساب
             </GradientButton>
@@ -56,17 +54,17 @@ export default function ArabicHomePage() {
         </div>
       </section>
 
-      <section className="py-20 bg-slate-50">
+      <section className="py-20 bg-sand">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {features.map((f, i) => {
               const Icon = f.icon;
               return (
-                <div key={i} className="bg-white p-8 rounded-3xl border border-slate-100 shadow-sm text-center">
-                  <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-amber-500 to-orange-600 flex items-center justify-center mb-4 mx-auto shadow-lg">
-                    <Icon className="w-8 h-8 text-white" />
+                <div key={i} className="bg-white p-8 rounded-lg border border-slate-200 text-center">
+                  <div className="w-16 h-16 rounded-lg bg-gold flex items-center justify-center mb-4 mx-auto">
+                    <Icon className="w-8 h-8 text-ink" />
                   </div>
-                  <h3 className="text-xl font-bold mb-2 text-slate-900">{f.title}</h3>
+                  <h3 className="text-xl font-bold mb-2 text-ink">{f.title}</h3>
                   <p className="text-slate-600">{f.description}</p>
                 </div>
               );
@@ -78,8 +76,8 @@ export default function ArabicHomePage() {
       <section className="py-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="mb-16 text-center">
-            <h2 className="text-4xl font-extrabold mb-4">
-              <span className="bg-gradient-to-r from-amber-600 to-orange-700 bg-clip-text text-transparent">خدماتنا</span>
+            <h2 className="text-4xl mb-4 font-display">
+              <span className="text-gold-dark">خدماتنا</span>
             </h2>
             <p className="text-xl text-slate-600">حلول نقل شاملة ومنظمة لجميع احتياجاتكم في مملكة البحرين.</p>
           </div>
@@ -88,13 +86,13 @@ export default function ArabicHomePage() {
               const Icon = s.icon;
               return (
                 <div key={i} className="flex gap-6">
-                  <div className="w-16 h-16 rounded-full bg-amber-50 flex items-center justify-center border border-amber-200/50 flex-shrink-0">
-                    <Icon className="w-8 h-8 text-amber-600" />
+                  <div className="w-16 h-16 rounded-full bg-sand flex items-center justify-center border border-gold/40 flex-shrink-0">
+                    <Icon className="w-8 h-8 text-gold-dark" />
                   </div>
                   <div>
-                    <h3 className="text-2xl font-bold mb-2 text-slate-900">{s.title}</h3>
+                    <h3 className="text-2xl font-bold mb-2 text-ink">{s.title}</h3>
                     <p className="text-slate-600 mb-4 leading-relaxed">{s.description}</p>
-                    <Link href={s.href} className="inline-flex items-center text-amber-600 font-semibold hover:text-amber-800">
+                    <Link href={s.href} className="inline-flex items-center text-gold-dark font-semibold hover:text-ink">
                       اعرف المزيد <ArrowLeft className="w-4 h-4 mr-2" />
                     </Link>
                   </div>
@@ -105,10 +103,10 @@ export default function ArabicHomePage() {
         </div>
       </section>
 
-      <section className="py-20 bg-slate-900 text-white">
+      <section className="py-20 bg-ink text-white">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-3xl font-bold mb-4">احجز رحلتك عبر واتساب</h2>
-          <p className="text-slate-400 mb-8">أرسل موقعك ووجهتك وسنرد عليك بسعر ثابت قبل الانطلاق.</p>
+          <h2 className="text-3xl mb-4 font-display">احجز رحلتك عبر واتساب</h2>
+          <p className="text-slate-300 mb-8">أرسل موقعك ووجهتك وسنرد عليك بسعر ثابت قبل الانطلاق.</p>
           <GradientButton href={whatsappLink} variant="whatsapp" external>
             تحدث معنا الآن
           </GradientButton>

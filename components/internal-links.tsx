@@ -2,7 +2,40 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { MapPin, Briefcase, Car } from 'lucide-react';
+
+
+const groups = [
+    {
+        heading: 'Services',
+        links: [
+            { href: '/airport-transfer', label: 'Bahrain Airport transfers' },
+            { href: '/city-taxi', label: 'City taxi' },
+            { href: '/corporate-travel', label: 'Corporate travel' },
+            { href: '/pet-transport', label: 'Pet-friendly rides' },
+            { href: '/', label: 'Bahrain Transport Group home' },
+        ],
+    },
+    {
+        heading: 'Saudi Arabia',
+        links: [
+            { href: '/saudi-causeway', label: 'Saudi Causeway taxi' },
+            { href: '/saudi-city-transfer', label: 'Bahrain to Saudi cities' },
+            { href: '/saudi-to-bahrain-taxi', label: 'Saudi cities to Bahrain' },
+            { href: '/saudi-arabia-airports', label: 'Saudi airports' },
+            { href: '/khobar-hotel-transfer', label: 'Khobar hotels to Bahrain' },
+        ],
+    },
+    {
+        heading: 'Areas in Bahrain',
+        links: [
+            { href: '/locations/manama', label: 'Taxi in Manama' },
+            { href: '/locations/muharraq', label: 'Taxi in Muharraq' },
+            { href: '/locations/riffa', label: 'Taxi in Riffa' },
+            { href: '/locations/juffair', label: 'Taxi in Juffair' },
+            { href: '/locations', label: 'All service areas' },
+        ],
+    },
+];
 
 export function InternalLinks() {
     const pathname = usePathname();
@@ -20,115 +53,20 @@ export function InternalLinks() {
     if (!isService && !isLocation && !isRoute && !isTransferSilo && !isFleet && !isChauffeurCluster) return null;
 
     return (
-        <section className="bg-slate-50 border-t border-slate-200 py-12 pb-16">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div className="text-center mb-8">
-                    <h3 className="text-2xl font-bold text-slate-900">Explore Bahrain Transport Group</h3>
-                    <p className="text-slate-500 mt-2 text-sm">Airport, city and Saudi Arabia trips, 24 hours a day.</p>
-                </div>
-
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-
-                    {/* Main Hub - 2 Links to Home (For Silo Architecture) */}
-                    <div className="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
-                        <h4 className="font-bold text-slate-900 mb-4 flex items-center gap-2">
-                            <Car className="w-5 h-5 text-amber-600" />
-                            Main Hub
-                        </h4>
-                        <ul className="space-y-3 text-sm">
-                            <li>
-                                <Link href="/" className="text-slate-600 hover:text-amber-600 transition-colors flex items-center before:content-['›'] before:text-amber-500 before:mr-2 before:text-lg font-medium">
-                                    Bahrain Transport Group
-                                </Link>
-                                <p className="text-xs text-slate-400 ml-5 mt-1">Book a ride or see all services.</p>
-                            </li>
-                            <li>
-                                <Link href="/" className="text-slate-600 hover:text-amber-600 transition-colors flex items-center before:content-['›'] before:text-amber-500 before:mr-2 before:text-lg font-medium">
-                                    Reliable Taxi Bahrain
-                                </Link>
-                                <p className="text-xs text-slate-400 ml-5 mt-1">Prices, cars and booking.</p>
-                            </li>
-                            {(isLocation || isRoute || isService || isTransferSilo || isFleet || isChauffeurCluster) && (
-                                <li className="pt-2">
-                                    <Link href="/locations" className="text-amber-600 font-medium hover:underline flex items-center before:content-['›'] before:text-amber-500 before:mr-2 before:text-lg">
-                                        View all service areas
-                                    </Link>
+        <section className="bg-sand py-14">
+            <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 md:grid-cols-3 lg:px-8">
+                {groups.map((g) => (
+                    <div key={g.heading}>
+                        <h3 className="font-display text-xl text-ink">{g.heading}</h3>
+                        <ul className="mt-4 space-y-3">
+                            {g.links.map((l) => (
+                                <li key={l.href}>
+                                    <Link href={l.href} className="text-slate-700 underline-offset-4 hover:text-gold-dark hover:underline">{l.label}</Link>
                                 </li>
-                            )}
+                            ))}
                         </ul>
                     </div>
-
-                    {/* Premium Services - 5 Links to Service Pages */}
-                    <div className="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
-                        <h4 className="font-bold text-slate-900 mb-4 flex items-center gap-2">
-                            <Briefcase className="w-5 h-5 text-amber-600" />
-                            Premium Services
-                        </h4>
-                        <ul className="space-y-3 text-sm">
-                            <li>
-                                <Link href="/airport-transfer" className="text-slate-600 hover:text-amber-600 transition-colors flex items-center before:content-['›'] before:text-amber-500 before:mr-2 before:text-lg font-medium">
-                                    Bahrain Airport Transfers
-                                </Link>
-                            </li>
-                            <li>
-                                <Link href="/saudi-causeway" className="text-slate-600 hover:text-amber-600 transition-colors flex items-center before:content-['›'] before:text-amber-500 before:mr-2 before:text-lg font-medium">
-                                    Saudi Causeway Taxi
-                                </Link>
-                            </li>
-                            <li>
-                                <Link href="/city-taxi" className="text-slate-600 hover:text-amber-600 transition-colors flex items-center before:content-['›'] before:text-amber-500 before:mr-2 before:text-lg font-medium">
-                                    Local City Taxi Service
-                                </Link>
-                            </li>
-                            <li>
-                                <Link href="/corporate-travel" className="text-slate-600 hover:text-amber-600 transition-colors flex items-center before:content-['›'] before:text-amber-500 before:mr-2 before:text-lg font-medium">
-                                    VIP Corporate Transit
-                                </Link>
-                            </li>
-                            <li>
-                                <Link href="/pet-transport" className="text-slate-600 hover:text-amber-600 transition-colors flex items-center before:content-['›'] before:text-amber-500 before:mr-2 before:text-lg font-medium">
-                                    Pet-Friendly Cabs
-                                </Link>
-                            </li>
-                        </ul>
-                    </div>
-
-                    {/* Top Service Areas - 5 Links to Location Pages */}
-                    <div className="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
-                        <h4 className="font-bold text-slate-900 mb-4 flex items-center gap-2">
-                            <MapPin className="w-5 h-5 text-amber-600" />
-                            Top Service Areas
-                        </h4>
-                        <ul className="space-y-3 text-sm">
-                            <li>
-                                <Link href="/locations/manama" className="text-slate-600 hover:text-amber-600 transition-colors flex items-center before:content-['›'] before:text-amber-500 before:mr-2 before:text-lg font-medium">
-                                    Taxi Service in Manama
-                                </Link>
-                            </li>
-                            <li>
-                                <Link href="/locations/muharraq" className="text-slate-600 hover:text-amber-600 transition-colors flex items-center before:content-['›'] before:text-amber-500 before:mr-2 before:text-lg font-medium">
-                                    Taxi Service in Muharraq
-                                </Link>
-                            </li>
-                            <li>
-                                <Link href="/locations/riffa" className="text-slate-600 hover:text-amber-600 transition-colors flex items-center before:content-['›'] before:text-amber-500 before:mr-2 before:text-lg font-medium">
-                                    Riffa Local Transport
-                                </Link>
-                            </li>
-                            <li>
-                                <Link href="/locations/juffair" className="text-slate-600 hover:text-amber-600 transition-colors flex items-center before:content-['›'] before:text-amber-500 before:mr-2 before:text-lg font-medium">
-                                    Juffair Transit & Cab
-                                </Link>
-                            </li>
-                            <li>
-                                <Link href="/locations/saar" className="text-slate-600 hover:text-amber-600 transition-colors flex items-center before:content-['›'] before:text-amber-500 before:mr-2 before:text-lg font-medium">
-                                    Saar Area Taxi Service
-                                </Link>
-                            </li>
-                        </ul>
-                    </div>
-
-                </div>
+                ))}
             </div>
         </section>
     );

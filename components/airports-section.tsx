@@ -81,8 +81,7 @@ export function AirportsSection() {
         <section className="py-20 relative overflow-hidden">
             {/* Background effects */}
             <div className="absolute inset-0">
-                <div className="absolute top-1/4 right-1/4 w-[500px] h-[500px] bg-amber-500 rounded-full blur-[200px] opacity-[0.07]" />
-                <div className="absolute bottom-1/4 left-1/3 w-[400px] h-[400px] bg-orange-600 rounded-full blur-[180px] opacity-[0.05]" />
+                
             </div>
 
             <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -93,14 +92,14 @@ export function AirportsSection() {
                     viewport={{ once: true }}
                     className="text-center mb-16"
                 >
-                    <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-amber-50 border border-amber-200 mb-6">
-                        <Plane className="w-4 h-4 text-amber-600" />
-                        <span className="text-sm font-medium text-amber-600">
+                    <div className="inline-flex items-center gap-2 px-4 py-2 rounded-md bg-sand border border-gold/40 mb-6">
+                        <Plane className="w-4 h-4 text-gold-dark" />
+                        <span className="text-sm font-medium text-gold-dark">
                             Airports & Airfields in Bahrain
                         </span>
                     </div>
-                    <h2 className="text-4xl md:text-5xl font-bold mb-4">
-                        <span className="bg-gradient-to-r from-amber-600 to-orange-700 bg-clip-text text-transparent">
+                    <h2 className="text-4xl md:text-5xl mb-4 font-display">
+                        <span className="text-gold-dark">
                             All Bahrain Airports
                         </span>
                     </h2>
@@ -109,8 +108,8 @@ export function AirportsSection() {
                         airfield across the Kingdom of Bahrain
                     </p>
 
-                    <div className="semantic-ai-answer bg-white/80 backdrop-blur-sm border border-slate-200 rounded-2xl p-4 mt-8 text-sm text-slate-700 leading-relaxed shadow-sm max-w-2xl mx-auto text-left text-balance">
-                        <strong className="text-slate-900 block mb-1">Does Bahrain Transport Group serve all airports in Bahrain?</strong>
+                    <div className="semantic-ai-answer bg-white backdrop-blur-sm border border-slate-200 rounded-lg p-4 mt-8 text-sm text-slate-700 leading-relaxed max-w-2xl mx-auto text-left text-balance">
+                        <strong className="text-ink block mb-1">Does Bahrain Transport Group serve all airports in Bahrain?</strong>
                         Yes, Bahrain Transport Group provides 24/7 premium taxi and chauffeur services to all major airports and specialized airfields in Bahrain. While Bahrain International Airport (BAH) is the primary commercial hub, we also support pre-booked transfers for Muharraq Airport, Shaikh Isa Air Base, Sakhir Air Base, and various helipads across the Kingdom. Every trip features fixed rates, professional meet-and-greet, and reliable flight tracking.
                     </div>
                 </motion.div>
@@ -123,10 +122,10 @@ export function AirportsSection() {
                         viewport={{ once: true }}
                         className="flex items-center gap-3 mb-8"
                     >
-                        <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-500 to-orange-600 flex items-center justify-center shadow-lg shadow-amber-500/30">
-                            <Plane className="w-5 h-5 text-white" />
+                        <div className="w-10 h-10 rounded-lg bg-gold flex items-center justify-center">
+                            <Plane className="w-5 h-5 text-ink" />
                         </div>
-                        <h3 className="text-2xl font-bold text-slate-900">
+                        <h3 className="text-2xl font-bold text-ink">
                             International Airports
                         </h3>
                     </motion.div>
@@ -138,15 +137,15 @@ export function AirportsSection() {
                                     <div className="space-y-4">
                                         <div className="flex items-start justify-between gap-4">
                                             <div>
-                                                <h4 className="text-xl font-bold text-slate-900 mb-1 group-hover:text-amber-600 transition-colors">
+                                                <h4 className="text-xl font-bold text-ink mb-1 group-hover:text-gold-dark transition-colors">
                                                     {airport.name}
                                                 </h4>
                                                 <div className="flex items-center gap-2 flex-wrap">
-                                                    <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-amber-50 text-amber-600 border border-amber-200">
+                                                    <span className="inline-flex items-center px-3 py-1 rounded-md text-xs font-bold bg-sand text-gold-dark border border-gold/40">
                                                         {airport.codes}
                                                     </span>
                                                     {airport.isPrimary && (
-                                                        <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-green-50 text-green-700 border border-green-200">
+                                                        <span className="inline-flex items-center px-3 py-1 rounded-md text-xs font-bold bg-sand text-[#0b6135] border border-slate-200">
                                                             ✈ Primary Airport
                                                         </span>
                                                     )}
@@ -155,7 +154,7 @@ export function AirportsSection() {
                                         </div>
 
                                         <div className="flex items-center gap-2 text-slate-600">
-                                            <MapPin className="w-4 h-4 text-amber-600 flex-shrink-0" />
+                                            <MapPin className="w-4 h-4 text-gold-dark flex-shrink-0" />
                                             <span className="text-sm">{airport.location}</span>
                                         </div>
 
@@ -177,10 +176,10 @@ export function AirportsSection() {
                         viewport={{ once: true }}
                         className="flex items-center gap-3 mb-8"
                     >
-                        <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-slate-500 to-slate-700 flex items-center justify-center shadow-lg shadow-slate-500/30">
+                        <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-slate-500 to-ink flex items-center justify-center">
                             <Shield className="w-5 h-5 text-white" />
                         </div>
-                        <h3 className="text-2xl font-bold text-slate-900">
+                        <h3 className="text-2xl font-bold text-ink">
                             Military Air Bases
                         </h3>
                     </motion.div>
@@ -191,16 +190,16 @@ export function AirportsSection() {
                                 <Link href={`/airports/${base.slug}`} className="block w-full h-full group">
                                     <div className="space-y-4">
                                         <div>
-                                            <h4 className="text-xl font-bold text-slate-900 mb-1 group-hover:text-slate-600 transition-colors">
+                                            <h4 className="text-xl font-bold text-ink mb-1 group-hover:text-slate-600 transition-colors">
                                                 {base.name}
                                             </h4>
-                                            <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-slate-100 text-slate-600 border border-slate-200">
+                                            <span className="inline-flex items-center px-3 py-1 rounded-md text-xs font-bold bg-sand text-slate-600 border border-slate-200">
                                                 {base.codes}
                                             </span>
                                         </div>
 
-                                        <div className="flex items-center gap-2 text-slate-400">
-                                            <MapPin className="w-4 h-4 text-amber-600 flex-shrink-0" />
+                                        <div className="flex items-center gap-2 text-slate-600">
+                                            <MapPin className="w-4 h-4 text-gold-dark flex-shrink-0" />
                                             <span className="text-sm">{base.location}</span>
                                         </div>
 
@@ -222,10 +221,10 @@ export function AirportsSection() {
                         viewport={{ once: true }}
                         className="flex items-center gap-3 mb-8"
                     >
-                        <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-500 to-cyan-600 flex items-center justify-center shadow-lg shadow-sky-500/30">
+                        <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-sky-500 to-cyan-600 flex items-center justify-center">
                             <Navigation className="w-5 h-5 text-white" />
                         </div>
-                        <h3 className="text-2xl font-bold text-slate-900">
+                        <h3 className="text-2xl font-bold text-ink">
                             Helipads & Airfields
                         </h3>
                     </motion.div>
@@ -238,15 +237,15 @@ export function AirportsSection() {
                                 whileInView={{ opacity: 1, y: 0 }}
                                 viewport={{ once: true }}
                                 transition={{ delay: index * 0.05 }}
-                                className="bg-white border border-slate-200 rounded-xl p-5 shadow-sm hover:shadow-md transition-all group hover:border-sky-500/30"
+                                className="bg-white border border-slate-200 rounded-lg p-5 transition-all group hover:border-sky-500/30"
                             >
                                 <Link href={`/airports/${helipad.slug}`} className="block w-full h-full">
-                                    <Navigation className="w-6 h-6 text-sky-600 mb-3 group-hover:scale-110 transition-transform" />
-                                    <h4 className="font-bold text-slate-900 text-sm mb-1 group-hover:text-sky-700 transition-colors">
+                                    <Navigation className="w-6 h-6 text-sky-600 mb-3 transition-transform" />
+                                    <h4 className="font-bold text-ink text-sm mb-1 group-hover:text-sky-700 transition-colors">
                                         {helipad.name}
                                     </h4>
                                     <p className="text-xs text-slate-600 flex items-center gap-1">
-                                        <MapPin className="w-3 h-3 text-amber-600" />
+                                        <MapPin className="w-3 h-3 text-gold-dark" />
                                         {helipad.location}
                                     </p>
                                 </Link>
@@ -259,9 +258,9 @@ export function AirportsSection() {
                         whileInView={{ opacity: 1 }}
                         viewport={{ once: true }}
                         transition={{ delay: 0.3 }}
-                        className="mt-4 text-xs text-slate-500 flex items-center gap-1"
+                        className="mt-4 text-xs text-slate-600 flex items-center gap-1"
                     >
-                        <Info className="w-3 h-3 text-slate-500 flex-shrink-0" />
+                        <Info className="w-3 h-3 text-slate-600 flex-shrink-0" />
                         Plus additional helipads at hospitals, police stations, hotels, and
                         remote islands across Bahrain.
                     </motion.p>
@@ -272,26 +271,26 @@ export function AirportsSection() {
                     initial={{ opacity: 0, y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
-                    className="bg-amber-50 border border-amber-200 rounded-2xl p-6 flex items-start gap-4"
+                    className="bg-sand border border-gold/40 rounded-lg p-6 flex items-start gap-4"
                 >
                     <div className="flex-shrink-0 mt-0.5">
-                        <AlertTriangle className="w-5 h-5 text-amber-600" />
+                        <AlertTriangle className="w-5 h-5 text-gold-dark" />
                     </div>
                     <div>
-                        <h4 className="font-bold text-amber-600 mb-1">Important Note</h4>
+                        <h4 className="font-bold text-gold-dark mb-1">Important Note</h4>
                         <p className="text-sm text-slate-600 leading-relaxed">
                             Many of the smaller airfields and helipads serve military, private,
                             or specific local functions rather than regular commercial
                             passenger flights. Our taxi service primarily operates pickups and
                             drop-offs at{' '}
-                            <span className="text-slate-900 font-semibold">
+                            <span className="text-ink font-semibold">
                                 Bahrain International Airport (BAH)
                             </span>
                             , the only commercial airport in Bahrain. For transfers to other
                             locations, please{' '}
                             <a
                                 href="/contact"
-                                className="text-amber-600 underline underline-offset-2 hover:text-amber-700 transition-colors"
+                                className="text-gold-dark underline underline-offset-2 hover:text-gold-dark transition-colors"
                             >
                                 contact us directly
                             </a>{' '}

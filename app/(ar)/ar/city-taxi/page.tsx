@@ -27,30 +27,28 @@ export default function ArabicCityTaxiPage() {
 
     return (
         <div className="bg-white" dir="rtl">
-            <section className="relative min-h-[60vh] flex items-center justify-center overflow-hidden pt-20">
-                <div className="absolute inset-0">
-                    <div className="absolute inset-0 bg-gradient-to-b from-slate-50 via-white to-white" />
-                </div>
-                <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-20 text-center">
-                    <h1 className="text-4xl md:text-6xl font-bold mb-6 leading-tight">
-                        <span className="bg-gradient-to-r from-amber-600 to-orange-700 bg-clip-text text-transparent">
+            <section className="bg-ink pt-[72px] text-white">
+                
+                <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14 lg:py-20">
+                    <h1 className="max-w-3xl text-4xl leading-[1.12] [text-wrap:balance] lg:text-5xl mb-6 font-display">
+                        <span className="text-gold">
                             خدمة تاكسي داخل المدينة
                         </span>
                         <br />
-                        <span className="text-slate-900">في جميع أنحاء البحرين</span>
+                        <span className="text-white">في جميع أنحاء البحرين</span>
                     </h1>
-                    <p className="text-xl text-slate-600 mb-8">
+                    <p className="max-w-2xl text-lg text-slate-200 mb-8">
                         تاكسي سريع وموثوق في المنامة والمحرق والرفاع وجميع مدن البحرين
                         <br />
-                        <span className="text-amber-600">متوفرون 24/7 • أسعار تنافسية • سائقون محترفون</span>
+                        <span className="text-gold">متوفرون 24/7 • أسعار تنافسية • سائقون محترفون</span>
                     </p>
-                    <div className="flex flex-col sm:flex-row gap-4 justify-center">
+                    <div className="flex flex-col sm:flex-row gap-4 justify-start">
                         <GradientButton href={whatsappLink} variant="whatsapp" external>
                             احجز تاكسي عبر واتساب
                         </GradientButton>
                     </div>
-                    <div className="bg-white/80 backdrop-blur-sm border border-slate-200 rounded-2xl p-4 mt-8 text-sm text-slate-700 leading-relaxed shadow-sm max-w-2xl mx-auto text-right">
-                        <strong className="text-slate-900 block mb-1">ما هي المناطق التي تغطونها لخدمة التاكسي داخل المدينة؟</strong>
+                    <div className="bg-white backdrop-blur-sm border border-slate-200 rounded-lg p-4 mt-8 text-sm text-slate-700 leading-relaxed max-w-2xl text-right">
+                        <strong className="text-ink block mb-1">ما هي المناطق التي تغطونها لخدمة التاكسي داخل المدينة؟</strong>
                         نوفر خدمة تاكسي شاملة على مدار الساعة في جميع أنحاء مملكة البحرين، بما في ذلك المنامة والمحرق والرفاع والمناطق الشمالية. يمكنكم حجز سائق محترف فوراً للرحلات الخاصة والتنقلات اليومية.
                     </div>
                 </div>
@@ -59,8 +57,8 @@ export default function ArabicCityTaxiPage() {
             <section className="py-20">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     <div className="text-center mb-16">
-                        <h2 className="text-4xl font-bold mb-4">
-                            <span className="bg-gradient-to-r from-amber-600 to-orange-700 bg-clip-text text-transparent">لماذا يثق بنا السكان والزوار</span>
+                        <h2 className="text-4xl mb-4 font-display">
+                            <span className="text-gold-dark">لماذا يثق بنا السكان والزوار</span>
                         </h2>
                     </div>
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -69,10 +67,10 @@ export default function ArabicCityTaxiPage() {
                             return (
                                 <FloatingCard key={i} delay={i * 0.1}>
                                     <div className="flex flex-col items-center text-center">
-                                        <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-amber-500 to-orange-600 flex items-center justify-center mb-4 shadow-lg">
-                                            <Icon className="w-8 h-8 text-white" />
+                                        <div className="w-16 h-16 rounded-lg bg-gold flex items-center justify-center mb-4">
+                                            <Icon className="w-8 h-8 text-ink" />
                                         </div>
-                                        <h3 className="text-xl font-bold mb-2 text-slate-900">{f.title}</h3>
+                                        <h3 className="text-xl font-bold mb-2 text-ink">{f.title}</h3>
                                         <p className="text-slate-600">{f.description}</p>
                                     </div>
                                 </FloatingCard>

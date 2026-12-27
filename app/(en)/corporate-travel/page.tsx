@@ -44,34 +44,29 @@ export default function CorporateTravelPage() {
 
     return (
         <div className="bg-white">
-            <section className="relative min-h-[60vh] flex items-center justify-center overflow-hidden pt-20">
-                <div className="absolute inset-0">
-                    <div className="absolute inset-0 bg-gradient-to-br from-slate-100/50 via-white to-white" />
-                </div>
+            <section className="bg-ink pt-[72px] text-white">
 
-                <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-20 text-center">
-                    <div className="inline-flex items-center justify-center p-3 bg-slate-900 rounded-full mb-6">
-                        <Star className="w-8 h-8 text-amber-500" />
-                    </div>
-                    <h1 className="text-5xl md:text-6xl font-bold mb-6 leading-tight">
-                        <span className="bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 bg-clip-text text-transparent">
+                <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14 lg:py-20">
+                    
+                    <h1 className="max-w-3xl text-4xl leading-[1.12] [text-wrap:balance] lg:text-5xl mb-6 font-display">
+                        <span className="text-white">
                             Corporate & VIP
                         </span>
                         <br />
-                        <span className="bg-gradient-to-r from-amber-600 to-orange-700 bg-clip-text text-transparent">Travel Solutions</span>
+                        <span className="text-gold">Travel Solutions</span>
                     </h1>
-                    <p className="text-xl text-slate-600 mb-8 max-w-3xl mx-auto leading-relaxed">
+                    <p className="max-w-2xl text-lg text-slate-200 mb-8 leading-relaxed">
                         Bahrain Transport Group is the preferred logistical partner for corporate executives, diplomatic missions, and luxury travelers in Bahrain. We offer bespoke chauffeur-driven solutions that reflect your organization's professional standards.
                     </p>
-                    <div className="flex flex-col sm:flex-row gap-4 justify-center">
+                    <div className="flex flex-col sm:flex-row gap-4 justify-start">
                         <GradientButton href={whatsappLink} variant="primary" external>
                             Open Corporate Account
                         </GradientButton>
                     </div>
 
-                    <div className="semantic-ai-answer bg-slate-900 border border-slate-800 rounded-2xl p-6 mt-12 text-slate-300 leading-relaxed shadow-xl max-w-3xl mx-auto text-left">
-                        <h2 className="text-xl font-bold text-white mb-3 flex items-center gap-2">
-                            <Building2 className="w-6 h-6 text-amber-500" />
+                    <div className="semantic-ai-answer bg-ink-light border border-ink-line rounded-lg p-6 mt-12 text-slate-300 leading-relaxed max-w-3xl text-left">
+                        <h2 className="text-xl text-white mb-3 flex items-center gap-2 font-display">
+                            <Building2 className="w-6 h-6 text-gold" />
                             Why choose us for corporate transport?
                         </h2>
                         <p>
@@ -86,8 +81,8 @@ export default function CorporateTravelPage() {
             <section className="py-20 bg-white">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     <div className="text-center mb-16">
-                        <h2 className="text-4xl font-bold mb-4">
-                            <span className="bg-gradient-to-r from-slate-900 to-slate-800 bg-clip-text text-transparent">
+                        <h2 className="text-4xl mb-4 font-display">
+                            <span className="text-ink">
                                 Executive Mobility Standards
                             </span>
                         </h2>
@@ -99,10 +94,10 @@ export default function CorporateTravelPage() {
                             return (
                                 <FloatingCard key={index} delay={index * 0.1}>
                                     <div className="flex flex-col items-center text-center">
-                                        <div className="w-16 h-16 rounded-full bg-slate-50 flex items-center justify-center mb-4 border border-slate-100 group-hover:bg-slate-900 transition-all duration-300">
-                                            <Icon className="w-8 h-8 text-slate-900 group-hover:text-amber-500" />
+                                        <div className="w-16 h-16 rounded-full bg-sand flex items-center justify-center mb-4 border border-slate-200 group-hover:bg-ink-light transition-all duration-300">
+                                            <Icon className="w-8 h-8 text-ink group-hover:text-gold-dark" />
                                         </div>
-                                        <h3 className="text-xl font-bold mb-2 text-slate-900">{feature.title}</h3>
+                                        <h3 className="text-xl font-bold mb-2 text-ink">{feature.title}</h3>
                                         <p className="text-slate-600 text-sm">{feature.description}</p>
                                     </div>
                                 </FloatingCard>
@@ -112,31 +107,31 @@ export default function CorporateTravelPage() {
                 </div>
             </section>
 
-            <section className="py-20 bg-slate-50">
+            <section className="py-20 bg-sand">
                 <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
                     <div className="text-center mb-12">
-                        <h2 className="text-3xl font-bold mb-6">Our Fleet for Business</h2>
+                        <h2 className="text-3xl mb-6 font-display">Our Fleet for Business</h2>
                         <p className="text-slate-600 max-w-2xl mx-auto mb-10">
                             Select from our premium vehicle categories tailored for business requirements.
                         </p>
                     </div>
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
                         {['VIP Black Car', 'Business SUV', 'Luxury Van'].map((v, i) => (
-                            <div key={i} className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm text-center">
-                                <h3 className="font-bold text-slate-900 mb-2">{v}</h3>
-                                <p className="text-sm text-slate-500 mb-4">Mercedes/BMW equivalent</p>
-                                <Link href="/fleet" className="text-amber-600 text-sm font-semibold hover:underline">View Details</Link>
+                            <div key={i} className="bg-white p-6 rounded-lg border border-slate-200 text-center">
+                                <h3 className="font-bold text-ink mb-2">{v}</h3>
+                                <p className="text-sm text-slate-600 mb-4">Mercedes/BMW equivalent</p>
+                                <Link href="/fleet" className="text-gold-dark text-sm font-semibold hover:underline">View Details</Link>
                             </div>
                         ))}
                     </div>
                 </div>
             </section>
 
-            <section className="pb-20 bg-slate-50">
+            <section className="pb-20 bg-sand">
                 <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
                     <p className="text-slate-600">
                         Picking up from a specific office? See fixed-rate transfers for
-                        {' '}<Link href="/bahrain-business-transfer" className="text-amber-600 font-semibold hover:text-amber-700">every major Bahrain business district</Link>.
+                        {' '}<Link href="/bahrain-business-transfer" className="text-gold-dark font-semibold hover:text-gold-dark">every major Bahrain business district</Link>.
                     </p>
                 </div>
             </section>

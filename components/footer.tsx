@@ -43,7 +43,8 @@ const routeLinks = [
 const directoryLinks = [
   { name: 'All Saudi Arabia Airports', href: '/saudi-arabia-airports' },
   { name: 'All Doha, Dubai & Abu Dhabi', href: '/gcc-city-transfer' },
-  { name: 'All Saudi Cities', href: '/saudi-city-transfer' },
+  { name: 'Bahrain to Saudi Cities', href: '/saudi-city-transfer' },
+  { name: 'Saudi Cities to Bahrain', href: '/saudi-to-bahrain-taxi' },
   { name: 'All Dammam Hotels', href: '/dammam-hotel-transfer' },
   { name: 'All Khobar Hotels', href: '/khobar-hotel-transfer' },
   { name: 'Dammam Train Station', href: '/dammam-train-station-to-bahrain-taxi' },
