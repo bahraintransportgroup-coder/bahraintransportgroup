@@ -1,3 +1,4 @@
+import { hasArabicPage } from '@/lib/arabic-pages';
 import { Metadata } from 'next';
 
 interface SEOProps {
@@ -14,6 +15,8 @@ function getLocaleAlternates(canonicalUrl: string) {
     const isAr = url.pathname === '/ar' || url.pathname.startsWith('/ar/');
     const enPath = isAr ? (url.pathname.replace(/^\/ar/, '') || '/') : url.pathname;
     const arPath = isAr ? url.pathname : (url.pathname === '/' ? '/ar' : `/ar${url.pathname}`);
+    // Never point search engines at an Arabic page that does not exist
+    if (!isAr && !hasArabicPage(enPath)) return null;
     const base = `${url.protocol}//${url.host}`;
     return { en: `${base}${enPath}`, ar: `${base}${arPath}` };
   } catch {

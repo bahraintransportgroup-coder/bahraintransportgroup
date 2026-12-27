@@ -2,14 +2,21 @@
 
 import { useEffect, useState } from 'react';
 import { WhatsAppIcon } from '@/components/whatsapp-icon';
-import { fleetVehicles } from '@/lib/fleet';
 import { whatsappHref } from '@/lib/contact';
 
 const field =
   'h-12 w-full min-w-0 rounded-md border border-slate-300 bg-white px-3 text-base text-ink placeholder:text-slate-500 focus:border-gold-dark focus:outline-none focus:ring-2 focus:ring-gold';
 const label = 'mb-1.5 block text-sm font-medium text-slate-700';
 
-export function QuickBooking() {
+const passengerOptions = ['1', '2', '3', '4', '5', '6', '7', '8 or more'];
+const luggageOptions = ['No luggage', '1 bag', '2 bags', '3 bags', '4 bags', '5 bags', '6 bags', '7 or more bags'];
+
+interface QuickBookingProps {
+  defaultPickup?: string;
+  defaultDropoff?: string;
+}
+
+export function QuickBooking({ defaultPickup, defaultDropoff }: QuickBookingProps) {
   const [minDate, setMinDate] = useState<string>();
 
   useEffect(() => {
@@ -26,7 +33,8 @@ export function QuickBooking() {
       `Drop-off: ${data.get('dropoff')}`,
       `Date: ${data.get('date')}`,
       `Time: ${data.get('time')}`,
-      `Vehicle: ${data.get('vehicle')}`,
+      `Passengers: ${data.get('passengers')}`,
+      `Luggage: ${data.get('luggage')}`,
     ].join('\n');
     window.open(whatsappHref(message), '_blank', 'noopener,noreferrer');
   };
@@ -36,11 +44,11 @@ export function QuickBooking() {
       <div className="grid grid-cols-2 gap-4">
         <div className="col-span-2 sm:col-span-1">
           <label htmlFor="qb-pickup" className={label}>Pickup</label>
-          <input id="qb-pickup" name="pickup" required placeholder="Bahrain Airport" className={field} />
+          <input id="qb-pickup" name="pickup" required defaultValue={defaultPickup} placeholder="Bahrain Airport" className={field} />
         </div>
         <div className="col-span-2 sm:col-span-1">
           <label htmlFor="qb-dropoff" className={label}>Drop-off</label>
-          <input id="qb-dropoff" name="dropoff" required placeholder="Hotel, address or city" className={field} />
+          <input id="qb-dropoff" name="dropoff" required defaultValue={defaultDropoff} placeholder="Hotel, address or city" className={field} />
         </div>
         <div>
           <label htmlFor="qb-date" className={label}>Date</label>
@@ -50,13 +58,16 @@ export function QuickBooking() {
           <label htmlFor="qb-time" className={label}>Time</label>
           <input id="qb-time" name="time" type="time" required className={field} />
         </div>
-        <div className="col-span-2">
-          <label htmlFor="qb-vehicle" className={label}>Vehicle</label>
-          <select id="qb-vehicle" name="vehicle" defaultValue="Any suitable car" className={field}>
-            <option>Any suitable car</option>
-            {fleetVehicles.map((v) => (
-              <option key={v.slug} value={v.name}>{`${v.name} (${v.passengers} seats)`}</option>
-            ))}
+        <div>
+          <label htmlFor="qb-passengers" className={label}>Passengers</label>
+          <select id="qb-passengers" name="passengers" defaultValue="1" className={field}>
+            {passengerOptions.map((o) => <option key={o}>{o}</option>)}
+          </select>
+        </div>
+        <div>
+          <label htmlFor="qb-luggage" className={label}>Luggage</label>
+          <select id="qb-luggage" name="luggage" defaultValue="1 bag" className={field}>
+            {luggageOptions.map((o) => <option key={o}>{o}</option>)}
           </select>
         </div>
       </div>

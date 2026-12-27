@@ -34,8 +34,8 @@ export function RelatedRoutes({ currentSlug }: Props) {
     const crossHref = current.group === 'gcc-city' ? '/gcc-city-transfer' : '/saudi-causeway';
     const crossLabel = current.group === 'gcc-city' ? 'More GCC City Transfers' : 'King Fahd Causeway Taxi Service';
 
-    const hubHref = current.group === 'saudi-airport' ? '/saudi-arabia-airports' : current.group === 'gcc-city' ? '/gcc-city-transfer' : undefined;
-    const hubLabel = current.group === 'saudi-airport' ? 'All Saudi Arabia Airport Transfers' : current.group === 'gcc-city' ? 'All GCC City Transfers' : undefined;
+    const hubHref = current.group === 'saudi-airport' ? '/saudi-arabia-airports' : current.group === 'gcc-city' ? '/gcc-city-transfer' : '/saudi-city-transfer';
+    const hubLabel = current.group === 'saudi-airport' ? 'All Saudi Arabia Airport Transfers' : current.group === 'gcc-city' ? 'All GCC City Transfers' : 'All Saudi Cities';
 
     return (
         <section className="border-t border-slate-100 pt-12 mt-4">

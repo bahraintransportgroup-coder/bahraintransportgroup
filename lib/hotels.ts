@@ -49,6 +49,7 @@ export const dammamHotels: Hotel[] = [
     { slug: 'first-grand-hotel', name: 'First Grand Hotel', category: 'Business Hotel', city: 'Dammam' },
     { slug: 'boudl-al-corniche', name: 'Boudl Al Corniche', category: 'Serviced Apartments', city: 'Dammam' },
     { slug: 'boudl-al-shatea', name: 'Boudl Al Shatea', category: 'Serviced Apartments', city: 'Dammam' },
+    { slug: 'swiss-spirit-second-dammam-industrial-city', name: 'Swiss Spirit Second Dammam Industrial City', category: 'Business Hotel', city: 'Dammam' },
 ];
 
 export function getDammamHotelBySlug(slug: string): Hotel | undefined {
@@ -90,6 +91,19 @@ export const bahrainHotels: BahrainHotel[] = [
     { slug: 'wyndham-grand-manama', name: 'Wyndham Grand Manama', category: '5★ Luxury', area: 'Manama' },
     { slug: 'novotel-al-dana-resort', name: 'Novotel Al Dana Resort', category: 'Resort', area: 'Manama' },
     { slug: 'swiss-international-palace-hotel', name: 'Swiss International Palace Hotel', category: '4★', area: 'Gudaibiya, Manama' },
+    { slug: 'the-diplomat-radisson-blu-bahrain', name: 'The Diplomat Radisson Blu Hotel Residence & Spa', category: '5★ Luxury', area: 'Diplomatic Area' },
+    { slug: 'jumeirah-gulf-of-bahrain', name: 'Jumeirah Gulf of Bahrain', category: '5★ Luxury', area: 'Zallaq' },
+    { slug: 'crowne-plaza-bahrain', name: 'Crowne Plaza Bahrain', category: 'Business Hotel', area: 'Diplomatic Area' },
+    { slug: 'the-domain-hotel-bahrain', name: 'The Domain Bahrain', category: 'Business Hotel', area: 'Diplomatic Area' },
+    { slug: 'ibis-styles-manama-diplomatic-area', name: 'ibis Styles Manama Diplomatic Area', category: 'Business Hotel', area: 'Diplomatic Area' },
+    { slug: 'fraser-suites-diplomatic-area-bahrain', name: 'Fraser Suites Diplomatic Area Bahrain', category: 'Serviced Apartments', area: 'Diplomatic Area' },
+    { slug: 'fraser-suites-al-liwan', name: 'Fraser Suites Al Liwan', category: 'Serviced Apartments', area: 'Hamala' },
+    { slug: 'ramada-by-wyndham-bahrain', name: 'Ramada by Wyndham Bahrain', category: '4★', area: 'Adliya' },
+    { slug: 'hilton-bahrain', name: 'Hilton Bahrain', category: 'Business Hotel', area: 'Juffair' },
+    { slug: 'wyndham-garden-manama', name: 'Wyndham Garden Manama', category: '4★', area: 'Juffair' },
+    { slug: 'the-olive-hotel-juffair', name: 'The Olive Hotel', category: 'Business Hotel', area: 'Juffair' },
+    { slug: 'park-regis-lotus-hotel-bahrain', name: 'Park Regis Lotus Hotel', category: 'Business Hotel', area: 'Juffair' },
+    { slug: 'aqua-vista-bahrain-seef', name: 'Aqua Vista Bahrain (formerly Grand Swiss-Belhotel Waterfront Seef)', category: 'Business Hotel', area: 'Seef' },
     { slug: 'ramee-baisan-hotel', name: 'Ramee Baisan Hotel', category: '4★', area: 'Manama' },
 ];
 
@@ -99,4 +113,45 @@ export function getBahrainHotelBySlug(slug: string): BahrainHotel | undefined {
 
 export function getAllBahrainHotelSlugs(): string[] {
     return bahrainHotels.map((h) => h.slug);
+}
+
+export type KhobarZone = 'city' | 'corniche' | 'causeway' | 'half-moon';
+
+export interface KhobarHotel {
+    slug: string;
+    name: string;
+    category: HotelCategory;
+    zone: KhobarZone;
+}
+
+export const khobarHotels: KhobarHotel[] = [
+    { slug: 'kempinski-al-othman-hotel-al-khobar', name: 'Kempinski Al Othman Hotel Al Khobar', category: '5★ Luxury', zone: 'city' },
+    { slug: 'grand-hyatt-alkhobar', name: 'Grand Hyatt Alkhobar Hotel and Residences', category: '5★ Luxury', zone: 'city' },
+    { slug: 'sofitel-al-khobar-the-corniche', name: 'Sofitel Al Khobar The Corniche', category: '5★ Luxury', zone: 'corniche' },
+    { slug: 'le-meridien-al-khobar', name: 'Le Méridien Al Khobar', category: '5★ Luxury', zone: 'corniche' },
+    { slug: 'intercontinental-al-khobar', name: 'InterContinental Al Khobar', category: '5★ Luxury', zone: 'city' },
+    { slug: 'hilton-al-khobar-king-fahd-causeway', name: 'Hilton Al Khobar King Fahd Causeway', category: '5★ Luxury', zone: 'causeway' },
+    { slug: 'crowne-plaza-al-khobar', name: 'Crowne Plaza Al Khobar', category: 'Business Hotel', zone: 'city' },
+    { slug: 'voco-al-khobar', name: 'voco Al Khobar', category: 'Business Hotel', zone: 'city' },
+    { slug: 'hilton-garden-inn-al-khobar-king-fahd-causeway', name: 'Hilton Garden Inn Al Khobar King Fahd Causeway', category: 'Business Hotel', zone: 'causeway' },
+    { slug: 'movenpick-hotel-al-khobar', name: 'Mövenpick Hotel Al Khobar', category: 'Business Hotel', zone: 'city' },
+    { slug: 'golden-tulip-al-khobar', name: 'Golden Tulip Al Khobar', category: 'Business Hotel', zone: 'city' },
+    { slug: 'warwick-al-khobar', name: 'Warwick Al Khobar', category: '4★', zone: 'city' },
+    { slug: 'holiday-inn-al-khobar-corniche', name: 'Holiday Inn Al Khobar - Corniche', category: '4★', zone: 'corniche' },
+    { slug: 'holiday-inn-suites-al-khobar', name: 'Holiday Inn & Suites Al Khobar', category: '4★', zone: 'city' },
+    { slug: 'park-inn-by-radisson-al-khobar-corniche', name: 'Park Inn by Radisson Al Khobar Corniche', category: '3★', zone: 'corniche' },
+    { slug: 'movenpick-beach-resort-al-khobar', name: 'Mövenpick Beach Resort Al Khobar', category: 'Resort', zone: 'half-moon' },
+    { slug: 'radisson-blu-resort-al-khobar-half-moon-bay', name: 'Radisson Blu Resort Al Khobar Half Moon Bay', category: 'Resort', zone: 'half-moon' },
+    { slug: 'ascott-corniche-al-khobar', name: 'Ascott Corniche Al Khobar', category: 'Serviced Apartments', zone: 'corniche' },
+    { slug: 'staybridge-suites-al-khobar-city', name: 'Staybridge Suites Al Khobar City', category: 'Serviced Apartments', zone: 'city' },
+    { slug: 'marriott-executive-apartments-al-khobar', name: 'Marriott Executive Apartments Al Khobar', category: 'Serviced Apartments', zone: 'city' },
+    { slug: 'braira-al-azizya', name: 'Braira Al Azizya', category: 'Resort', zone: 'city' },
+];
+
+export function getKhobarHotelBySlug(slug: string): KhobarHotel | undefined {
+    return khobarHotels.find((h) => h.slug === slug);
+}
+
+export function getAllKhobarHotelSlugs(): string[] {
+    return khobarHotels.map((h) => h.slug);
 }

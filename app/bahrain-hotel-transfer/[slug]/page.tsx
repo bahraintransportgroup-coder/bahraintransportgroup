@@ -157,6 +157,7 @@ export default async function BahrainHotelTransferPage(props: Props) {
                     crossLinks={[
                         { href: '/airport-transfer', label: 'Fixed-Rate Airport Transfers' },
                         { href: '/saudi-causeway', label: 'Cross-Border Causeway Transfers' },
+                        { href: '/saudi-city-transfer', label: 'All Saudi Cities' },
                     ]}
                 />
 

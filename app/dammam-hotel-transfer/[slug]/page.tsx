@@ -160,6 +160,8 @@ export default async function DammamHotelTransferPage(props: Props) {
                     crossLinks={[
                         { href: '/bahrain-to-dammam-taxi', label: 'Bahrain to Dammam' },
                         { href: '/dammam-to-bahrain-taxi', label: 'Dammam to Bahrain' },
+                        { href: '/khobar-hotel-transfer', label: 'Khobar Hotels' },
+                        { href: '/dammam-train-station-to-bahrain-taxi', label: 'Dammam Train Station' },
                     ]}
                 />
 

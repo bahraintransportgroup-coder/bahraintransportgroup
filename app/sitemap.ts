@@ -1,7 +1,7 @@
 import { MetadataRoute } from 'next';
 import { getAllSlugs } from '@/lib/locations';
 import { getAllAirportSlugs } from '@/lib/airports';
-import { getAllDammamHotelSlugs, getAllBahrainHotelSlugs } from '@/lib/hotels';
+import { getAllDammamHotelSlugs, getAllBahrainHotelSlugs, getAllKhobarHotelSlugs } from '@/lib/hotels';
 import { getAllBusinessLocationSlugs } from '@/lib/business-locations';
 import { getAllLandmarkSlugs } from '@/lib/landmarks';
 import { getAllEntertainmentVenueSlugs } from '@/lib/entertainment';
@@ -11,6 +11,7 @@ import { getAllDiplomaticIndustrialLocationSlugs } from '@/lib/diplomatic-indust
 import { getAllHeritageVenueSlugs } from '@/lib/heritage-venues';
 import { getAllSchoolSlugs } from '@/lib/schools';
 import { getAllGoldenTriangleLocationSlugs } from '@/lib/saudi-golden-triangle';
+import { getAllSaudiCitySlugs } from '@/lib/saudi-cities';
 import { getAllGccCityLocationSlugs } from '@/lib/gcc-cities';
 
 // Date of the last site-wide content change (contact number in navbar, footer and schema).
@@ -100,6 +101,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
         '/aljawf-airport-to-bahrain-taxi',
         '/alula-airport-to-bahrain-taxi',
         '/dammam-hotel-transfer',
+        '/khobar-hotel-transfer',
+        '/saudi-city-transfer',
+        '/dammam-train-station-to-bahrain-taxi',
         '/saudi-golden-triangle-transfer',
         '/bahrain-hotel-transfer',
         '/bahrain-business-transfer',
@@ -177,6 +181,20 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
     const dammamHotelPages = getAllDammamHotelSlugs().map((slug) => ({
         url: `${baseUrl}/dammam-hotel-transfer/${slug}/`,
+        lastModified: LAST_MODIFIED,
+        changeFrequency: 'weekly' as const,
+        priority: 0.8,
+    }));
+
+    const khobarHotelPages = getAllKhobarHotelSlugs().map((slug) => ({
+        url: `${baseUrl}/khobar-hotel-transfer/${slug}/`,
+        lastModified: LAST_MODIFIED,
+        changeFrequency: 'weekly' as const,
+        priority: 0.8,
+    }));
+
+    const saudiCityPages = getAllSaudiCitySlugs().map((slug) => ({
+        url: `${baseUrl}/saudi-city-transfer/${slug}/`,
         lastModified: LAST_MODIFIED,
         changeFrequency: 'weekly' as const,
         priority: 0.8,
@@ -261,7 +279,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
     return [
         ...staticPages, ...arPages, ...locationPages, ...airportPages,
-        ...dammamHotelPages, ...bahrainHotelPages, ...businessLocationPages,
+        ...dammamHotelPages, ...khobarHotelPages, ...saudiCityPages, ...bahrainHotelPages, ...businessLocationPages,
         ...landmarkPages, ...venuePages, ...serviceLocationPages,
         ...residentialLeisurePages, ...diplomaticIndustrialPages,
         ...goldenTrianglePages, ...gccCityPages,

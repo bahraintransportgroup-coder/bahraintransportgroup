@@ -45,6 +45,11 @@ export function HomeRoutes() {
               </Link>
             </li>
           ))}
+          <li className="pt-5 sm:col-span-2">
+            <Link href="/saudi-city-transfer" className="font-semibold text-gold-light underline underline-offset-4 hover:text-white">
+              See all Saudi cities
+            </Link>
+          </li>
         </ul>
       </div>
     </section>

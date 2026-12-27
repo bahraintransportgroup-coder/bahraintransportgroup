@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Menu, X, Phone, Languages } from 'lucide-react';
 import { LogoSVG } from './logo-svg';
+import { hasArabicPage } from '@/lib/arabic-pages';
 import { PHONE_DISPLAY, TEL_HREF } from '@/lib/contact';
 
 const navLinks = [
@@ -37,7 +38,7 @@ export function Navbar({ locale = 'en' }: NavbarProps) {
   const contactHref = isArabic ? '/ar/contact' : '/contact';
   const switchHref = isArabic
     ? pathname.replace(/^\/ar/, '') || '/'
-    : pathname === '/' ? '/ar' : `/ar${pathname}`;
+    : pathname !== '/' && hasArabicPage(pathname) ? `/ar${pathname}` : '/ar';
   const isCurrent = (href: string) => pathname.replace(/\/$/, '') === href;
   const close = () => setIsOpen(false);
 
