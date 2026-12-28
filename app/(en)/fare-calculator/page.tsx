@@ -1,5 +1,6 @@
 'use client';
 
+import { PagePhoto } from '@/components/photo';
 import { useState } from 'react';
 import { TripInfo } from '@/components/trip-info';
 import { FaqGrid } from '@/components/faq-grid';
@@ -65,6 +66,7 @@ export default function FareCalculatorPage() {
                         Tired of unpredictable surge pricing algorithms from ride-hailing apps? Get a quick estimate for your trip, then confirm the exact fixed price on WhatsApp.
                     </p>
                 </div>
+                <PagePhoto path="fare-calculator" wide />
 
                 <div className="grid lg:grid-cols-12 gap-12 items-start">
                     {/* Calculator Form */}

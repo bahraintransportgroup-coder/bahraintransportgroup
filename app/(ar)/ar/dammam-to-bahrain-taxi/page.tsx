@@ -1,3 +1,4 @@
+import { PagePhoto } from '@/components/photo';
 import { Metadata } from 'next';
 import { Breadcrumbs } from '@/components/breadcrumbs';
 import { TripInfo } from '@/components/trip-info';
@@ -30,6 +31,7 @@ export default function CompactRoutePage() {
                         أفضل خدمة نقل بسعر ثابت من الباب إلى الباب من الدمام/الخبر عائداً إلى مملكة البحرين.
                     </p>
                 </header>
+                <PagePhoto path="dammam-to-bahrain-taxi" locale="ar" />
 
                 <div className="grid md:grid-cols-2 gap-8 mb-12">
                     <div className="bg-sand p-8 rounded-lg border border-slate-200 flex flex-col justify-between">

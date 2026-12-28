@@ -1,3 +1,4 @@
+import { PagePhoto } from '@/components/photo';
 import { TripInfo } from '@/components/trip-info';
 import { FaqGrid } from '@/components/faq-grid';
 import { Metadata } from 'next';
@@ -29,6 +30,7 @@ export default function GccCityTransferHubPage() {
                         Fixed-rate transfers between Bahrain and major hotels, business districts, and malls across Qatar and the UAE. As a licensed GCC-wide operator, our own fleet handles both ends of every trip.
                     </p>
                 </div>
+                <PagePhoto path="gcc-city-transfer" />
 
                 {cities.map((city) => {
                     const items = gccCityLocations.filter((l) => l.city === city);

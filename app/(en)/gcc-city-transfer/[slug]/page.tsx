@@ -1,3 +1,4 @@
+import { PagePhoto } from '@/components/photo';
 import { Metadata } from 'next';
 import { TripInfo } from '@/components/trip-info';
 import { FaqGrid } from '@/components/faq-grid';
@@ -67,6 +68,7 @@ export default async function GccCityTransferPage(props: Props) {
                         Fixed-rate transfers between {location.name} and Bahrain, timed around your flight since {location.city} and Bahrain don't share a land border.
                     </p>
                 </header>
+                <PagePhoto path={`gcc-city-transfer/${params.slug}`} />
 
                 <div className="bg-sand border border-gold/40 rounded-lg p-6 mb-12 flex gap-4 items-start max-w-2xl mx-auto">
                     <Info className="w-6 h-6 text-gold-dark flex-shrink-0 mt-0.5" />

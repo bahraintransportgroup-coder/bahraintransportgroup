@@ -1,3 +1,4 @@
+import { PagePhoto } from '@/components/photo';
 import { Metadata } from 'next';
 import { Breadcrumbs } from '@/components/breadcrumbs';
 import { generateSEO } from '@/lib/seo';
@@ -27,6 +28,7 @@ export default function KhobarRoutePage() {
                         الخدمة الحدودية النخبوية من الباب إلى الباب بين المنامة/السيف والخبر، المملكة العربية السعودية.
                     </p>
                 </header>
+                <PagePhoto path="bahrain-to-khobar-taxi" locale="ar" />
 
                 <div className="grid md:grid-cols-2 gap-8 mb-12">
                     <div className="bg-sand p-8 rounded-lg border border-slate-200 flex flex-col justify-between">

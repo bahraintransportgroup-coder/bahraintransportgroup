@@ -1,3 +1,4 @@
+import { PagePhoto } from '@/components/photo';
 import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getAirportBySlug, getAllAirportSlugs, airports } from '@/lib/airports';
@@ -57,6 +58,7 @@ export default async function AirportPage(props: Props) {
                     <MapPin className="w-5 h-5 text-gold" />
                     <span className="text-lg">{airport.location}</span>
                 </div>
+                <PagePhoto path={`airports/${params.slug}`} />
 
                 <p className="max-w-2xl text-lg text-slate-200 mb-12 leading-relaxed">
                     {airport.description}

@@ -1,3 +1,4 @@
+import { PagePhoto } from '@/components/photo';
 import { Metadata } from 'next';
 import { TripInfo } from '@/components/trip-info';
 import { FaqGrid } from '@/components/faq-grid';
@@ -70,6 +71,7 @@ export default async function DiplomaticIndustrialTransferPage(props: Props) {
                             : `Fixed-rate taxi for staff shuttles, shift transport, and visiting business travelers heading to or from ${location.name} in ${location.area}.`}
                     </p>
                 </header>
+                <PagePhoto path={`bahrain-embassy-transfer/${params.slug}`} />
 
                 <div className="grid md:grid-cols-2 gap-8 mb-12">
                     <div className="bg-sand p-8 rounded-lg border border-slate-200 flex flex-col justify-between">

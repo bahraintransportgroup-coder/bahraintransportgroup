@@ -1,3 +1,4 @@
+import { HeroPhoto } from '@/components/photo';
 import { TripInfo } from '@/components/trip-info';
 import { GuideSections } from '@/components/arabic-guide';
 import { Metadata } from 'next';
@@ -28,9 +29,10 @@ export default function ArabicCityTaxiPage() {
 
     return (
         <div className="bg-white" dir="rtl">
-            <section className="bg-ink pt-[72px] text-white">
+            <section className="relative overflow-hidden bg-ink pt-[72px] text-white">
+              <HeroPhoto path="city-taxi" locale="ar" />
                 
-                <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14 lg:py-20">
+                <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14 lg:py-20">
                     <h1 className="max-w-3xl text-4xl leading-[1.12] [text-wrap:balance] lg:text-5xl mb-6 font-display">
                         <span className="text-gold">
                             خدمة تاكسي داخل المدينة

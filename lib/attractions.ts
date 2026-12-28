@@ -9,6 +9,10 @@ import {
 
 export interface Attraction {
     name: string;
+    /** File name in public/photos, for places with a real photo */
+    photo?: string;
+    /** Shown as a caption when the photo is of something nearby or similar */
+    photoAlt?: string;
     description: string;
 }
 
@@ -31,31 +35,37 @@ export const attractionCategories: AttractionCategory[] = [
         attractions: [
             {
                 name: 'Bahrain National Museum',
+                photo: 'museum',
                 description:
                     'Largest museum in the kingdom with artifacts showcasing Bahrain\'s long and rich history spanning thousands of years.',
             },
             {
                 name: 'Pearling Path',
+                photo: 'pearling',
                 description:
                     'UNESCO World Heritage trail showcasing Bahrain\'s legendary pearl diving heritage and the traditional pearling economy.',
             },
             {
                 name: 'Bahrain Fort (Qal\'at al-Bahrain)',
+                photo: 'bahrain-fort',
                 description:
                     'Ancient fort and archaeological site. Secure a pre-booked taxi for sunset visits, avoiding the unreliability of street cabs at dusk outside the fort.',
             },
             {
                 name: 'Al-Fateh Grand Mosque',
+                photo: 'fateh-mosque',
                 description:
                     'One of the largest mosques in the world. Stunning architecture and open for guided tours to visitors of all faiths.',
             },
             {
                 name: 'Old Houses of Muharraq',
+                photo: 'muharraq-house',
                 description:
                     'Beautifully restored historic buildings showing traditional Bahraini island life and architectural heritage.',
             },
             {
                 name: 'Beit Al Quran',
+                photo: 'beit-al-quran',
                 description:
                     'Beautiful museum dedicated to Quranic manuscripts, with rare and antique copies from around the Islamic world.',
             },
@@ -75,6 +85,7 @@ export const attractionCategories: AttractionCategory[] = [
         attractions: [
             {
                 name: 'Bab el-Bahrain & Manama Souq',
+                photo: 'bab-al-bahrain',
                 description:
                     'The liveliest traditional market in Bahrain. Bypass navigating narrow, congested streets by having our chauffeur drop you right at the gateway arch.',
             },
@@ -85,6 +96,7 @@ export const attractionCategories: AttractionCategory[] = [
             },
             {
                 name: 'Reef Island & Manama Skyline',
+                photo: 'manama-skyline',
                 description:
                     'Modern architecture, luxury hotels, and stunning waterfront promenades with panoramic views of the Manama skyline.',
             },
@@ -104,6 +116,8 @@ export const attractionCategories: AttractionCategory[] = [
             },
             {
                 name: 'Al Jazayer / Marassi Beach',
+                photo: 'zallaq',
+                photoAlt: 'Quiet stretch of coast in Bahrain',
                 description:
                     'Sun, sea, and exciting water activities. One of Bahrain\'s most popular beach destinations for families and couples.',
             },
@@ -114,6 +128,8 @@ export const attractionCategories: AttractionCategory[] = [
             },
             {
                 name: 'Al Dar Islands',
+                photo: 'sitra-dhows',
+                photoAlt: 'Wooden dhows in Sitra harbour',
                 description:
                     'Just a short boat ride away — pristine beaches, crystal-clear water, and peaceful ocean time.',
             },
@@ -128,6 +144,8 @@ export const attractionCategories: AttractionCategory[] = [
         attractions: [
             {
                 name: 'Lost Paradise of Dilmun Waterpark',
+                photo: 'water-slides',
+                photoAlt: 'Illustrative photo of water slides',
                 description:
                     'Bahrain\'s biggest waterpark adventure. If you are traveling from Juffair, pre-booking one of our 7-seater family vans is the most cost-effective group transit method.',
             },
@@ -138,6 +156,7 @@ export const attractionCategories: AttractionCategory[] = [
             },
             {
                 name: 'Bahrain International Circuit',
+                photo: 'f1-circuit',
                 description:
                     'Home of the electrifying Formula 1 Bahrain Grand Prix. Offers experiences, karting, and drag racing year-round.',
             },
@@ -157,11 +176,13 @@ export const attractionCategories: AttractionCategory[] = [
         attractions: [
             {
                 name: 'Tree of Life',
+                photo: 'tree-of-life',
                 description:
                     'Located deep in the southern desert, the Tree of Life is difficult to reach via standard ride-hailing app. Our drivers offer dedicated half-day waiting services, returning you safely to Manama.',
             },
             {
                 name: 'Traditional Dhow Boat Cruise',
+                photo: 'dhow',
                 description:
                     'Experience Bahrain\'s pearl diving heritage from the sea on a traditional wooden dhow. Sunset cruises are unforgettable.',
             },

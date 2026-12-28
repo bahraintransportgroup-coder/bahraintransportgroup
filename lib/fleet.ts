@@ -83,6 +83,22 @@ export const fleetVehicles: FleetVehicleEntry[] = [
         ],
     },
     {
+        slug: 'ford-expedition',
+        name: 'Ford Expedition',
+        model: 'Ford Expedition',
+        category: 'Luxury',
+        passengers: 7,
+        luggage: 4,
+        features: ['Three Rows of Seats', 'Climate Control', 'High Seating Position', 'Chauffeur Service'],
+        tagline: 'Full-size SUV with three rows for families, teams and Saudi trips',
+        intro: "The Ford Expedition is a full-size SUV with three rows of seats. It suits a family or a business team that wants to travel in one car, whether that is an airport pickup, a day of meetings in Manama or a drive across the King Fahd Causeway. With every seat in use there is less room for bags, so tell us your luggage count when you book.",
+        bestFor: 'Groups of 5 to 7, business teams, airport pickups and trips to Khobar, Dammam or Riyadh.',
+        faqs: [
+            { question: 'How many people fit in the Ford Expedition?', answer: 'Up to 7 passengers with about 4 large bags. If your group has more luggage, tell us and we will suggest a second car or a different vehicle.' },
+            { question: 'Can I book the Ford Expedition for a trip to Saudi Arabia?', answer: 'Yes. Ask for the Ford Expedition by name when you book and we will confirm it is free on your date, with one fixed price that includes the Causeway toll.' },
+        ],
+    },
+    {
         slug: 'mercedes-e-class',
         name: 'Mercedes-Benz E-Class',
         model: 'Mercedes-Benz E-Class',

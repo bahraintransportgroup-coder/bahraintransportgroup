@@ -1,3 +1,4 @@
+import { PagePhoto } from '@/components/photo';
 import { Metadata } from 'next';
 import { generateSEO } from '@/lib/seo';
 import Link from 'next/link';
@@ -32,6 +33,7 @@ export default function ComparisonPage() {
                         Bahrain to Riyadh: Is the <span className="text-gold">6-Hour Drive</span> Better Than Flying?
                     </h1>
                 </header>
+                <PagePhoto path="blog/bahrain-to-riyadh-flight-vs-taxi" />
 
                 <div className="prose prose-lg prose-slate max-w-none mb-16">
                     <p className="lead text-xl text-slate-600 mb-8">

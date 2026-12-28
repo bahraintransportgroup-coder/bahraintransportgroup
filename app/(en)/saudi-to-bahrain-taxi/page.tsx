@@ -26,6 +26,7 @@ const airports = routes
 export default function SaudiToBahrainHubPage() {
   return (
     <DirectoryPage
+      path="saudi-to-bahrain-taxi"
       title="Taxi from Saudi Arabia to Bahrain"
       intro="We collect from any city, airport or hotel in Saudi Arabia and drive you to Bahrain Airport, your hotel or your home in the same car."
       groups={[

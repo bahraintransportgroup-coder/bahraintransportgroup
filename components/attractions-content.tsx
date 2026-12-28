@@ -1,21 +1,24 @@
 'use client';
 
+import type { ReactNode } from 'react';
 import { motion } from 'framer-motion';
 import { MapPin, Compass, Lightbulb, Calendar } from 'lucide-react';
 import { FloatingCard } from './floating-card';
 import { GradientButton } from './gradient-button';
 import { AIHomeEntityOverview } from './ai-home-entity-overview';
 import { attractionCategories } from '@/lib/attractions';
+import Image from 'next/image';
 import Link from 'next/link';
 
 
-export function AttractionsContent() {
+export function AttractionsContent({ photo }: { photo: ReactNode }) {
     return (
         <>
             {/* Hero Section */}
-            <section className="bg-ink pt-[72px] text-white">
+            <section className="relative overflow-hidden bg-ink pt-[72px] text-white">
+                {photo}
 
-                <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
+                <div className="relative mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
                     <motion.div
                         initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
@@ -115,6 +118,14 @@ export function AttractionsContent() {
                                 {category.attractions.map((attraction, index) => (
                                     <FloatingCard key={index} delay={index * 0.08}>
                                         <div className="space-y-3">
+                                            <div className="relative -mx-8 -mt-8 mb-5 flex aspect-[16/10] items-center justify-center overflow-hidden rounded-t-lg bg-ink">
+                                                {attraction.photo ? (
+                                                    <Image src={`/photos/${attraction.photo}.webp`} alt={attraction.photoAlt ?? attraction.name} fill sizes="(min-width: 1024px) 400px, (min-width: 768px) 50vw, 100vw" className="object-cover" />
+                                                ) : (
+                                                    <Icon className="h-14 w-14 text-gold" strokeWidth={1.25} aria-hidden="true" />
+                                                )}
+                                                {attraction.photoAlt && <p className="absolute bottom-2 end-2 rounded bg-ink/75 px-2 py-1 text-xs text-white">{attraction.photoAlt}</p>}
+                                            </div>
                                             <div className="flex items-start justify-between">
                                                 <h3 className="text-lg font-bold text-ink leading-tight">
                                                     {attraction.name}

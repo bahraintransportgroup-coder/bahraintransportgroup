@@ -1,3 +1,4 @@
+import { PagePhoto } from '@/components/photo';
 import { Metadata } from 'next';
 import Link from 'next/link';
 import { generateSEO } from '@/lib/seo';
@@ -28,6 +29,7 @@ export default function EmbassyIndustrialHubPage() {
                         Fixed-rate, appointment-timed pickup for every major embassy in Manama, and staff or business visitor transport for every free zone and industrial area in Bahrain — with connections to Bahrain International Airport and across the King Fahad Causeway to Saudi Arabia.
                     </p>
                 </div>
+                <PagePhoto path="bahrain-embassy-transfer" />
 
                 <section className="mb-16">
                     <div className="flex items-center gap-3 mb-6">

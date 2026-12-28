@@ -1,6 +1,7 @@
 'use client';
 
 import Image from 'next/image';
+import type { ReactNode } from 'react';
 import { motion } from 'framer-motion';
 import {
     MapPin,
@@ -31,11 +32,13 @@ import { RelatedLinks } from './related-links';
 import { useState } from 'react';
 
 interface Props {
+    /** Header photo, rendered on the server */
+    photo: ReactNode;
     location: Location;
     faqs: FAQ[];
 }
 
-export function LocationDetailContent({ location, faqs }: Props) {
+export function LocationDetailContent({ photo, location, faqs }: Props) {
     const [openFaq, setOpenFaq] = useState<number | null>(null);
 
     const whatsappMsg = `Hello Bahrain Transport Group! I want to book a taxi from ${location.name}. I am looking at: https://bahraintransportgroup.com/locations/${location.slug}`;
@@ -129,10 +132,11 @@ export function LocationDetailContent({ location, faqs }: Props) {
             />
 
             {/* H1 Hero — Primary Keyword: "Taxi Service in [Location]" */}
-            <section className="bg-ink pt-[72px] text-white">
+            <section className="relative overflow-hidden bg-ink pt-[72px] text-white">
+                {photo}
 
 
-                <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14 lg:py-20">
+                <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14 lg:py-20">
                     {/* Visual Breadcrumbs */}
                     <motion.nav
                         initial={{ opacity: 0, y: 10 }}

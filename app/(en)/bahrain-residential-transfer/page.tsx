@@ -1,3 +1,4 @@
+import { PagePhoto } from '@/components/photo';
 import { Metadata } from 'next';
 import Link from 'next/link';
 import { generateSEO } from '@/lib/seo';
@@ -42,6 +43,7 @@ export default function ResidentialLeisureHubPage() {
                         Fixed-rate pickup for expat residential compounds, golf clubs, and beach clubs across Bahrain — from the daily school run to a wait-and-return round of golf.
                     </p>
                 </div>
+                <PagePhoto path="bahrain-residential-transfer" />
 
                 {categoryOrder.map((category) => {
                     const locations = residentialLeisureLocations.filter((l) => l.category === category);

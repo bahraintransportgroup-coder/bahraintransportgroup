@@ -8,7 +8,8 @@ interface ClusterLink {
 
 const clusterLinks: ClusterLink[] = [
     { href: '/chauffeur-service', label: 'Hourly & Daily Chauffeur Hire' },
-    { href: '/corporate-travel', label: 'Corporate & Executive Chauffeur' },
+    { href: '/chauffeur-services/executive-chauffeur', label: 'Executive Car with Driver' },
+    { href: '/corporate-travel', label: 'Corporate Travel Accounts' },
     { href: '/wedding-transport', label: 'Wedding Chauffeur & Convoys' },
     { href: '/chauffeur-services', label: 'Explore All Chauffeur Services' },
 ];

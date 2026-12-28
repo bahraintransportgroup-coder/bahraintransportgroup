@@ -1,3 +1,6 @@
+import type { AttractionCategory } from '@/lib/attractions';
+import Image from 'next/image';
+import { HeroPhoto } from '@/components/photo';
 import { Metadata } from 'next';
 import { generateSEO } from '@/lib/seo';
 import { CTASection } from '@/components/cta-section';
@@ -36,7 +39,7 @@ export const metadata: Metadata = generateSEO({
     canonicalUrl: 'https://bahraintransportgroup.com/ar/things-to-do',
 });
 
-const attractionCategories = [
+const attractionCategories: AttractionCategory[] = [
     {
         title: 'أبرز المعالم التاريخية والثقافية',
         emoji: '🏛️',
@@ -46,26 +49,32 @@ const attractionCategories = [
         attractions: [
             {
                 name: 'متحف البحرين الوطني',
+                photo: 'museum',
                 description: 'أكبر متحف في المملكة، يضم قطعاً أثرية تعرض تاريخ البحرين العريق والغني الممتد لآلاف السنين.',
             },
             {
                 name: 'مسار اللؤلؤ',
+                photo: 'pearling',
                 description: 'مسار مدرج في قائمة التراث العالمي لليونسكو يعرض إرث الغوص على اللؤلؤ الأسطوري في البحرين واقتصاد اللؤلؤ التقليدي.',
             },
             {
                 name: "قلعة البحرين (قلعة البحرين)",
+                photo: 'bahrain-fort',
                 description: 'قلعة أثرية وموقع تاريخي قديم. احجز تاكسي مسبقاً لزيارات الغروب لتجنب عدم موثوقية سيارات الأجرة العادية عند الغسق خارج القلعة.',
             },
             {
                 name: 'مسجد الفاتح الكبير',
+                photo: 'fateh-mosque',
                 description: 'أحد أكبر المساجد في العالم. عمارة مذهلة ومفتوح لجولات إرشادية للزوار من جميع الأديان.',
             },
             {
                 name: 'البيوت القديمة في المحرق',
+                photo: 'muharraq-house',
                 description: 'مبانٍ تاريخية مُرمّمة بشكل جميل تعرض الحياة التقليدية لجزيرة البحرين وإرثها المعماري.',
             },
             {
                 name: 'بيت القرآن',
+                photo: 'beit-al-quran',
                 description: 'متحف جميل مخصص لمخطوطات القرآن الكريم، يضم نسخاً نادرة وقديمة من مختلف أنحاء العالم الإسلامي.',
             },
             {
@@ -83,6 +92,7 @@ const attractionCategories = [
         attractions: [
             {
                 name: 'باب البحرين وسوق المنامة',
+                photo: 'bab-al-bahrain',
                 description: 'أكثر الأسواق التقليدية حيوية في البحرين. تجنب التنقل عبر الشوارع الضيقة والمزدحمة باستلام سائقنا لك وإنزالك مباشرة عند قوس البوابة.',
             },
             {
@@ -91,6 +101,7 @@ const attractionCategories = [
             },
             {
                 name: 'جزيرة الريف وأفق المنامة',
+                photo: 'manama-skyline',
                 description: 'عمارة حديثة، وفنادق فاخرة، وممرات ساحلية خلابة بإطلالات بانورامية على أفق مدينة المنامة.',
             },
         ],
@@ -108,6 +119,8 @@ const attractionCategories = [
             },
             {
                 name: 'الجزائر / شاطئ مراسي',
+                photo: 'zallaq',
+                photoAlt: 'جزء هادئ من ساحل البحرين',
                 description: 'شمس وبحر وأنشطة مائية مثيرة. أحد أكثر الوجهات الشاطئية شعبية في البحرين للعائلات والأزواج.',
             },
             {
@@ -116,6 +129,8 @@ const attractionCategories = [
             },
             {
                 name: 'جزر الدار',
+                photo: 'sitra-dhows',
+                photoAlt: 'مراكب خشبية في ميناء سترة',
                 description: 'على بُعد رحلة قصيرة بالقارب - شواطئ نقية، ومياه صافية كالبلور، ووقت هادئ في المحيط.',
             },
         ],
@@ -129,6 +144,8 @@ const attractionCategories = [
         attractions: [
             {
                 name: 'ملاهي فردوس ديلمون المفقود المائية',
+                photo: 'water-slides',
+                photoAlt: 'صورة توضيحية لمنزلقات مائية',
                 description: 'أكبر مغامرة ملاهي مائية في البحرين. إذا كنت مسافراً من الجفير، فإن الحجز المسبق لأحد فاناتنا العائلية ذات 7 مقاعد هو الطريقة الأكثر توفيراً للتنقل الجماعي.',
             },
             {
@@ -137,6 +154,7 @@ const attractionCategories = [
             },
             {
                 name: 'حلبة البحرين الدولية',
+                photo: 'f1-circuit',
                 description: 'موطن سباق جائزة البحرين الكبرى المثير للفورمولا 1. تقدّم تجارب، وسباقات كارتينغ، وسباقات دراغ على مدار العام.',
             },
             {
@@ -154,10 +172,12 @@ const attractionCategories = [
         attractions: [
             {
                 name: 'شجرة الحياة',
+                photo: 'tree-of-life',
                 description: 'تقع شجرة الحياة في عمق الصحراء الجنوبية، ويصعب الوصول إليها عبر تطبيقات طلب الركوب العادية. يقدّم سائقونا خدمة انتظار مخصصة لنصف يوم، لإعادتك بأمان إلى المنامة.',
             },
             {
                 name: 'رحلة قارب الداو التقليدي',
+                photo: 'dhow',
                 description: 'اختبر إرث الغوص على اللؤلؤ في البحرين من البحر على متن قارب داو خشبي تقليدي. رحلات الغروب لا تُنسى.',
             },
         ],
@@ -168,9 +188,10 @@ export default function ThingsToDoPageAr() {
     return (
         <div className="bg-white" dir="rtl">
             {/* Hero Section */}
-            <section className="bg-ink pt-[72px] text-white">
+            <section className="relative overflow-hidden bg-ink pt-[72px] text-white">
+              <HeroPhoto path="things-to-do" locale="ar" />
 
-                <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14 lg:py-20">
+                <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14 lg:py-20">
                     <div className="inline-flex items-center gap-2 mb-6 text-gold">
                         <Compass className="w-4 h-4 text-gold" />
                         <span className="text-sm font-medium text-gold">
@@ -503,6 +524,14 @@ export default function ThingsToDoPageAr() {
                             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                                 {category.attractions.map((attraction, index) => (
                                     <div key={index} className="space-y-3 bg-white border border-slate-200 rounded-lg p-6 transition-shadow">
+                                        <div className="relative -mx-6 -mt-6 mb-5 flex aspect-[16/10] items-center justify-center overflow-hidden rounded-t-lg bg-ink">
+                                            {attraction.photo ? (
+                                                <Image src={`/photos/${attraction.photo}.webp`} alt={attraction.photoAlt ?? attraction.name} fill sizes="(min-width: 1024px) 400px, (min-width: 768px) 50vw, 100vw" className="object-cover" />
+                                            ) : (
+                                                <Icon className="h-14 w-14 text-gold" strokeWidth={1.25} aria-hidden="true" />
+                                            )}
+                                            {attraction.photoAlt && <p className="absolute bottom-2 end-2 rounded bg-ink/75 px-2 py-1 text-xs text-white">{attraction.photoAlt}</p>}
+                                        </div>
                                         <div className="flex items-start justify-between">
                                             <h3 className="text-lg font-bold text-ink leading-tight">
                                                 {attraction.name}

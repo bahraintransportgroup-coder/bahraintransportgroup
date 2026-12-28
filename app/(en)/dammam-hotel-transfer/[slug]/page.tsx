@@ -35,6 +35,7 @@ export default async function DammamHotelPage({ params }: Props) {
 
   return (
     <TransferPage
+      path={`dammam-hotel-transfer/${(await params).slug}`}
       breadcrumbs={[{ label: 'Dammam Hotels', href: '/dammam-hotel-transfer' }, { label: hotel.name }]}
       title={`${hotel.name} to Bahrain by taxi`}
       intro={`A private car from the lobby of ${hotel.name} in Dammam to any address in Bahrain or to Bahrain International Airport, and back again when you need it.`}

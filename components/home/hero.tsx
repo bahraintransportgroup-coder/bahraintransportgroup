@@ -36,8 +36,8 @@ export function HomeHero({ locale = 'en' }: { locale?: 'en' | 'ar' }) {
           </div>
         </div>
 
-        <div className="lg:self-center">
-          <QuickBooking locale={locale} />
+        <div id="book" className="scroll-mt-24 lg:self-center">
+          <QuickBooking locale={locale} withTabs />
         </div>
       </div>
     </section>

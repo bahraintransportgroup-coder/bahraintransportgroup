@@ -1,3 +1,4 @@
+import { HeroPhoto } from '@/components/photo';
 import { Metadata } from 'next';
 import { generateSEO } from '@/lib/seo';
 import { HelpCircle, Shield, Plane, Car, Users, Info, MessageSquare, ClipboardCheck, MapPin, DollarSign } from 'lucide-react';
@@ -118,9 +119,10 @@ export default function HelpCenterPage() {
     return (
         <div className="bg-white">
             <StructuredData faqs={helpFaqs} />
-            <section className="bg-ink pt-[72px] text-white">
+            <section className="relative overflow-hidden bg-ink pt-[72px] text-white">
+              <HeroPhoto path="help-center" />
 
-                <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14 lg:py-20">
+                <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14 lg:py-20">
                     <div className="flex items-center justify-center gap-2 mb-6 p-2 bg-sand border border-gold/40 rounded-md w-fit scale-90 sm:scale-100">
                         <MessageSquare className="w-4 h-4 text-gold-dark" />
                         <span className="text-xs sm:text-xs font-bold text-gold-dark">Help Center</span>

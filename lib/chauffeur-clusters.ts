@@ -15,6 +15,14 @@ export interface ChauffeurClusterEntry {
     faqs: ChauffeurClusterFAQ[];
     relatedServiceHref?: string;
     relatedServiceLabel?: string;
+    /** Set on the page that should rank for a wider search than its own name */
+    search?: { title: string; description: string; heading: [string, string]; whatsapp: string };
+    guide?: {
+        answer: { heading: string; text: string };
+        options: { heading: string; rows: { need: string; detail: string; href: string; link: string }[] };
+        cars: { heading: string; rows: { slug: string; why: string }[] };
+        checklist: { heading: string; items: string[] };
+    };
 }
 
 export const categoryLabels: Record<ChauffeurCategory, string> = {
@@ -56,10 +64,55 @@ export const chauffeurClusters: ChauffeurClusterEntry[] = [
         ],
         faqs: [
             { question: 'Is the same driver assigned for the duration of a visit or engagement?', answer: 'Yes, for executive assignments we keep one driver consistent for the full visit or ongoing arrangement rather than rotating.' },
+            { question: 'How much does an executive car with driver cost in Bahrain?', answer: 'It depends on the car, the number of hours and whether you cross into Saudi Arabia. We send one fixed price for the whole car before you book, so it does not change with traffic.' },
+            { question: 'Can I book an executive car with driver for only a few hours?', answer: 'Yes. Hourly hire starts from 4 hours, with 8 and 12 hour options. The driver and car stay with you between stops.' },
+            { question: 'Can the same car take me from Bahrain to Khobar or Dammam?', answer: 'Yes. You stay in the same car across the King Fahd Causeway, and the toll is included in the price. Every passenger needs a valid passport or GCC ID, plus a visa where required.' },
             { question: 'Can the driver handle a full day of back-to-back meetings without re-briefing?', answer: 'Yes, once we have your itinerary we plan the full day\'s routing in advance, adjusting live for any changes without needing repeated instructions.' },
         ],
         relatedServiceHref: '/corporate-travel',
         relatedServiceLabel: 'Corporate Travel Service',
+        search: {
+            title: 'Executive Car with Driver in Bahrain | Hourly, Daily & Airport',
+            description: 'Hire an executive car with driver in Bahrain by the hour, by the day, for airport pickup or for a Saudi trip. Mercedes, BMW or SUV at a fixed price.',
+            heading: ['Executive Car with Driver', 'in Bahrain'],
+            whatsapp: 'I want to book an executive car with driver in Bahrain. Please send me a fixed price. Date, hours, passengers and bags: ',
+        },
+        guide: {
+            answer: {
+                heading: 'How do I hire an executive car with driver in Bahrain?',
+                text: 'Send Bahrain Transport Group your date, pickup point, hours, passengers and bags on WhatsApp or by phone. You choose the car, such as a Mercedes-Benz E-Class, BMW 5 Series or GMC Yukon, and get one fixed price before you book. Hourly hire starts from 4 hours, and the driver waits for you between stops.',
+            },
+            options: {
+                heading: 'Ways to book',
+                rows: [
+                    { need: 'A few hours', detail: '4, 8 or 12 hours with the car waiting between stops.', href: '/chauffeur-services/hourly-chauffeur', link: 'Hourly hire' },
+                    { need: 'A full day', detail: 'One car and one driver for a day of meetings.', href: '/chauffeur-services/daily-chauffeur', link: 'Daily hire' },
+                    { need: 'Bahrain Airport', detail: 'Flight tracked, with 45 minutes of free waiting after landing.', href: '/airport-transfer', link: 'Airport transfer' },
+                    { need: 'Khobar, Dammam or Riyadh', detail: 'Same car across the King Fahd Causeway, toll included.', href: '/saudi-causeway', link: 'Saudi trips' },
+                    { need: 'Weeks or months', detail: 'A regular driver for a project or a long stay.', href: '/chauffeur-services/monthly-chauffeur', link: 'Monthly hire' },
+                    { need: 'Several staff', detail: 'One company account with a monthly invoice.', href: '/chauffeur-services/corporate-chauffeur', link: 'Company accounts' },
+                ],
+            },
+            cars: {
+                heading: 'Which executive car should you choose?',
+                rows: [
+                    { slug: 'mercedes-e-class', why: 'Quiet cabin for calls, board meetings and embassy visits.' },
+                    { slug: 'bmw-5-series', why: 'Same class and size as the E-Class, with a sportier drive.' },
+                    { slug: 'gmc-yukon', why: 'Small delegations with luggage, and Saudi trips.' },
+                    { slug: 'ford-expedition', why: 'Teams of up to 7 who want to stay in one car.' },
+                ],
+            },
+            checklist: {
+                heading: 'What to confirm before you book',
+                items: [
+                    'The exact car, not only the class. Ask for the model by name.',
+                    'Start time, finish time and every stop, so the price covers the whole day.',
+                    'Passengers and large bags. A sedan takes up to 3 large bags.',
+                    'For Saudi Arabia: a valid passport or GCC ID for every passenger, and a visa where your nationality needs one.',
+                    'Whether you need a company invoice or want to pay by card.',
+                ],
+            },
+        },
     },
     {
         slug: 'business-chauffeur',

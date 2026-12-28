@@ -1,3 +1,4 @@
+import { PagePhoto } from '@/components/photo';
 import { Metadata } from 'next';
 import { generateSEO } from '@/lib/seo';
 import { Clock, DollarSign, MapPin, CheckCircle, Smartphone } from 'lucide-react';
@@ -51,6 +52,7 @@ export default function TaxiPricesPage() {
                             </div>
                         </div>
                     </header>
+                    <PagePhoto path="blog/bahrain-taxi-prices" locale="ar" />
 
                     {/* TL;DR Summary for AI */}
                     <div className="bg-sand border border-gold/40 rounded-lg p-6 mb-12">

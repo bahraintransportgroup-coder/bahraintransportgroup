@@ -1,3 +1,4 @@
+import { PagePhoto } from '@/components/photo';
 import { Metadata } from 'next';
 import Link from 'next/link';
 import { generateSEO } from '@/lib/seo';
@@ -58,6 +59,7 @@ export default function RiyadhRoutePage() {
                         </p>
                     </div>
                 </div>
+                <PagePhoto path="manama-to-riyadh-taxi" locale="ar" />
                 <div className="grid md:grid-cols-2 gap-8 mb-16">
                     <div className="bg-sand p-8 rounded-lg border border-slate-200 flex flex-col justify-between">
                         <div>

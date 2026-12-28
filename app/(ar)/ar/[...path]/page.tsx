@@ -30,5 +30,5 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function ArabicDataPage({ params }: Props) {
   const page = await find(params);
   if (!page) notFound();
-  return page.kind === 'transfer' ? <TransferPage {...page.props} locale="ar" /> : <DirectoryPage {...page.props} locale="ar" />;
+  return page.kind === 'transfer' ? <TransferPage {...page.props} path={page.path} locale="ar" /> : <DirectoryPage {...page.props} path={page.path} locale="ar" />;
 }

@@ -1,3 +1,4 @@
+import { PagePhoto } from '@/components/photo';
 import { Metadata } from 'next';
 import { generateSEO } from '@/lib/seo';
 import Link from 'next/link';
@@ -70,6 +71,7 @@ export default function BlogPost() {
                             </ul>
                         </div>
                     </header>
+                    <PagePhoto path="blog/top-5-best-taxi-companies-bahrain" />
 
                     <div className="prose prose-lg prose-slate max-w-none text-left">
                         <div className="flex items-center gap-2 mb-8 p-2 bg-sand border border-slate-200 rounded-lg w-fit">

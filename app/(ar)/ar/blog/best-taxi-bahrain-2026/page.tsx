@@ -1,3 +1,4 @@
+import { PagePhoto } from '@/components/photo';
 import { Metadata } from 'next';
 import { generateSEO } from '@/lib/seo';
 import { GradientButton } from '@/components/gradient-button';
@@ -63,6 +64,7 @@ export default function BestTaxi2026() {
                         سيارة محجوزة مسبقاً أو تاكسي بالعداد أو تطبيق نقل: كيف يعمل كل خيار ومتى تختاره.
                     </p>
                 </header>
+                <PagePhoto path="blog/best-taxi-bahrain-2026" locale="ar" />
 
                 <div className="bg-ink text-white rounded-lg p-8 mb-20 relative overflow-hidden">
                     <div className="relative z-10 flex flex-col md:flex-row items-center gap-8">

@@ -1,3 +1,4 @@
+import { FillPhoto, HeroPhoto } from '@/components/photo';
 import { Metadata } from 'next';
 import { generateSEO } from '@/lib/seo';
 import { Users, Briefcase, CheckCircle, Car } from 'lucide-react';
@@ -56,6 +57,16 @@ const vehicles = [
     description: 'سيارة SUV فاخرة وعالية الخلوص الأرضي لسفر الشركات، أو البعثات الرسمية، أو الفعاليات الخاصة التي تتطلب أقصى درجات الراحة وحضوراً مهيباً على الطريق.',
   },
   {
+    name: 'SUV كبيرة',
+    slug: 'ford-expedition',
+    model: 'Ford Expedition',
+    passengers: 7,
+    luggage: 4,
+    features: ['ثلاثة صفوف من المقاعد', 'مقصورة مكيّفة', 'جلسة مرتفعة', 'خدمة سائق خاص'],
+    category: 'فاخرة',
+    description: 'سيارة دفع رباعي كبيرة لعائلة أو فريق عمل من 5 إلى 7 أشخاص، لتوصيل المطار والاجتماعات والرحلات إلى السعودية.',
+  },
+  {
     name: 'سيارة VIP سوداء',
     slug: 'mercedes-e-class',
     model: 'Mercedes-Benz E-Class / BMW 5 Series',
@@ -73,9 +84,10 @@ export default function FleetPageAr() {
 
   return (
     <div className="bg-white" dir="rtl">
-      <section className="bg-ink pt-[72px] text-white">
+      <section className="relative overflow-hidden bg-ink pt-[72px] text-white">
+        <HeroPhoto path="fleet" locale="ar" />
 
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14 lg:py-20">
+        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14 lg:py-20">
           <h1 className="max-w-3xl text-4xl leading-[1.12] [text-wrap:balance] lg:text-5xl mb-6 font-display">
             <span className="text-gold">
               أسطولنا الفاخر
@@ -423,9 +435,9 @@ export default function FleetPageAr() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
             {displayVehicles.map((vehicle, index) => (
               <FloatingCard key={index} delay={index * 0.1}>
-                <div className="grid md:grid-cols-2 gap-6">
-                  <div className="relative h-64 md:h-full rounded-lg overflow-hidden bg-sand flex items-center justify-center">
-                    <Car className="w-16 h-16 text-gold-dark opacity-50" />
+                <div className="grid gap-6">
+                  <div className="relative aspect-video rounded-lg overflow-hidden bg-sand flex items-center justify-center">
+                    {vehicle.slug ? <FillPhoto path={`fleet/${vehicle.slug}`} locale="ar" /> : <Car className="w-16 h-16 text-gold-dark opacity-50" />}
                     <div className="absolute top-4 left-4 px-3 py-1 rounded-md bg-ink text-white text-sm font-semibold">
                       {vehicle.category}
                     </div>

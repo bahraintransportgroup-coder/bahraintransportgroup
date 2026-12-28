@@ -1,3 +1,4 @@
+import { CardPhoto, HeroPhoto } from '@/components/photo';
 import { Metadata } from 'next';
 import { generateSEO } from '@/lib/seo';
 import Link from 'next/link';
@@ -98,9 +99,10 @@ const blogPosts = [
 export default function BlogIndexPage() {
     return (
         <div className="bg-white">
-            <section className="bg-ink pt-[72px] text-white">
+            <section className="relative overflow-hidden bg-ink pt-[72px] text-white">
+              <HeroPhoto path="blog" />
 
-                <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14 lg:py-20">
+                <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14 lg:py-20">
                     <h1 className="max-w-3xl text-4xl leading-[1.12] [text-wrap:balance] lg:text-5xl mb-6 font-display">
                         <span className="text-gold">
                             Transport Guides
@@ -127,6 +129,7 @@ export default function BlogIndexPage() {
                             return (
                                 <FloatingCard key={index} delay={index * 0.1}>
                                     <Link href={`/blog/${post.slug}`} className="block group h-full flex flex-col">
+                                        <CardPhoto path={`blog/${post.slug}`} />
                                         <div className="mb-6 flex items-center justify-between">
                                             <span className="px-3 py-1 bg-sand text-ink text-xs font-semibold rounded-md">
                                                 {post.category}

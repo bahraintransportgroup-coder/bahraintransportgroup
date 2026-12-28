@@ -1,3 +1,4 @@
+import { PagePhoto } from '@/components/photo';
 import { Metadata } from 'next';
 import { Breadcrumbs } from '@/components/breadcrumbs';
 import { TripInfo } from '@/components/trip-info';
@@ -32,6 +33,7 @@ export default function CompactRoutePage() {
                         A long-distance private charter from Abha International Airport (AHB) in the Asir region, approximately 1,410km to Bahrain.
                     </p>
                 </header>
+                <PagePhoto path="abha-airport-to-bahrain-taxi" />
 
                 <div className="bg-sand border border-gold/40 rounded-lg p-6 mb-12 flex gap-4 items-start max-w-2xl mx-auto">
                     <Info className="w-6 h-6 text-gold-dark flex-shrink-0 mt-0.5" />

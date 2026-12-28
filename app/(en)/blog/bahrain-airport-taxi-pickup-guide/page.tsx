@@ -1,3 +1,4 @@
+import { PagePhoto } from '@/components/photo';
 import { Metadata } from 'next';
 import Link from 'next/link';
 import { generateSEO } from '@/lib/seo';
@@ -48,6 +49,7 @@ export default function AirportPickupGuidePage() {
                             </div>
                         </div>
                     </header>
+                    <PagePhoto path="blog/bahrain-airport-taxi-pickup-guide" />
 
                     <div className="bg-sand border border-gold/40 rounded-lg p-6 mb-12">
                         <h2 className="text-lg text-ink mb-3 flex items-center gap-2 font-display">

@@ -1,5 +1,6 @@
 'use client';
 
+import { PagePhoto } from '@/components/photo';
 import { GuideSections } from '@/components/arabic-guide';
 import { TripInfo } from '@/components/trip-info';
 import { useState } from 'react';
@@ -60,6 +61,7 @@ export default function ArabicFareCalculatorPage() {
                         تعبت من أسعار تطبيقات النقل المتغيرة؟ احصل على تقدير سريع لرحلتك ثم أكّد السعر الثابت عبر واتساب.
                     </p>
                 </div>
+                <PagePhoto path="fare-calculator" locale="ar" wide />
 
                 <div className="grid lg:grid-cols-12 gap-12 items-start">
                     <div className="lg:col-span-7">

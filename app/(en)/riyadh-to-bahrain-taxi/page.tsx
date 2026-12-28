@@ -1,3 +1,4 @@
+import { PagePhoto } from '@/components/photo';
 import { Metadata } from 'next';
 import Link from 'next/link';
 import { RelatedRoutes } from '@/components/related-routes';
@@ -49,6 +50,7 @@ export default function RiyadhReturnRoutePage() {
                         </p>
                     </div>
                 </div>
+                <PagePhoto path="riyadh-to-bahrain-taxi" />
                 <div className="grid md:grid-cols-2 gap-8 mb-16">
                     <div className="bg-sand p-8 rounded-lg border border-slate-200 flex flex-col justify-between">
                         <div>

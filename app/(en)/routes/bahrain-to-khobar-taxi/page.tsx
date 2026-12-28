@@ -1,3 +1,4 @@
+import { PagePhoto } from '@/components/photo';
 import { Metadata } from 'next';
 import { generateSEO } from '@/lib/seo';
 import { GradientButton } from '@/components/gradient-button';
@@ -25,6 +26,7 @@ export default function KhobarRoutePage() {
                         Premium fixed-rate transfers between Bahrain and Khobar. No switches, no hidden fees, just seamless cross-border mobility.
                     </p>
                 </header>
+                <PagePhoto path="routes/bahrain-to-khobar-taxi" />
 
                 <div className="grid md:grid-cols-2 gap-8 mb-12">
                     <div className="bg-sand p-8 rounded-lg border border-slate-200">

@@ -1,3 +1,4 @@
+import { PagePhoto } from '@/components/photo';
 import { Metadata } from 'next';
 import Link from 'next/link';
 import { generateSEO } from '@/lib/seo';
@@ -39,6 +40,7 @@ export default function SchoolTransferHubPage() {
                         Fixed-rate, vetted-driver taxi transfers for daily commutes to Bahrain's leading international schools, universities, and colleges — from Hamala to Sitra, Riffa to Busaiteen.
                     </p>
                 </div>
+                <PagePhoto path="school-transfer" />
 
                 {typeOrder.map((type) => {
                     const items = bahrainSchools.filter((s) => s.type === type);

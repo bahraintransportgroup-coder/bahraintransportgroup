@@ -11,6 +11,7 @@ export const metadata: Metadata = generateSEO({ title, description, keywords: 'Ø
 export default function AirportPickupGuideAr() {
   return (
     <ArabicGuide
+      path="blog/bahrain-airport-taxi-pickup-guide"
       title={title}
       description={description}
       url={url}

@@ -1,3 +1,4 @@
+import { PagePhoto } from '@/components/photo';
 import { Metadata } from 'next';
 import Link from 'next/link';
 import { generateSEO } from '@/lib/seo';
@@ -27,6 +28,7 @@ export default function GoldenTriangleHubPage() {
                         Fixed-rate, cross-border taxi transfers between Bahrain and every major hospital, mall, business district, university, and residential compound across Saudi Arabia's Golden Triangle.
                     </p>
                 </div>
+                <PagePhoto path="saudi-golden-triangle-transfer" />
 
                 {cities.map((city) => {
                     const items = goldenTriangleLocations.filter((l) => l.city === city);

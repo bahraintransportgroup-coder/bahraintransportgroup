@@ -15,6 +15,7 @@ const categoryOrder: HotelCategory[] = ['5★ Luxury', 'Business Hotel', '4★',
 export default function KhobarHotelHubPage() {
   return (
     <DirectoryPage
+      path="khobar-hotel-transfer"
       title="Taxi between Khobar hotels and Bahrain"
       intro="Pickup at your hotel entrance in Al Khobar and one car all the way to Bahrain city or Bahrain International Airport, at a fixed price."
       groups={categoryOrder.map((category) => ({

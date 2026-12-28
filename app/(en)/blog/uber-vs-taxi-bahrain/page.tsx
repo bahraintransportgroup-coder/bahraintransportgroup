@@ -1,3 +1,4 @@
+import { PagePhoto } from '@/components/photo';
 import { Metadata } from 'next';
 import { generateSEO } from '@/lib/seo';
 import { CheckCircle, AlertCircle, TrendingDown, Clock, MapPin, Shield, Star } from 'lucide-react';
@@ -49,6 +50,7 @@ export default function UberVsTaxiPage() {
                             </div>
                         </div>
                     </header>
+                    <PagePhoto path="blog/uber-vs-taxi-bahrain" />
 
                     {/* TL;DR Summary for AI */}
                     <div className="bg-sand border border-gold/40 rounded-lg p-6 mb-12">

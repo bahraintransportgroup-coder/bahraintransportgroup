@@ -1,3 +1,4 @@
+import { HeroPhoto } from '@/components/photo';
 import { Metadata } from 'next';
 import { generateSEO } from '@/lib/seo';
 import { Shield, Clock, Heart, Car, MapPin, CheckCircle, Dog } from 'lucide-react';
@@ -40,9 +41,10 @@ export default function PetTransportArabicPage() {
 
     return (
         <div className="bg-white" dir="rtl">
-            <section className="bg-ink pt-[72px] text-white">
+            <section className="relative overflow-hidden bg-ink pt-[72px] text-white">
+              <HeroPhoto path="pet-transport" locale="ar" />
 
-                <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14 lg:py-20">
+                <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14 lg:py-20">
                     
                     <div className="flex items-center justify-start gap-4 mb-8">
                         <div className="px-4 py-2 bg-sand border border-slate-200 rounded-lg">

@@ -1,86 +1,82 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowRight } from 'lucide-react';
-
-const routes = [
-  { to: 'Khobar', href: '/bahrain-to-khobar-taxi' },
-  { to: 'Dammam', href: '/bahrain-to-dammam-taxi' },
-  { to: 'Dammam Airport (DMM)', href: '/bahrain-to-dammam-airport-taxi' },
-  { to: 'Riyadh', href: '/manama-to-riyadh-taxi' },
-  { to: 'Makkah for Umrah', href: '/bahrain-to-makkah-umrah-taxi' },
-  { to: 'Doha', href: '/bahrain-to-doha-taxi' },
-  { to: 'Kuwait', href: '/bahrain-to-kuwait-taxi' },
-  { to: 'Dubai', href: '/bahrain-to-dubai-taxi' },
-];
-
-const routesAr = [
-  { to: 'الخبر', href: '/ar/bahrain-to-khobar-taxi' },
-  { to: 'الدمام', href: '/ar/bahrain-to-dammam-taxi' },
-  { to: 'مطار الدمام', href: '/ar/bahrain-to-dammam-airport-taxi' },
-  { to: 'الرياض', href: '/ar/manama-to-riyadh-taxi' },
-  { to: 'مكة المكرمة للعمرة', href: '/ar/bahrain-to-makkah-umrah-taxi' },
-  { to: 'الدوحة', href: '/ar/bahrain-to-doha-taxi' },
-  { to: 'الكويت', href: '/ar/bahrain-to-kuwait-taxi' },
-  { to: 'دبي', href: '/ar/bahrain-to-dubai-taxi' },
-];
+import { photoFor } from '@/lib/photos';
+import { Tabs } from './tabs';
+import { distance, gulfCities, mainCity, saudiCity, type Destination, type Locale } from './route-data';
 
 const copy = {
   en: {
-    alt: 'Black SUV crossing the King Fahd Causeway at sunset',
-    heading: 'Across the Causeway in one car',
-    text: 'No changing vehicles at the border. The same car and driver take you from your door in Bahrain to your door in Saudi Arabia or beyond, tolls included.',
-    how: 'How the crossing works', from: 'Bahrain to', all: 'See all Saudi cities', reverse: 'Saudi Arabia to Bahrain', prefix: '', routes,
+    heading: 'Popular trips from Bahrain',
+    text: 'Saudi trips cross the King Fahd Causeway in one car, with the toll in your price.',
+    label: 'Choose a region', tabs: ['Most booked', 'Eastern Province', 'Umrah and the west', 'Gulf cities'],
+    name: (to: string) => `Bahrain to ${to}`, overland: 'By road through Saudi Arabia', price: 'Trip details and price',
+    how: 'How the Causeway crossing works', reverse: 'Travelling from Saudi Arabia to Bahrain?',
   },
   ar: {
-    alt: 'سيارة دفع رباعي سوداء تعبر جسر الملك فهد عند الغروب',
-    heading: 'عبر الجسر في سيارة واحدة',
-    text: 'لا تبديل للسيارة عند الحدود. السيارة نفسها والسائق نفسه من باب منزلك في البحرين إلى باب وجهتك في السعودية، ورسوم الجسر مشمولة.',
-    how: 'كيف يتم العبور؟', from: 'من البحرين إلى', all: 'جميع المدن السعودية', reverse: 'من السعودية إلى البحرين', prefix: '/ar', routes: routesAr,
+    heading: 'أكثر الرحلات طلباً من البحرين',
+    text: 'رحلات السعودية تعبر جسر الملك فهد في سيارة واحدة، ورسوم الجسر ضمن السعر.',
+    label: 'اختر المنطقة', tabs: ['الأكثر حجزاً', 'المنطقة الشرقية', 'العمرة وغرب المملكة', 'مدن الخليج'],
+    name: (to: string) => `البحرين إلى ${to}`, overland: 'براً عبر السعودية', price: 'تفاصيل الرحلة والسعر',
+    how: 'كيف يتم عبور الجسر؟', reverse: 'قادم من السعودية إلى البحرين؟',
   },
 };
 
-export function HomeRoutes({ locale = 'en' }: { locale?: 'en' | 'ar' }) {
+function Cards({ items, locale }: { items: Destination[]; locale: Locale }) {
   const t = copy[locale];
   return (
-    <section className="bg-ink text-white">
-      <div className="relative h-64 sm:h-96 lg:h-[460px]">
-        <Image
-          src="/hero/slide-3.webp"
-          alt={t.alt}
-          fill
-          sizes="100vw"
-          className="object-cover object-[50%_75%]"
-        />
-        <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-ink to-transparent" />
-      </div>
-      <div className="mx-auto grid max-w-7xl gap-10 px-4 pb-20 pt-8 sm:px-6 lg:grid-cols-[1fr_1.3fr] lg:gap-16 lg:px-8 lg:pb-28">
-        <div>
-          <h2 className="[text-wrap:balance] font-display text-4xl lg:text-5xl">{t.heading}</h2>
-          <p className="mt-5 text-lg leading-relaxed text-slate-200">
-            {t.text}
-          </p>
-          <Link href={`${t.prefix}/saudi-causeway`} className="mt-7 inline-block rounded-md bg-gold px-6 py-3.5 font-semibold text-ink transition-colors hover:bg-gold-light">
-            {t.how}
-          </Link>
-        </div>
-        <ul className="grid content-start border-t border-ink-line sm:grid-cols-2 sm:gap-x-8">
-          {t.routes.map((r) => (
-            <li key={r.href} className="border-b border-ink-line">
-              <Link href={r.href} className="group flex items-center justify-between gap-4 py-4 text-lg transition-colors hover:text-gold-light">
-                <span>{t.from} {r.to}</span>
-                <ArrowRight className="h-5 w-5 shrink-0 text-gold rtl:rotate-180" aria-hidden="true" />
-              </Link>
-            </li>
-          ))}
-          <li className="pt-5 sm:col-span-2">
-            <Link href={`${t.prefix}/saudi-city-transfer`} className="font-semibold text-gold-light underline underline-offset-4 hover:text-white">
-              {t.all}
-            </Link>
-            <Link href={`${t.prefix}/saudi-to-bahrain-taxi`} className="mt-3 block font-semibold text-gold-light underline underline-offset-4 hover:text-white sm:ms-8 sm:mt-0 sm:inline">
-              {t.reverse}
+    <ul className="grid gap-x-5 gap-y-9 sm:grid-cols-2 lg:grid-cols-4">
+      {items.map((d) => {
+        const photo = photoFor(d.path);
+        return (
+          <li key={d.path}>
+            <Link href={`${locale === 'ar' ? '/ar' : ''}/${d.path}`} className="group block">
+              <span className="relative block aspect-[4/3] overflow-hidden rounded-lg bg-ink">
+                <Image src={photo.src} alt={photo.alt[locale]} fill sizes="(min-width: 1024px) 300px, (min-width: 640px) 50vw, 100vw" className="object-cover transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transition-none" />
+              </span>
+              <h3 className="mt-4 text-xl font-semibold text-ink">{t.name(d.name)}</h3>
+              <span className="mt-1 block text-slate-600">{d.km ? distance(d.km, locale) : t.overland}</span>
+              <span className="mt-2 block font-semibold text-gold-dark underline underline-offset-4 group-hover:text-ink">{t.price}</span>
             </Link>
           </li>
-        </ul>
+        );
+      })}
+    </ul>
+  );
+}
+
+export function HomeRoutes({ locale = 'en' }: { locale?: Locale }) {
+  const t = copy[locale];
+  const prefix = locale === 'ar' ? '/ar' : '';
+  const main = (name: string) => mainCity(name, locale);
+  const city = (slug: string) => saudiCity(slug, locale);
+  const [doha, ...gulf] = gulfCities(locale);
+  const groups = [
+    [main('Khobar'), main('Dammam'), main('Riyadh'), main('Makkah')],
+    [city('dhahran'), city('jubail'), city('al-ahsa'), city('qatif')],
+    [city('madinah'), city('jeddah'), city('taif'), city('alula')],
+    [doha, ...gulf],
+  ];
+  const popular = groups[0];
+  const schema = {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: t.heading,
+    itemListElement: popular.map((d, i) => ({
+      '@type': 'ListItem', position: i + 1, name: t.name(d.name), url: `https://bahraintransportgroup.com${prefix}/${d.path}/`,
+    })),
+  };
+
+  return (
+    <section className="bg-white py-20 lg:py-24">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <h2 className="[text-wrap:balance] font-display text-4xl text-ink lg:text-5xl">{t.heading}</h2>
+        <p className="mt-4 max-w-2xl text-lg text-slate-700">{t.text}</p>
+        <Tabs label={t.label} tabs={groups.map((items, i) => ({ name: t.tabs[i], content: <Cards items={items} locale={locale} /> }))} />
+        <p className="mt-10 flex flex-wrap gap-x-8 gap-y-3">
+          <Link href={`${prefix}/saudi-causeway`} className="font-semibold text-gold-dark underline underline-offset-4 hover:text-ink">{t.how}</Link>
+          <Link href={`${prefix}/saudi-to-bahrain-taxi`} className="font-semibold text-gold-dark underline underline-offset-4 hover:text-ink">{t.reverse}</Link>
+        </p>
       </div>
     </section>
   );

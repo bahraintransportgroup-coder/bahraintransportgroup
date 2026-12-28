@@ -1,3 +1,4 @@
+import { PagePhoto } from '@/components/photo';
 import { Metadata } from 'next';
 import { TripInfo } from '@/components/trip-info';
 import { FaqGrid } from '@/components/faq-grid';
@@ -201,6 +202,7 @@ export default async function BahrainVenueTransferPage(props: Props) {
                         Fixed-rate, doorstep pickup at {venue.name} in {venue.area}, with onward transfers anywhere in Bahrain, to Bahrain International Airport, or across the King Fahad Causeway to Saudi Arabia.
                     </p>
                 </header>
+                <PagePhoto path={`bahrain-venue-transfer/${params.slug}`} />
 
                 <div className="grid md:grid-cols-2 gap-8 mb-12">
                     <div className="bg-sand p-8 rounded-lg border border-slate-200 flex flex-col justify-between">

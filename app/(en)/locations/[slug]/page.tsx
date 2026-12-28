@@ -1,3 +1,4 @@
+import { HeroPhoto } from '@/components/photo';
 import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { generateSEO } from '@/lib/seo';
@@ -39,7 +40,7 @@ export default async function LocationPage(props: Props) {
 
     return (
         <div className="bg-white">
-            <LocationDetailContent location={location} faqs={faqs} />
+            <LocationDetailContent photo={<HeroPhoto path={`locations/${params.slug}`} />} location={location} faqs={faqs} />
             <CTASection />
         </div>
     );

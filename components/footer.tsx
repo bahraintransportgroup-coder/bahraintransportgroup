@@ -18,6 +18,7 @@ const serviceLinks = [
   { name: 'Corporate Travel', href: '/corporate-travel' },
   { name: 'Hotel Pickup', href: '/hotel-pickup' },
   { name: 'Chauffeur Service', href: '/chauffeur-service' },
+  { name: 'Executive Car with Driver', href: '/chauffeur-services/executive-chauffeur' },
   { name: 'Hire-by-Hour / City Tours', href: '/city-tour' },
   { name: 'Wedding & Event Transport', href: '/wedding-transport' },
   { name: 'Saudi Causeway', href: '/saudi-causeway' },
@@ -75,6 +76,7 @@ const serviceLinksAr = [
   { name: 'نقل الشركات', href: '/ar/corporate-travel' },
   { name: 'الاستقبال من الفنادق', href: '/ar/hotel-pickup' },
   { name: 'السائق الخاص', href: '/ar/chauffeur-service' },
+  { name: 'سيارة تنفيذية مع سائق', href: '/ar/chauffeur-services/executive-chauffeur' },
   { name: 'كل خدمات السائق', href: '/ar/chauffeur-services' },
   { name: 'بالساعة وجولات المدينة', href: '/ar/city-tour' },
   { name: 'الأعراس والمناسبات', href: '/ar/wedding-transport' },
@@ -231,6 +233,7 @@ export function Footer({ locale = 'en' }: FooterProps) {
             <Link href="/sitemap.xml" className="hover:text-gold-light">{isArabic ? 'خريطة الموقع' : 'Sitemap'}</Link>
             <Link href={`${prefix}/privacy-policy`} className="hover:text-gold-light">{isArabic ? 'سياسة الخصوصية' : 'Privacy'}</Link>
             <Link href={`${prefix}/terms-and-conditions`} className="hover:text-gold-light">{isArabic ? 'الشروط والأحكام' : 'Terms'}</Link>
+            <Link href="/photo-credits" className="hover:text-gold-light">{isArabic ? 'مصادر الصور' : 'Photo credits'}</Link>
           </div>
         </div>
       </div>

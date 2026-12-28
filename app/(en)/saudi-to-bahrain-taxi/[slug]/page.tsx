@@ -40,6 +40,7 @@ export default async function CityToBahrainPage({ params }: Props) {
 
   return (
     <TransferPage
+      path={`saudi-to-bahrain-taxi/${(await params).slug}`}
       breadcrumbs={[{ label: 'Saudi Arabia to Bahrain', href: '/saudi-to-bahrain-taxi' }, { label: city.name }]}
       title={`${city.name} to Bahrain by taxi`}
       intro={`A private car from your door in ${city.name} to Bahrain International Airport, your hotel in Manama or any address in Bahrain. You keep the same car and driver at the border.`}

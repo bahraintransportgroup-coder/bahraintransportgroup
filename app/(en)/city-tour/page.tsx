@@ -1,3 +1,4 @@
+import { HeroPhoto } from '@/components/photo';
 import { Metadata } from 'next';
 import { generateSEO, getPageSchema } from '@/lib/seo';
 import { Compass, Clock, MapPin, Camera, Shield, Landmark } from 'lucide-react';
@@ -67,9 +68,10 @@ export default function CityTourPage() {
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(getPageSchema('https://bahraintransportgroup.com/city-tour', faqs)) }}
             />
-            <section className="bg-ink pt-[72px] text-white">
+            <section className="relative overflow-hidden bg-ink pt-[72px] text-white">
+              <HeroPhoto path="city-tour" />
 
-                <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14 lg:py-20">
+                <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14 lg:py-20">
                     
                     <h1 className="max-w-3xl text-4xl leading-[1.12] [text-wrap:balance] lg:text-5xl mb-6 font-display">
                         <span className="text-gold">

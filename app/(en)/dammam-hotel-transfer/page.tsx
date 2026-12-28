@@ -1,3 +1,4 @@
+import { PagePhoto } from '@/components/photo';
 import { Metadata } from 'next';
 import Link from 'next/link';
 import { generateSEO } from '@/lib/seo';
@@ -27,6 +28,7 @@ export default function DammamHotelTransferHubPage() {
                         Fixed-rate, door-to-door transfers between every major Dammam hotel and Bahrain — city or Bahrain International Airport — with lobby pickup and no car switch at the King Fahad Causeway.
                     </p>
                 </div>
+                <PagePhoto path="dammam-hotel-transfer" />
 
                 {categoryOrder.map((category) => {
                     const items = dammamHotels.filter((h) => h.category === category);

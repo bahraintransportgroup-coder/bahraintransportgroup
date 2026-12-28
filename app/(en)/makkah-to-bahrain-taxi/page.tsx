@@ -1,3 +1,4 @@
+import { PagePhoto } from '@/components/photo';
 import { Metadata } from 'next';
 import { Breadcrumbs } from '@/components/breadcrumbs';
 import { TripInfo } from '@/components/trip-info';
@@ -32,6 +33,7 @@ export default function CompactRoutePage() {
                         A fixed-rate return service for pilgrims heading home after Umrah — hotel pickup in Makkah, transfer to Jeddah Airport, and a chauffeur waiting for you at Bahrain International Airport (BAH) on arrival.
                     </p>
                 </header>
+                <PagePhoto path="makkah-to-bahrain-taxi" />
 
                 <div className="bg-sand border border-gold/40 rounded-lg p-6 mb-12 flex gap-4 items-start max-w-2xl mx-auto">
                     <Info className="w-6 h-6 text-gold-dark flex-shrink-0 mt-0.5" />

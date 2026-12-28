@@ -12,6 +12,7 @@ export const metadata: Metadata = generateSEO({
 export default function DammamTrainStationPage() {
   return (
     <TransferPage
+      path="dammam-train-station-to-bahrain-taxi"
       breadcrumbs={[{ label: 'Saudi Cities', href: '/saudi-city-transfer' }, { label: 'Dammam Train Station' }]}
       title="Dammam train station to Bahrain by taxi"
       intro="Step off the train from Riyadh, Hofuf or Abqaiq and into a private car to Bahrain. We also drive from Bahrain to the station in time for your departure."

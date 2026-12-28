@@ -11,6 +11,7 @@ export const metadata: Metadata = generateSEO({ title, description, keywords: 'Ø
 export default function CausewayTollPageAr() {
   return (
     <ArabicGuide
+      path="blog/king-fahd-causeway-toll-price-2026"
       title={title}
       description={description}
       url={url}

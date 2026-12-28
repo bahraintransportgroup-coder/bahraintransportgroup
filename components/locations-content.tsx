@@ -1,5 +1,6 @@
 'use client';
 
+import type { ReactNode } from 'react';
 import { motion } from 'framer-motion';
 import { MapPin, Navigation } from 'lucide-react';
 import { GradientButton } from './gradient-button';
@@ -8,13 +9,14 @@ import { AIHomeEntityOverview } from '@/components/ai-home-entity-overview';
 import Link from 'next/link';
 
 
-export function LocationsContent() {
+export function LocationsContent({ photo }: { photo: ReactNode }) {
     return (
         <>
             {/* Hero */}
-            <section className="bg-ink pt-[72px] text-white">
+            <section className="relative overflow-hidden bg-ink pt-[72px] text-white">
+                {photo}
 
-                <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14 lg:py-20">
+                <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14 lg:py-20">
                     <motion.div
                         initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}

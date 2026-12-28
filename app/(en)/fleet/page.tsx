@@ -1,3 +1,4 @@
+import { FillPhoto, HeroPhoto } from '@/components/photo';
 import { Metadata } from 'next';
 import { generateSEO } from '@/lib/seo';
 import { Users, Briefcase, CheckCircle } from 'lucide-react';
@@ -75,9 +76,10 @@ export default async function FleetPage() {
 
   return (
     <div className="bg-white">
-      <section className="bg-ink pt-[72px] text-white">
+      <section className="relative overflow-hidden bg-ink pt-[72px] text-white">
+        <HeroPhoto path="fleet" />
 
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14 lg:py-20">
+        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14 lg:py-20">
           <h1 className="max-w-3xl text-4xl leading-[1.12] [text-wrap:balance] lg:text-5xl mb-6 font-display">
             <span className="text-gold">
               Our Premium Fleet
@@ -160,9 +162,9 @@ export default async function FleetPage() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
             {displayVehicles.map((vehicle, index) => (
               <FloatingCard key={index} delay={index * 0.1}>
-                <div className="grid md:grid-cols-2 gap-6">
-                  <div className="relative h-64 md:h-full rounded-lg overflow-hidden bg-sand flex items-center justify-center">
-                    <Car className="w-16 h-16 text-gold-dark opacity-50" />
+                <div className="grid gap-6">
+                  <div className="relative aspect-video rounded-lg overflow-hidden bg-sand flex items-center justify-center">
+                    {vehicle.slug ? <FillPhoto path={`fleet/${vehicle.slug}`} /> : <Car className="w-16 h-16 text-gold-dark opacity-50" />}
                     <div className="absolute top-4 right-4 px-3 py-1 rounded-md bg-ink text-white text-sm font-semibold">
                       {vehicle.category}
                     </div>

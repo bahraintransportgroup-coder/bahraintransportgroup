@@ -1,3 +1,4 @@
+import { PagePhoto } from '@/components/photo';
 import { Metadata } from 'next';
 import Link from 'next/link';
 import { generateSEO } from '@/lib/seo';
@@ -48,6 +49,7 @@ export default function HeritageTransferHubPage() {
                         Fixed-rate pickup and drop-off at Bahrain's souqs, museums and heritage sites, marinas, and standalone event venues — with wait-and-return, multi-stop, and convoy options.
                     </p>
                 </div>
+                <PagePhoto path="bahrain-heritage-transfer" />
 
                 <div className="space-y-16">
                     {groups.map((group) => {

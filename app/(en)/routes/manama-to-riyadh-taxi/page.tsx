@@ -1,3 +1,4 @@
+import { PagePhoto } from '@/components/photo';
 import { Metadata } from 'next';
 import { generateSEO } from '@/lib/seo';
 import { GradientButton } from '@/components/gradient-button';
@@ -25,6 +26,7 @@ export default function RiyadhRoutePage() {
                         The ultimate door-to-door cross-border transfer protocol between the Kingdom of Bahrain and the Saudi capital.
                     </p>
                 </header>
+                <PagePhoto path="routes/manama-to-riyadh-taxi" />
 
                 <div className="grid md:grid-cols-2 gap-8 mb-16">
                     <div className="bg-sand p-8 rounded-lg border border-slate-200 flex flex-col justify-between">

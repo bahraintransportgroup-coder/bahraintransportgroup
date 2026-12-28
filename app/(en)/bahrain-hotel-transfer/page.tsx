@@ -1,3 +1,4 @@
+import { PagePhoto } from '@/components/photo';
 import { Metadata } from 'next';
 import Link from 'next/link';
 import { generateSEO } from '@/lib/seo';
@@ -27,6 +28,7 @@ export default function BahrainHotelTransferHubPage() {
                         Fixed-rate, lobby pickup from every major Bahrain hotel to Bahrain International Airport or across the King Fahad Causeway to Saudi Arabia — built for corporate travelers moving between the two Kingdoms.
                     </p>
                 </div>
+                <PagePhoto path="bahrain-hotel-transfer" />
 
                 {categoryOrder.map((category) => {
                     const items = bahrainHotels.filter((h) => h.category === category);

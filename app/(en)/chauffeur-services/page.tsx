@@ -1,3 +1,4 @@
+import { HeroPhoto } from '@/components/photo';
 import { Metadata } from 'next';
 import Link from 'next/link';
 import { generateSEO } from '@/lib/seo';
@@ -23,9 +24,10 @@ const categoryOrder: ChauffeurCategory[] = ['business', 'personal', 'duration'];
 export default function ChauffeurServicesPillarPage() {
     return (
         <div className="bg-white">
-            <section className="bg-ink pt-[72px] text-white">
+            <section className="relative overflow-hidden bg-ink pt-[72px] text-white">
+              <HeroPhoto path="chauffeur-services" />
                 
-                <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14 lg:py-20">
+                <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14 lg:py-20">
                     <h1 className="max-w-3xl text-4xl leading-[1.12] [text-wrap:balance] lg:text-5xl mb-6 font-display">
                         <span className="text-gold">
                             Chauffeur Services
@@ -34,7 +36,8 @@ export default function ChauffeurServicesPillarPage() {
                         <span className="text-white">in Bahrain</span>
                     </h1>
                     <p className="max-w-2xl text-lg text-slate-200 leading-relaxed">
-                        Every way to hire a dedicated chauffeur — for a company, a family, a wedding, or just a few hours in the city. Find the right one below.
+                        Every way to hire a dedicated chauffeur — for a company, a family, a wedding, or just a few hours in the city. Travelling alone for business? Start with an{' '}
+                        <Link href="/chauffeur-services/executive-chauffeur" className="font-semibold text-gold underline underline-offset-4">executive car with driver</Link>.
                     </p>
                 </div>
             </section>

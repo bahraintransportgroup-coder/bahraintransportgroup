@@ -3,28 +3,11 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Menu, X, Phone, Languages } from 'lucide-react';
+import { ChevronDown, Menu, X, Phone, Languages } from 'lucide-react';
 import { LogoSVG } from './logo-svg';
 import { hasArabicPage } from '@/lib/arabic-pages';
+import { navigation } from '@/lib/nav';
 import { PHONE_DISPLAY, TEL_HREF } from '@/lib/contact';
-
-const navLinks = [
-  { name: 'Airport Transfer', href: '/airport-transfer' },
-  { name: 'City Taxi', href: '/city-taxi' },
-  { name: 'Saudi Causeway', href: '/saudi-causeway' },
-  { name: 'Fleet', href: '/fleet' },
-  { name: 'Fares', href: '/fare-calculator' },
-  { name: 'Guides', href: '/blog' },
-];
-
-const navLinksAr = [
-  { name: 'توصيل المطار', href: '/ar/airport-transfer' },
-  { name: 'تاكسي المدينة', href: '/ar/city-taxi' },
-  { name: 'جسر الملك فهد', href: '/ar/saudi-causeway' },
-  { name: 'الأسطول', href: '/ar/fleet' },
-  { name: 'حاسبة الأجرة', href: '/ar/fare-calculator' },
-  { name: 'أدلة السفر', href: '/ar/blog' },
-];
 
 interface NavbarProps {
   locale?: 'en' | 'ar';
@@ -35,13 +18,18 @@ export function Navbar({ locale = 'en' }: NavbarProps) {
   const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
 
-  const links = isArabic ? navLinksAr : navLinks;
+  const [openMenu, setOpenMenu] = useState<string | null>(null);
+
+  const items = navigation[locale];
   const contactHref = isArabic ? '/ar/contact' : '/contact';
   const switchHref = isArabic
     ? pathname.replace(/^\/ar/, '') || '/'
     : pathname !== '/' && hasArabicPage(pathname) ? `/ar${pathname}` : '/ar';
   const isCurrent = (href: string) => pathname.replace(/\/$/, '') === href;
-  const close = () => setIsOpen(false);
+  const close = () => {
+    setIsOpen(false);
+    setOpenMenu(null);
+  };
 
   return (
     <nav aria-label={isArabic ? 'القائمة الرئيسية' : 'Main'} className="fixed inset-x-0 top-0 z-50 border-b border-ink-line bg-ink text-white">
@@ -53,18 +41,55 @@ export function Navbar({ locale = 'en' }: NavbarProps) {
           </span>
         </Link>
 
-        <div className="hidden items-center gap-1 lg:flex">
-          {links.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              aria-current={isCurrent(link.href) ? 'page' : undefined}
-              className={`whitespace-nowrap rounded-md px-2 py-2 text-sm xl:px-3 xl:text-[15px] transition-colors hover:text-gold-light ${isCurrent(link.href) ? 'text-gold-light' : 'text-slate-200'}`}
-            >
-              {link.name}
-            </Link>
-          ))}
-        </div>
+        <ul className="hidden items-center lg:flex" onKeyDown={(e) => e.key === 'Escape' && setOpenMenu(null)}>
+          {items.map((item) => {
+            const active = item.href ? isCurrent(item.href) : item.links!.some((l) => isCurrent(l.href));
+            const style = `flex items-center gap-1 whitespace-nowrap rounded-md px-2.5 py-2 text-sm xl:px-3.5 xl:text-[15px] transition-colors hover:text-gold-light ${active ? 'text-gold-light' : 'text-slate-200'}`;
+            if (item.href) {
+              return (
+                <li key={item.name}>
+                  <Link href={item.href} aria-current={active ? 'page' : undefined} className={style}>{item.name}</Link>
+                </li>
+              );
+            }
+            const open = openMenu === item.name;
+            return (
+              <li
+                key={item.name}
+                className="relative"
+                onPointerEnter={(e) => e.pointerType === 'mouse' && setOpenMenu(item.name)}
+                onPointerLeave={(e) => e.pointerType === 'mouse' && setOpenMenu(null)}
+                onBlur={(e) => !e.currentTarget.contains(e.relatedTarget) && setOpenMenu(null)}
+              >
+                <button
+                  type="button"
+                  aria-expanded={open}
+                  // A mouse has already opened the menu by hovering, so only touch and keyboard toggle it
+                  onClick={(e) => setOpenMenu(open && (e.nativeEvent as PointerEvent).pointerType !== 'mouse' ? null : item.name)}
+                  className={style}
+                >
+                  {item.name}
+                  <ChevronDown className={`h-4 w-4 transition-transform ${open ? 'rotate-180' : ''}`} aria-hidden="true" />
+                </button>
+                {/* Always in the page so search engines can follow the links */}
+                <ul className={`absolute start-0 top-full w-64 rounded-lg border border-slate-200 bg-white p-2 text-ink shadow-xl ${open ? '' : 'hidden'}`}>
+                  {item.links!.map((link) => (
+                    <li key={link.href}>
+                      <Link
+                        href={link.href}
+                        onClick={close}
+                        aria-current={isCurrent(link.href) ? 'page' : undefined}
+                        className="block rounded-md px-3 py-2.5 text-[15px] hover:bg-sand hover:text-gold-dark aria-[current=page]:font-semibold"
+                      >
+                        {link.name}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </li>
+            );
+          })}
+        </ul>
 
         <div className="hidden shrink-0 items-center gap-5 lg:flex">
           <Link href={switchHref} className="text-sm text-slate-200 transition-colors hover:text-gold-light">
@@ -92,10 +117,24 @@ export function Navbar({ locale = 'en' }: NavbarProps) {
 
       {isOpen && (
         <div id="mobile-menu" className="max-h-[calc(100dvh-72px-56px)] overflow-y-auto border-t border-ink-line px-4 pb-6 pt-2 lg:hidden">
-          {links.map((link) => (
-            <Link key={link.href} href={link.href} onClick={close} className="block border-b border-ink-line py-4 text-lg text-slate-100">
-              {link.name}
+          {items.map((item) => item.href ? (
+            <Link key={item.name} href={item.href} onClick={close} className="block border-b border-ink-line py-4 text-lg text-slate-100">
+              {item.name}
             </Link>
+          ) : (
+            <details key={item.name} className="group border-b border-ink-line">
+              <summary className="flex cursor-pointer list-none items-center justify-between py-4 text-lg text-slate-100 [&::-webkit-details-marker]:hidden">
+                {item.name}
+                <ChevronDown className="h-5 w-5 text-gold transition-transform group-open:rotate-180" aria-hidden="true" />
+              </summary>
+              <ul className="pb-3 ps-4">
+                {item.links!.map((link) => (
+                  <li key={link.href}>
+                    <Link href={link.href} onClick={close} className="block py-2.5 text-slate-200">{link.name}</Link>
+                  </li>
+                ))}
+              </ul>
+            </details>
           ))}
           <Link href={switchHref} onClick={close} className="flex items-center gap-2 py-4 text-lg text-slate-100">
             <Languages className="h-5 w-5 text-gold" aria-hidden="true" />

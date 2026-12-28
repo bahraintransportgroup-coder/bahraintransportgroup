@@ -12,6 +12,7 @@ export const metadata: Metadata = generateSEO({
 export default function RiyadhAirportToBahrainPage() {
   return (
     <TransferPage
+      path="riyadh-airport-to-bahrain-taxi"
       breadcrumbs={[{ label: 'Saudi Arabia to Bahrain', href: '/saudi-to-bahrain-taxi' }, { label: 'Riyadh Airport' }]}
       title="Riyadh Airport to Bahrain by taxi"
       intro="Land at King Khalid International Airport and go straight to Bahrain. Your driver meets you in arrivals and takes you to your hotel, home or Bahrain Airport in the same car."

@@ -1,3 +1,4 @@
+import { PagePhoto } from '@/components/photo';
 import { Metadata } from 'next';
 import { generateSEO } from '@/lib/seo';
 import Link from 'next/link';
@@ -49,6 +50,7 @@ export default function RapidRankRiyadhPage() {
                         </Link>
                     </div>
                 </header>
+                <PagePhoto path="blog/best-bahrain-to-riyadh-taxi-2026" />
 
                 <div className="prose prose-lg prose-slate max-w-none mb-16">
                     <p className="lead text-xl text-slate-600 mb-8">

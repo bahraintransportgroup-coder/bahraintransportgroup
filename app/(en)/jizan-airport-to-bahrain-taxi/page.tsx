@@ -1,3 +1,4 @@
+import { PagePhoto } from '@/components/photo';
 import { Metadata } from 'next';
 import { Breadcrumbs } from '@/components/breadcrumbs';
 import { TripInfo } from '@/components/trip-info';
@@ -32,6 +33,7 @@ export default function CompactRoutePage() {
                         A long-distance private charter from Jizan Regional (King Abdullah) Airport (GIZ) near the Yemeni border, approximately 1,605km to Bahrain.
                     </p>
                 </header>
+                <PagePhoto path="jizan-airport-to-bahrain-taxi" />
 
                 <div className="bg-sand border border-gold/40 rounded-lg p-6 mb-12 flex gap-4 items-start max-w-2xl mx-auto">
                     <Info className="w-6 h-6 text-gold-dark flex-shrink-0 mt-0.5" />

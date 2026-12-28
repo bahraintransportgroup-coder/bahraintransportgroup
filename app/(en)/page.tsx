@@ -1,11 +1,17 @@
 import { Metadata } from 'next';
 import { generateSEO } from '@/lib/seo';
 import { HomeHero } from '@/components/home/hero';
-import { HomeFleet } from '@/components/home/fleet';
+import { HomeTrust } from '@/components/home/trust';
 import { HomeServices } from '@/components/home/services';
+import { HomeWhy } from '@/components/home/why';
 import { HomeRoutes } from '@/components/home/routes';
+import { HomeExplore } from '@/components/home/explore';
+import { HomeDayTrips } from '@/components/home/day-trips';
+import { HomeFleet } from '@/components/home/fleet';
+import { HomeBusiness } from '@/components/home/business';
 import { Reviews } from '@/components/home/reviews';
 import { HomeGuide } from '@/components/home/guide';
+import { HomeTransferLinks } from '@/components/home/transfer-links';
 import { HomeContact } from '@/components/home/contact';
 
 export const metadata: Metadata = generateSEO({
@@ -19,11 +25,17 @@ export default function Home() {
   return (
     <>
       <HomeHero />
-      <HomeFleet />
+      <HomeTrust />
       <HomeServices />
+      <HomeWhy />
       <HomeRoutes />
+      <HomeExplore />
+      <HomeDayTrips />
+      <HomeFleet />
+      <HomeBusiness />
       <Reviews />
       <HomeGuide />
+      <HomeTransferLinks />
       <HomeContact />
     </>
   );

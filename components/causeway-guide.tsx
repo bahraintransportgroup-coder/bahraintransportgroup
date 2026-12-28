@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { FaqGrid } from '@/components/faq-grid';
+import { PagePhoto } from '@/components/photo';
 
 type Locale = 'en' | 'ar';
 
@@ -112,7 +113,8 @@ export function CausewayGuide({ locale }: { locale: Locale }) {
         <article className="mx-auto max-w-4xl px-4 pb-20 pt-32 text-lg leading-relaxed text-slate-700 sm:px-6 lg:px-8">
             <h1 className="font-display text-4xl leading-tight text-ink [text-wrap:balance] lg:text-5xl">{t.title}</h1>
             <p className="mt-3 text-sm text-slate-600">{t.updated}</p>
-            <p className="mt-8 rounded-lg bg-sand p-6 text-ink">{t.answer}</p>
+            <div className="-mb-4 mt-8"><PagePhoto path="saudi-causeway" locale={locale} /></div>
+            <p className="rounded-lg bg-sand p-6 text-ink">{t.answer}</p>
 
             <div className="mt-14 space-y-14">
                 <section>

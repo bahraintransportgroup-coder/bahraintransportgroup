@@ -30,8 +30,8 @@ import { fleetAr } from './fleet';
 import { clustersAr, clusterCategoriesAr } from './chauffeur';
 import { saudiCitiesAr, saudiAirportsAr } from './saudi';
 
-type TransferProps = Omit<ComponentProps<typeof TransferPage>, 'locale'>;
-type DirectoryProps = Omit<ComponentProps<typeof DirectoryPage>, 'locale'>;
+type TransferProps = Omit<ComponentProps<typeof TransferPage>, 'locale' | 'path'>;
+type DirectoryProps = Omit<ComponentProps<typeof DirectoryPage>, 'locale' | 'path'>;
 type Link = { href: string; label: string };
 type Faq = { question: string; answer: string };
 
@@ -898,14 +898,15 @@ directory('chauffeur-services', 'خدمات السائق الخاص في الب�
 });
 for (const c of chauffeurClusters) {
   const t = clustersAr[c.slug];
-  transfer(`chauffeur-services/${c.slug}`, `${t.name} في البحرين`, t.intro, {
+  transfer(`chauffeur-services/${c.slug}`, t.search?.title ?? `${t.name} في البحرين`, t.search?.description ?? t.intro, {
     breadcrumbs: [{ label: 'خدمات السائق الخاص', href: '/ar/chauffeur-services' }, { label: t.name }],
-    title: `${t.name} في البحرين`,
+    title: t.search?.title ?? `${t.name} في البحرين`,
     intro: t.tagline,
     crossBorder: false,
     facts: [{ label: 'الفئة', value: clusterCategoriesAr[c.category] }, { label: 'الخدمة', value: 'على مدار 24 ساعة' }, { label: 'السعر', value: 'متفق عليه قبل الحجز' }, { label: 'الدفع', value: 'نقداً أو بالبطاقة' }],
     sections: [
       { heading: 'عن الخدمة', text: t.intro, ...(t.link && { link: { href: t.link[0], label: t.link[1] } }) },
+      ...(t.sections ?? []),
       ...t.features.map(([heading, text]) => ({ heading, text })),
     ],
     faqs: t.faqs.map(([q, a]) => faq(q, a)),

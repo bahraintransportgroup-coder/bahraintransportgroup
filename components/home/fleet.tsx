@@ -38,7 +38,7 @@ export function HomeFleet({ locale = 'en' }: { locale?: 'en' | 'ar' }) {
   const others = fleetVehicles.filter((v) => !photos[v.slug]);
 
   return (
-    <section className="bg-white py-20 lg:py-28">
+    <section className="bg-sand py-20 lg:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <h2 className="[text-wrap:balance] font-display text-4xl text-ink lg:text-5xl">{t.heading}</h2>
         <p className="mt-4 max-w-2xl text-lg text-slate-600">

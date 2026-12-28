@@ -1,9 +1,6 @@
 import Link from 'next/link';
 import { Plus } from 'lucide-react';
 import { homeFaqs, homeFaqsAr } from '@/lib/home-faqs';
-import { governorates } from '@/lib/locations';
-import { locationsAr } from '@/lib/ar/locations';
-import { ar } from '@/lib/ar/areas';
 
 const guides = ['bahrain-taxi-prices', 'uber-vs-careem-vs-btg-bahrain', 'saudi-visa-king-fahad-causeway'];
 
@@ -34,7 +31,6 @@ const copy = {
     ],
     guidesHeading: 'Travel guides',
     guides: ['What a taxi in Bahrain should cost', 'Uber, Careem or a private driver?', 'Crossing the King Fahd Causeway'],
-    areasHeading: 'Where we pick up',
   },
   ar: {
     faqs: homeFaqsAr,
@@ -62,7 +58,6 @@ const copy = {
     ],
     guidesHeading: 'أدلة السفر',
     guides: ['كم يجب أن يكلف التاكسي في البحرين؟', 'أوبر أم كريم أم سائق خاص؟', 'عبور جسر الملك فهد'],
-    areasHeading: 'المناطق التي نستقبلك منها',
   },
 };
 
@@ -80,7 +75,7 @@ export function HomeGuide({ locale = 'en' }: { locale?: 'en' | 'ar' }) {
   };
 
   return (
-    <section className="bg-white py-20 lg:py-28" id="comprehensive-guide">
+    <section className="bg-sand py-20 lg:py-28" id="comprehensive-guide">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid gap-10 lg:grid-cols-[1fr_1.7fr] lg:gap-16">
@@ -157,24 +152,6 @@ export function HomeGuide({ locale = 'en' }: { locale?: 'en' | 'ar' }) {
                 </li>
               ))}
             </ul>
-          </div>
-        </div>
-
-        <div className="mt-24 border-t border-slate-200 pt-12">
-          <h2 className="font-display text-3xl text-ink">{t.areasHeading}</h2>
-          <div className="mt-8 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
-            {governorates.map((gov) => (
-              <div key={gov.name}>
-                <h3 className="font-semibold text-ink">{locale === 'ar' ? ar(gov.name) : gov.name}</h3>
-                <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-2">
-                  {gov.locations.map((l) => (
-                    <li key={l.slug}>
-                      <Link href={`${prefix}/locations/${l.slug}`} className="text-slate-600 hover:text-gold-dark hover:underline">{locale === 'ar' ? locationsAr[l.slug][0] : l.name}</Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
           </div>
         </div>
       </div>

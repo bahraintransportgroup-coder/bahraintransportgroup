@@ -4,8 +4,11 @@ import { Breadcrumbs, type BreadcrumbItem } from './breadcrumbs';
 import { HomeContact } from './home/contact';
 import { TripInfo } from './trip-info';
 import { QuickBooking } from './home/quick-booking';
+import { PagePhoto } from './photo';
 
 interface TransferPageProps {
+  /** Site path without the language prefix; picks the page photo */
+  path: string;
   breadcrumbs: BreadcrumbItem[];
   title: string;
   intro: string;
@@ -21,7 +24,7 @@ interface TransferPageProps {
 }
 
 /** Shared layout for single-destination pages: booking box first, then facts, details and FAQs. */
-export function TransferPage({ breadcrumbs, title, intro, defaultPickup, defaultDropoff, facts, sections, faqs, related, crossBorder = true, locale = 'en' }: TransferPageProps) {
+export function TransferPage({ path, breadcrumbs, title, intro, defaultPickup, defaultDropoff, facts, sections, faqs, related, crossBorder = true, locale = 'en' }: TransferPageProps) {
   const schema = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
@@ -60,6 +63,9 @@ export function TransferPage({ breadcrumbs, title, intro, defaultPickup, default
       </section>
 
       <section className="bg-white py-16 lg:py-24">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <PagePhoto path={path} locale={locale} wide />
+        </div>
         <div className="mx-auto grid max-w-7xl gap-14 px-4 sm:px-6 lg:grid-cols-2 lg:gap-16 lg:px-8">
           <div className="space-y-9">
             {sections.map((s) => (

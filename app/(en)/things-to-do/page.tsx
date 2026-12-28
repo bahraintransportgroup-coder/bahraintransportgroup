@@ -1,3 +1,4 @@
+import { HeroPhoto } from '@/components/photo';
 import { Metadata } from 'next';
 import { generateSEO } from '@/lib/seo';
 import { CTASection } from '@/components/cta-section';
@@ -15,7 +16,7 @@ export const metadata: Metadata = generateSEO({
 export default function ThingsToDoPage() {
     return (
         <div className="bg-white">
-            <AttractionsContent />
+            <AttractionsContent photo={<HeroPhoto path="things-to-do" />} />
             <CTASection />
         </div>
     );

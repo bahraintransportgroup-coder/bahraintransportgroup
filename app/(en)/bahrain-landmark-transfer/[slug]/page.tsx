@@ -1,3 +1,4 @@
+import { PagePhoto } from '@/components/photo';
 import { Metadata } from 'next';
 import { TripInfo } from '@/components/trip-info';
 import { FaqGrid } from '@/components/faq-grid';
@@ -78,6 +79,7 @@ export default async function LandmarkTransferPage(props: Props) {
                         {landmark.description} Fixed-rate pickup and drop-off, 24/7.
                     </p>
                 </header>
+                <PagePhoto path={`bahrain-landmark-transfer/${params.slug}`} />
 
                 <div className="grid md:grid-cols-2 gap-8 mb-12">
                     <div className="bg-sand p-8 rounded-lg border border-slate-200">

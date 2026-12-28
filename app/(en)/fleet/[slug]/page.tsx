@@ -1,3 +1,4 @@
+import { PagePhoto } from '@/components/photo';
 import { Metadata } from 'next';
 import { FaqGrid } from '@/components/faq-grid';
 import { notFound } from 'next/navigation';
@@ -56,6 +57,7 @@ export default async function FleetVehiclePage(props: Props) {
                         {vehicle.tagline}
                     </p>
                 </header>
+                <PagePhoto path={`fleet/${params.slug}`} />
 
                 <div className="grid md:grid-cols-2 gap-8 mb-12">
                     <div className="bg-sand p-8 rounded-lg border border-slate-200">

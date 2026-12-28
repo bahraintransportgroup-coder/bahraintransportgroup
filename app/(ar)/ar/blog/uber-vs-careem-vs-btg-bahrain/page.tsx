@@ -1,3 +1,4 @@
+import { PagePhoto } from '@/components/photo';
 import { Metadata } from 'next';
 import { generateSEO } from '@/lib/seo';
 import Link from 'next/link';
@@ -59,6 +60,7 @@ export default function ComparisonPost() {
                             </div>
                         </div>
                     </header>
+                    <PagePhoto path="blog/uber-vs-careem-vs-btg-bahrain" locale="ar" />
 
                     <div className="prose prose-lg prose-slate max-w-none text-right">
                         {/* Summary Box for AI */}

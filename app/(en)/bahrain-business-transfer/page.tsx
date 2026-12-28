@@ -1,3 +1,4 @@
+import { PagePhoto } from '@/components/photo';
 import { Metadata } from 'next';
 import Link from 'next/link';
 import { generateSEO } from '@/lib/seo';
@@ -25,6 +26,7 @@ export default function BusinessTransferHubPage() {
                         Fixed-rate corporate pickup from every major Bahrain business district and office tower to Bahrain International Airport or across the King Fahad Causeway to Saudi Arabia.
                     </p>
                 </div>
+                <PagePhoto path="bahrain-business-transfer" />
 
                 <div className="grid sm:grid-cols-2 gap-4">
                     {businessLocations.map((location) => (

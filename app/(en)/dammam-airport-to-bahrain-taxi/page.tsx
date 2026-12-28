@@ -1,3 +1,4 @@
+import { PagePhoto } from '@/components/photo';
 import { Metadata } from 'next';
 import { Breadcrumbs } from '@/components/breadcrumbs';
 import { TripInfo } from '@/components/trip-info';
@@ -32,6 +33,7 @@ export default function CompactRoutePage() {
                         Fixed-rate pickup from King Fahd International Airport (DMM) straight to your Bahrain doorstep, with flight tracking and meet-and-greet.
                     </p>
                 </header>
+                <PagePhoto path="dammam-airport-to-bahrain-taxi" />
 
                 <div className="grid md:grid-cols-2 gap-8 mb-12">
                     <div className="bg-sand p-8 rounded-lg border border-slate-200 flex flex-col justify-between">

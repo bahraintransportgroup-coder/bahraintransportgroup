@@ -1,3 +1,4 @@
+import { PagePhoto } from '@/components/photo';
 import { Metadata } from 'next';
 import { TripInfo } from '@/components/trip-info';
 import { FaqGrid } from '@/components/faq-grid';
@@ -86,6 +87,7 @@ export default async function SchoolTransferPage(props: Props) {
                         {school.description}
                     </p>
                 </header>
+                <PagePhoto path={`school-transfer/${params.slug}`} />
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-12">
                     {features.map((feature, index) => {

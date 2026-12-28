@@ -20,6 +20,7 @@ const toItems = (list: typeof all) => list.map((c) => ({ href: c.href, name: `Ba
 export default function SaudiCityHubPage() {
   return (
     <DirectoryPage
+      path="saudi-city-transfer"
       title="Taxi from Bahrain to every major Saudi city"
       intro="We collect from Bahrain International Airport, any hotel or any address in Bahrain, and drive you to the door in Saudi Arabia in the same car."
       groups={[

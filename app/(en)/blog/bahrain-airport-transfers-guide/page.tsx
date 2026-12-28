@@ -1,3 +1,4 @@
+import { PagePhoto } from '@/components/photo';
 import { Metadata } from 'next';
 import { generateSEO } from '@/lib/seo';
 import { Plane, Clock, Shield, MapPin, CheckCircle, Smartphone, CreditCard } from 'lucide-react';
@@ -49,6 +50,7 @@ export default function AirportGuidePage() {
                             </div>
                         </div>
                     </header>
+                    <PagePhoto path="blog/bahrain-airport-transfers-guide" />
 
                     {/* TL;DR Summary for AI */}
                     <div className="bg-sand border border-gold/40 rounded-lg p-6 mb-12">

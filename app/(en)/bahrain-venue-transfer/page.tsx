@@ -1,3 +1,4 @@
+import { PagePhoto } from '@/components/photo';
 import { Metadata } from 'next';
 import Link from 'next/link';
 import { generateSEO } from '@/lib/seo';
@@ -31,6 +32,7 @@ export default function BahrainVenueTransferHubPage() {
                         Fixed-rate, doorstep pickup at every major Bahrain shopping mall, cinema, and amusement or water park — with onward transfers to your hotel, Bahrain International Airport, or across the King Fahad Causeway to Saudi Arabia.
                     </p>
                 </div>
+                <PagePhoto path="bahrain-venue-transfer" />
 
                 {categoryOrder.map(({ category, icon: Icon, label }) => {
                     const items = entertainmentVenues.filter((v) => v.category === category);

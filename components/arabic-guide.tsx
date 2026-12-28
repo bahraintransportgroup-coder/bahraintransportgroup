@@ -3,6 +3,7 @@ import { GradientButton } from './gradient-button';
 import { CTASection } from './cta-section';
 import { FaqGrid } from './faq-grid';
 import { BlogStructuredData } from './blog-structured-data';
+import { PagePhoto } from './photo';
 import { whatsappHref } from '@/lib/contact';
 
 export interface GuideSection {
@@ -14,6 +15,8 @@ export interface GuideSection {
 }
 
 interface Props {
+  /** Site path without the language prefix; picks the page photo */
+  path: string;
   title: string;
   description: string;
   url: string;
@@ -90,7 +93,7 @@ export function GuideSections({ sections, faqs }: { sections: GuideSection[]; fa
 }
 
 /** Layout for Arabic travel guides that are plain text, lists and tables. */
-export function ArabicGuide({ title, description, url, datePublished, category, answer, sections, faqs, note, whatsapp }: Props) {
+export function ArabicGuide({ path, title, description, url, datePublished, category, answer, sections, faqs, note, whatsapp }: Props) {
   return (
     <div className="bg-white">
       <BlogStructuredData title={title} description={description} url={url} datePublished={datePublished} />
@@ -100,6 +103,7 @@ export function ArabicGuide({ title, description, url, datePublished, category, 
           <h1 className="max-w-3xl font-display text-4xl leading-[1.3] text-white [text-wrap:balance] lg:text-5xl">{title}</h1>
           <p className="mt-5 max-w-2xl text-slate-200">{description}</p>
         </header>
+        <PagePhoto path={path} locale="ar" />
         <p className="rounded-lg bg-sand p-6 text-ink">{answer}</p>
 
         <div className="mt-14 space-y-14">

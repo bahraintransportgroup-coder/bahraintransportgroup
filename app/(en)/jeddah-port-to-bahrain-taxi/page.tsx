@@ -12,6 +12,7 @@ export const metadata: Metadata = generateSEO({
 export default function JeddahPortToBahrainPage() {
   return (
     <TransferPage
+      path="jeddah-port-to-bahrain-taxi"
       breadcrumbs={[{ label: 'Saudi Arabia to Bahrain', href: '/saudi-to-bahrain-taxi' }, { label: 'Jeddah Islamic Port' }]}
       title="Jeddah Islamic Port to Bahrain by taxi"
       intro="A private car for ship passengers and crew who need to travel from Jeddah to Bahrain with all their luggage and without changing vehicles."

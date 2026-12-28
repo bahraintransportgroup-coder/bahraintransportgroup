@@ -1,3 +1,4 @@
+import { PagePhoto } from '@/components/photo';
 import { TripInfo } from '@/components/trip-info';
 import { FaqGrid } from '@/components/faq-grid';
 import { Metadata } from 'next';
@@ -28,6 +29,7 @@ export default function AirportsIndexPage() {
                         Every airport, air base, and heliport across the Kingdom, with fixed-rate taxi transfers to and from each.
                     </p>
                 </div>
+                <PagePhoto path="airports" />
 
                 {categories.map((category) => {
                     const items = airports.filter((a) => a.category === category);

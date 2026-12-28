@@ -1,3 +1,4 @@
+import { PagePhoto } from '@/components/photo';
 import { Metadata } from 'next';
 import { TripInfo } from '@/components/trip-info';
 import { FaqGrid } from '@/components/faq-grid';
@@ -97,6 +98,7 @@ export default async function GoldenTriangleTransferPage(props: Props) {
                         Fixed-rate, door-to-door transfer between {location.name} in {location.city} and anywhere in Bahrain — including Bahrain International Airport — with no car switch at the King Fahad Causeway.
                     </p>
                 </header>
+                <PagePhoto path={`saudi-golden-triangle-transfer/${params.slug}`} />
 
                 <div className="grid md:grid-cols-2 gap-8 mb-12">
                     <div className="bg-sand p-8 rounded-lg border border-slate-200">

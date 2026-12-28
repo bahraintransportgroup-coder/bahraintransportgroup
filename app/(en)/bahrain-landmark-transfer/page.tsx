@@ -1,3 +1,4 @@
+import { PagePhoto } from '@/components/photo';
 import { Metadata } from 'next';
 import Link from 'next/link';
 import { generateSEO } from '@/lib/seo';
@@ -25,6 +26,7 @@ export default function LandmarkTransferHubPage() {
                         Fixed-rate pickup and drop-off at Bahrain's major landmarks and event venues, with event-day availability.
                     </p>
                 </div>
+                <PagePhoto path="bahrain-landmark-transfer" />
 
                 <div className="grid sm:grid-cols-2 gap-4">
                     {landmarks.map((landmark) => (

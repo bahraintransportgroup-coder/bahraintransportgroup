@@ -1,3 +1,4 @@
+import { PagePhoto } from '@/components/photo';
 import { Metadata } from 'next';
 import Link from 'next/link';
 import { generateSEO } from '@/lib/seo';
@@ -26,6 +27,7 @@ export default function ServiceTransferHubPage() {
                         Fixed-rate transfers to every major Bahrain hospital and government service centre — patient-friendly vehicles for medical visits, and appointment-timed pickup with wait-and-return for paperwork and errands.
                     </p>
                 </div>
+                <PagePhoto path="bahrain-service-transfer" />
 
                 {categories.map((category) => {
                     const items = bahrainServiceLocations.filter((s) => s.category === category);

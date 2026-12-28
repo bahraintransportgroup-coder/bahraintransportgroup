@@ -1,3 +1,4 @@
+import { PagePhoto } from '@/components/photo';
 import { Metadata } from 'next';
 import Link from 'next/link';
 import { generateSEO } from '@/lib/seo';
@@ -62,6 +63,7 @@ export default function SaudiArabiaAirportsPage() {
                         Every major Saudi Arabia airport, reachable by road via the King Fahad Causeway. Nearby airports get a direct, fixed-rate transfer; further ones are offered as a long-distance charter or, more commonly, a flight plus local pickup.
                     </p>
                 </div>
+                <PagePhoto path="saudi-arabia-airports" />
 
                 <div className="mb-16">
                     <h2 className="text-2xl text-ink mb-2 flex items-center gap-2 font-display">
