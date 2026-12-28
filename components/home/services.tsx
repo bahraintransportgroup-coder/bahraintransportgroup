@@ -51,7 +51,7 @@ export function HomeServices({ locale = 'en' }: { locale?: 'en' | 'ar' }) {
   const t = copy[locale];
   const prefix = locale === 'ar' ? '/ar' : '';
   return (
-    <section className="bg-white pb-20 pt-12 lg:pb-24">
+    <section className="bg-white py-20 lg:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <h2 className="[text-wrap:balance] font-display text-4xl text-ink lg:text-5xl">{t.heading}</h2>
         <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">

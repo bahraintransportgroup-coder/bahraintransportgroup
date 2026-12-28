@@ -1,7 +1,6 @@
 import { Metadata } from 'next';
 import { generateSEO } from '@/lib/seo';
 import { HomeHero } from '@/components/home/hero';
-import { HomeTrust } from '@/components/home/trust';
 import { HomeServices } from '@/components/home/services';
 import { HomeWhy } from '@/components/home/why';
 import { HomeRoutes } from '@/components/home/routes';
@@ -25,7 +24,6 @@ export default function ArabicHome() {
   return (
     <>
       <HomeHero locale="ar" />
-      <HomeTrust locale="ar" />
       <HomeServices locale="ar" />
       <HomeWhy locale="ar" />
       <HomeRoutes locale="ar" />

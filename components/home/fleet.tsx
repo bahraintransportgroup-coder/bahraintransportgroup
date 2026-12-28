@@ -2,15 +2,16 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { fleetVehicles, type FleetVehicleEntry } from '@/lib/fleet';
+import { photoFor } from '@/lib/photos';
 import { fleetAr } from '@/lib/ar/fleet';
 
 const photos: Record<string, { src: string; alt: string; position: string }> = {
-  'gmc-yukon': { src: '/hero/slide-1.webp', alt: 'Black GMC Yukon with chauffeur at the Bahrain World Trade Center', position: 'object-[20%_100%]' },
+  'gmc-yukon': { src: photoFor('fleet/gmc-yukon').src, alt: photoFor('fleet/gmc-yukon').alt.en, position: 'object-center' },
   'mercedes-e-class': { src: '/hero/slide-2.webp', alt: 'Chauffeur opening the door of a black Mercedes-Benz at a Manama hotel', position: 'object-[15%_60%]' },
 };
 
 const photoAltAr: Record<string, string> = {
-  'gmc-yukon': 'سيارة GMC يوكن سوداء مع سائق أمام مركز البحرين التجاري العالمي',
+  'gmc-yukon': photoFor('fleet/gmc-yukon').alt.ar,
   'mercedes-e-class': 'سائق يفتح باب سيارة مرسيدس سوداء أمام فندق في المنامة',
 };
 
