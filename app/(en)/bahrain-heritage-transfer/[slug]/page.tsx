@@ -339,7 +339,7 @@ export default async function HeritageTransferPage(props: Props) {
                                 {ctaBoxText[group](venue.name)}
                             </p>
                             <div className="flex flex-col gap-3">
-                                <GradientButton href="tel:+97335319157" variant="primary" className="w-full justify-center" external>
+                                <GradientButton href="tel:+97335319157" variant="primary" className="max-lg:hidden w-full justify-center" external>
                                     <Phone className="w-5 h-5 mr-2" />
                                     Call: +973 3531 9157
                                 </GradientButton>

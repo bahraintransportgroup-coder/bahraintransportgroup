@@ -1,9 +1,8 @@
 'use client';
 
 import { usePathname } from 'next/navigation';
-import { Phone } from 'lucide-react';
 import { WhatsAppIcon } from './whatsapp-icon';
-import { TEL_HREF, whatsappHref } from '@/lib/contact';
+import { whatsappHref } from '@/lib/contact';
 
 interface WhatsAppButtonProps {
   locale?: 'en' | 'ar';
@@ -12,17 +11,12 @@ interface WhatsAppButtonProps {
 export function WhatsAppButton({ locale = 'en' }: WhatsAppButtonProps) {
   const isArabic = locale === 'ar';
   const isHome = ['/', '/ar'].includes(usePathname().replace(/\/$/, '') || '/');
-  const callLabel = isArabic ? 'اتصل' : 'Call';
   const chatLabel = isArabic ? 'واتساب' : 'WhatsApp';
 
   return (
     <>
-      {/* Mobile: fixed action bar */}
-      <div className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-2 border-t border-ink-line bg-ink pb-[env(safe-area-inset-bottom)] lg:hidden">
-        <a href={TEL_HREF} className="flex h-14 items-center justify-center gap-2 font-semibold text-white">
-          <Phone className="h-5 w-5 text-gold" aria-hidden="true" />
-          {callLabel}
-        </a>
+      {/* Mobile: fixed WhatsApp bar. No call option, bookings are taken by message only */}
+      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-ink-line bg-ink pb-[env(safe-area-inset-bottom)] lg:hidden">
         <a
           href={whatsappHref()}
           target="_blank"

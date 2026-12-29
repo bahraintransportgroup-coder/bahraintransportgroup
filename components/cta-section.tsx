@@ -43,7 +43,7 @@ export function CTASection({ locale = 'en' }: { locale?: 'en' | 'ar' }) {
           </a>
           <a
             href={TEL_HREF}
-            className="flex items-center justify-center gap-2.5 whitespace-nowrap rounded-md border border-slate-400 px-6 py-3.5 font-semibold transition-colors hover:border-gold hover:text-gold-light"
+            className="hidden items-center justify-center gap-2.5 whitespace-nowrap rounded-md border border-slate-400 px-6 py-3.5 font-semibold transition-colors hover:border-gold hover:text-gold-light lg:flex"
           >
             <Phone className="h-5 w-5 text-gold" aria-hidden="true" />
             <span dir="ltr">{PHONE_DISPLAY}</span>

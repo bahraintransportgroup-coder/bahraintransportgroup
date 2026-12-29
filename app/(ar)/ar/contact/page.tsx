@@ -47,7 +47,7 @@ export default function ArabicContactPage() {
                         {contactInfo.map((info, i) => {
                             const Icon = info.icon;
                             return (
-                                <FloatingCard key={i} delay={i * 0.1}>
+                                <FloatingCard key={i} delay={i * 0.1} className={info.link.startsWith('tel:') ? 'max-lg:hidden' : ''}>
                                     <a href={info.link} className="flex flex-col items-center text-center group">
                                         <div className="w-16 h-16 rounded-lg bg-gold flex items-center justify-center mb-4 transition-transform">
                                             <Icon className="w-8 h-8 text-ink" />
@@ -102,15 +102,15 @@ export default function ArabicContactPage() {
                             </FloatingCard>
 
                             <FloatingCard>
-                                <h3 className="text-xl font-bold mb-4 text-ink">اتصل بنا أو راسلنا على واتساب</h3>
+                                <h3 className="text-xl font-bold mb-4 text-ink">راسلنا مباشرة على واتساب</h3>
                                 <p className="text-slate-600 mb-4">
-                                    تحدث مباشرة مع فريق الحجز للحصول على حجز فوري من أي مكان في المنامة أو خارجها.
+                                    راسل فريق الحجز مباشرة للحصول على حجز فوري من أي مكان في المنامة أو خارجها.
                                 </p>
                                 <div className="flex flex-col sm:flex-row gap-3">
                                     <GradientButton
                                         href="tel:+97335319157"
                                         variant="primary"
-                                        className="w-full sm:w-auto h-12 px-8"
+                                        className="max-lg:hidden w-full sm:w-auto h-12 px-8"
                                         external
                                     >
                                         <Phone className="w-5 h-5 ml-2" />

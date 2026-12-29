@@ -3,7 +3,7 @@ import { WhatsAppIcon } from '@/components/whatsapp-icon';
 import { PHONE_DISPLAY, TEL_HREF, whatsappHref } from '@/lib/contact';
 
 const stepsEn = [
-  { title: 'Send your trip', text: 'Pickup, drop-off and time, by WhatsApp or phone.' },
+  { title: 'Send your trip', text: 'Pickup, drop-off and time, by WhatsApp.' },
   { title: 'Get a fixed price', text: 'We reply with the full cost. It does not change later.' },
   { title: 'Meet your driver', text: 'You receive their contact details before pickup.' },
 ];
@@ -17,7 +17,7 @@ const copy = {
     heading: 'جاهزون متى احتجت إلينا', text: 'نرد عليك ليلاً ونهاراً، بالعربية والإنجليزية.', whatsapp: 'راسلنا على واتساب',
     message: 'مرحباً بحرين ترانسبورت جروب، أرغب في حجز رحلة.',
     steps: [
-      { title: 'أرسل تفاصيل رحلتك', text: 'مكان الانطلاق والوجهة والوقت، عبر واتساب أو الهاتف.' },
+      { title: 'أرسل تفاصيل رحلتك', text: 'مكان الانطلاق والوجهة والوقت، عبر واتساب.' },
       { title: 'استلم سعراً ثابتاً', text: 'نرد عليك بالتكلفة كاملة، ولا تتغير بعد ذلك.' },
       { title: 'قابل سائقك', text: 'تصلك بيانات التواصل مع السائق قبل موعد الانطلاق.' },
     ],
@@ -42,7 +42,7 @@ export function HomeContact({ locale = 'en' }: { locale?: 'en' | 'ar' }) {
               <WhatsAppIcon />
               {t.whatsapp}
             </a>
-            <a href={TEL_HREF} className="flex items-center justify-center gap-2.5 whitespace-nowrap rounded-md border border-slate-400 px-6 py-3.5 font-semibold transition-colors hover:border-gold hover:text-gold-light">
+            <a href={TEL_HREF} className="hidden items-center justify-center gap-2.5 whitespace-nowrap rounded-md border border-slate-400 px-6 py-3.5 font-semibold transition-colors hover:border-gold hover:text-gold-light lg:flex">
               <Phone className="h-5 w-5 text-gold" aria-hidden="true" />
               <span dir="ltr">{PHONE_DISPLAY}</span>
             </a>

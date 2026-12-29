@@ -1,7 +1,8 @@
 import Link from 'next/link';
 import { Phone, Mail, MapPin, Facebook, Instagram, Twitter, Linkedin } from 'lucide-react';
 import { LogoSVG } from './logo-svg';
-import { PHONE_DISPLAY, TEL_HREF } from '@/lib/contact';
+import { PHONE_DISPLAY, TEL_HREF, whatsappHref } from '@/lib/contact';
+import { WhatsAppIcon } from './whatsapp-icon';
 
 const companyLinks = [
   { name: 'Home', href: '/' },
@@ -181,10 +182,16 @@ export function Footer({ locale = 'en' }: FooterProps) {
           </div>
 
           <address className="space-y-4 not-italic">
-            <a href={TEL_HREF} className="flex items-center gap-3 text-lg text-white hover:text-gold-light" itemProp="telephone">
-              <Phone className="h-5 w-5 shrink-0 text-gold" aria-hidden="true" />
-              <span dir="ltr">{PHONE_DISPLAY}</span>
-            </a>
+            <div>
+              <a href={whatsappHref()} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 text-lg text-white hover:text-gold-light lg:hidden">
+                <WhatsAppIcon className="h-5 w-5 shrink-0 text-gold" />
+                {isArabic ? 'راسلنا على واتساب' : 'Message on WhatsApp'}
+              </a>
+              <a href={TEL_HREF} className="hidden items-center gap-3 text-lg text-white hover:text-gold-light lg:flex" itemProp="telephone">
+                <Phone className="h-5 w-5 shrink-0 text-gold" aria-hidden="true" />
+                <span dir="ltr">{PHONE_DISPLAY}</span>
+              </a>
+            </div>
             <a href="mailto:info@bahraintransportgroup.com" className="flex items-center gap-3 break-all hover:text-gold-light" itemProp="email">
               <Mail className="h-5 w-5 shrink-0 text-gold" aria-hidden="true" />
               info@bahraintransportgroup.com

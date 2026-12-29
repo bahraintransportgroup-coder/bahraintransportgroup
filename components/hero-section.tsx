@@ -96,7 +96,7 @@ export function HeroSection({ title, description }: HeroSectionProps) {
             <div className="bg-sand border border-slate-200 rounded-lg p-6 text-left w-full max-w-3xl mx-auto mb-16">
               <h4 className="text-lg font-bold text-ink mb-2">Looking for a "taxi service near me" in Bahrain?</h4>
               <p className="text-slate-600 text-sm leading-relaxed mb-3">
-                Whether you need a <strong>24 hour taxi near me</strong>, an <strong>affordable taxi near me</strong>, or the most reliable <strong>local cab service near me</strong>, Bahrain Transport Group is your top choice. Give us a call at our official <strong>city taxi number</strong> or use the <strong>taxi booking number</strong> provided to get an instant <strong>transport bahrain</strong> quote.
+                Whether you need a <strong>24 hour taxi near me</strong>, an <strong>affordable taxi near me</strong>, or the most reliable <strong>local cab service near me</strong>, Bahrain Transport Group is your top choice. Message our official <strong>city taxi number</strong> on WhatsApp or use the <strong>taxi booking number</strong> provided to get an instant <strong>transport bahrain</strong> quote.
               </p>
               <div className="flex items-center text-xs text-slate-600 gap-2 flex-wrap">
                 <span className="px-2 py-1 bg-white border border-slate-200 rounded-md">bah taxi</span>

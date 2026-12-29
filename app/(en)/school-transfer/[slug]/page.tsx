@@ -113,7 +113,7 @@ export default async function SchoolTransferPage(props: Props) {
                         Message us with your pickup point and preferred timing for a fixed quote — no obligation, no surge pricing.
                     </p>
                     <div className="flex flex-col sm:flex-row gap-3">
-                        <GradientButton href="tel:+97335319157" variant="primary" external>
+                        <GradientButton href="tel:+97335319157" variant="primary" className="max-lg:hidden" external>
                             <Phone className="w-5 h-5 mr-2" />
                             Call: +973 3531 9157
                         </GradientButton>

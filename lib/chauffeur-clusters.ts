@@ -80,7 +80,7 @@ export const chauffeurClusters: ChauffeurClusterEntry[] = [
         guide: {
             answer: {
                 heading: 'How do I hire an executive car with driver in Bahrain?',
-                text: 'Send Bahrain Transport Group your date, pickup point, hours, passengers and bags on WhatsApp or by phone. You choose the car, such as a Mercedes-Benz E-Class, BMW 5 Series or GMC Yukon, and get one fixed price before you book. Hourly hire starts from 4 hours, and the driver waits for you between stops.',
+                text: 'Send Bahrain Transport Group your date, pickup point, hours, passengers and bags on WhatsApp. You choose the car, such as a Mercedes-Benz E-Class, BMW 5 Series or GMC Yukon, and get one fixed price before you book. Hourly hire starts from 4 hours, and the driver waits for you between stops.',
             },
             options: {
                 heading: 'Ways to book',
@@ -160,7 +160,7 @@ export const chauffeurClusters: ChauffeurClusterEntry[] = [
         intro: "A private driver is hired by individuals and families rather than companies — for a parent who wants a familiar, trusted face doing the school run, a senior who prefers not to navigate a ride-hailing app, or anyone who simply wants one consistent driver instead of whoever an app assigns next. It's the personal, everyday equivalent of an executive chauffeur arrangement.",
         features: [
             { title: 'Familiar & Trusted', description: 'The same driver over time, which matters for school runs, elderly parents, or anyone who prefers a known face.' },
-            { title: 'No App Required', description: 'Book directly by WhatsApp or phone — no app account, no algorithm assigning a different driver each time.' },
+            { title: 'No App Required', description: 'Book directly by WhatsApp — no app account, no algorithm assigning a different driver each time.' },
             { title: 'Flexible for Daily Life', description: 'Works for a single school run, a full day of errands, or a standing daily arrangement.' },
         ],
         faqs: [

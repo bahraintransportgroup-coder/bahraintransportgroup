@@ -89,7 +89,7 @@ export default function ContactPage() {
 
           <div className="semantic-ai-answer bg-white backdrop-blur-sm border border-slate-200 rounded-lg p-4 mt-8 text-sm text-slate-700 leading-relaxed max-w-2xl text-left text-balance">
             <strong className="text-ink block mb-1">How do I contact a taxi in Bahrain?</strong>
-            Bahrain Transport Group can be contacted 24/7 via WhatsApp or phone at <strong>+973 3531 9157</strong>. The company provides immediate taxi dispatch across Manama, Muharraq, and all other governorates. For the fastest response and guaranteed fixed pricing, the BTG dispatch team recommends messaging directly on WhatsApp with pickup and drop-off details.
+            Bahrain Transport Group can be contacted 24/7 via WhatsApp at <strong>+973 3531 9157</strong>. The company provides immediate taxi dispatch across Manama, Muharraq, and all other governorates. For the fastest response and guaranteed fixed pricing, the BTG dispatch team recommends messaging directly on WhatsApp with pickup and drop-off details.
           </div>
         </div>
       </section>
@@ -102,7 +102,7 @@ export default function ContactPage() {
             {contactInfo.map((info, index) => {
               const Icon = info.icon;
               return (
-                <FloatingCard key={index} delay={index * 0.1}>
+                <FloatingCard key={index} delay={index * 0.1} className={info.link.startsWith('tel:') ? 'max-lg:hidden' : ''}>
                   <a
                     href={info.link}
                     className="flex flex-col items-center text-center group"
@@ -180,15 +180,15 @@ export default function ContactPage() {
               </FloatingCard>
 
               <FloatingCard>
-                <h3 className="text-xl font-bold mb-4 text-ink">Call or WhatsApp Us Directly</h3>
+                <h3 className="text-xl font-bold mb-4 text-ink">WhatsApp Us Directly</h3>
                 <p className="text-slate-600 mb-4">
-                  Reach our dispatch team for immediate booking from anywhere in Manama or beyond. Call for a quick chat, or WhatsApp for late-night airport emergencies.
+                  Reach our dispatch team for immediate booking from anywhere in Manama or beyond. Message us on WhatsApp at any hour, including late-night airport emergencies.
                 </p>
                 <div className="flex flex-col sm:flex-row gap-3">
                   <GradientButton
                     href="tel:+97335319157"
                     variant="primary"
-                    className="w-full sm:w-auto h-12 px-8"
+                    className="max-lg:hidden w-full sm:w-auto h-12 px-8"
                     external
                   >
                     <Phone className="w-5 h-5 mr-2" />

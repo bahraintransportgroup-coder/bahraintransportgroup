@@ -235,7 +235,7 @@ export default async function BahrainVenueTransferPage(props: Props) {
                                 Tell us your pickup time at {venue.name} for an instant fixed quote — to your hotel, the airport, or anywhere else in the Kingdom.
                             </p>
                             <div className="flex flex-col gap-3">
-                                <GradientButton href="tel:+97335319157" variant="primary" className="w-full justify-center" external>
+                                <GradientButton href="tel:+97335319157" variant="primary" className="max-lg:hidden w-full justify-center" external>
                                     <Phone className="w-5 h-5 mr-2" />
                                     Call: +973 3531 9157
                                 </GradientButton>

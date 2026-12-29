@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 
 export const siteMetadata: Metadata = {
+  // Stops iPhones turning the number in text into a call link
+  formatDetection: { telephone: false },
   metadataBase: new URL('https://bahraintransportgroup.com'),
   title: 'Bahrain Transport Group | 24/7 Taxi & Airport Transfers',
   description: 'Fixed-rate taxi and chauffeur service in Bahrain. Airport transfers, city rides and direct trips across the King Fahd Causeway to Saudi Arabia, 24/7.',

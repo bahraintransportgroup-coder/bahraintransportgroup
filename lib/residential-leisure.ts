@@ -97,7 +97,7 @@ export const residentialLeisureLocations: ResidentialLeisureLocation[] = [
         description: 'A large-scale master-planned city on reclaimed islands north of Muharraq, anchored by the Al Naseem villa community, a corniche, and a 100-berth marina.',
         intro: "Diyar Al Muharraq is one of Bahrain's newest large-scale developments, a cluster of reclaimed islands north of Muharraq built around communities like Al Naseem, Al Noor, and Al Bareh, with a corniche and marina taking shape alongside the villas. As a newer address, some streets and building numbers still aren't reliably mapped, so residents moving in tend to prefer a driver who confirms the exact villa or plot with them directly rather than trusting an app pin. We're regularly booked here for commutes into Muharraq and Manama and for airport transfers, given the development's proximity to Bahrain International Airport.",
         faqs: [
-            { question: "Diyar Al Muharraq is quite new — will your driver actually find my villa?", answer: "We'll confirm your plot number, community (such as Al Naseem or Al Bareh), and nearest landmark by phone or WhatsApp before the pickup so there's no confusion on newer streets." },
+            { question: "Diyar Al Muharraq is quite new — will your driver actually find my villa?", answer: "We'll confirm your plot number, community (such as Al Naseem or Al Bareh), and nearest landmark on WhatsApp before the pickup so there's no confusion on newer streets." },
             { question: 'How close is Diyar Al Muharraq to the airport?', answer: "It's one of the shorter airport runs on the island given its position near Muharraq — we'll give you an accurate fixed quote and timing when you book." },
         ],
     },
@@ -161,7 +161,7 @@ export const residentialLeisureLocations: ResidentialLeisureLocation[] = [
         description: 'One of Bahrain\'s largest social and sports clubs, with more than 6,000 members and grounds in Saar offering pools, sports fields, and beach day-pass access.',
         intro: "Bahrain Rugby Club is one of the island's largest social and sports clubs, with grounds in Saar used for rugby, cricket, netball, football, and badminton alongside its pool and clubhouse, and membership that runs into the thousands. Members and their guests come and go for training sessions, weekend fixtures, and social events, often needing a pickup at odd hours that don't suit a casual taxi hail — a Saturday morning match, an evening social, or a late clubhouse dinner. We handle single drop-offs as well as wait-and-return bookings for match days when you'd rather not drive yourself.",
         faqs: [
-            { question: 'Can you pick us up from the Rugby Club after an evening social event?', answer: "Yes, just give us your expected finish time when you book, or call us on the night, and we'll have a driver at the club within minutes." },
+            { question: 'Can you pick us up from the Rugby Club after an evening social event?', answer: "Yes, just give us your expected finish time when you book, or message us on the night, and we'll have a driver at the club within minutes." },
             { question: 'Do you offer group transport for a rugby or netball team travelling to the club?', answer: 'Yes, we can arrange multiple vehicles for team transport to and from Bahrain Rugby Club — contact us with your squad size and fixture time for a group quote.' },
         ],
     },
