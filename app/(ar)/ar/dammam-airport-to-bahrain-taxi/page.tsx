@@ -11,8 +11,8 @@ import { CTASection } from '@/components/cta-section';
 import { CheckCircle, Shield, Clock, DollarSign, Plane } from 'lucide-react';
 
 export const metadata: Metadata = generateSEO({
-    title: 'تاكسي مطار الدمام إلى البحرين (DMM) | من 45 ديناراً',
-    description: 'تاكسي خاص من مطار الملك فهد الدولي (DMM) إلى البحرين من 45 ديناراً للسيارة، ورسوم الجسر مشمولة. يستقبلك السائق في صالة الوصول، على مدار الساعة. احجز عبر واتساب.',
+    title: 'تاكسي مطار الدمام إلى البحرين | من 450 ريالاً (45 ديناراً)',
+    description: 'تاكسي خاص من مطار الملك فهد الدولي (DMM) إلى البحرين من 450 ريالاً (45 ديناراً) للسيارة، ورسوم الجسر مشمولة. يستقبلك السائق في صالة الوصول، على مدار الساعة. احجز عبر واتساب.',
     keywords: 'تاكسي مطار الدمام إلى البحرين, استقبال مطار DMM إلى البحرين, نقل مطار الملك فهد الدولي إلى البحرين, سعر تاكسي مطار الدمام',
     canonicalUrl: 'https://bahraintransportgroup.com/ar/dammam-airport-to-bahrain-taxi',
 });

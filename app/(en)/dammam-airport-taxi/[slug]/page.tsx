@@ -21,9 +21,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!trip) return {};
   const name = trip.name.en;
   const lower = name.toLowerCase();
+  const price = trip.sar && `${trip.sar.toLocaleString('en')} SAR`;
   return generateSEO({
-    title: `Dammam Airport to ${name} Taxi (DMM)`,
-    description: `Private taxi from Dammam Airport (DMM) to ${name}. About ${trip.km.toLocaleString('en')} km, ${tripTime(trip.minutes, 'en')}. Meet your driver in arrivals and get one fixed price on WhatsApp.`,
+    title: price ? `Dammam Airport to ${name} Taxi | From ${price}` : `Dammam Airport to ${name} Taxi (DMM)`,
+    description: `Private taxi from Dammam Airport (DMM) to ${name}${price ? ` from ${price} per car` : ''}. About ${trip.km.toLocaleString('en')} km, ${tripTime(trip.minutes, 'en')}. Meet your driver in arrivals${price ? '. Book on WhatsApp' : ' and get one fixed price on WhatsApp'}.`,
     keywords: `dammam airport to ${lower} taxi, dmm to ${lower}, king fahd airport to ${lower}, dammam airport to ${lower} distance`,
     canonicalUrl: `https://bahraintransportgroup.com/${dammamAirportPath}/${trip.slug}`,
   });
@@ -34,6 +35,7 @@ export default async function DammamAirportTripPage({ params }: Props) {
   if (!trip) notFound();
 
   const name = trip.name.en;
+  const price = trip.sar && `${trip.sar.toLocaleString('en')} SAR`;
   const isLong = trip.km > LONG_DISTANCE_KM;
   const distance = `About ${trip.km.toLocaleString('en')} km`;
   const time = tripTime(trip.minutes, 'en');
@@ -43,11 +45,12 @@ export default async function DammamAirportTripPage({ params }: Props) {
       path={`${dammamAirportPath}/${trip.slug}`}
       breadcrumbs={[{ label: 'Dammam Airport taxi', href: `/${dammamAirportPath}` }, { label: name }]}
       title={`Dammam Airport to ${name} by taxi`}
-      intro={`A private car from King Fahd International Airport (DMM) to any address in ${name}. Your driver meets you in arrivals and follows your flight in case it is late.`}
+      intro={`A private car from King Fahd International Airport (DMM) to any address in ${name}${price ? `, from ${price} one way for the whole car` : ''}. Your driver meets you in arrivals and follows your flight in case it is late.`}
       defaultPickup="Dammam Airport (DMM)"
       defaultDropoff={name}
       crossBorder={false}
       facts={[
+        ...(price ? [{ label: 'Price, one way', value: `From ${price} per car` }] : []),
         { label: 'Distance from DMM', value: distance },
         { label: 'Driving time', value: `${time[0].toUpperCase()}${time.slice(1)}` },
         ...(trip.airport ? [{ label: 'Airport there', value: trip.airport.code }] : [{ label: 'Region', value: trip.region }]),
@@ -65,7 +68,7 @@ export default async function DammamAirportTripPage({ params }: Props) {
       ]}
       faqs={[
         { question: `How far is ${name} from Dammam Airport?`, answer: `${distance} by road from the DMM terminal, which is ${time} of driving${isLong ? ' without rest stops' : ' in normal traffic'}.` },
-        { question: `How much is a taxi from Dammam Airport to ${name}?`, answer: 'The price depends on the car, the number of passengers and your address. Send your trip on WhatsApp and we reply with one fixed price for the whole car.' },
+        { question: `How much is a taxi from Dammam Airport to ${name}?`, answer: `${price ? `From ${price} one way for the whole car. ` : ''}The price depends on the car, the number of passengers and your address. Send your trip on WhatsApp and we reply with one fixed price${price ? '' : ' for the whole car'}.` },
         { question: 'Where do I meet the driver?', answer: 'In the arrivals hall at King Fahd International Airport, with a name board. Waiting is free for 45 minutes after your flight lands.' },
       ]}
       related={{

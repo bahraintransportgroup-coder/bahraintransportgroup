@@ -72,8 +72,8 @@ function place(slug: string): [string, string] {
   return entry;
 }
 
-const priceFaq = (trip: string, toll = false, fare?: number) =>
-  faq(`كم سعر التاكسي ${trip}؟`, `${fare ? `من ${fare} ديناراً ذهاب فقط للسيارة كاملة. ` : ''}يعتمد السعر على السيارة وعدد الركاب وهل تريد رحلة عودة. أرسل تفاصيلك عبر النموذج أو واتساب ونرد عليك بسعر واحد ثابت${toll ? ' يشمل رسوم الجسر' : ''}.`);
+const priceFaq = (trip: string, toll = false, fare?: number | string) =>
+  faq(`كم سعر التاكسي ${trip}؟`, `${fare ? `من ${typeof fare === 'number' ? `${fare} ديناراً` : fare} ذهاب فقط للسيارة كاملة. ` : ''}يعتمد السعر على السيارة وعدد الركاب وهل تريد رحلة عودة. أرسل تفاصيلك عبر النموذج أو واتساب ونرد عليك بسعر واحد ثابت${toll ? ' يشمل رسوم الجسر' : ''}.`);
 const saudiVisaFaq = faq('هل أحتاج إلى تأشيرة لدخول السعودية؟', 'يحتاج إليها معظم الزوار ما عدا مواطني دول مجلس التعاون. جهز التأشيرة قبل السفر، فلا يمكن للسائق استخراجها عند الحدود.');
 const bahrainDocsFaq = faq('ما المستندات المطلوبة لدخول البحرين؟', 'جواز السفر الأصلي أو الهوية الخليجية، مع تأشيرة البحرين إذا كانت جنسيتك تتطلب ذلك. يمكن لكثير من الزوار التقديم على التأشيرة الإلكترونية. ويحتاج المقيمون في السعودية إلى تأشيرة خروج وعودة سارية.');
 const changeCarFaq = faq('هل أغيّر السيارة عند الحدود؟', 'لا. تبقى في السيارة نفسها ومع السائق نفسه طوال الرحلة، ويرشدك السائق إلى خطوات الجوازات والجمارك.');
@@ -815,14 +815,16 @@ for (const t of dammamAirportTrips) {
   const isLong = t.km > LONG_DISTANCE_KM;
   const distance = `نحو ${num(t.km)} كم`;
   const time = tripTime(t.minutes, 'ar');
-  transfer(`${dammamAirportPath}/${t.slug}`, `تاكسي من مطار الدمام إلى ${name} (DMM)`, `سيارة خاصة من مطار الدمام (DMM) إلى ${name}. ${distance}، ${time}. يستقبلك السائق في صالة الوصول، واحصل على سعر واحد ثابت عبر واتساب.`, {
+  const price = t.sar && `${num(t.sar)} ${t.sar >= 1000 ? 'ريال' : 'ريالاً'}`;
+  transfer(`${dammamAirportPath}/${t.slug}`, price ? `تاكسي من مطار الدمام إلى ${name} | من ${price}` : `تاكسي من مطار الدمام إلى ${name} (DMM)`, `سيارة خاصة من مطار الدمام (DMM) إلى ${name}${price ? ` من ${price} للسيارة` : ''}. ${distance}، ${time}. يستقبلك السائق في صالة الوصول، ${price ? 'احجز عبر واتساب' : 'واحصل على سعر واحد ثابت عبر واتساب'}.`, {
     breadcrumbs: [{ label: 'تاكسي مطار الدمام', href: `/ar/${dammamAirportPath}` }, { label: name }],
     title: `من مطار الدمام إلى ${name} بالتاكسي`,
-    intro: `سيارة خاصة من مطار الملك فهد الدولي (DMM) إلى أي عنوان في ${name}. يستقبلك السائق في صالة الوصول ويتابع رحلتك إذا تأخرت.`,
+    intro: `سيارة خاصة من مطار الملك فهد الدولي (DMM) إلى أي عنوان في ${name}${price ? `، من ${price} ذهاب فقط للسيارة كاملة` : ''}. يستقبلك السائق في صالة الوصول ويتابع رحلتك إذا تأخرت.`,
     defaultPickup: 'مطار الدمام (DMM)',
     defaultDropoff: name,
     crossBorder: false,
     facts: [
+      ...(price ? [{ label: 'السعر، ذهاب فقط', value: `من ${price} للسيارة` }] : []),
       { label: 'المسافة من المطار', value: distance },
       { label: 'وقت القيادة', value: time },
       t.airport ? { label: 'مطار المدينة', value: t.airport.code } : { label: 'المنطقة', value: ar(t.region) },
@@ -838,7 +840,7 @@ for (const t of dammamAirportTrips) {
     ],
     faqs: [
       faq(`كم تبعد ${name} عن مطار الدمام؟`, `${distance} بالطريق من صالة المطار، وتستغرق القيادة ${time}${isLong ? ' دون احتساب الاستراحات' : ' في الحركة العادية'}.`),
-      priceFaq(`من مطار الدمام إلى ${name}`),
+      priceFaq(`من مطار الدمام إلى ${name}`, false, price),
       faq('أين أقابل السائق؟', 'في صالة الوصول بمطار الملك فهد الدولي ومعه لوحة باسمك. الانتظار مجاني لمدة 45 دقيقة من هبوط الطائرة.'),
     ],
     related: {
@@ -853,16 +855,16 @@ for (const t of dammamAirportTrips) {
 }
 
 const fromDammamAirport = (list: DammamAirportTrip[]) =>
-  list.map((t) => ({ href: `/ar/${dammamAirportPath}/${t.slug}`, name: `من مطار الدمام إلى ${t.name.ar}`, detail: `نحو ${num(t.km)} كم، ${tripTime(t.minutes, 'ar')}` }));
+  list.map((t) => ({ href: `/ar/${dammamAirportPath}/${t.slug}`, name: `من مطار الدمام إلى ${t.name.ar}`, detail: `${t.sar ? `من ${num(t.sar)} ${t.sar >= 1000 ? 'ريال' : 'ريالاً'}، ` : ''}نحو ${num(t.km)} كم، ${tripTime(t.minutes, 'ar')}` }));
 directory(dammamAirportPath, 'تاكسي مطار الدمام (DMM) إلى مدن السعودية والبحرين', 'سيارة خاصة من مطار الدمام (DMM) إلى الخبر والجبيل والأحساء والرياض والبحرين وبقية مدن السعودية. اعرف المسافة ووقت القيادة واحجز عبر واتساب.', {
   title: 'تاكسي من مطار الدمام إلى جميع مدن السعودية',
-  intro: 'يستقبلك السائق في صالة الوصول بمطار الملك فهد الدولي (DMM) ويوصلك إلى باب وجهتك. اختر المدينة لترى المسافة والطريق وأقرب مطار.',
-  note: 'المسافات بالطريق من صالة المطار وتقريبية. مدينتك غير موجودة؟ راسلنا على واتساب.',
+  intro: 'يستقبلك السائق في صالة الوصول بمطار الملك فهد الدولي (DMM) ويوصلك إلى باب وجهتك. الأسعار للسيارة كاملة، ذهاب فقط. اختر المدينة لترى الطريق ووقت القيادة.',
+  note: 'هذه أسعار تبدأ منها الرحلة وتعتمد على السيارة وعدد الركاب والعطلات الرسمية. المسافات بالطريق من صالة المطار وتقريبية. مدينتك غير موجودة؟ راسلنا على واتساب.',
   groups: [
     { heading: 'المنطقة الشرقية', items: fromDammamAirport(dammamAirportTrips.filter((t) => t.region === 'Eastern Province')) },
     { heading: 'البحرين', items: [
-      { href: '/ar/dammam-airport-to-bahrain-taxi', name: 'من مطار الدمام إلى البحرين', detail: `من ${getFare('dammam-airport')} ديناراً للسيارة، عبر جسر الملك فهد` },
-      { href: '/ar/bahrain-to-dammam-airport-taxi', name: 'من البحرين إلى مطار الدمام', detail: `من ${getFare('dammam-airport')} ديناراً للسيارة` },
+      { href: '/ar/dammam-airport-to-bahrain-taxi', name: 'من مطار الدمام إلى البحرين', detail: `من ${getFare('dammam-airport')} ديناراً (${getFare('dammam-airport')! * 10} ريالاً) للسيارة، عبر جسر الملك فهد` },
+      { href: '/ar/bahrain-to-dammam-airport-taxi', name: 'من البحرين إلى مطار الدمام', detail: `من ${getFare('dammam-airport')} ديناراً (${getFare('dammam-airport')! * 10} ريالاً) للسيارة` },
     ] },
     { heading: 'الرياض والقصيم', items: fromDammamAirport(dammamAirportTrips.filter((t) => /Riyadh|Qassim/.test(t.region))) },
     { heading: 'رحلات طويلة', items: fromDammamAirport(dammamAirportTrips.filter((t) => t.region !== 'Eastern Province' && !/Riyadh|Qassim/.test(t.region))) },

@@ -16,9 +16,17 @@ export interface DammamAirportTrip {
   /** Driving time in minutes, without stops */
   minutes: number;
   road: Text;
+  /** Starting price in SAR, one way, per car. Trips without one are priced on request */
+  sar?: number;
   /** The destination's own airport, with the road distance from DMM */
   airport?: { code: string; name: Text; km: number };
 }
+
+/** Starting prices in SAR. Change a price here and both languages follow. */
+const prices: Record<string, number> = {
+  qatif: 120, dammam: 130, dhahran: 150, khobar: 160, 'ras-tanura': 180,
+  jubail: 250, abqaiq: 300, 'al-ahsa': 450, khafji: 750, riyadh: 1000,
+};
 
 type Row = [slug: string, km: number, minutes: number, en: string, ar: string, airport?: [code: string, en: string, ar: string, km: number]];
 
@@ -56,7 +64,7 @@ const rows: Row[] = [
 
 /** Cities that are not in lib/saudi-cities because they have their own top-level page */
 const ownPage: Record<string, { name: Text; region: string; about: Text }> = {
-  dammam: { name: { en: 'Dammam', ar: 'الدمام' }, region: 'Eastern Province', about: { en: 'Dammam is the capital of the Eastern Province, with King Abdulaziz Port, a long Corniche and the railway station for trains to Riyadh.', ar: 'الدمام عاصمة المنطقة الشرقية، وفيها ميناء الملك عبدالعزيز وكورنيش طويل ومحطة القطار إلى الرياض.' } },
+  dammam: { name: { en: 'Dammam City', ar: 'مدينة الدمام' }, region: 'Eastern Province', about: { en: 'Dammam is the capital of the Eastern Province, with King Abdulaziz Port, a long Corniche and the railway station for trains to Riyadh.', ar: 'الدمام عاصمة المنطقة الشرقية، وفيها ميناء الملك عبدالعزيز وكورنيش طويل ومحطة القطار إلى الرياض.' } },
   khobar: { name: { en: 'Khobar', ar: 'الخبر' }, region: 'Eastern Province', about: { en: 'Khobar is the hotel, shopping and restaurant centre of the Eastern Province, on the Gulf coast next to Dhahran.', ar: 'الخبر مركز الفنادق والتسوق والمطاعم في المنطقة الشرقية، على ساحل الخليج بجوار الظهران.' } },
   riyadh: { name: { en: 'Riyadh', ar: 'الرياض' }, region: 'Riyadh Region', about: { en: 'Riyadh is the capital of Saudi Arabia and its main centre for business and government.', ar: 'الرياض عاصمة المملكة العربية السعودية ومركزها الرئيسي للأعمال والجهات الحكومية.' } },
   makkah: { name: { en: 'Makkah', ar: 'مكة المكرمة' }, region: 'Makkah Region', about: { en: 'Makkah is the holiest city in Islam and the destination for Umrah and Hajj.', ar: 'مكة المكرمة أقدس مدن الإسلام ووجهة العمرة والحج.' } },
@@ -69,6 +77,7 @@ export const dammamAirportTrips: DammamAirportTrip[] = rows.map(([slug, km, minu
   if (!own && !(city && cityAr)) throw new Error(`Unknown city: ${slug}`);
   return {
     slug, km, minutes,
+    ...(prices[slug] && { sar: prices[slug] }),
     name: own?.name ?? { en: city!.name, ar: cityAr.name },
     region: own?.region ?? city!.region,
     about: own?.about ?? { en: city!.about, ar: cityAr.about },

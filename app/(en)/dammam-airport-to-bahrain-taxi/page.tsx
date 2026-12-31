@@ -12,8 +12,8 @@ import { CTASection } from '@/components/cta-section';
 import { CheckCircle, Shield, Clock, DollarSign, Plane } from 'lucide-react';
 
 export const metadata: Metadata = generateSEO({
-    title: 'Dammam Airport to Bahrain Taxi (DMM) | From 45 BHD',
-    description: 'Private taxi from Dammam Airport (DMM) to Bahrain from 45 BHD per car, causeway toll included. Meet your driver in arrivals, 24/7. Book on WhatsApp.',
+    title: 'Dammam Airport to Bahrain Taxi | From 450 SAR (45 BHD)',
+    description: 'Private taxi from Dammam Airport (DMM) to Bahrain from 450 SAR (45 BHD) per car, causeway toll included. Meet your driver in arrivals, 24/7. Book on WhatsApp.',
     keywords: 'dammam airport to bahrain taxi, dmm airport pickup to bahrain, king fahd international airport transfer to bahrain, dammam airport taxi price',
     canonicalUrl: 'https://bahraintransportgroup.com/dammam-airport-to-bahrain-taxi',
 });
