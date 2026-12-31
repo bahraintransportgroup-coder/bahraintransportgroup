@@ -52,7 +52,8 @@ export const routes: RouteInfo[] = [
     { slug: 'makkah-to-bahrain-taxi', place: 'Makkah', direction: 'inbound', group: 'saudi-city', partner: 'bahrain-to-makkah-umrah-taxi' },
 
     // GCC cities
-    { slug: 'bahrain-to-kuwait-taxi', place: 'Kuwait', direction: 'outbound', group: 'gcc-city' },
+    { slug: 'bahrain-to-kuwait-taxi', place: 'Kuwait', direction: 'outbound', group: 'gcc-city', partner: 'kuwait-to-bahrain-taxi' },
+    { slug: 'kuwait-to-bahrain-taxi', place: 'Kuwait', direction: 'inbound', group: 'gcc-city', partner: 'bahrain-to-kuwait-taxi' },
     { slug: 'bahrain-to-doha-taxi', place: 'Doha', direction: 'outbound', group: 'gcc-city', partner: 'doha-to-bahrain-taxi' },
     { slug: 'doha-to-bahrain-taxi', place: 'Doha', direction: 'inbound', group: 'gcc-city', partner: 'bahrain-to-doha-taxi' },
     { slug: 'bahrain-to-dubai-taxi', place: 'Dubai', direction: 'outbound', group: 'gcc-city', partner: 'dubai-to-bahrain-taxi' },

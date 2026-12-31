@@ -60,7 +60,7 @@ export default function GccCityTransferHubPage() {
                 })}
 
                 <p className="text-center text-slate-600 text-sm mt-8">
-                    Also see our full <Link href="/bahrain-to-kuwait-taxi" className="text-gold-dark font-semibold hover:text-gold-dark">Bahrain to Kuwait</Link> transfer.
+                    Going by road? See <Link href="/bahrain-to-doha-taxi" className="text-gold-dark font-semibold hover:text-gold-dark">Bahrain to Doha</Link> and <Link href="/bahrain-to-kuwait-taxi" className="text-gold-dark font-semibold hover:text-gold-dark">Bahrain to Kuwait</Link> with prices.
                 </p>
                 <section className="mt-16">
                     <h2 className="text-3xl text-ink mb-6 font-display">Is it better to drive or fly?</h2>

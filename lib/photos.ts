@@ -47,6 +47,7 @@ const byPath: Record<string, PhotoKey> = {
   'bahrain-to-makkah-umrah-taxi': 'makkah',
   'makkah-to-bahrain-taxi': 'makkah',
   'bahrain-to-kuwait-taxi': 'kuwait',
+  'kuwait-to-bahrain-taxi': 'kuwait',
   'bahrain-to-doha-taxi': 'doha',
   'doha-to-bahrain-taxi': 'doha-dhows',
   'bahrain-to-dubai-taxi': 'dubai',

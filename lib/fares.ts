@@ -17,9 +17,8 @@ export const fares: Fare[] = [
   { id: 'jubail', en: 'Al Jubail', ar: 'الجبيل', bhd: 60, href: '/saudi-city-transfer/jubail' },
   { id: 'al-ahsa', en: 'Al Ahsa (Hofuf)', ar: 'الأحساء', bhd: 65, href: '/saudi-city-transfer/al-ahsa' },
   { id: 'riyadh', en: 'Riyadh', ar: 'الرياض', bhd: 120, href: '/manama-to-riyadh-taxi' },
-  // No link: the Kuwait and Doha pages sell a flight connection, not the road trip priced here
-  { id: 'kuwait', en: 'Kuwait, by road', ar: 'الكويت، بالطريق البري', bhd: 140 },
-  { id: 'qatar', en: 'Qatar, by road', ar: 'قطر، بالطريق البري', bhd: 180 },
+  { id: 'kuwait', en: 'Kuwait, by road', ar: 'الكويت، بالطريق البري', bhd: 140, href: '/bahrain-to-kuwait-taxi' },
+  { id: 'qatar', en: 'Qatar, by road', ar: 'قطر، بالطريق البري', bhd: 180, href: '/bahrain-to-doha-taxi' },
 ];
 
 export function getFare(id: string): number | undefined {

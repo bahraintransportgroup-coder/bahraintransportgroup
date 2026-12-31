@@ -19,7 +19,7 @@ export const metadata: Metadata = generateSEO({
 });
 
 const facts = [
-    { label: 'Distance', value: 'About 90 km from Manama' },
+    { label: 'Distance', value: 'About 70 km from Manama' },
     { label: 'Travel time', value: 'About 1.5 to 2 hours. Border queues can add up to 4 hours at weekend and holiday peaks.' },
     { label: 'Price', value: 'From 35 BHD per car, one way. We confirm your price before pickup.' },
     { label: 'Causeway toll', value: 'Included (SAR 35, about BHD 3.500)' },

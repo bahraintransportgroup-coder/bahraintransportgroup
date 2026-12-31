@@ -813,10 +813,82 @@ const gulf = [
   { slug: 'doha', name: 'الدوحة', airport: 'مطار حمد الدولي (DOH)', country: 'قطر', back: true, hub: true },
   { slug: 'dubai', name: 'دبي', airport: 'مطار دبي الدولي (DXB)', country: 'الإمارات', back: true, hub: true },
   { slug: 'abu-dhabi', name: 'أبوظبي', airport: 'مطار زايد الدولي (AUH)', country: 'الإمارات', back: true, hub: true },
-  { slug: 'kuwait', name: 'الكويت', airport: 'مطار الكويت الدولي (KWI)', country: 'الكويت', back: false, hub: false },
+  { slug: 'kuwait', name: 'الكويت', airport: 'مطار الكويت الدولي (KWI)', country: 'الكويت', back: true, hub: false },
 ];
 
+/** Gulf cities we also drive to. Prices come from lib/fares. */
+const gulfByRoad: Record<string, { fareId: string; km: number; time: string; border: string; route: string; back: string; areas: string; stop: Link }> = {
+  kuwait: {
+    fareId: 'kuwait', km: 480, time: 'نحو 5 إلى 5.5 ساعات', border: 'الخفجي والنويصيب',
+    route: 'تعبر السيارة جسر الملك فهد، ثم تمر بالدمام والجبيل وتتجه شمالاً على طريق الخليج إلى منفذ الخفجي. ومن هناك إلى مدينة الكويت أكثر من ساعة بقليل.',
+    back: 'تغادر السيارة الكويت من منفذ النويصيب، وتتجه جنوباً على طريق الخليج مروراً بالجبيل والدمام، ثم تدخل البحرين عبر جسر الملك فهد.',
+    areas: 'مدينة الكويت والسالمية وحولي والفروانية والفحيحيل وأي عنوان آخر في الكويت',
+    stop: { href: '/ar/saudi-city-transfer/khafji', label: 'من البحرين إلى الخفجي' },
+  },
+  doha: {
+    fareId: 'qatar', km: 370, time: 'نحو 4 إلى 4.5 ساعات', border: 'سلوى وأبو سمرة',
+    route: 'تعبر السيارة جسر الملك فهد، ثم تمر بالأحساء وتكمل إلى منفذ سلوى. ومن أبو سمرة في الجانب القطري إلى الدوحة نحو ساعة.',
+    back: 'تغادر السيارة قطر من منفذ أبو سمرة، وتعبر شرق السعودية مروراً بالأحساء، ثم تدخل البحرين عبر جسر الملك فهد.',
+    areas: 'الخليج الغربي واللؤلؤة ولوسيل والسد وأي عنوان آخر في قطر',
+    stop: { href: '/ar/saudi-city-transfer/al-ahsa', label: 'من البحرين إلى الأحساء' },
+  },
+};
+
 for (const c of gulf) {
+  const r = gulfByRoad[c.slug];
+  if (!r) continue;
+  const fare = getFare(r.fareId)!;
+  const other = gulf.find((g) => g !== c && gulfByRoad[g.slug])!;
+  const crumbs = [{ label: 'مدن الخليج', href: '/ar/gcc-city-transfer' }];
+  for (const out of [true, false]) {
+    const trip = out ? `من البحرين إلى ${c.name}` : `من ${c.name} إلى البحرين`;
+    const target = out ? c.country : 'البحرين';
+    transfer(
+      out ? `bahrain-to-${c.slug}-taxi` : `${c.slug}-to-bahrain-taxi`,
+      out ? `تاكسي ${trip} براً | من ${fare} ديناراً` : `تاكسي ${trip} براً | من الباب إلى الباب`,
+      out
+        ? `سيارة خاصة ${trip} بالطريق البري من ${fare} ديناراً للسيارة، ذهاب فقط. نحو ${r.km} كم عبر السعودية، على مدار الساعة. احجز عبر واتساب.`
+        : `سيارة خاصة ${trip} بالطريق البري. نحو ${r.km} كم عبر السعودية، من عنوانك إلى المنامة أو مطار البحرين. احصل على سعر ثابت عبر واتساب.`,
+      {
+        breadcrumbs: [...crumbs, { label: trip }],
+        title: `تاكسي ${trip} بالطريق البري`,
+        intro: out
+          ? `يبدأ سعر السيارة الخاصة ${trip} من ${fare} ديناراً للسيارة كاملة، ذهاب فقط. نستقبلك من فندقك أو منزلك أو مطار البحرين ونوصلك إلى عنوانك في ${c.country}.`
+          : `سيارة خاصة من عنوانك في ${c.country} إلى المنامة أو أي فندق في البحرين أو مطار البحرين. سعر واحد للسيارة كاملة، متفق عليه قبل السفر.`,
+        ...(out ? { defaultDropoff: c.name } : { defaultPickup: c.name }),
+        facts: [
+          out ? { label: 'السعر، ذهاب فقط', value: `من ${fare} ديناراً للسيارة` } : { label: 'السعر', value: 'ثابت للسيارة، عبر واتساب' },
+          { label: 'المسافة', value: `نحو ${r.km} كم` },
+          { label: 'وقت القيادة', value: `${r.time}، بالإضافة إلى الحدود` },
+          { label: 'موعد الحجز', value: 'قبل 24 إلى 48 ساعة' },
+        ],
+        sections: [
+          { heading: 'الطريق', text: `يمر الطريق بين البحرين و${c.country} عبر السعودية. ${out ? r.route : r.back} ونتوقف للوقود أو الطعام أو الصلاة عندما تطلب.`, link: causewayLink },
+          { heading: 'التأشيرات والمستندات', text: `تمر الرحلة بالسعودية، لذلك يجب أن يكون مسموحاً لك بدخول السعودية و${target}. يسافر مواطنو دول مجلس التعاون عادة بالهوية الوطنية. ويحتاج غيرهم غالباً إلى تأشيرة سعودية تسمح بالسفر براً، مع تأشيرة أو إقامة في ${target}. راجع الشروط الخاصة بجنسيتك قبل الحجز، فلا يمكن للسائق استخراج التأشيرة عند الحدود.` },
+          { heading: out ? 'أين نوصلك؟' : 'من أين نستقبلك؟', text: `${out ? 'نوصلك إلى' : 'نستقبلك من'} ${r.areas}. أرسل العنوان وعدد الركاب والحقائب مع الحجز.` },
+          { heading: 'بالسيارة أم بالطائرة؟', text: `الطائرة أسرع لشخص أو شخصين مع حقائب خفيفة. والسيارة أنسب للعائلات والمجموعات والأمتعة الكثيرة. وإذا فضلت الطيران، نرتب لك السيارة إلى المطار وسيارة تستقبلك عند الوصول، في مطار البحرين و${c.airport}.`, link: airportLink },
+        ],
+        faqs: [
+          out ? priceFaq(trip, false, fare) : priceFaq(trip),
+          faq(`هل يمكن السفر ${trip} براً؟`, `نعم. يمر الطريق عبر السعودية ويبلغ نحو ${r.km} كم. تعبر جسر الملك فهد ثم منفذ ${r.border}، أو بالعكس في رحلة العودة.`),
+          faq('كم تستغرق الرحلة؟', `${r.time} من القيادة. وتضيف الجوازات والجمارك في المنفذين وقتاً إضافياً، ويزداد الانتظار في نهاية الأسبوع والعطلات.`),
+          faq('هل أحتاج إلى تأشيرة سعودية؟', 'يحتاج إليها معظم المسافرين من غير مواطني دول مجلس التعاون، حتى عند المرور فقط. راجع شروط جنسيتك في موقع التأشيرات السعودي الرسمي قبل الحجز.'),
+        ],
+        related: {
+          heading: 'رحلات ذات صلة',
+          links: [
+            out ? { href: `/ar/${c.slug}-to-bahrain-taxi`, label: `من ${c.name} إلى البحرين (العودة)` } : { href: `/ar/bahrain-to-${c.slug}-taxi`, label: `من البحرين إلى ${c.name}` },
+            out ? { href: `/ar/bahrain-to-${other.slug}-taxi`, label: `من البحرين إلى ${other.name}` } : { href: `/ar/${other.slug}-to-bahrain-taxi`, label: `من ${other.name} إلى البحرين` },
+            r.stop,
+            { href: '/ar/fare-calculator', label: 'كل الأسعار من البحرين' },
+          ],
+        },
+      },
+    );
+  }
+}
+
+for (const c of gulf.filter((g) => !gulfByRoad[g.slug])) {
   const others = gulf.filter((g) => g !== c);
   const crumbs = [{ label: 'مدن الخليج', href: '/ar/gcc-city-transfer' }];
   const facts = [{ label: 'الدولة', value: c.country }, { label: 'المطار', value: c.airport }, { label: 'الرحلة', value: 'سيارة ثم طائرة ثم سيارة' }, { label: 'موعد الحجز', value: 'قبل يوم على الأقل' }];
@@ -860,7 +932,7 @@ const gulfSlug: Record<string, string> = { Doha: 'doha', Dubai: 'dubai', 'Abu Dh
 directory('gcc-city-transfer', 'توصيل المطار في الدوحة ودبي وأبوظبي', 'سيارات من وإلى المطار لفنادق الدوحة ودبي وأبوظبي ومناطق الأعمال فيها، مع توصيل مطار البحرين في الحجز نفسه.', {
   title: 'الدوحة ودبي وأبوظبي من البحرين',
   intro: 'تسافر جواً بين البحرين ومدن الخليج؟ نرتب السيارة إلى مطار البحرين والسيارة التي تستقبلك عند الوصول.',
-  note: 'لا نعرض رحلات برية مباشرة إلى هذه المدن. تشمل الخدمة السيارة في طرفي رحلتك الجوية.',
+  note: 'لا نعرض رحلات برية مباشرة إلى دبي وأبوظبي، وتشمل الخدمة هناك السيارة في طرفي رحلتك الجوية. أما الدوحة والكويت فيمكنك السفر إليهما معنا براً أيضاً.',
   groups: [
     ...groupBy(gccCityLocations, (l) => ar(l.city)).map(([heading, items]) => ({ heading, items: items.map((l) => ({ href: `/ar/gcc-city-transfer/${l.slug}`, name: place(l.slug)[0], detail: ar(l.category) })) })),
     { heading: 'بين البحرين ومدن الخليج', items: gulf.flatMap((c) => [{ href: `/ar/bahrain-to-${c.slug}-taxi`, name: `من البحرين إلى ${c.name}` }, ...(c.back ? [{ href: `/ar/${c.slug}-to-bahrain-taxi`, name: `من ${c.name} إلى البحرين` }] : [])]) },

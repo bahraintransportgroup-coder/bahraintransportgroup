@@ -1,132 +1,67 @@
-import { PagePhoto } from '@/components/photo';
 import { Metadata } from 'next';
-import { Breadcrumbs } from '@/components/breadcrumbs';
-import { TripInfo } from '@/components/trip-info';
-import { FaqGrid } from '@/components/faq-grid';
-import Link from 'next/link';
-import { RelatedRoutes } from '@/components/related-routes';
 import { generateSEO } from '@/lib/seo';
-import { GradientButton } from '@/components/gradient-button';
-import { CTASection } from '@/components/cta-section';
-import { CheckCircle, Shield, Clock, DollarSign, Plane, Info } from 'lucide-react';
+import { getFare } from '@/lib/fares';
+import { TransferPage } from '@/components/transfer-page';
+
+const fare = getFare('qatar');
 
 export const metadata: Metadata = generateSEO({
-    title: 'Bahrain to Doha Taxi | Airport Transfer + Qatar Pickup',
-    description: 'Book your fixed-rate transfer to Bahrain International Airport for your Doha flight, plus a confirmed pickup on arrival at Hamad International Airport (DOH). 24/7 dispatch, our own fleet on both ends.',
-    keywords: 'bahrain to doha taxi, taxi bahrain qatar, doha airport pickup, bahrain qatar transfer service, hamad international airport taxi',
-    canonicalUrl: 'https://bahraintransportgroup.com/bahrain-to-doha-taxi',
+  title: `Bahrain to Doha Taxi by Road | From ${fare} BHD`,
+  description: `Private taxi from Bahrain to Doha (Qatar) by road from ${fare} BHD per car, one way. About 370 km through Saudi Arabia, door to door, 24/7. Book on WhatsApp.`,
+  keywords: 'bahrain to doha taxi, bahrain to doha by road, taxi bahrain to doha price, manama to doha taxi, bahrain to qatar taxi',
+  canonicalUrl: 'https://bahraintransportgroup.com/bahrain-to-doha-taxi',
 });
 
-export default function CompactRoutePage() {
-    const whatsappLink = "https://wa.me/97335319157?text=I%20want%20to%20book%20a%20Bahrain%20airport%20transfer%20and%20Doha%20pickup%20for%20my%20upcoming%20trip.";
-
-    return (
-        <div className="bg-white">
-            <main className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-[104px] pb-20">
-                <Breadcrumbs items={[{ label: 'GCC cities', href: '/gcc-city-transfer' }, { label: 'Bahrain to Doha Transfer' }]} />
-                <header className="page-band mb-12">
-                    
-                    <h1 className="max-w-3xl text-4xl leading-[1.12] [text-wrap:balance] lg:text-5xl mb-6 text-white font-display">
-                        Bahrain to <span className="text-gold">Doha</span> Transfer
-                    </h1>
-                    <p className="max-w-2xl text-lg text-slate-200">
-                        Bahrain and Qatar don't share a land border, so this route runs on both ends of your flight: a fixed-rate transfer to Bahrain International Airport, and a pickup waiting for you at Hamad International Airport (DOH).
-                    </p>
-                </header>
-                <PagePhoto path="bahrain-to-doha-taxi" />
-
-                <div className="bg-sand border border-gold/40 rounded-lg p-6 mb-12 flex gap-4 items-start max-w-2xl mx-auto">
-                    <Info className="w-6 h-6 text-gold-dark flex-shrink-0 mt-0.5" />
-                    <p className="text-sm text-ink">
-                        <strong>Honest note:</strong> we don't offer a direct road charter between Bahrain and Qatar. Bahrain Transport Group is a licensed operator across the GCC, so our own fleet handles both ends: your Bahrain-side airport transfer, and your Doha-side arrival pickup — you fly the middle segment.
-                    </p>
-                </div>
-
-                <div className="grid md:grid-cols-2 gap-8 mb-12">
-                    <div className="bg-sand p-8 rounded-lg border border-slate-200 flex flex-col justify-between">
-                        <div>
-                            <h2 className="text-2xl mb-6 flex items-center gap-2 font-display">
-                                <Plane className="w-6 h-6 text-gold-dark" />
-                                How the Bahrain-Doha Transfer Works
-                            </h2>
-                            <ul className="space-y-4">
-                                <li className="flex items-start gap-3">
-                                    <CheckCircle className="w-5 h-5 text-gold-dark mt-1 flex-shrink-0" />
-                                    <div>
-                                        <span className="font-bold text-ink block">Bahrain-Side Pickup</span>
-                                        <span className="text-sm text-slate-600">Fixed-rate transfer from anywhere in Bahrain to Bahrain International Airport (BAH), timed to your flight.</span>
-                                    </div>
-                                </li>
-                                <li className="flex items-start gap-3">
-                                    <CheckCircle className="w-5 h-5 text-gold-dark mt-1 flex-shrink-0" />
-                                    <div>
-                                        <span className="font-bold text-ink block">Our Own Fleet at Hamad Airport</span>
-                                        <span className="text-sm text-slate-600">A Bahrain Transport Group chauffeur meets you at DOH arrivals with a name board, tracking your flight for delays.</span>
-                                    </div>
-                                </li>
-                                <li className="flex items-start gap-3">
-                                    <CheckCircle className="w-5 h-5 text-gold-dark mt-1 flex-shrink-0" />
-                                    <div>
-                                        <span className="font-bold text-ink block">One Booking, Both Ends</span>
-                                        <span className="text-sm text-slate-600">Arrange both legs in a single WhatsApp conversation with a combined fixed quote.</span>
-                                    </div>
-                                </li>
-                            </ul>
-                        </div>
-                        <div className="mt-8 pt-8 border-t border-slate-200">
-                            <p className="text-xs text-slate-600 italic">"As a licensed GCC-wide operator, we manage the Doha-side pickup directly ourselves, so you're never chasing confirmations between two countries."</p>
-                        </div>
-                    </div>
-
-                    <div className="flex flex-col justify-center">
-                        <div className="bg-ink text-white p-8 rounded-lg">
-                            <div className="flex items-center gap-2 text-gold mb-2 font-bold text-xs">
-                                <DollarSign className="w-4 h-4" /> Fixed Rate, Both Legs
-                            </div>
-                            <h3 className="text-3xl font-bold mb-4">Book in 60 Seconds</h3>
-                            <p className="text-slate-300 mb-8 text-sm leading-relaxed">
-                                Send us your flight details and we'll confirm your Bahrain departure transfer and Doha arrival pickup together.
-                            </p>
-                            <GradientButton href={whatsappLink} variant="whatsapp" className="w-full justify-center" external>
-                                Get Bahrain-Doha Quote
-                            </GradientButton>
-                        </div>
-                    </div>
-                </div>
-
-                <TripInfo crossBorder />
-
-                <section className="mb-20">
-                    <h2 className="text-3xl text-ink mb-8 font-display text-center">Frequently Asked Questions</h2>
-                    <FaqGrid>
-                        <div className="bg-sand p-6 rounded-lg border border-slate-200">
-                            <h4 className="font-bold text-ink mb-2">Can I book a road taxi straight from Bahrain to Doha?</h4>
-                            <p className="text-sm text-slate-600">No — Bahrain and Qatar don't share a border, so we don't offer a road charter for this route. We handle the Bahrain-side and Doha-side transfers around your flight instead.</p>
-                        </div>
-                        <div className="bg-sand p-6 rounded-lg border border-slate-200">
-                            <h4 className="font-bold text-ink mb-2">Who picks me up at Hamad International Airport?</h4>
-                            <p className="text-sm text-slate-600">A Bahrain Transport Group chauffeur, as we're a licensed operator across the GCC, with your flight tracked for any delays ahead of your arrival.</p>
-                        </div>
-                    </FaqGrid>
-                </section>
-
-                <div className="border-t border-slate-200 pt-12 text-center text-sm text-slate-600">
-                    <div className="inline-flex items-center gap-2 font-bold">
-                        <Clock className="w-4 h-4" /> 24/7 Availability
-                        <span className="mx-4 text-slate-200">|</span>
-                        <Shield className="w-4 h-4" /> Ministry Approved
-                    </div>
-                    <p className="mt-6">
-                        Traveling the other way? See our <Link href="/doha-to-bahrain-taxi" className="text-gold-dark font-semibold hover:text-gold-dark">Doha to Bahrain</Link> page.
-                    </p>
-                </div>
-
-                <RelatedRoutes currentSlug="bahrain-to-doha-taxi" />
-
-
-            </main>
-
-            <CTASection />
-        </div>
-    );
+export default function BahrainToDohaPage() {
+  return (
+    <TransferPage
+      path="bahrain-to-doha-taxi"
+      breadcrumbs={[{ label: 'Gulf cities', href: '/gcc-city-transfer' }, { label: 'Bahrain to Doha' }]}
+      title="Bahrain to Doha taxi by road"
+      intro={`A private car from Bahrain to Doha starts from ${fare} BHD one way, for the whole car. It collects you at your hotel, home or Bahrain Airport and drives to your address in Qatar.`}
+      defaultDropoff="Doha"
+      facts={[
+        { label: 'Price, one way', value: `From ${fare} BHD per car` },
+        { label: 'Distance', value: 'About 370 km' },
+        { label: 'Driving time', value: 'About 4 to 4.5 hours, plus the borders' },
+        { label: 'Notice needed', value: '24 to 48 hours' },
+      ]}
+      sections={[
+        {
+          heading: 'The route',
+          text: "Bahrain and Qatar do not share a border, so the road goes through Saudi Arabia. The car crosses the King Fahd Causeway, passes Al Ahsa, and continues to the Salwa border. From Abu Samra on the Qatari side it is about an hour to Doha. We stop for fuel, food or prayer when you ask.",
+          link: { href: '/saudi-causeway', label: 'How the Causeway crossing works' },
+        },
+        {
+          heading: 'Visas and documents',
+          text: "You pass through Saudi Arabia, so you need to be allowed to enter both Saudi Arabia and Qatar. GCC citizens can usually travel with their national ID. Other travelers normally need a Saudi visa that covers travel by road, plus a visa or residence permit for Qatar. Check the rules for your nationality before you book, because the driver cannot arrange a visa at the border.",
+        },
+        {
+          heading: 'Where we drop you off',
+          text: "We drive to West Bay, The Pearl, Lusail, Al Sadd or any other address in Qatar. Send the address with your booking so the driver can plan the route.",
+        },
+        {
+          heading: 'Drive or fly?',
+          text: "Flying is quicker for one or two people with light bags. The car suits families, groups and travelers with a lot of luggage. If you prefer to fly, we can take you to Bahrain Airport and arrange a car to meet you at Hamad International Airport (DOH).",
+          link: { href: '/airport-transfer', label: 'Bahrain Airport transfers' },
+        },
+      ]}
+      faqs={[
+        { question: 'How much is a taxi from Bahrain to Doha?', answer: `From ${fare} BHD one way for the whole car. The price depends on the car, the number of passengers and public holidays. We confirm it on WhatsApp before you travel.` },
+        { question: 'Can I go from Bahrain to Doha by road?', answer: 'Yes. The road goes through Saudi Arabia and is about 370 km. You cross the King Fahd Causeway and the Salwa and Abu Samra border.' },
+        { question: 'How long does the drive take?', answer: 'About 4 to 4.5 hours of driving. Passport control and customs at the two crossings add to that, and queues are longer at weekends and on holidays.' },
+        { question: 'Do I need a Saudi visa?', answer: 'Most travelers who are not GCC citizens do, even when they only pass through. Check the rules for your nationality on the official Saudi visa website before you book.' },
+      ]}
+      related={{
+        heading: 'Related trips',
+        links: [
+          { href: '/doha-to-bahrain-taxi', label: 'Doha to Bahrain (return)' },
+          { href: '/bahrain-to-kuwait-taxi', label: 'Bahrain to Kuwait' },
+          { href: '/saudi-city-transfer/al-ahsa', label: 'Bahrain to Al Ahsa' },
+          { href: '/fare-calculator', label: 'All prices from Bahrain' },
+          { href: '/gcc-city-transfer', label: 'Hotels and areas in Doha' },
+        ],
+      }}
+    />
+  );
 }

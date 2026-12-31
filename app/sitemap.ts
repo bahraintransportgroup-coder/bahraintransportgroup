@@ -81,6 +81,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
         '/bahrain-to-aljawf-airport-taxi',
         '/bahrain-to-alula-airport-taxi',
         '/bahrain-to-kuwait-taxi',
+        '/kuwait-to-bahrain-taxi',
         '/bahrain-to-doha-taxi',
         '/doha-to-bahrain-taxi',
         '/bahrain-to-dubai-taxi',
