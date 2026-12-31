@@ -1,3 +1,4 @@
+import { HeroCta } from '@/components/hero-cta';
 import { HeroPhoto } from '@/components/photo';
 import { Metadata } from 'next';
 import { generateSEO } from '@/lib/seo';
@@ -45,7 +46,7 @@ export default function StudentTransportPage() {
             <section className="relative overflow-hidden bg-ink pt-[72px] text-white">
               <HeroPhoto path="student-transport" />
 
-                <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14 lg:py-20">
+                <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8 lg:py-20">
 
                     <h1 className="max-w-3xl text-4xl leading-[1.12] [text-wrap:balance] lg:text-5xl mb-6 font-display">
                         <span className="text-gold">
@@ -57,6 +58,7 @@ export default function StudentTransportPage() {
                     <p className="max-w-2xl text-lg text-slate-200 mb-8 leading-relaxed">
                         Bahrain Transport Group provide dedicated, secure, and highly reliable transportation for students of all ages. From daily school runs in Saar to university commutes across Manama and Riffa, BTG prioritizes safety and punctuality above all else.
                     </p>
+                    <HeroCta />
 
                     {/* Practical Experience Factor (EEAT) */}
                     <div className="bg-ink-light p-8 rounded-lg text-left max-w-3xl border border-ink-line relative overflow-hidden mb-12">

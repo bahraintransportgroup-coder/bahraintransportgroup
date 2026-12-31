@@ -1,3 +1,4 @@
+import { HeroCta } from '@/components/hero-cta';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight, Check } from 'lucide-react';
@@ -30,7 +31,8 @@ export function HomeHero({ locale = 'en' }: { locale?: 'en' | 'ar' }) {
             {t.title}
           </h1>
           <p className="mt-4 max-w-xl text-lg leading-relaxed text-slate-200">{t.text}</p>
-          <ul className="mt-5 grid gap-x-6 gap-y-2.5 text-[15px] sm:grid-cols-2">
+          <HeroCta locale={locale} />
+          <ul className="grid lg:mt-5 gap-x-6 gap-y-2.5 text-[15px] sm:grid-cols-2">
             {t.points.map((point) => (
               <li key={point} className="flex items-start gap-2.5">
                 <Check className="mt-0.5 h-[18px] w-[18px] shrink-0 text-gold" strokeWidth={2.5} aria-hidden="true" />

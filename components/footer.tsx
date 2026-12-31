@@ -1,7 +1,8 @@
 import Link from 'next/link';
 import { Phone, Mail, MapPin, Facebook, Instagram, Twitter, Linkedin } from 'lucide-react';
 import { LogoSVG } from './logo-svg';
-import { PHONE_DISPLAY, TEL_HREF, whatsappHref } from '@/lib/contact';
+import { PHONE_DISPLAY, TEL_HREF } from '@/lib/contact';
+import { bookingHref } from '@/lib/offers';
 import { WhatsAppIcon } from './whatsapp-icon';
 
 const companyLinks = [
@@ -156,7 +157,7 @@ export function Footer({ locale = 'en' }: FooterProps) {
       ];
 
   return (
-    <footer className="border-t border-ink-line bg-ink pb-14 text-slate-300 lg:pb-0">
+    <footer className="border-t border-ink-line bg-ink pb-16 text-slate-300 lg:pb-0">
       <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
         <div className="grid gap-10 border-b border-ink-line pb-12 lg:grid-cols-[1.2fr_1fr_1.2fr]">
           <div>
@@ -187,7 +188,7 @@ export function Footer({ locale = 'en' }: FooterProps) {
 
           <address className="space-y-4 not-italic">
             <div>
-              <a href={whatsappHref()} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 text-lg text-white hover:text-gold-light lg:hidden">
+              <a href={bookingHref(isArabic ? 'ar' : 'en')} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 text-lg text-white hover:text-gold-light lg:hidden">
                 <WhatsAppIcon className="h-5 w-5 shrink-0 text-gold" />
                 {isArabic ? 'راسلنا على واتساب' : 'Message on WhatsApp'}
               </a>

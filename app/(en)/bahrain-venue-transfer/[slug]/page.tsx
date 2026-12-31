@@ -1,3 +1,4 @@
+import { HeroCta } from '@/components/hero-cta';
 import { PagePhoto } from '@/components/photo';
 import { Metadata } from 'next';
 import { TripInfo } from '@/components/trip-info';
@@ -201,6 +202,7 @@ export default async function BahrainVenueTransferPage(props: Props) {
                     <p className="max-w-2xl text-lg text-slate-200">
                         Fixed-rate, doorstep pickup at {venue.name} in {venue.area}, with onward transfers anywhere in Bahrain, to Bahrain International Airport, or across the King Fahad Causeway to Saudi Arabia.
                     </p>
+                    <HeroCta />
                 </header>
                 <PagePhoto path={`bahrain-venue-transfer/${params.slug}`} />
 

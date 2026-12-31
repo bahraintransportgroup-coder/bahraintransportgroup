@@ -1,3 +1,4 @@
+import { HeroCta } from '@/components/hero-cta';
 import { PagePhoto } from '@/components/photo';
 import { Metadata } from 'next';
 import { generateSEO } from '@/lib/seo';
@@ -25,6 +26,7 @@ export default function RiyadhRoutePage() {
                     <p className="max-w-2xl text-lg text-slate-200">
                         The ultimate door-to-door cross-border transfer protocol between the Kingdom of Bahrain and the Saudi capital.
                     </p>
+                    <HeroCta />
                 </header>
                 <PagePhoto path="routes/manama-to-riyadh-taxi" />
 

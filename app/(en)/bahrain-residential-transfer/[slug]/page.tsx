@@ -1,3 +1,4 @@
+import { HeroCta } from '@/components/hero-cta';
 import { PagePhoto } from '@/components/photo';
 import { Metadata } from 'next';
 import { TripInfo } from '@/components/trip-info';
@@ -176,6 +177,7 @@ export default async function ResidentialLeisureTransferPage(props: Props) {
                     <p className="max-w-2xl text-lg text-slate-200">
                         {location.description}
                     </p>
+                    <HeroCta />
                 </header>
                 <PagePhoto path={`bahrain-residential-transfer/${params.slug}`} />
 

@@ -1,3 +1,4 @@
+import { HeroCta } from '@/components/hero-cta';
 import { PagePhoto } from '@/components/photo';
 import { Metadata } from 'next';
 import Link from 'next/link';
@@ -48,6 +49,7 @@ export default function CausewayTollPricePage() {
                                 <p className="text-xs text-slate-200">Logistics Experts & Cross-Border Fleet Managers (10+ Years Experience)</p>
                             </div>
                         </div>
+                        <HeroCta />
                     </header>
                     <PagePhoto path="blog/king-fahd-causeway-toll-price-2026" />
 

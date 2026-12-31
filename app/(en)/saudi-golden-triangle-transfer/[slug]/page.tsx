@@ -1,3 +1,4 @@
+import { HeroCta } from '@/components/hero-cta';
 import { PagePhoto } from '@/components/photo';
 import { Metadata } from 'next';
 import { TripInfo } from '@/components/trip-info';
@@ -97,6 +98,7 @@ export default async function GoldenTriangleTransferPage(props: Props) {
                     <p className="max-w-2xl text-lg text-slate-200">
                         Fixed-rate, door-to-door transfer between {location.name} in {location.city} and anywhere in Bahrain — including Bahrain International Airport — with no car switch at the King Fahad Causeway.
                     </p>
+                    <HeroCta />
                 </header>
                 <PagePhoto path={`saudi-golden-triangle-transfer/${params.slug}`} />
 

@@ -1,3 +1,4 @@
+import { HeroCta } from '@/components/hero-cta';
 import { PagePhoto } from '@/components/photo';
 import { Metadata } from 'next';
 import { generateSEO } from '@/lib/seo';
@@ -25,6 +26,7 @@ export default function KhobarRoutePage() {
                     <p className="max-w-2xl text-lg text-slate-200">
                         Premium fixed-rate transfers between Bahrain and Khobar. No switches, no hidden fees, just seamless cross-border mobility.
                     </p>
+                    <HeroCta />
                 </header>
                 <PagePhoto path="routes/bahrain-to-khobar-taxi" />
 

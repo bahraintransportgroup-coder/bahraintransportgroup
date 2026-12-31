@@ -1,3 +1,4 @@
+import { HeroCta } from '@/components/hero-cta';
 import { HeroPhoto } from '@/components/photo';
 import { TripInfo } from '@/components/trip-info';
 import { FareTable } from '@/components/fare-table';
@@ -39,7 +40,7 @@ export default function ArabicSaudiCausewayPage() {
             <section className="relative overflow-hidden bg-ink pt-[72px] text-white">
               <HeroPhoto path="saudi-causeway" locale="ar" />
                 
-                <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14 lg:py-20">
+                <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8 lg:py-20">
                     <h1 className="max-w-3xl text-4xl leading-[1.12] [text-wrap:balance] lg:text-5xl mb-6 font-display">
                         <span className="text-gold">
                             جسر الملك فهد
@@ -50,11 +51,12 @@ export default function ArabicSaudiCausewayPage() {
                     <p className="max-w-2xl text-lg text-slate-200 mb-4 leading-relaxed">
                         خدمة تاكسي فاخرة وسلسة للعبور الحدودي بين مملكة البحرين والمملكة العربية السعودية. سواء كنت مسافراً بين المنامة والظهران للأعمال أو رحلة عائلية إلى الخبر، نضمن لك رحلة مريحة.
                     </p>
+                    <HeroCta locale="ar" />
                     <p className="max-w-2xl text-lg text-slate-200 mb-8 leading-relaxed">
                         أسطولنا يحمل تصاريح عبور حدودي خاصة، مما يتيح لك السفر عبر جسر الملك فهد دون انقطاع تغيير السيارة عند نقطة التفتيش.
                     </p>
                     <div className="flex flex-col sm:flex-row gap-4 justify-start">
-                        <GradientButton href={whatsappLink} variant="whatsapp" external>
+                        <GradientButton href={whatsappLink} variant="whatsapp" className="hidden lg:inline-flex" external>
                             احجز عبور الجسر عبر واتساب
                         </GradientButton>
                     </div>

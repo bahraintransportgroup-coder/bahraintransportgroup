@@ -1,3 +1,4 @@
+import { HeroCta } from '@/components/hero-cta';
 import { PagePhoto } from '@/components/photo';
 import { TripInfo } from '@/components/trip-info';
 import { FaqGrid } from '@/components/faq-grid';
@@ -29,6 +30,7 @@ export default function GccCityTransferHubPage() {
                     <p className="max-w-2xl text-lg text-slate-200 leading-relaxed">
                         Fixed-rate transfers between Bahrain and major hotels, business districts, and malls across Qatar and the UAE. As a licensed GCC-wide operator, our own fleet handles both ends of every trip.
                     </p>
+                    <HeroCta />
                 </div>
                 <PagePhoto path="gcc-city-transfer" />
 

@@ -1,3 +1,4 @@
+import { HeroCta } from '@/components/hero-cta';
 import { PagePhoto } from '@/components/photo';
 import { Metadata } from 'next';
 import Link from 'next/link';
@@ -26,6 +27,7 @@ export default function ServiceTransferHubPage() {
                     <p className="max-w-2xl text-lg text-slate-200 leading-relaxed">
                         Fixed-rate transfers to every major Bahrain hospital and government service centre — patient-friendly vehicles for medical visits, and appointment-timed pickup with wait-and-return for paperwork and errands.
                     </p>
+                    <HeroCta />
                 </div>
                 <PagePhoto path="bahrain-service-transfer" />
 

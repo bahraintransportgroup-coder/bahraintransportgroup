@@ -1,3 +1,4 @@
+import { HeroCta } from '@/components/hero-cta';
 import { PagePhoto } from '@/components/photo';
 import { Metadata } from 'next';
 import { generateSEO } from '@/lib/seo';
@@ -49,6 +50,7 @@ export default function UberVsTaxiPage() {
                                 <p className="text-xs text-slate-200">Logistics Experts & Transport Fleet Managers in Manama (10+ Years Experience)</p>
                             </div>
                         </div>
+                        <HeroCta />
                     </header>
                     <PagePhoto path="blog/uber-vs-taxi-bahrain" />
 

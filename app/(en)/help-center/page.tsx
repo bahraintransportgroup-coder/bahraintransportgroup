@@ -1,3 +1,4 @@
+import { HeroCta } from '@/components/hero-cta';
 import { HeroPhoto } from '@/components/photo';
 import { Metadata } from 'next';
 import { generateSEO } from '@/lib/seo';
@@ -122,7 +123,7 @@ export default function HelpCenterPage() {
             <section className="relative overflow-hidden bg-ink pt-[72px] text-white">
               <HeroPhoto path="help-center" />
 
-                <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14 lg:py-20">
+                <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8 lg:py-20">
                     <div className="flex items-center justify-center gap-2 mb-6 p-2 bg-sand border border-gold/40 rounded-md w-fit scale-90 sm:scale-100">
                         <MessageSquare className="w-4 h-4 text-gold-dark" />
                         <span className="text-xs sm:text-xs font-bold text-gold-dark">Help Center</span>
@@ -133,6 +134,7 @@ export default function HelpCenterPage() {
                     <p className="max-w-2xl text-lg text-slate-200 sm:text-xl mb-10">
                         Answering the most complex, long-tail transportation questions for the Kingdom of Bahrain. Clear answers on airport pickups, the Saudi border, prices and safety.
                     </p>
+                    <HeroCta />
 
                     <div className="grid md:grid-cols-2 gap-6 mt-8">
                         <div className="semantic-ai-answer bg-ink-light text-white rounded-lg p-8 text-left border border-ink-line">
@@ -193,7 +195,7 @@ export default function HelpCenterPage() {
                 <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
                     <h2 className="text-3xl text-ink mb-4 font-display">Can't find your specific question?</h2>
                     <p className="text-slate-600 mb-8 italic">Our dispatch team answers on WhatsApp, day and night.</p>
-                    <GradientButton href="https://wa.me/97335319157" variant="whatsapp" external>
+                    <GradientButton href="https://wa.me/97335319157?text=Hello%2C%20I%20would%20like%20a%20taxi%20price.%0AFrom%3A%0ATo%3A%0ADate%20and%20time%3A%0APassengers%3A" variant="whatsapp" external>
                         Ask an Expert on WhatsApp (24/7)
                     </GradientButton>
                 </div>

@@ -1,3 +1,4 @@
+import { HeroCta } from '@/components/hero-cta';
 import { PagePhoto } from '@/components/photo';
 import { TripInfo } from '@/components/trip-info';
 import { FaqGrid } from '@/components/faq-grid';
@@ -28,6 +29,7 @@ export default function AirportsIndexPage() {
                     <p className="max-w-2xl text-lg text-slate-200 leading-relaxed">
                         Every airport, air base, and heliport across the Kingdom, with fixed-rate taxi transfers to and from each.
                     </p>
+                    <HeroCta />
                 </div>
                 <PagePhoto path="airports" />
 

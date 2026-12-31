@@ -1,3 +1,4 @@
+import { HeroCta } from '@/components/hero-cta';
 import { PagePhoto } from '@/components/photo';
 import { FareTable } from '@/components/fare-table';
 import { Metadata } from 'next';
@@ -32,6 +33,7 @@ export default function CompactRoutePage() {
                     <p className="max-w-2xl text-lg text-slate-200">
                         استقبال بسعر ثابت من مطار الملك فهد الدولي (DMM) مباشرة إلى باب منزلك في البحرين، مع تتبع الرحلة وخدمة الاستقبال الشخصي.
                     </p>
+                    <HeroCta locale="ar" />
                 </header>
                 <PagePhoto path="dammam-airport-to-bahrain-taxi" locale="ar" />
                 <FareTable locale="ar" toBahrain current="dammam-airport" />

@@ -1,3 +1,4 @@
+import { HeroCta } from '@/components/hero-cta';
 import { PagePhoto } from '@/components/photo';
 import { FareTable } from '@/components/fare-table';
 import { Metadata } from 'next';
@@ -31,6 +32,7 @@ export default function CompactRoutePage() {
                     <p className="max-w-2xl text-lg text-slate-200">
                         أفضل خدمة نقل بسعر ثابت من الباب إلى الباب من الدمام/الخبر عائداً إلى مملكة البحرين.
                     </p>
+                    <HeroCta locale="ar" />
                 </header>
                 <PagePhoto path="dammam-to-bahrain-taxi" locale="ar" />
                 <FareTable locale="ar" toBahrain current="dammam" />

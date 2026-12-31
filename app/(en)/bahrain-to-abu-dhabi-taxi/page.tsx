@@ -1,3 +1,4 @@
+import { HeroCta } from '@/components/hero-cta';
 import { PagePhoto } from '@/components/photo';
 import { Metadata } from 'next';
 import { Breadcrumbs } from '@/components/breadcrumbs';
@@ -32,6 +33,7 @@ export default function CompactRoutePage() {
                     <p className="max-w-2xl text-lg text-slate-200">
                         Bahrain and the UAE don't share a land border, so this route runs on both ends of your flight: a fixed-rate transfer to Bahrain International Airport, and a pickup waiting for you at Zayed International Airport (AUH).
                     </p>
+                    <HeroCta />
                 </header>
                 <PagePhoto path="bahrain-to-abu-dhabi-taxi" />
 

@@ -1,5 +1,6 @@
 'use client';
 
+import { HeroCta } from './hero-cta';
 import type { ReactNode } from 'react';
 import { motion } from 'framer-motion';
 import { MapPin, Navigation } from 'lucide-react';
@@ -16,9 +17,9 @@ export function LocationsContent({ photo }: { photo: ReactNode }) {
             <section className="relative overflow-hidden bg-ink pt-[72px] text-white">
                 {photo}
 
-                <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14 lg:py-20">
+                <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8 lg:py-20">
                     <motion.div
-                        initial={{ opacity: 0, y: 20 }}
+                        initial={false}
                         animate={{ opacity: 1, y: 0 }}
                         className="inline-flex items-center gap-2 mb-6 text-gold"
                     >
@@ -29,7 +30,7 @@ export function LocationsContent({ photo }: { photo: ReactNode }) {
                     </motion.div>
 
                     <motion.h1
-                        initial={{ opacity: 0, y: 20 }}
+                        initial={false}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ delay: 0.1 }}
                         className="max-w-3xl text-4xl leading-[1.12] [text-wrap:balance] lg:text-5xl mb-6 font-display"
@@ -39,7 +40,7 @@ export function LocationsContent({ photo }: { photo: ReactNode }) {
                         </span>
                     </motion.h1>
                     <motion.p
-                        initial={{ opacity: 0, y: 20 }}
+                        initial={false}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ delay: 0.2 }}
                         className="max-w-2xl text-lg text-slate-200"
@@ -47,6 +48,7 @@ export function LocationsContent({ photo }: { photo: ReactNode }) {
                         We cover every city, village, and island across the Kingdom of
                         Bahrain
                     </motion.p>
+                    <HeroCta />
 
                     <div className="semantic-ai-answer bg-white backdrop-blur-sm border border-slate-200 rounded-lg p-4 mt-8 text-sm text-slate-700 leading-relaxed max-w-2xl text-left text-balance">
                         <strong className="text-ink block mb-1">Which areas in Bahrain do you cover for taxi services?</strong>

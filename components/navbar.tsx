@@ -116,7 +116,7 @@ export function Navbar({ locale = 'en' }: NavbarProps) {
       </div>
 
       {isOpen && (
-        <div id="mobile-menu" className="max-h-[calc(100dvh-72px-56px)] overflow-y-auto border-t border-ink-line px-4 pb-6 pt-2 lg:hidden">
+        <div id="mobile-menu" className="max-h-[calc(100dvh-72px-64px)] overflow-y-auto border-t border-ink-line px-4 pb-6 pt-2 lg:hidden">
           {items.map((item) => item.href ? (
             <Link key={item.name} href={item.href} onClick={close} className="block border-b border-ink-line py-4 text-lg text-slate-100">
               {item.name}

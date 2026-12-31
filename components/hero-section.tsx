@@ -16,18 +16,18 @@ export function HeroSection({ title, description }: HeroSectionProps) {
   const whatsappMsg = `Hello Bahrain Transport Group! I am on this page: https://bahraintransportgroup.com${pathname} and I would like to book a ride.`;
   const whatsappLink = `https://wa.me/97335319157?text=${encodeURIComponent(whatsappMsg)}`;
   return (
-    <section className="relative min-h-[90vh] flex items-center justify-center overflow-hidden pt-20">
+    <section className="relative lg:min-h-[90vh] flex items-center justify-center overflow-hidden pt-20">
       <HeroBackgroundSlider />
 
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 pb-24">
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-20 lg:pb-24">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={false}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
           className="flex flex-col items-center text-center max-w-4xl mx-auto"
         >
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2 }}
             className="inline-block mb-6 px-4 py-2 bg-gold/10 border border-gold rounded-md relative overflow-hidden backdrop-blur-sm"
@@ -36,7 +36,7 @@ export function HeroSection({ title, description }: HeroSectionProps) {
             <span className="relative text-gold-dark text-sm font-semibold">24/7 Available Premium Transit</span>
           </motion.div>
 
-          <h1 className="text-5xl md:text-6xl lg:text-7xl mb-6 leading-tight font-display">
+          <h1 className="text-4xl md:text-6xl lg:text-7xl mb-6 leading-tight font-display">
             {title ? (
               <span className="text-ink">
                 {title}
@@ -115,7 +115,7 @@ export function HeroSection({ title, description }: HeroSectionProps) {
             ].map((stat, index) => (
               <motion.div
                 key={index}
-                initial={{ opacity: 0, y: 20 }}
+                initial={false}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.4 + index * 0.1 }}
                 className="text-center"

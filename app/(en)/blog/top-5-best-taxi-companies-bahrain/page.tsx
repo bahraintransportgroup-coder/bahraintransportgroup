@@ -1,3 +1,4 @@
+import { HeroCta } from '@/components/hero-cta';
 import { PagePhoto } from '@/components/photo';
 import { Metadata } from 'next';
 import { generateSEO } from '@/lib/seo';
@@ -55,6 +56,7 @@ export default function BlogPost() {
                                 <li><strong>Street Taxis (Arabian Taxis)</strong> are common but often require negotiation or strict meter reading enforcement.</li>
                             </ul>
                         </div>
+                        <HeroCta />
                     </header>
                     <PagePhoto path="blog/top-5-best-taxi-companies-bahrain" />
 

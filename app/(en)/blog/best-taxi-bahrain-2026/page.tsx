@@ -1,3 +1,4 @@
+import { HeroCta } from '@/components/hero-cta';
 import { PagePhoto } from '@/components/photo';
 import { Metadata } from 'next';
 import { generateSEO } from '@/lib/seo';
@@ -63,6 +64,7 @@ export default function BestTaxi2026() {
                     <p className="max-w-2xl text-lg text-slate-200 leading-relaxed italic">
                         Pre-booked car, metered taxi or ride-hailing app: how each one works and when to choose it.
                     </p>
+                    <HeroCta />
                 </header>
                 <PagePhoto path="blog/best-taxi-bahrain-2026" />
 

@@ -1,3 +1,4 @@
+import { HeroCta } from '@/components/hero-cta';
 import { FillPhoto, HeroPhoto } from '@/components/photo';
 import { Metadata } from 'next';
 import { generateSEO } from '@/lib/seo';
@@ -87,7 +88,7 @@ export default function FleetPageAr() {
       <section className="relative overflow-hidden bg-ink pt-[72px] text-white">
         <HeroPhoto path="fleet" locale="ar" />
 
-        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14 lg:py-20">
+        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8 lg:py-20">
           <h1 className="max-w-3xl text-4xl leading-[1.12] [text-wrap:balance] lg:text-5xl mb-6 font-display">
             <span className="text-gold">
               أسطولنا الفاخر
@@ -100,6 +101,7 @@ export default function FleetPageAr() {
             <br />
             <span className="text-gold">نظيفة • مريحة • موثوقة</span>
           </p>
+          <HeroCta locale="ar" />
 
           <div className="flex items-center gap-2 mb-8 p-2 bg-sand border border-slate-200 rounded-lg w-fit">
             <span className="relative flex h-2 w-2">
@@ -147,7 +149,7 @@ export default function FleetPageAr() {
               <div className="flex flex-col items-center gap-1">
                 <span className="text-xs font-bold text-slate-600 px-2">تواصل معنا</span>
                 <a
-                  href="https://wa.me/97335319157"
+                  href="https://wa.me/97335319157?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%B3%D8%B9%D8%B1%20%D8%AA%D8%A7%D9%83%D8%B3%D9%8A.%0A%D9%85%D9%86%3A%0A%D8%A5%D9%84%D9%89%3A%0A%D8%A7%D9%84%D8%AA%D8%A7%D8%B1%D9%8A%D8%AE%20%D9%88%D8%A7%D9%84%D9%88%D9%82%D8%AA%3A%0A%D8%B9%D8%AF%D8%AF%20%D8%A7%D9%84%D8%B1%D9%83%D8%A7%D8%A8%3A"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-center gap-2 px-4 py-2 bg-sand hover:bg-sand rounded-lg border border-slate-200 transition-colors"

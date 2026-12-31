@@ -22,7 +22,7 @@ function Credit({ photo, locale, className }: { photo: Photo; locale: Locale; cl
 export function HeroPhoto({ path, locale = 'en' }: { path: string; locale?: Locale }) {
   const photo = photoFor(path);
   return (
-    <div className="relative h-56 sm:h-72 lg:absolute lg:inset-y-0 lg:end-0 lg:h-auto lg:w-[62%]">
+    <div className="relative h-36 sm:h-72 lg:absolute lg:inset-y-0 lg:end-0 lg:h-auto lg:w-[62%]">
       <Image src={photo.src} alt={photo.alt[locale]} fill priority sizes="(min-width: 1024px) 62vw, 100vw" className="object-cover" />
       <div
         aria-hidden="true"

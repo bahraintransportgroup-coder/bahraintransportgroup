@@ -1,3 +1,4 @@
+import { HeroCta } from '@/components/hero-cta';
 import { PagePhoto } from '@/components/photo';
 import { Metadata } from 'next';
 import { Breadcrumbs } from '@/components/breadcrumbs';
@@ -32,6 +33,7 @@ export default function CompactRoutePage() {
                     <p className="max-w-2xl text-lg text-slate-200">
                         A fixed-quote, long-distance pickup from Hail International Airport (HAS), approximately 950km to Bahrain.
                     </p>
+                    <HeroCta />
                 </header>
                 <PagePhoto path="hail-airport-to-bahrain-taxi" />
 

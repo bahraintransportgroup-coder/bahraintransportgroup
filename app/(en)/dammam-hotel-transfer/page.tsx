@@ -1,3 +1,4 @@
+import { HeroCta } from '@/components/hero-cta';
 import { PagePhoto } from '@/components/photo';
 import { Metadata } from 'next';
 import Link from 'next/link';
@@ -27,6 +28,7 @@ export default function DammamHotelTransferHubPage() {
                     <p className="max-w-2xl text-lg text-slate-200 leading-relaxed">
                         Fixed-rate, door-to-door transfers between every major Dammam hotel and Bahrain — city or Bahrain International Airport — with lobby pickup and no car switch at the King Fahad Causeway.
                     </p>
+                    <HeroCta />
                 </div>
                 <PagePhoto path="dammam-hotel-transfer" />
 

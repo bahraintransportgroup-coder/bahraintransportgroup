@@ -1,3 +1,4 @@
+import { HeroCta } from '@/components/hero-cta';
 import { PagePhoto } from '@/components/photo';
 import { Metadata } from 'next';
 import { Breadcrumbs } from '@/components/breadcrumbs';
@@ -32,6 +33,7 @@ export default function CompactRoutePage() {
                     <p className="max-w-2xl text-lg text-slate-200">
                         A long-distance private charter to Al Ula International Airport (ULH), approximately 1,600km from Bahrain, gateway to the Al Ula heritage sites.
                     </p>
+                    <HeroCta />
                 </header>
                 <PagePhoto path="bahrain-to-alula-airport-taxi" />
 

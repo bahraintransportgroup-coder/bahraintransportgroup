@@ -1,3 +1,4 @@
+import { HeroCta } from '@/components/hero-cta';
 import { PagePhoto } from '@/components/photo';
 import { Metadata } from 'next';
 import { Breadcrumbs } from '@/components/breadcrumbs';
@@ -32,6 +33,7 @@ export default function CompactRoutePage() {
                     <p className="max-w-2xl text-lg text-slate-200">
                         A fixed-rate return service for pilgrims heading home after Umrah — hotel pickup in Makkah, transfer to Jeddah Airport, and a chauffeur waiting for you at Bahrain International Airport (BAH) on arrival.
                     </p>
+                    <HeroCta />
                 </header>
                 <PagePhoto path="makkah-to-bahrain-taxi" />
 

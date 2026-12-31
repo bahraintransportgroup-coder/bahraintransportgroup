@@ -1,3 +1,4 @@
+import { HeroCta } from '@/components/hero-cta';
 import { PagePhoto } from '@/components/photo';
 import { Metadata } from 'next';
 import { Breadcrumbs } from '@/components/breadcrumbs';
@@ -32,6 +33,7 @@ export default function CompactRoutePage() {
                     <p className="max-w-2xl text-lg text-slate-200">
                         Fixed-rate, door-to-terminal transfer to King Khalid International Airport (RUH), roughly 480km from Bahrain via the King Fahad Causeway.
                     </p>
+                    <HeroCta />
                 </header>
                 <PagePhoto path="bahrain-to-riyadh-airport-taxi" />
 

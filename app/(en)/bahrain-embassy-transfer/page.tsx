@@ -1,3 +1,4 @@
+import { HeroCta } from '@/components/hero-cta';
 import { PagePhoto } from '@/components/photo';
 import { Metadata } from 'next';
 import Link from 'next/link';
@@ -28,6 +29,7 @@ export default function EmbassyIndustrialHubPage() {
                     <p className="max-w-2xl text-lg text-slate-200 leading-relaxed">
                         Fixed-rate, appointment-timed pickup for every major embassy in Manama, and staff or business visitor transport for every free zone and industrial area in Bahrain — with connections to Bahrain International Airport and across the King Fahad Causeway to Saudi Arabia.
                     </p>
+                    <HeroCta />
                 </div>
                 <PagePhoto path="bahrain-embassy-transfer" />
 

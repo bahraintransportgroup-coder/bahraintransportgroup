@@ -1,3 +1,4 @@
+import { HeroCta } from '@/components/hero-cta';
 import { PagePhoto } from '@/components/photo';
 import { Metadata } from 'next';
 import Link from 'next/link';
@@ -27,6 +28,7 @@ export default function GoldenTriangleHubPage() {
                     <p className="max-w-2xl text-lg text-slate-200 leading-relaxed">
                         Fixed-rate, cross-border taxi transfers between Bahrain and every major hospital, mall, business district, university, and residential compound across Saudi Arabia's Golden Triangle.
                     </p>
+                    <HeroCta />
                 </div>
                 <PagePhoto path="saudi-golden-triangle-transfer" />
 

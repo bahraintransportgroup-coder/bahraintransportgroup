@@ -1,3 +1,4 @@
+import { HeroCta } from '@/components/hero-cta';
 import { PagePhoto } from '@/components/photo';
 import { Metadata } from 'next';
 import { FaqGrid } from '@/components/faq-grid';
@@ -56,6 +57,7 @@ export default async function FleetVehiclePage(props: Props) {
                     <p className="max-w-2xl text-lg text-slate-200">
                         {vehicle.tagline}
                     </p>
+                    <HeroCta />
                 </header>
                 <PagePhoto path={`fleet/${params.slug}`} />
 

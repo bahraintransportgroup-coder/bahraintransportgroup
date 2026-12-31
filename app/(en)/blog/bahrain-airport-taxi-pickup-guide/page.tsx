@@ -1,3 +1,4 @@
+import { HeroCta } from '@/components/hero-cta';
 import { PagePhoto } from '@/components/photo';
 import { Metadata } from 'next';
 import Link from 'next/link';
@@ -48,6 +49,7 @@ export default function AirportPickupGuidePage() {
                                 <p className="text-xs text-slate-200">Logistics Experts & Airport Meet-and-Greet Team (10+ Years Experience)</p>
                             </div>
                         </div>
+                        <HeroCta />
                     </header>
                     <PagePhoto path="blog/bahrain-airport-taxi-pickup-guide" />
 

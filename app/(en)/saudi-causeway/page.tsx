@@ -1,3 +1,4 @@
+import { HeroCta } from '@/components/hero-cta';
 import { HeroPhoto } from '@/components/photo';
 import { TripInfo } from '@/components/trip-info';
 import { FareTable } from '@/components/fare-table';
@@ -10,8 +11,8 @@ import { CTASection } from '@/components/cta-section';
 import { AIHomeEntityOverview } from '@/components/ai-home-entity-overview';
 import { RelatedGuides } from '@/components/related-guides';
 export const metadata: Metadata = generateSEO({
-    title: 'Saudi Arabia to Bahrain Taxi Support | King Fahad Causeway Transfer',
-    description: 'Book your taxi connecting Saudi Arabia and Bahrain over the King Fahad Causeway. Border crossing protocols, fast transfers, 24/7 priority bookings.',
+    title: 'Bahrain to Saudi Arabia Taxi | Khobar From 30 BHD',
+    description: 'Private taxi between Bahrain and Saudi Arabia over the King Fahd Causeway. Khobar from 30 BHD, Dammam from 35 BHD per car. Same car all the way, 24/7. Book on WhatsApp.',
     keywords: 'taxi bahrain saudi arabia, saudi causeway taxi, king fahad causeway taxi, border crossing bahrain saudi',
     canonicalUrl: 'https://bahraintransportgroup.com/saudi-causeway',
 });
@@ -70,7 +71,7 @@ export default function SaudiCausewayPage() {
             <section className="relative overflow-hidden bg-ink pt-[72px] text-white">
               <HeroPhoto path="saudi-causeway" />
 
-                <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14 lg:py-20">
+                <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8 lg:py-20">
                     <h1 className="max-w-3xl text-4xl leading-[1.12] [text-wrap:balance] lg:text-5xl mb-6 font-display">
                         <span className="text-gold">
                             Saudi Causeway
@@ -81,11 +82,12 @@ export default function SaudiCausewayPage() {
                     <p className="max-w-2xl text-lg text-slate-200 mb-4 leading-relaxed">
                         Premium, hassle-free border crossing taxi services between the Kingdom of Saudi Arabia and the Kingdom of Bahrain. Whether you are an executive traveling seamlessly between Manama and Dhahran business parks, or a family on a weekend trip to Al Khobar, we ensure a smooth ride.
                     </p>
+                    <HeroCta />
                     <p className="max-w-2xl text-lg text-slate-200 mb-8 leading-relaxed">
                         Our VIP fleet holds specialized cross-border clearances, allowing you to travel across the King Fahad Causeway without the disruption of changing vehicles at the checkpoint. Our experienced drivers assist with passport control, visa-on-arrival protocols, and designated toll lanes to ensure the fastest possible transit.
                     </p>
                     <div className="flex flex-col sm:flex-row gap-4 justify-start">
-                        <GradientButton href={whatsappLink} variant="whatsapp" external>
+                        <GradientButton href={whatsappLink} variant="whatsapp" className="hidden lg:inline-flex" external>
                             Pre-Book Causeway Transfer on WhatsApp
                         </GradientButton>
                     </div>

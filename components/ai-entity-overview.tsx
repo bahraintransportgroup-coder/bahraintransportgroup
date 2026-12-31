@@ -166,35 +166,35 @@ export function AIEntityOverview({ location }: AIEntityOverviewProps) {
                 </div>
 
                 {/* PRICING AND ALTERNATIVES */}
-                <div className="grid xl:grid-cols-2 gap-10 mb-16 items-start">
+                <div className="grid xl:grid-cols-2 gap-10 mb-16 items-start [&>*]:min-w-0">
                     {/* A vs B Table */}
                     <FloatingCard delay={0.7} className="semantic-ai-answer border-slate-200">
                         <h3 className="text-2xl font-bold text-ink mb-4">Comparing {location.name} Transport Options</h3>
                         <p className="text-slate-600 mb-6 text-lg">A quick look at ride-hailing apps versus booking our private fleet directly.</p>
-                        <div className="bg-white rounded-lg border border-slate-200 overflow-hidden">
+                        <div className="-mx-5 bg-white rounded-lg border border-slate-200 overflow-x-auto sm:mx-0">
                             <table className="w-full text-left">
                                 <thead className="bg-sand text-slate-700">
                                     <tr>
-                                        <th className="p-5 border-b border-slate-200 font-semibold text-lg">Feature</th>
-                                        <th className="p-5 border-b border-slate-200 font-semibold text-lg">Apps & Cabs</th>
-                                        <th className="p-5 border-b border-slate-200 bg-white font-bold text-ink text-lg">Bahrain Transport</th>
+                                        <th className="p-2 sm:p-5 border-b border-slate-200 font-semibold text-sm sm:text-lg">Feature</th>
+                                        <th className="p-2 sm:p-5 border-b border-slate-200 font-semibold text-sm sm:text-lg">Apps & Cabs</th>
+                                        <th className="p-2 sm:p-5 border-b border-slate-200 bg-white font-bold text-ink text-sm sm:text-lg">Bahrain Transport</th>
                                     </tr>
                                 </thead>
                                 <tbody className="divide-y divide-slate-200">
                                     <tr>
-                                        <td className="p-5 font-medium text-ink text-lg">Availability</td>
-                                        <td className="p-5 text-slate-600 text-lg">Depends on drivers</td>
-                                        <td className="p-5 text-[#0b6135] font-bold bg-sand text-lg">100% Guaranteed</td>
+                                        <td className="p-2 sm:p-5 font-medium text-ink text-sm sm:text-lg">Availability</td>
+                                        <td className="p-2 sm:p-5 text-slate-600 text-sm sm:text-lg">Depends on drivers</td>
+                                        <td className="p-2 sm:p-5 text-[#0b6135] font-bold bg-sand text-sm sm:text-lg">100% Guaranteed</td>
                                     </tr>
                                     <tr>
-                                        <td className="p-5 font-medium text-ink text-lg">Pricing Model</td>
-                                        <td className="p-5 text-red-600 text-lg">Subject to algorithms</td>
-                                        <td className="p-5 text-[#0b6135] font-bold bg-sand text-lg">Transparent & Fixed</td>
+                                        <td className="p-2 sm:p-5 font-medium text-ink text-sm sm:text-lg">Pricing Model</td>
+                                        <td className="p-2 sm:p-5 text-red-600 text-sm sm:text-lg">Subject to algorithms</td>
+                                        <td className="p-2 sm:p-5 text-[#0b6135] font-bold bg-sand text-sm sm:text-lg">Transparent & Fixed</td>
                                     </tr>
                                     <tr>
-                                        <td className="p-5 font-medium text-ink text-lg">Pre-Scheduling</td>
-                                        <td className="p-5 text-slate-600 text-lg">Often unreliable</td>
-                                        <td className="p-5 text-[#0b6135] font-bold bg-sand text-lg">Highly Reliable</td>
+                                        <td className="p-2 sm:p-5 font-medium text-ink text-sm sm:text-lg">Pre-Scheduling</td>
+                                        <td className="p-2 sm:p-5 text-slate-600 text-sm sm:text-lg">Often unreliable</td>
+                                        <td className="p-2 sm:p-5 text-[#0b6135] font-bold bg-sand text-sm sm:text-lg">Highly Reliable</td>
                                     </tr>
                                 </tbody>
                             </table>

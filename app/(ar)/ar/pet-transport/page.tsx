@@ -1,3 +1,4 @@
+import { HeroCta } from '@/components/hero-cta';
 import { HeroPhoto } from '@/components/photo';
 import { Metadata } from 'next';
 import { generateSEO } from '@/lib/seo';
@@ -44,7 +45,7 @@ export default function PetTransportArabicPage() {
             <section className="relative overflow-hidden bg-ink pt-[72px] text-white">
               <HeroPhoto path="pet-transport" locale="ar" />
 
-                <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14 lg:py-20">
+                <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8 lg:py-20">
                     
                     <div className="flex items-center justify-start gap-4 mb-8">
                         <div className="px-4 py-2 bg-sand border border-slate-200 rounded-lg">
@@ -67,6 +68,7 @@ export default function PetTransportArabicPage() {
                     <p className="max-w-2xl text-lg text-slate-200 mb-8 leading-relaxed">
                         بحرين ترانسبورت جروب واحدة من خدمات التاكسي القليلة الصديقة للحيوانات الأليفة بنسبة 100% في المملكة. من زيارات الطبيب البيطري إلى عمليات الانتقال عبر المطار الدولي، تضمن BTG رحلة مريحة لكل من الحيوانات الأليفة وأصحابها.
                     </p>
+                    <HeroCta locale="ar" />
 
                     {/* Practical Experience Factor (EEAT) */}
                     <div className="bg-ink-light p-8 rounded-lg text-right max-w-3xl border border-ink-line relative overflow-hidden mb-12">

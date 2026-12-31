@@ -28,7 +28,7 @@ export function SiteShell({ locale, children }: { locale: 'en' | 'ar'; children:
         <div id="site-header-container">
           <Navbar locale={locale} />
         </div>
-        <main id="main-content-area" className="min-h-screen">
+        <main id="main-content-area" className="min-h-screen overflow-x-clip">
           {children}
         </main>
         <SitePrices locale={locale} />

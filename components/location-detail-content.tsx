@@ -1,5 +1,6 @@
 'use client';
 
+import { HeroCta } from './hero-cta';
 import Image from 'next/image';
 import type { ReactNode } from 'react';
 import { motion } from 'framer-motion';
@@ -136,12 +137,12 @@ export function LocationDetailContent({ photo, location, faqs }: Props) {
                 {photo}
 
 
-                <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14 lg:py-20">
+                <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8 lg:py-20">
                     {/* Visual Breadcrumbs */}
                     <motion.nav
-                        initial={{ opacity: 0, y: 10 }}
+                        initial={false}
                         animate={{ opacity: 1, y: 0 }}
-                        className="flex justify-start items-center gap-2 mb-8 text-sm text-slate-200 font-medium"
+                        className="flex justify-start items-center gap-2 mb-5 text-sm text-slate-200 font-medium"
                     >
                         <Link href="/" className="hover:text-gold transition-colors">Home</Link>
                         <div className="w-1 h-1 rounded-full bg-slate-300" />
@@ -151,7 +152,7 @@ export function LocationDetailContent({ photo, location, faqs }: Props) {
                     </motion.nav>
 
                     <motion.div
-                        initial={{ opacity: 0, y: 20 }}
+                        initial={false}
                         animate={{ opacity: 1, y: 0 }}
                         className="inline-flex items-center gap-2 mb-6 text-gold"
                     >
@@ -163,7 +164,7 @@ export function LocationDetailContent({ photo, location, faqs }: Props) {
 
                     {/* H1: Primary keyword + city */}
                     <motion.h1
-                        initial={{ opacity: 0, y: 20 }}
+                        initial={false}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ delay: 0.1 }}
                         className="max-w-3xl text-4xl leading-[1.12] [text-wrap:balance] lg:text-5xl mb-6 font-display"
@@ -176,7 +177,7 @@ export function LocationDetailContent({ photo, location, faqs }: Props) {
                     </motion.h1>
 
                     <motion.p
-                        initial={{ opacity: 0, y: 20 }}
+                        initial={false}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ delay: 0.2 }}
                         className="max-w-2xl text-lg text-slate-200 mb-4"
@@ -185,8 +186,9 @@ export function LocationDetailContent({ photo, location, faqs }: Props) {
                         clock. Airport transfers, city rides, corporate transport, and
                         private hire — all at fixed rates with no hidden charges.
                     </motion.p>
+                    <HeroCta />
                     <motion.p
-                        initial={{ opacity: 0, y: 20 }}
+                        initial={false}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ delay: 0.25 }}
                         className="text-base text-slate-200 mb-8 max-w-2xl"
@@ -195,7 +197,7 @@ export function LocationDetailContent({ photo, location, faqs }: Props) {
                     </motion.p>
 
                     <motion.div
-                        initial={{ opacity: 0, y: 20 }}
+                        initial={false}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ delay: 0.3 }}
                         className="flex flex-col sm:flex-row gap-4 justify-start"
@@ -206,6 +208,7 @@ export function LocationDetailContent({ photo, location, faqs }: Props) {
                         <GradientButton
                             href={whatsappLink}
                             variant="whatsapp"
+                            className="hidden lg:inline-flex"
                             external
                         >
                             <MessageCircle className="w-5 h-5 mr-2" />

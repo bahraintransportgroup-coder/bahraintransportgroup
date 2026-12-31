@@ -1,3 +1,4 @@
+import { HeroCta } from '@/components/hero-cta';
 import { PagePhoto } from '@/components/photo';
 import { Metadata } from 'next';
 import { TripInfo } from '@/components/trip-info';
@@ -249,6 +250,7 @@ export default async function BahrainServiceTransferPage(props: Props) {
                             ? `Fixed-rate, patient-friendly pickup from ${location.name} to the airport, home, or anywhere in Bahrain — with wait-and-return for appointments and no surge pricing during emergencies.`
                             : `Fixed-rate pickup timed to your appointment at ${location.name}, with wait-and-return while you handle your paperwork or errand.`}
                     </p>
+                    <HeroCta />
                 </header>
                 <PagePhoto path={`bahrain-service-transfer/${params.slug}`} />
 

@@ -1,3 +1,4 @@
+import { HeroCta } from '@/components/hero-cta';
 import { PagePhoto } from '@/components/photo';
 import { Metadata } from 'next';
 import Link from 'next/link';
@@ -48,6 +49,7 @@ export default function HeritageTransferHubPage() {
                     <p className="max-w-2xl text-lg text-slate-200 leading-relaxed">
                         Fixed-rate pickup and drop-off at Bahrain's souqs, museums and heritage sites, marinas, and standalone event venues — with wait-and-return, multi-stop, and convoy options.
                     </p>
+                    <HeroCta />
                 </div>
                 <PagePhoto path="bahrain-heritage-transfer" />
 

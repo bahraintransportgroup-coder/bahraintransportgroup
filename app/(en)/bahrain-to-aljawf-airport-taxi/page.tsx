@@ -1,3 +1,4 @@
+import { HeroCta } from '@/components/hero-cta';
 import { PagePhoto } from '@/components/photo';
 import { Metadata } from 'next';
 import { Breadcrumbs } from '@/components/breadcrumbs';
@@ -32,6 +33,7 @@ export default function CompactRoutePage() {
                     <p className="max-w-2xl text-lg text-slate-200">
                         A long-distance private charter to Al-Jawf Domestic Airport (AJF) in Sakaka, approximately 1,270km from Bahrain.
                     </p>
+                    <HeroCta />
                 </header>
                 <PagePhoto path="bahrain-to-aljawf-airport-taxi" />
 

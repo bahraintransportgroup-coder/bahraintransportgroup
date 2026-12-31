@@ -1,3 +1,4 @@
+import { HeroCta } from '@/components/hero-cta';
 import { PagePhoto } from '@/components/photo';
 import { FareTable } from '@/components/fare-table';
 import { Metadata } from 'next';
@@ -30,6 +31,7 @@ export default function KhobarRoutePage() {
                     <p className="max-w-2xl text-lg text-slate-200">
                         The elite door-to-door cross-border service between Manama/Seef and Al Khobar, Saudi Arabia.
                     </p>
+                    <HeroCta />
                 </header>
                 <PagePhoto path="bahrain-to-khobar-taxi" />
                 <FareTable current="khobar" />

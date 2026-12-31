@@ -1,3 +1,4 @@
+import { HeroCta } from '@/components/hero-cta';
 import Link from 'next/link';
 import { GradientButton } from './gradient-button';
 import { CTASection } from './cta-section';
@@ -102,6 +103,7 @@ export function ArabicGuide({ path, title, description, url, datePublished, cate
           <p className="mb-4 text-sm font-semibold text-gold">{category}</p>
           <h1 className="max-w-3xl font-display text-4xl leading-[1.3] text-white [text-wrap:balance] lg:text-5xl">{title}</h1>
           <p className="mt-5 max-w-2xl text-slate-200">{description}</p>
+          <HeroCta locale="ar" />
         </header>
         <PagePhoto path={path} locale="ar" />
         <p className="rounded-lg bg-sand p-6 text-ink">{answer}</p>

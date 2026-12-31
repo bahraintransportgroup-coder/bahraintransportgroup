@@ -5,6 +5,7 @@ import { HomeContact } from './home/contact';
 import { TripInfo } from './trip-info';
 import { QuickBooking } from './home/quick-booking';
 import { PagePhoto } from './photo';
+import { HeroCta } from './hero-cta';
 
 interface TransferPageProps {
   /** Site path without the language prefix; picks the page photo */
@@ -39,16 +40,17 @@ export function TransferPage({ path, breadcrumbs, title, intro, defaultPickup, d
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
       <div className="bg-white pt-[72px]">
-        <div className="mx-auto max-w-7xl px-4 pt-8 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-7xl px-4 pt-5 sm:px-6 lg:pt-8 lg:px-8">
           <Breadcrumbs items={breadcrumbs} locale={locale} />
         </div>
       </div>
 
       <section className="bg-ink text-white">
-        <div className="mx-auto grid max-w-7xl gap-10 px-4 py-12 sm:px-6 lg:grid-cols-2 lg:items-center lg:gap-16 lg:px-8 lg:py-16">
+        <div className="mx-auto grid max-w-7xl gap-10 px-4 py-8 sm:px-6 lg:grid-cols-2 lg:items-center lg:gap-16 lg:px-8 lg:py-16">
           <div>
             <h1 className="font-display text-4xl leading-[1.12] [text-wrap:balance] lg:text-5xl rtl:leading-[1.3]">{title}</h1>
             <p className="mt-5 max-w-xl text-lg leading-relaxed text-slate-200">{intro}</p>
+            <HeroCta locale={locale} />
             <dl className="mt-8 border-t border-ink-line">
               {facts.map((f) => (
                 <div key={f.label} className="flex justify-between gap-6 border-b border-ink-line py-3">

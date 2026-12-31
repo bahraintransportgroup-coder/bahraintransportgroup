@@ -1,3 +1,4 @@
+import { HeroCta } from '@/components/hero-cta';
 import { PagePhoto } from '@/components/photo';
 import { FareTable } from '@/components/fare-table';
 import { Metadata } from 'next';
@@ -32,6 +33,7 @@ export default function CompactRoutePage() {
                     <p className="max-w-2xl text-lg text-slate-200">
                         The ultimate fixed-rate, door-to-door transfer from Dammam/Khobar back into the Kingdom of Bahrain.
                     </p>
+                    <HeroCta />
                 </header>
                 <PagePhoto path="dammam-to-bahrain-taxi" />
                 <FareTable toBahrain current="dammam" />

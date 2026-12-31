@@ -28,7 +28,7 @@ export function Breadcrumbs({ items, locale = 'en' }: { items: BreadcrumbItem[];
     return (
         <>
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-            <nav aria-label="Breadcrumb" className="flex items-center flex-wrap gap-x-1.5 gap-y-1 text-xs text-slate-600 mb-8">
+            <nav aria-label="Breadcrumb" className="flex items-center flex-wrap gap-x-1.5 gap-y-1 text-xs text-slate-600 mb-5 lg:mb-8">
                 <Link href={home.href} className="hover:text-gold-dark transition-colors">{home.label}</Link>
                 {items.map((item, i) => (
                     <span key={i} className="flex items-center gap-1.5">

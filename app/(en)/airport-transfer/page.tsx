@@ -1,3 +1,4 @@
+import { HeroCta } from '@/components/hero-cta';
 import { HeroPhoto } from '@/components/photo';
 import { TripInfo } from '@/components/trip-info';
 import { Metadata } from 'next';
@@ -100,7 +101,7 @@ export default function AirportTransferPage() {
       <section className="relative overflow-hidden bg-ink pt-[72px] text-white">
         <HeroPhoto path="airport-transfer" />
 
-        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14 lg:py-20">
+        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8 lg:py-20">
           <h1 className="max-w-3xl text-4xl leading-[1.12] [text-wrap:balance] lg:text-5xl mb-6 font-display">
             <span className="text-gold">
               Bahrain Airport Taxi
@@ -111,11 +112,12 @@ export default function AirportTransferPage() {
           <p className="max-w-2xl text-lg text-slate-200 mb-4 leading-relaxed">
             The Bahrain Transport Group Airport Transfer service is a private, pre-booked transportation lifeline designed for travelers passing through Bahrain International Airport (BAH). We replace the unpredictability of airport taxi queues with a guaranteed, chauffeur-driven vehicle waiting for you the moment you land.
           </p>
+          <HeroCta />
           <p className="max-w-2xl text-lg text-slate-200 mb-8 leading-relaxed">
             Avoid the hassle of negotiating unmetered street cabs or waiting in long ride-hailing app queues during peak arrival times. Our drivers bypass the chaos, assisting with your heavy luggage and escorting you directly to a climate-controlled vehicle.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-start">
-            <GradientButton href={whatsappLink} variant="whatsapp" external>
+            <GradientButton href={whatsappLink} variant="whatsapp" className="hidden lg:inline-flex" external>
               Book Airport Transfer via WhatsApp
             </GradientButton>
           </div>

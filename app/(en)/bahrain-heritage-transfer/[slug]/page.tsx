@@ -1,3 +1,4 @@
+import { HeroCta } from '@/components/hero-cta';
 import { PagePhoto } from '@/components/photo';
 import { Metadata } from 'next';
 import { TripInfo } from '@/components/trip-info';
@@ -288,6 +289,7 @@ export default async function HeritageTransferPage(props: Props) {
                     <p className="max-w-2xl text-lg text-slate-200">
                         {heroSubtitle[group](venue.name)}
                     </p>
+                    <HeroCta />
                 </header>
                 <PagePhoto path={`bahrain-heritage-transfer/${params.slug}`} />
 

@@ -1,3 +1,4 @@
+import { HeroCta } from '@/components/hero-cta';
 import { PagePhoto } from '@/components/photo';
 import { Metadata } from 'next';
 import { TripInfo } from '@/components/trip-info';
@@ -67,6 +68,7 @@ export default async function GccCityTransferPage(props: Props) {
                     <p className="max-w-2xl text-lg text-slate-200">
                         Fixed-rate transfers between {location.name} and Bahrain, timed around your flight since {location.city} and Bahrain don't share a land border.
                     </p>
+                    <HeroCta />
                 </header>
                 <PagePhoto path={`gcc-city-transfer/${params.slug}`} />
 

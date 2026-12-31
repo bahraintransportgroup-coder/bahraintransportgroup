@@ -1,5 +1,6 @@
 'use client';
 
+import { HeroCta } from './hero-cta';
 import type { ReactNode } from 'react';
 import { motion } from 'framer-motion';
 import { MapPin, Compass, Lightbulb, Calendar } from 'lucide-react';
@@ -18,9 +19,9 @@ export function AttractionsContent({ photo }: { photo: ReactNode }) {
             <section className="relative overflow-hidden bg-ink pt-[72px] text-white">
                 {photo}
 
-                <div className="relative mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
+                <div className="relative mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 lg:py-20">
                     <motion.div
-                        initial={{ opacity: 0, y: 20 }}
+                        initial={false}
                         animate={{ opacity: 1, y: 0 }}
                         className="inline-flex items-center gap-2 mb-4"
                     >
@@ -31,7 +32,7 @@ export function AttractionsContent({ photo }: { photo: ReactNode }) {
                     </motion.div>
 
                     <motion.h1
-                        initial={{ opacity: 0, y: 20 }}
+                        initial={false}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ delay: 0.1 }}
                         className="mb-6 font-display text-4xl leading-[1.12] lg:text-5xl"
@@ -43,7 +44,7 @@ export function AttractionsContent({ photo }: { photo: ReactNode }) {
                         <span className="text-white">in Bahrain</span>
                     </motion.h1>
                     <motion.p
-                        initial={{ opacity: 0, y: 20 }}
+                        initial={false}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ delay: 0.2 }}
                         className="max-w-2xl text-lg text-slate-200 mb-8"
@@ -55,8 +56,9 @@ export function AttractionsContent({ photo }: { photo: ReactNode }) {
                             We&apos;ll drive you there • Available 24/7
                         </span>
                     </motion.p>
+                    <HeroCta />
                     <motion.div
-                        initial={{ opacity: 0, y: 20 }}
+                        initial={false}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ delay: 0.3 }}
                         className="flex flex-col sm:flex-row gap-4 justify-start"
@@ -67,7 +69,7 @@ export function AttractionsContent({ photo }: { photo: ReactNode }) {
                     </motion.div>
 
                     <motion.div
-                        initial={{ opacity: 0, y: 20 }}
+                        initial={false}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ delay: 0.4 }}
                         className="semantic-ai-answer bg-white backdrop-blur-sm border border-slate-200 rounded-lg p-6 mt-8 text-slate-700 leading-relaxed max-w-3xl  text-left"

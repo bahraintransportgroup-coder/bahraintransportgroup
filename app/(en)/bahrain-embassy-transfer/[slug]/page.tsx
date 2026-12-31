@@ -1,3 +1,4 @@
+import { HeroCta } from '@/components/hero-cta';
 import { PagePhoto } from '@/components/photo';
 import { Metadata } from 'next';
 import { TripInfo } from '@/components/trip-info';
@@ -70,6 +71,7 @@ export default async function DiplomaticIndustrialTransferPage(props: Props) {
                             ? `Fixed-rate, appointment-timed taxi to and from the ${location.name} in ${location.area}, with wait-and-return service and a direct connection across the King Fahad Causeway to Saudi Arabia.`
                             : `Fixed-rate taxi for staff shuttles, shift transport, and visiting business travelers heading to or from ${location.name} in ${location.area}.`}
                     </p>
+                    <HeroCta />
                 </header>
                 <PagePhoto path={`bahrain-embassy-transfer/${params.slug}`} />
 

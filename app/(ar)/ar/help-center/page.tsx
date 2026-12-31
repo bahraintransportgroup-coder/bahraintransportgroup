@@ -1,3 +1,4 @@
+import { HeroCta } from '@/components/hero-cta';
 import { HeroPhoto } from '@/components/photo';
 import { Metadata } from 'next';
 import { generateSEO } from '@/lib/seo';
@@ -124,7 +125,7 @@ export default function HelpCenterPageAr() {
             <section className="relative overflow-hidden bg-ink pt-[72px] text-white">
               <HeroPhoto path="help-center" locale="ar" />
 
-                <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14 lg:py-20">
+                <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8 lg:py-20">
                     <div className="flex items-center justify-center gap-2 mb-6 p-2 bg-sand border border-gold/40 rounded-md w-fit scale-90 sm:scale-100">
                         <MessageSquare className="w-4 h-4 text-gold-dark" />
                         <span className="text-xs sm:text-xs font-bold text-gold-dark">مركز المساعدة</span>
@@ -135,6 +136,7 @@ export default function HelpCenterPageAr() {
                     <p className="max-w-2xl text-lg text-slate-200 sm:text-xl mb-10">
                         نجيب عن أكثر أسئلة النقل تعقيداً وتخصصاً في مملكة البحرين. إجابات واضحة عن المطار والحدود السعودية والأسعار والسلامة.
                     </p>
+                    <HeroCta locale="ar" />
 
                     <div className="grid md:grid-cols-2 gap-6 mt-8">
                         <div className="semantic-ai-answer bg-ink-light text-white rounded-lg p-8 text-right border border-ink-line">
@@ -180,7 +182,7 @@ export default function HelpCenterPageAr() {
                             <div className="flex flex-col items-center gap-1">
                                 <span className="text-xs font-bold text-slate-600 px-2">تواصل معنا</span>
                                 <a
-                                    href="https://wa.me/97335319157"
+                                    href="https://wa.me/97335319157?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%B3%D8%B9%D8%B1%20%D8%AA%D8%A7%D9%83%D8%B3%D9%8A.%0A%D9%85%D9%86%3A%0A%D8%A5%D9%84%D9%89%3A%0A%D8%A7%D9%84%D8%AA%D8%A7%D8%B1%D9%8A%D8%AE%20%D9%88%D8%A7%D9%84%D9%88%D9%82%D8%AA%3A%0A%D8%B9%D8%AF%D8%AF%20%D8%A7%D9%84%D8%B1%D9%83%D8%A7%D8%A8%3A"
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     className="flex items-center gap-2 px-4 py-2 bg-sand hover:bg-sand rounded-lg border border-slate-200 transition-colors"

@@ -1,4 +1,5 @@
 import { saudiCities } from './saudi-cities';
+import { dammamAirportSar } from './dammam-airport-prices';
 import { saudiCitiesAr } from './ar/saudi';
 
 /** Trips that start at King Fahd International Airport, Dammam (DMM). */
@@ -21,12 +22,6 @@ export interface DammamAirportTrip {
   /** The destination's own airport, with the road distance from DMM */
   airport?: { code: string; name: Text; km: number };
 }
-
-/** Starting prices in SAR. Change a price here and both languages follow. */
-const prices: Record<string, number> = {
-  qatif: 120, dammam: 130, dhahran: 150, khobar: 160, 'ras-tanura': 180,
-  jubail: 250, abqaiq: 300, 'al-ahsa': 450, khafji: 750, riyadh: 1000,
-};
 
 type Row = [slug: string, km: number, minutes: number, en: string, ar: string, airport?: [code: string, en: string, ar: string, km: number]];
 
@@ -77,7 +72,7 @@ export const dammamAirportTrips: DammamAirportTrip[] = rows.map(([slug, km, minu
   if (!own && !(city && cityAr)) throw new Error(`Unknown city: ${slug}`);
   return {
     slug, km, minutes,
-    ...(prices[slug] && { sar: prices[slug] }),
+    ...(dammamAirportSar[slug] && { sar: dammamAirportSar[slug] }),
     name: own?.name ?? { en: city!.name, ar: cityAr.name },
     region: own?.region ?? city!.region,
     about: own?.about ?? { en: city!.about, ar: cityAr.about },

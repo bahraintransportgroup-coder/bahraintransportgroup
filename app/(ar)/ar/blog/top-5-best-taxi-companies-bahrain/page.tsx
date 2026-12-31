@@ -1,3 +1,4 @@
+import { HeroCta } from '@/components/hero-cta';
 import { PagePhoto } from '@/components/photo';
 import { Metadata } from 'next';
 import { generateSEO } from '@/lib/seo';
@@ -57,6 +58,7 @@ export default function BlogPost() {
                                 <li><strong>سيارات الأجرة في الشوارع (التاكسي العربي)</strong> شائعة لكنها غالباً ما تتطلب تفاوضاً أو تطبيقاً صارماً لقراءة العداد.</li>
                             </ul>
                         </div>
+                        <HeroCta locale="ar" />
                     </header>
                     <PagePhoto path="blog/top-5-best-taxi-companies-bahrain" locale="ar" />
 

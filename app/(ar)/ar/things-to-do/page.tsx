@@ -1,3 +1,4 @@
+import { HeroCta } from '@/components/hero-cta';
 import type { AttractionCategory } from '@/lib/attractions';
 import Image from 'next/image';
 import { HeroPhoto } from '@/components/photo';
@@ -191,7 +192,7 @@ export default function ThingsToDoPageAr() {
             <section className="relative overflow-hidden bg-ink pt-[72px] text-white">
               <HeroPhoto path="things-to-do" locale="ar" />
 
-                <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14 lg:py-20">
+                <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8 lg:py-20">
                     <div className="inline-flex items-center gap-2 mb-6 text-gold">
                         <Compass className="w-4 h-4 text-gold" />
                         <span className="text-sm font-medium text-gold">
@@ -214,6 +215,7 @@ export default function ThingsToDoPageAr() {
                             سنوصلك إلى هناك • متاحون على مدار الساعة
                         </span>
                     </p>
+                    <HeroCta locale="ar" />
                     <div className="flex flex-col sm:flex-row gap-4 justify-start">
                         <GradientButton href="/ar/contact" variant="primary">
                             احجز تاكسي إلى أي معلم سياحي
@@ -257,7 +259,7 @@ export default function ThingsToDoPageAr() {
                             <div className="flex flex-col items-center gap-1">
                                 <span className="text-xs font-bold text-slate-600 px-2">تواصل معنا</span>
                                 <a
-                                    href="https://wa.me/97335319157"
+                                    href="https://wa.me/97335319157?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%B3%D8%B9%D8%B1%20%D8%AA%D8%A7%D9%83%D8%B3%D9%8A.%0A%D9%85%D9%86%3A%0A%D8%A5%D9%84%D9%89%3A%0A%D8%A7%D9%84%D8%AA%D8%A7%D8%B1%D9%8A%D8%AE%20%D9%88%D8%A7%D9%84%D9%88%D9%82%D8%AA%3A%0A%D8%B9%D8%AF%D8%AF%20%D8%A7%D9%84%D8%B1%D9%83%D8%A7%D8%A8%3A"
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     className="flex items-center gap-2 px-4 py-2 bg-sand hover:bg-sand rounded-lg border border-slate-200 transition-colors"

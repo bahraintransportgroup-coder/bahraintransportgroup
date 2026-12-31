@@ -1,3 +1,4 @@
+import { HeroCta } from '@/components/hero-cta';
 import { FillPhoto, HeroPhoto } from '@/components/photo';
 import { Metadata } from 'next';
 import { generateSEO } from '@/lib/seo';
@@ -79,7 +80,7 @@ export default async function FleetPage() {
       <section className="relative overflow-hidden bg-ink pt-[72px] text-white">
         <HeroPhoto path="fleet" />
 
-        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14 lg:py-20">
+        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8 lg:py-20">
           <h1 className="max-w-3xl text-4xl leading-[1.12] [text-wrap:balance] lg:text-5xl mb-6 font-display">
             <span className="text-gold">
               Our Premium Fleet
@@ -92,6 +93,7 @@ export default async function FleetPage() {
             <br />
             <span className="text-gold">Clean • Comfortable • Reliable</span>
           </p>
+          <HeroCta />
 
           <div className="flex items-center gap-2 mb-8 p-2 bg-sand border border-slate-200 rounded-lg w-fit">
             <span className="relative flex h-2 w-2">

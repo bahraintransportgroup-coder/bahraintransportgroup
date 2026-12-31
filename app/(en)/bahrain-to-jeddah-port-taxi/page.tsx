@@ -1,3 +1,4 @@
+import { HeroCta } from '@/components/hero-cta';
 import { PagePhoto } from '@/components/photo';
 import { Metadata } from 'next';
 import { Breadcrumbs } from '@/components/breadcrumbs';
@@ -32,6 +33,7 @@ export default function CompactRoutePage() {
                     <p className="max-w-2xl text-lg text-slate-200">
                         A long-distance private charter to Jeddah Islamic Port, approximately 1,415km from Bahrain, often used for Hajj/Umrah logistics and cargo-with-passenger trips.
                     </p>
+                    <HeroCta />
                 </header>
                 <PagePhoto path="bahrain-to-jeddah-port-taxi" />
 

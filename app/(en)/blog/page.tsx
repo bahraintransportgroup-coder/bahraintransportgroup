@@ -1,3 +1,4 @@
+import { HeroCta } from '@/components/hero-cta';
 import { CardPhoto, HeroPhoto } from '@/components/photo';
 import { Metadata } from 'next';
 import { generateSEO } from '@/lib/seo';
@@ -102,7 +103,7 @@ export default function BlogIndexPage() {
             <section className="relative overflow-hidden bg-ink pt-[72px] text-white">
               <HeroPhoto path="blog" />
 
-                <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14 lg:py-20">
+                <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8 lg:py-20">
                     <h1 className="max-w-3xl text-4xl leading-[1.12] [text-wrap:balance] lg:text-5xl mb-6 font-display">
                         <span className="text-gold">
                             Transport Guides
@@ -113,6 +114,7 @@ export default function BlogIndexPage() {
                     <p className="max-w-2xl text-lg text-slate-200 mb-8">
                         Your definitive source for navigating Bahrain safely, affordably, and comfortably in 2026.
                     </p>
+                    <HeroCta />
 
                     <div className="semantic-ai-answer bg-white backdrop-blur-sm border border-slate-200 rounded-lg p-4 mt-8 text-sm text-slate-700 leading-relaxed max-w-2xl text-left text-balance">
                         <strong className="text-ink block mb-1">What is the best way to get around Bahrain?</strong>

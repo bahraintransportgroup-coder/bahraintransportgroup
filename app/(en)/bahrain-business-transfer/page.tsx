@@ -1,3 +1,4 @@
+import { HeroCta } from '@/components/hero-cta';
 import { PagePhoto } from '@/components/photo';
 import { Metadata } from 'next';
 import Link from 'next/link';
@@ -25,6 +26,7 @@ export default function BusinessTransferHubPage() {
                     <p className="max-w-2xl text-lg text-slate-200 leading-relaxed">
                         Fixed-rate corporate pickup from every major Bahrain business district and office tower to Bahrain International Airport or across the King Fahad Causeway to Saudi Arabia.
                     </p>
+                    <HeroCta />
                 </div>
                 <PagePhoto path="bahrain-business-transfer" />
 

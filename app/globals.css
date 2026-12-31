@@ -49,7 +49,7 @@ input[type="time"] {
 .page-band {
   background-color: #0c1526;
   color: #fff;
-  padding-block: 3rem;
+  padding-block: 2rem;
   box-shadow: 0 0 0 100vmax #0c1526;
   clip-path: inset(0 -100vmax);
 }

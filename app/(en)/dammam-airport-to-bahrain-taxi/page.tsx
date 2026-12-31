@@ -1,3 +1,4 @@
+import { HeroCta } from '@/components/hero-cta';
 import { PagePhoto } from '@/components/photo';
 import { FareTable } from '@/components/fare-table';
 import { Metadata } from 'next';
@@ -33,6 +34,7 @@ export default function CompactRoutePage() {
                     <p className="max-w-2xl text-lg text-slate-200">
                         Fixed-rate pickup from King Fahd International Airport (DMM) straight to your Bahrain doorstep, with flight tracking and meet-and-greet.
                     </p>
+                    <HeroCta />
                 </header>
                 <PagePhoto path="dammam-airport-to-bahrain-taxi" />
                 <FareTable toBahrain current="dammam-airport" />

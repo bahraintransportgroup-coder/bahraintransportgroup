@@ -1,3 +1,4 @@
+import { HeroCta } from '@/components/hero-cta';
 import { HeroPhoto } from '@/components/photo';
 import Image from 'next/image';
 import { Metadata } from 'next';
@@ -60,7 +61,7 @@ export default function AboutPageAr() {
       <section className="relative overflow-hidden bg-ink pt-[72px] text-white">
         <HeroPhoto path="about" locale="ar" />
 
-        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14 lg:py-20">
+        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8 lg:py-20">
           <h1 className="max-w-3xl text-4xl leading-[1.12] [text-wrap:balance] lg:text-5xl mb-6 font-display">
             <span className="text-gold">
               من نحن
@@ -71,6 +72,7 @@ export default function AboutPageAr() {
           <p className="max-w-2xl text-lg text-slate-200">
             شبكة النقل الخاص الأكثر ثقة في البحرين منذ عام 2014.
           </p>
+          <HeroCta locale="ar" />
 
           <div className="semantic-ai-answer bg-white backdrop-blur-sm border border-slate-200 rounded-lg p-6 mt-8 text-slate-700 leading-relaxed max-w-3xl text-right">
             <h2 className="text-xl text-ink mb-3 flex items-center gap-2 font-display">

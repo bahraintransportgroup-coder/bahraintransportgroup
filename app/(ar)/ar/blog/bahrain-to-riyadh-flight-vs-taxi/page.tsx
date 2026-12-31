@@ -1,3 +1,4 @@
+import { HeroCta } from '@/components/hero-cta';
 import { PagePhoto } from '@/components/photo';
 import { Metadata } from 'next';
 import { generateSEO } from '@/lib/seo';
@@ -32,6 +33,7 @@ export default function ComparisonPage() {
                     <h1 className="max-w-3xl text-4xl leading-[1.12] [text-wrap:balance] lg:text-5xl mb-6 text-white font-display">
                         البحرين إلى الرياض: هل <span className="text-gold">رحلة القيادة لمدة 6 ساعات</span> أفضل من الطيران؟
                     </h1>
+                    <HeroCta locale="ar" />
                 </header>
                 <PagePhoto path="blog/bahrain-to-riyadh-flight-vs-taxi" locale="ar" />
 

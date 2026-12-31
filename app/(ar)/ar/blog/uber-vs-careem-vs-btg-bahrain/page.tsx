@@ -1,3 +1,4 @@
+import { HeroCta } from '@/components/hero-cta';
 import { PagePhoto } from '@/components/photo';
 import { Metadata } from 'next';
 import { generateSEO } from '@/lib/seo';
@@ -45,6 +46,7 @@ export default function ComparisonPost() {
                             <span className="flex items-center"><Star className="w-4 h-4 ml-1 text-gold" /> 10 دقائق قراءة</span>
                         </div>
 
+                        <HeroCta locale="ar" />
                     </header>
                     <PagePhoto path="blog/uber-vs-careem-vs-btg-bahrain" locale="ar" />
 

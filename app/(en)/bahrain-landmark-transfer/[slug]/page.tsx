@@ -1,3 +1,4 @@
+import { HeroCta } from '@/components/hero-cta';
 import { PagePhoto } from '@/components/photo';
 import { Metadata } from 'next';
 import { TripInfo } from '@/components/trip-info';
@@ -78,6 +79,7 @@ export default async function LandmarkTransferPage(props: Props) {
                     <p className="max-w-2xl text-lg text-slate-200">
                         {landmark.description} Fixed-rate pickup and drop-off, 24/7.
                     </p>
+                    <HeroCta />
                 </header>
                 <PagePhoto path={`bahrain-landmark-transfer/${params.slug}`} />
 

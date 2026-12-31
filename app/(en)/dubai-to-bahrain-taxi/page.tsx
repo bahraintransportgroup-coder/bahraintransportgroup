@@ -1,3 +1,4 @@
+import { HeroCta } from '@/components/hero-cta';
 import { PagePhoto } from '@/components/photo';
 import { Metadata } from 'next';
 import { Breadcrumbs } from '@/components/breadcrumbs';
@@ -32,6 +33,7 @@ export default function CompactRoutePage() {
                     <p className="max-w-2xl text-lg text-slate-200">
                         A pickup waiting for you at Dubai International Airport (DXB), plus a fixed-rate transfer on to your destination in Bahrain.
                     </p>
+                    <HeroCta />
                 </header>
                 <PagePhoto path="dubai-to-bahrain-taxi" />
 

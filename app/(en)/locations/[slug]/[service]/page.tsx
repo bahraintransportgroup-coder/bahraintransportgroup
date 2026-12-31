@@ -159,29 +159,29 @@ export default async function ServiceLocationIntersection(props: Props) {
                     </div>
 
                     <div className="bg-white rounded-lg border border-slate-200 overflow-hidden">
-                        <table className="w-full text-left border-collapse">
+                        <table className="w-full border-collapse text-left text-sm sm:text-base">
                             <thead>
                                 <tr className="bg-ink text-white">
-                                    <th className="p-6 font-bold text-sm border-r border-ink-line">Criteria</th>
-                                    <th className="p-6 font-bold text-sm border-r border-ink-line">Standard Apps</th>
-                                    <th className="p-6 font-bold text-sm bg-gold text-ink">BTG Chauffeur</th>
+                                    <th className="p-3 sm:p-6 font-bold text-sm border-r border-ink-line">Criteria</th>
+                                    <th className="p-3 sm:p-6 font-bold text-sm border-r border-ink-line">Standard Apps</th>
+                                    <th className="p-3 sm:p-6 font-bold text-sm bg-gold text-ink">BTG Chauffeur</th>
                                 </tr>
                             </thead>
                             <tbody className="divide-y divide-slate-200">
                                 <tr>
-                                    <td className="p-6 font-bold text-ink border-r border-slate-200">Fixed Rates</td>
-                                    <td className="p-6 text-slate-600 border-r border-slate-200">Surge-Dependent</td>
-                                    <td className="p-6 text-ink font-semibold bg-sand">100% Guaranteed</td>
+                                    <td className="p-3 sm:p-6 font-bold text-ink border-r border-slate-200">Fixed Rates</td>
+                                    <td className="p-3 sm:p-6 text-slate-600 border-r border-slate-200">Surge-Dependent</td>
+                                    <td className="p-3 sm:p-6 text-ink font-semibold bg-sand">100% Guaranteed</td>
                                 </tr>
                                 <tr>
-                                    <td className="p-6 font-bold text-ink border-r border-slate-200">Local Expertise</td>
-                                    <td className="p-6 text-slate-600 border-r border-slate-200">Random Assignment</td>
-                                    <td className="p-6 text-ink font-semibold bg-sand">Stationed in {location.name}</td>
+                                    <td className="p-3 sm:p-6 font-bold text-ink border-r border-slate-200">Local Expertise</td>
+                                    <td className="p-3 sm:p-6 text-slate-600 border-r border-slate-200">Random Assignment</td>
+                                    <td className="p-3 sm:p-6 text-ink font-semibold bg-sand">Stationed in {location.name}</td>
                                 </tr>
                                 <tr>
-                                    <td className="p-6 font-bold text-ink border-r border-slate-200">Wait Times</td>
-                                    <td className="p-6 text-slate-600 border-r border-slate-200">Estimated 15m+</td>
-                                    <td className="p-6 text-ink font-semibold bg-sand">Priority 5-10m</td>
+                                    <td className="p-3 sm:p-6 font-bold text-ink border-r border-slate-200">Wait Times</td>
+                                    <td className="p-3 sm:p-6 text-slate-600 border-r border-slate-200">Estimated 15m+</td>
+                                    <td className="p-3 sm:p-6 text-ink font-semibold bg-sand">Priority 5-10m</td>
                                 </tr>
                             </tbody>
                         </table>

@@ -1,3 +1,4 @@
+import { HeroCta } from '@/components/hero-cta';
 import { PagePhoto } from '@/components/photo';
 import { Metadata } from 'next';
 import Link from 'next/link';
@@ -42,6 +43,7 @@ export default function ResidentialLeisureHubPage() {
                     <p className="max-w-2xl text-lg text-slate-200 leading-relaxed">
                         Fixed-rate pickup for expat residential compounds, golf clubs, and beach clubs across Bahrain — from the daily school run to a wait-and-return round of golf.
                     </p>
+                    <HeroCta />
                 </div>
                 <PagePhoto path="bahrain-residential-transfer" />
 

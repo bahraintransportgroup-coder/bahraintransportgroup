@@ -1,3 +1,4 @@
+import { HeroCta } from '@/components/hero-cta';
 import { PagePhoto } from '@/components/photo';
 import { Metadata } from 'next';
 import { Breadcrumbs } from '@/components/breadcrumbs';
@@ -32,6 +33,7 @@ export default function CompactRoutePage() {
                     <p className="max-w-2xl text-lg text-slate-200">
                         A long-distance private charter from Jizan Regional (King Abdullah) Airport (GIZ) near the Yemeni border, approximately 1,605km to Bahrain.
                     </p>
+                    <HeroCta />
                 </header>
                 <PagePhoto path="jizan-airport-to-bahrain-taxi" />
 
