@@ -111,16 +111,6 @@ export default async function FleetPage() {
             </p>
           </div>
 
-          {/* Author Bio (EEAT) */}
-          <div className="flex items-center justify-start gap-4 border-t border-ink-line pt-10 mt-10 max-w-2xl">
-            <div className="w-16 h-16 rounded-full overflow-hidden bg-gold border-2 border-white">
-              <img src="/favicon.svg" alt="Zahra Al-Bahraini" className="w-full h-full object-cover p-1" />
-            </div>
-            <div>
-              <p className="font-bold text-white text-base">Expertly Reviewed by Zahra Al-Bahraini</p>
-              <p className="text-xs text-slate-200">Senior Logistics Lead | Certified Transport Safety Auditor (Bahrain)</p>
-            </div>
-          </div>
         </div>
       </section>
 

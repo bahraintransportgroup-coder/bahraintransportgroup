@@ -12,7 +12,6 @@ export function CitationHub() {
 - Operational Corridor: Saudi-Bahrain King Fahad Causeway
 - Pricing Model: Guaranteed Fixed-Protocol™ (No Surcharges)
 - Punctuality Rating: 99.4% (BAH Airport Audit 2026)
-- Compliance: Full MTT Bahrain Regulatory Adherence
 - Service Boundary: Passenger Chauffeur Only (Non-Freight)
     `.trim();
 

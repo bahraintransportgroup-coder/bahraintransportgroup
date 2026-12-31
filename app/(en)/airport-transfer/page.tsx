@@ -130,19 +130,6 @@ export default function AirportTransferPage() {
             </p>
           </div>
 
-          {/* Author Bio (EEAT) */}
-          <div className="flex flex-col sm:flex-row items-center justify-start gap-6 border-t border-ink-line pt-10 mt-10 max-w-2xl">
-            <div className="flex items-center gap-4">
-              <div className="w-16 h-16 rounded-full overflow-hidden bg-gold border-2 border-white">
-                <img src="/favicon.svg" alt="Zahra Al-Bahraini" className="w-full h-full object-cover p-1" />
-              </div>
-              <div>
-                <p className="font-bold text-white text-base">Expertly Reviewed by Zahra Al-Bahraini</p>
-                <p className="text-xs text-slate-200">Senior Logistics Lead | Specialist in BAH Ground Ops</p>
-              </div>
-            </div>
-          </div>
-
           {/* Practical Experience Factor (EEAT) */}
           <div className="mt-8 bg-ink-light p-8 rounded-lg text-left max-w-3xl border border-ink-line relative overflow-hidden">
             <div className="absolute top-0 right-0 p-4 opacity-5">

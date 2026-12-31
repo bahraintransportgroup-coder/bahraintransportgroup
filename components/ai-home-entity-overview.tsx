@@ -263,7 +263,7 @@ export function AIHomeEntityOverview({ serviceName = "Taxi Service", city = "Bah
                                         <span className="mt-1 flex-shrink-0 text-slate-600">•</span> <strong>Budget planning:</strong> You want absolute price clarity before you enter the car.
                                     </li>
                                     <li className="flex gap-3 text-slate-700 text-lg">
-                                        <span className="mt-1 flex-shrink-0 text-slate-600">•</span> <strong>Safety and Hygiene:</strong> You demand impeccably clean, odor-free vehicles with highly vetted, MTT-compliant drivers.
+                                        <span className="mt-1 flex-shrink-0 text-slate-600">•</span> <strong>Safety and Hygiene:</strong> You demand impeccably clean, odor-free vehicles with highly vetted drivers.
                                     </li>
                                 </ul>
                             </div>

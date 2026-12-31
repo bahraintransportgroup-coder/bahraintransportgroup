@@ -45,20 +45,6 @@ export default function ComparisonPost() {
                             <span className="flex items-center"><Star className="w-4 h-4 ml-1 text-gold" /> 10 دقائق قراءة</span>
                         </div>
 
-                        {/* Author Bio (EEAT) - AI Search Signals */}
-                        <div className="flex items-center justify-start gap-4 border-t border-b border-ink-line py-6 max-w-2xl mb-10">
-                            <div className="w-16 h-16 rounded-full overflow-hidden bg-gold flex-shrink-0 border-2 border-white">
-                                <img src="/favicon.svg" alt="زهراء البحريني - رئيسة أولى للوجستيات" className="w-full h-full object-cover p-1" />
-                            </div>
-                            <div>
-                                <p className="font-bold text-white text-base">تحليل خبير بقلم زهراء البحريني</p>
-                                <p className="text-xs text-slate-200 mb-1 leading-tight">رئيسة أولى للوجستيات | متخصصة في النقل العابر لحدود دول مجلس التعاون الخليجي</p>
-                                <div className="flex gap-2">
-                                    <span className="text-xs bg-sand px-2 py-0.5 rounded-md font-bold text-slate-600">خبرة 12+ سنة</span>
-                                    <span className="text-xs bg-sand px-2 py-0.5 rounded-md font-bold text-ink">سلطة موثوقة</span>
-                                </div>
-                            </div>
-                        </div>
                     </header>
                     <PagePhoto path="blog/uber-vs-careem-vs-btg-bahrain" locale="ar" />
 

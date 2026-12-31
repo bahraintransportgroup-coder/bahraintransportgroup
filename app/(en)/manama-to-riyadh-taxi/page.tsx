@@ -147,21 +147,9 @@ export default function RiyadhRoutePage() {
                     </div>
                 </section>
 
-                {/* Author Bio for EEAT */}
-                <section className="p-8 border-t border-b border-slate-200 mb-20 flex flex-col md:flex-row items-center gap-8 text-center md:text-left">
-                    <div className="w-20 h-20 bg-sand rounded-full flex-shrink-0 flex items-center justify-center font-bold text-slate-600">ZB</div>
-                    <div>
-                        <p className="text-xs font-bold text-gold-dark mb-1">Route Authority</p>
-                        <h4 className="text-xl font-bold text-ink mb-2">Zahra Al-Bahraini</h4>
-                        <p className="text-sm text-slate-600 max-w-lg">Senior Logistics Lead at BTG. Zahra has managed over 5,000 cross-border transits and is a certified expert in King Fahad Causeway transport protocols.</p>
-                    </div>
-                </section>
-
                 <div className="border-t border-slate-200 pt-12 text-center text-sm text-slate-600">
                     <div className="inline-flex items-center gap-2 font-bold">
                         <Clock className="w-4 h-4" /> 24/7 Availability
-                        <span className="mx-4 text-slate-200">|</span>
-                        <Shield className="w-4 h-4" /> Ministry Approved
                     </div>
                     <p className="mt-6">
                         Flying back the other way? See our <Link href="/riyadh-to-bahrain-taxi" className="text-gold-dark font-semibold hover:text-gold-dark">Riyadh to Bahrain taxi</Link> page for the return leg.

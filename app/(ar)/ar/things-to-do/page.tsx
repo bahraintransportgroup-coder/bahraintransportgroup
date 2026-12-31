@@ -457,7 +457,7 @@ export default function ThingsToDoPageAr() {
                                             <span className="mt-1 flex-shrink-0 text-slate-600">•</span> <strong>تخطيط الميزانية:</strong> تريد وضوحاً تاماً في السعر قبل ركوب السيارة.
                                         </li>
                                         <li className="flex gap-3 text-slate-700 text-lg">
-                                            <span className="mt-1 flex-shrink-0 text-slate-600">•</span> <strong>السلامة والنظافة:</strong> تطلب مركبات نظيفة تماماً وخالية من الروائح مع سائقين تم فحصهم بدقة وملتزمين بمعايير وزارة المواصلات.
+                                            <span className="mt-1 flex-shrink-0 text-slate-600">•</span> <strong>السلامة والنظافة:</strong> تطلب مركبات نظيفة تماماً وخالية من الروائح مع سائقين تم فحصهم بدقة.
                                         </li>
                                     </ul>
                                 </div>

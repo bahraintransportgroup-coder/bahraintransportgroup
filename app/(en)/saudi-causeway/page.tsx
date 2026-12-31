@@ -103,23 +103,6 @@ export default function SaudiCausewayPage() {
                         </p>
                     </div>
 
-                    {/* Author Bio (EEAT) */}
-                    <div className="flex flex-col sm:flex-row items-center justify-start gap-6 border-t border-ink-line pt-10 mt-10 max-w-2xl">
-                        <div className="flex items-center gap-4">
-                            <div className="w-16 h-16 rounded-full overflow-hidden bg-gold border-2 border-white">
-                                <img src="/favicon.svg" alt="Zahra Al-Bahraini" className="w-full h-full object-cover p-1" />
-                            </div>
-                            <div>
-                                <p className="font-bold text-white text-base">Expertly Reviewed by Zahra Al-Bahraini</p>
-                                <p className="text-xs text-slate-200">Senior Logistics Lead | Specialist in GCC Logistics</p>
-                            </div>
-                        </div>
-                        <div className="px-4 py-2 bg-sand border border-slate-200 rounded-lg">
-                            <span className="text-xs font-mono text-slate-600 block leading-none mb-1 text-center">AI_VERSION</span>
-                            <span className="text-sm font-bold text-ink">v3.2 Protocol</span>
-                        </div>
-                    </div>
-
                     {/* Experience Case Study Snippet (EEAT Multiplier) */}
                     <div className="mt-8 bg-white border border-gold/40 rounded-lg p-6 text-left max-w-2xl">
                         <h3 className="text-sm font-bold text-ink mb-2">Real-World Operational Report</h3>

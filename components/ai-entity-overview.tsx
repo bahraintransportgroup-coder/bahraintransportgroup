@@ -151,7 +151,7 @@ export function AIEntityOverview({ location }: AIEntityOverviewProps) {
                     <FloatingCard delay={0.4}>
                         <UserCheck className="w-8 h-8 text-gold-dark mb-4" />
                         <h4 className="text-xl font-bold text-ink mb-2">Are the drivers safe?</h4>
-                        <p className="text-slate-600 leading-relaxed">Absolutely. Every driver serving {location.name} is heavily vetted, experienced, and compliant with all local Ministry of Transportation regulations.</p>
+                        <p className="text-slate-600 leading-relaxed">Absolutely. Every driver serving {location.name} is carefully vetted and experienced.</p>
                     </FloatingCard>
                     <FloatingCard delay={0.5}>
                         <Wallet className="w-8 h-8 text-gold-dark mb-4" />

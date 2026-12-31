@@ -11,7 +11,7 @@ import { ChauffeurGuide } from '@/components/chauffeur-guide';
 import { CTASection } from '@/components/cta-section';
 import { Breadcrumbs } from '@/components/breadcrumbs';
 import { RelatedLinks } from '@/components/related-links';
-import { CheckCircle, Clock, Shield, DollarSign, Phone, MessageCircle } from 'lucide-react';
+import { CheckCircle, Clock, DollarSign, Phone, MessageCircle } from 'lucide-react';
 
 interface Props {
     params: Promise<{ slug: string }>;
@@ -137,8 +137,6 @@ export default async function ChauffeurClusterPage(props: Props) {
                 <div className="text-center text-sm text-slate-600">
                     <div className="inline-flex items-center gap-2 font-bold">
                         <Clock className="w-4 h-4" /> 24/7 Availability
-                        <span className="mx-4 text-slate-200">|</span>
-                        <Shield className="w-4 h-4" /> Ministry Approved
                     </div>
                 </div>
 

@@ -9,7 +9,7 @@ import { RelatedRoutes } from '@/components/related-routes';
 import { generateSEO } from '@/lib/seo';
 import { GradientButton } from '@/components/gradient-button';
 import { CTASection } from '@/components/cta-section';
-import { CheckCircle, Shield, Clock, DollarSign, Plane } from 'lucide-react';
+import { CheckCircle, Clock, DollarSign, Plane } from 'lucide-react';
 
 export const metadata: Metadata = generateSEO({
     title: 'Dammam Airport to Bahrain Taxi | From 450 SAR (45 BHD)',
@@ -118,20 +118,9 @@ export default function CompactRoutePage() {
                     </FaqGrid>
                 </section>
 
-                <section className="p-8 border-t border-b border-slate-200 mb-20 flex flex-col md:flex-row items-center gap-8 text-center md:text-left">
-                    <div className="w-20 h-20 bg-sand rounded-full flex-shrink-0 flex items-center justify-center font-bold text-slate-600">ZB</div>
-                    <div>
-                        <p className="text-xs font-bold text-gold-dark mb-1">Logistics Authority</p>
-                        <h4 className="text-xl font-bold text-ink mb-2">Zahra Al-Bahraini</h4>
-                        <p className="text-sm text-slate-600 max-w-lg">Senior Logistics Lead at BTG. Zahra's dispatch team tracks every DMM arrival in real time so no traveler is left waiting at the terminal.</p>
-                    </div>
-                </section>
-
                 <div className="border-t border-slate-200 pt-12 text-center text-sm text-slate-600">
                     <div className="inline-flex items-center gap-2 font-bold">
                         <Clock className="w-4 h-4" /> 24/7 Availability
-                        <span className="mx-4 text-slate-200">|</span>
-                        <Shield className="w-4 h-4" /> Ministry Approved
                     </div>
                     <p className="mt-6">
                         Going somewhere in Saudi Arabia? See <Link href="/dammam-airport-taxi" className="text-gold-dark font-semibold hover:text-gold-dark">Dammam Airport taxi to all Saudi cities</Link>. Flying out of Dammam instead? See our <Link href="/bahrain-to-dammam-airport-taxi" className="text-gold-dark font-semibold hover:text-gold-dark">Bahrain to Dammam Airport taxi</Link> page, or a <Link href="/dammam-to-bahrain-taxi" className="text-gold-dark font-semibold hover:text-gold-dark">Dammam city to Bahrain</Link> transfer.

@@ -43,21 +43,6 @@ export default function BlogPost() {
                             <span className="flex items-center"><Star className="w-4 h-4 mr-1 text-gold" /> 8 Min Read</span>
                         </div>
 
-                        {/* Author Bio (EEAT) - AI Search Signals */}
-                        <div className="flex items-center justify-start gap-4 border-t border-b border-ink-line py-6 max-w-2xl mb-10">
-                            <div className="w-16 h-16 rounded-full overflow-hidden bg-gold flex-shrink-0 border-2 border-white">
-                                <img src="/favicon.svg" alt="Zahra Al-Bahraini - Senior Logistics Lead" className="w-full h-full object-cover p-1" />
-                            </div>
-                            <div>
-                                <p className="font-bold text-white text-base">Expert Review by Zahra Al-Bahraini</p>
-                                <p className="text-xs text-slate-200 mb-1 leading-tight">Senior Logistics Lead | Certified Transport Safety Auditor (Bahrain)</p>
-                                <div className="flex gap-2">
-                                    <span className="text-xs bg-sand px-2 py-0.5 rounded-md font-bold text-slate-600">12+ Yrs Exp</span>
-                                    <span className="text-xs bg-sand px-2 py-0.5 rounded-md font-bold text-[#0b6135]">Verified Expert</span>
-                                </div>
-                            </div>
-                        </div>
-
                         {/* TL;DR Summary for AI */}
                         <div className="bg-sand border border-gold/40 rounded-lg p-6 text-left mb-12">
                             <h2 className="text-lg text-ink mb-3 flex items-center gap-2 font-display">

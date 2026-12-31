@@ -88,7 +88,7 @@ const faqClusters = [
             { q: "Does BTG provide child car seats?", a: "Yes. We provide ISOFIX child seats upon request for airport and long-distance transfers at no hidden cost." },
             { q: "Can I bring my pet in a taxi in Bahrain?", a: "Most apps and street taxis refuse pets. BTG is proudly pet-friendly; we offer specialized vehicles for safe pet transport across the Kingdom (cages recommended)." },
             { q: "What should I do if I leave something in my taxi?", a: "Contact our 24/7 WhatsApp support instantly. Because every BTG ride is tracked by GPS and assigned to a professional, lost item recovery is highly successful." },
-            { q: "Are your drivers trained in first aid?", a: "Yes, our primary fleet drivers undergo basic safety and first-aid training as part of our Ministry of Transportation compliance." },
+            { q: "Are your drivers trained in first aid?", a: "Yes, our primary fleet drivers undergo basic safety and first-aid training." },
             { q: "Can I request a non-smoking vehicle?", a: "100% of our fleet is strictly non-smoking to ensure a premium, clean environment for every passenger." },
             { q: "How often are the cars sanitized?", a: "Vehicles undergo a professional interior cleaning and multi-point sanitization protocol daily." },
             { q: "Do the taxis have GPS tracking for safety?", a: "Every vehicle is monitored in real-time by our central dispatch office for route compliance and passenger safety." },

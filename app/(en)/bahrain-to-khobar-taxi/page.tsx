@@ -99,8 +99,6 @@ export default function KhobarRoutePage() {
                 <div className="border-t border-slate-200 pt-12 text-center text-sm text-slate-600">
                     <div className="inline-flex items-center gap-2 font-bold">
                         <Clock className="w-4 h-4" /> 24/7 Availability
-                        <span className="mx-4 text-slate-200">|</span>
-                        <Shield className="w-4 h-4" /> Ministry Approved
                     </div>
                     <p className="mt-6">
                         Traveling the other way? See our <Link href="/khobar-to-bahrain-taxi" className="text-gold-dark font-semibold hover:text-gold-dark">Khobar to Bahrain taxi</Link> page.

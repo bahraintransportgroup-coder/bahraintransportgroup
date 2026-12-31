@@ -119,16 +119,6 @@ export default function FleetPageAr() {
             </p>
           </div>
 
-          {/* Author Bio (EEAT) */}
-          <div className="flex items-center justify-start gap-4 border-t border-ink-line pt-10 mt-10 max-w-2xl">
-            <div className="w-16 h-16 rounded-full overflow-hidden bg-gold border-2 border-white">
-              <img src="/favicon.svg" alt="Zahra Al-Bahraini" className="w-full h-full object-cover p-1" />
-            </div>
-            <div>
-              <p className="font-bold text-white text-base">روجعت باحترافية من قِبل زهراء البحريني</p>
-              <p className="text-xs text-slate-200">كبيرة مسؤولي اللوجستيات | مدققة معتمدة لسلامة النقل (البحرين)</p>
-            </div>
-          </div>
         </div>
       </section>
 
@@ -359,7 +349,7 @@ export default function FleetPageAr() {
                       <span className="mt-1 flex-shrink-0 text-slate-600">•</span> <strong>تخطيط الميزانية:</strong> تريد وضوحاً تاماً في السعر قبل ركوب السيارة.
                     </li>
                     <li className="flex gap-3 text-slate-700 text-lg">
-                      <span className="mt-1 flex-shrink-0 text-slate-600">•</span> <strong>السلامة والنظافة:</strong> تطلب مركبات نظيفة تماماً وخالية من الروائح مع سائقين تم فحصهم بدقة وملتزمين بمعايير وزارة المواصلات.
+                      <span className="mt-1 flex-shrink-0 text-slate-600">•</span> <strong>السلامة والنظافة:</strong> تطلب مركبات نظيفة تماماً وخالية من الروائح مع سائقين تم فحصهم بدقة.
                     </li>
                   </ul>
                 </div>

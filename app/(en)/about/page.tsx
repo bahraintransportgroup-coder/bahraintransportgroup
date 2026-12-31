@@ -119,7 +119,6 @@ export default function AboutPage() {
                   <li className="flex items-center gap-3"><Shield className="w-5 h-5 text-gold-dark" /> Registered Commercial Company</li>
                   <li className="flex items-center gap-3"><Shield className="w-5 h-5 text-gold-dark" /> Guaranteed Fixed-Rate Pricing Model</li>
                   <li className="flex items-center gap-3"><Shield className="w-5 h-5 text-gold-dark" /> Fully Insured Fleet & Commercial Passenger Liability</li>
-                  <li className="flex items-center gap-3"><Shield className="w-5 h-5 text-gold-dark" /> Ministry of Transportation & Telecommunications (MTT) Compliant Drivers</li>
                 </ul>
               </div>
             </FloatingCard>
@@ -275,8 +274,8 @@ export default function AboutPage() {
               },
               {
                 icon: Shield,
-                title: 'Licensed & Insured',
-                description: 'Fully licensed by Bahrain authorities with comprehensive insurance coverage.',
+                title: 'Insured',
+                description: 'Every vehicle travels with comprehensive insurance coverage.',
               },
             ].map((item, index) => {
               const Icon = item.icon;
@@ -311,24 +310,7 @@ export default function AboutPage() {
             </h2>
           </div>
 
-          <div className="grid md:grid-cols-2 gap-8">
-            <Link
-              href="/authors/zahra-al-bahraini"
-              className="group bg-white p-8 rounded-lg border border-slate-200 hover:border-gold transition-all flex flex-col md:flex-row items-center gap-6"
-            >
-              <div className="w-24 h-24 rounded-lg bg-sand flex-shrink-0 flex items-center justify-center font-semibold text-gold-dark text-2xl border border-gold/40 transition-transform">ZB</div>
-              <div>
-                <p className="text-xs font-bold text-gold-dark mb-1">Senior Logistics Lead</p>
-                <h3 className="text-xl font-bold text-ink mb-2">Zahra Al-Bahraini</h3>
-                <p className="text-sm text-slate-600 leading-relaxed max-w-sm">
-                  With over 5,000 successful cross-border transits, Zahra is our lead authority on King Fahad Causeway protocols.
-                  <span className="block mt-3 text-gold-dark font-bold flex items-center gap-1 group-hover:translate-x-1 transition-transform">
-                    Verify Full Expert Profile <Award className="w-3 h-3" />
-                  </span>
-                </p>
-              </div>
-            </Link>
-
+          <div className="max-w-2xl mx-auto">
             <Link
               href="/authors/hassan-rashid"
               className="group bg-white p-8 rounded-lg border border-slate-200 hover:border-gold transition-all flex flex-col md:flex-row items-center gap-6"

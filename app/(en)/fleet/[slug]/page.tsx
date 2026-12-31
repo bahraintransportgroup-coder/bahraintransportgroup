@@ -8,7 +8,7 @@ import { GradientButton } from '@/components/gradient-button';
 import { CTASection } from '@/components/cta-section';
 import { Breadcrumbs } from '@/components/breadcrumbs';
 import { RelatedLinks } from '@/components/related-links';
-import { Users, Briefcase, CheckCircle, Clock, Shield, DollarSign, Phone, MessageCircle, Car } from 'lucide-react';
+import { Users, Briefcase, CheckCircle, Clock, DollarSign, Phone, MessageCircle, Car } from 'lucide-react';
 
 interface Props {
     params: Promise<{ slug: string }>;
@@ -138,8 +138,6 @@ export default async function FleetVehiclePage(props: Props) {
                 <div className="text-center text-sm text-slate-600">
                     <div className="inline-flex items-center gap-2 font-bold">
                         <Clock className="w-4 h-4" /> 24/7 Availability
-                        <span className="mx-4 text-slate-200">|</span>
-                        <Shield className="w-4 h-4" /> Ministry Approved
                     </div>
                 </div>
 

@@ -8,7 +8,7 @@ import { RelatedRoutes } from '@/components/related-routes';
 import { generateSEO } from '@/lib/seo';
 import { GradientButton } from '@/components/gradient-button';
 import { CTASection } from '@/components/cta-section';
-import { CheckCircle, Shield, Clock, DollarSign, Plane, Info, Users } from 'lucide-react';
+import { CheckCircle, Clock, DollarSign, Plane, Info, Users } from 'lucide-react';
 
 export const metadata: Metadata = generateSEO({
     title: 'Bahrain to Makkah Umrah Taxi | Chauffeur Service for Pilgrims',
@@ -135,8 +135,6 @@ export default function CompactRoutePage() {
                 <div className="border-t border-slate-200 pt-12 text-center text-sm text-slate-600">
                     <div className="inline-flex items-center gap-2 font-bold">
                         <Clock className="w-4 h-4" /> 24/7 Availability
-                        <span className="mx-4 text-slate-200">|</span>
-                        <Shield className="w-4 h-4" /> Ministry Approved
                     </div>
                     <p className="mt-6">
                         Returning after Umrah? See our <Link href="/makkah-to-bahrain-taxi" className="text-gold-dark font-semibold hover:text-gold-dark">Makkah to Bahrain</Link> page, or flying via <Link href="/bahrain-to-jeddah-airport-taxi" className="text-gold-dark font-semibold hover:text-gold-dark">Jeddah Airport</Link>?

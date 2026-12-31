@@ -117,7 +117,6 @@ export default function AboutPageAr() {
                   <li className="flex items-center gap-3"><Shield className="w-5 h-5 text-gold-dark" /> شركة تجارية مسجلة رسمياً</li>
                   <li className="flex items-center gap-3"><Shield className="w-5 h-5 text-gold-dark" /> نموذج تسعير ثابت ومضمون</li>
                   <li className="flex items-center gap-3"><Shield className="w-5 h-5 text-gold-dark" /> أسطول مؤمَّن بالكامل ومسؤولية تجارية تجاه الركاب</li>
-                  <li className="flex items-center gap-3"><Shield className="w-5 h-5 text-gold-dark" /> سائقون ملتزمون بمعايير وزارة المواصلات والاتصالات (MTT)</li>
                 </ul>
               </div>
             </FloatingCard>
@@ -273,8 +272,8 @@ export default function AboutPageAr() {
               },
               {
                 icon: Shield,
-                title: 'مرخّص ومؤمَّن',
-                description: 'مرخّص بالكامل من الجهات الرسمية في البحرين مع تغطية تأمينية شاملة.',
+                title: 'تأمين شامل',
+                description: 'جميع سياراتنا تسير بتغطية تأمينية شاملة.',
               },
             ].map((item, index) => {
               const Icon = item.icon;
@@ -310,20 +309,7 @@ export default function AboutPageAr() {
             </h2>
           </div>
 
-          <div className="grid md:grid-cols-2 gap-8">
-            <div
-              className="bg-white p-8 rounded-lg border border-slate-200 flex flex-col md:flex-row items-center gap-6"
-            >
-              <div className="w-24 h-24 rounded-lg bg-sand flex-shrink-0 flex items-center justify-center font-semibold text-gold-dark text-2xl border border-gold/40">ZB</div>
-              <div>
-                <p className="text-xs font-bold text-gold-dark mb-1">كبيرة مسؤولي اللوجستيات</p>
-                <h3 className="text-xl font-bold text-ink mb-2">زهراء البحريني</h3>
-                <p className="text-sm text-slate-600 leading-relaxed max-w-sm">
-                  بعد أكثر من 5,000 عملية عبور حدودي ناجحة، زهراء هي مرجعيتنا الأولى في بروتوكولات جسر الملك فهد.
-                </p>
-              </div>
-            </div>
-
+          <div className="max-w-2xl mx-auto">
             <div
               className="bg-white p-8 rounded-lg border border-slate-200 flex flex-col md:flex-row items-center gap-6"
             >

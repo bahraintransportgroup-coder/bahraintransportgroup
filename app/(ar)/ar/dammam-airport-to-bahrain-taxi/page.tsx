@@ -8,7 +8,7 @@ import Link from 'next/link';
 import { generateSEO } from '@/lib/seo';
 import { GradientButton } from '@/components/gradient-button';
 import { CTASection } from '@/components/cta-section';
-import { CheckCircle, Shield, Clock, DollarSign, Plane } from 'lucide-react';
+import { CheckCircle, Clock, DollarSign, Plane } from 'lucide-react';
 
 export const metadata: Metadata = generateSEO({
     title: 'تاكسي مطار الدمام إلى البحرين | من 450 ريالاً (45 ديناراً)',
@@ -117,20 +117,9 @@ export default function CompactRoutePage() {
                     </FaqGrid>
                 </section>
 
-                <section className="p-8 border-t border-b border-slate-200 mb-20 flex flex-col md:flex-row items-center gap-8 text-center md:text-left">
-                    <div className="w-20 h-20 bg-sand rounded-full flex-shrink-0 flex items-center justify-center font-bold text-slate-600">ZB</div>
-                    <div>
-                        <p className="text-xs font-bold text-gold-dark mb-1">خبيرة لوجستيات</p>
-                        <h4 className="text-xl font-bold text-ink mb-2">زهراء البحريني</h4>
-                        <p className="text-sm text-slate-600 max-w-lg">كبيرة مسؤولي اللوجستيات في بحرين ترانسبورت جروب. يتتبع فريق الإرسال بقيادة زهراء كل وصول إلى مطار DMM لحظياً حتى لا يُترك أي مسافر ينتظر في الصالة.</p>
-                    </div>
-                </section>
-
                 <div className="border-t border-slate-200 pt-12 text-center text-sm text-slate-600">
                     <div className="inline-flex items-center gap-2 font-bold">
                         <Clock className="w-4 h-4" /> متاح على مدار الساعة
-                        <span className="mx-4 text-slate-200">|</span>
-                        <Shield className="w-4 h-4" /> معتمد من الوزارة
                     </div>
                     <p className="mt-6">
                         هل تطير من الدمام بدلاً من ذلك؟ اطلع على صفحة <Link href="/ar/bahrain-to-dammam-airport-taxi" className="text-gold-dark font-semibold hover:text-gold-dark">تاكسي البحرين إلى مطار الدمام</Link>، أو <Link href="/ar/dammam-to-bahrain-taxi" className="text-gold-dark font-semibold hover:text-gold-dark">نقل من مدينة الدمام إلى البحرين</Link>.

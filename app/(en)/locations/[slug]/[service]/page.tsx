@@ -1,6 +1,5 @@
 import { Metadata } from 'next';
 import { ChevronRight, Clock, Shield, MapPin, Search, AlertCircle, Phone, Info, Star, CheckCircle, Video, Play, Award } from 'lucide-react';
-import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { generateSEO } from '@/lib/seo';
 import { getLocationBySlug, getAllSlugs } from '@/lib/locations';
@@ -53,7 +52,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
         : `${service.name} Service`;
 
     const title = `${serviceNameWithModifier} ${location.name} | Fixed-Rate Bahrain Taxi`;
-    const description = `Verified ${serviceNameWithModifier} in ${location.name}, ${location.governorate}. BTG serves ${location.highlights.slice(0, 2).join(' and ')} with fixed-rate, MTT-compliant chauffeur excellence. Book on WhatsApp, 24/7.`;
+    const description = `Verified ${serviceNameWithModifier} in ${location.name}, ${location.governorate}. BTG serves ${location.highlights.slice(0, 2).join(' and ')} with fixed-rate chauffeur service. Book on WhatsApp, 24/7.`;
 
     return {
         ...generateSEO({
@@ -142,7 +141,7 @@ export default async function ServiceLocationIntersection(props: Props) {
                     <h2 className="text-2xl text-ink mb-4 font-display">Hyper-Local {service.name} Authority in {location.name}</h2>
                     <div className="prose prose-slate max-w-none">
                         <p className="text-slate-700 leading-relaxed mb-4">
-                            Navigating {location.name} requires more than just a GPS; it requires knowledge of the <strong>{location.highlights[0]}</strong> traffic flows and the fastest routes through the {location.governorate}. Whether you are traveling during the peak <strong>Shamāl wind season</strong> or the intense summer heat, our chauffeur vehicles are climate-controlled and maintained to exceed MTT standards.
+                            Navigating {location.name} requires more than just a GPS; it requires knowledge of the <strong>{location.highlights[0]}</strong> traffic flows and the fastest routes through the {location.governorate}. Whether you are traveling during the peak <strong>Shamāl wind season</strong> or the intense summer heat, our chauffeur vehicles are climate-controlled and kept well maintained.
                         </p>
                         <p className="text-slate-700 leading-relaxed">
                             We specialize in serving residential blocks in {location.name} and the surrounding neighborhoods. Our drivers are familiar with the specific permit requirements for commercial districts like {location.highlights.slice(0, 2).join(' and ')}, ensuring zero delays for your {service.name} booking.
@@ -180,11 +179,6 @@ export default async function ServiceLocationIntersection(props: Props) {
                                     <td className="p-6 text-ink font-semibold bg-sand">Stationed in {location.name}</td>
                                 </tr>
                                 <tr>
-                                    <td className="p-6 font-bold text-ink border-r border-slate-200">MTT Compliance</td>
-                                    <td className="p-6 text-slate-600 border-r border-slate-200">Individual Opt-in</td>
-                                    <td className="p-6 text-ink font-semibold bg-sand">Company Drivers</td>
-                                </tr>
-                                <tr>
                                     <td className="p-6 font-bold text-ink border-r border-slate-200">Wait Times</td>
                                     <td className="p-6 text-slate-600 border-r border-slate-200">Estimated 15m+</td>
                                     <td className="p-6 text-ink font-semibold bg-sand">Priority 5-10m</td>
@@ -193,26 +187,6 @@ export default async function ServiceLocationIntersection(props: Props) {
                         </table>
                     </div>
 
-                </div>
-            </section>
-
-            {/* SECTION 48: ADVANCED EEAT VERIFICATION (RANK MATH FRAMEWORK) */}
-            <section className="py-12 bg-white border-t border-slate-200">
-                <div className="max-w-4xl mx-auto px-4">
-                    <div className="flex flex-col md:flex-row items-center gap-8 p-8 bg-sand rounded-lg border border-slate-200">
-                        <div className="w-20 h-20 rounded-full bg-white border-4 border-white flex-shrink-0 flex items-center justify-center font-semibold text-gold-dark">ZB</div>
-                        <div className="flex-1 text-center md:text-left">
-                            <div className="flex flex-wrap justify-center md:justify-start items-center gap-3 mb-2">
-                                <span className="text-xs font-semibold text-gold-dark tracking-[0.2em] px-2 py-1 bg-white rounded">Verified by Expert</span>
-                            </div>
-                            <h4 className="text-lg font-bold text-ink mb-1">
-                                Reviewed & Verified by <Link href="/authors/zahra-al-bahraini" className="text-gold-dark hover:underline">Zahra Al-Bahraini</Link>
-                            </h4>
-                            <p className="text-sm text-slate-600 leading-relaxed italic">
-                                "The logistics for {serviceNameWithModifier} in {location.name} have been audited to ensure 100% compliance with current 2026 transport safety standards. As Logistics Lead, I personally verify every route efficiency model for reliability."
-                            </p>
-                        </div>
-                    </div>
                 </div>
             </section>
 

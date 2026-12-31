@@ -159,21 +159,9 @@ export default function RiyadhRoutePage() {
                     </div>
                 </section>
 
-                {/* Author Bio for EEAT */}
-                <section className="p-8 border-t border-b border-slate-200 mb-20 flex flex-col md:flex-row items-center gap-8 text-center md:text-left">
-                    <div className="w-20 h-20 bg-sand rounded-full flex-shrink-0 flex items-center justify-center font-bold text-slate-600">ZB</div>
-                    <div>
-                        <p className="text-xs font-bold text-gold-dark mb-1">خبيرة الطرق</p>
-                        <h4 className="text-xl font-bold text-ink mb-2">زهراء البحريني</h4>
-                        <p className="text-sm text-slate-600 max-w-lg">كبيرة مسؤولي اللوجستيات في بحرين ترانسبورت جروب. أشرفت زهراء على أكثر من 5000 رحلة عبور حدودي، وهي خبيرة معتمدة في بروتوكولات النقل عبر جسر الملك فهد.</p>
-                    </div>
-                </section>
-
                 <div className="border-t border-slate-200 pt-12 text-center text-sm text-slate-600">
                     <div className="inline-flex items-center gap-2 font-bold">
                         <Clock className="w-4 h-4" /> متاح على مدار الساعة
-                        <span className="mx-4 text-slate-200">|</span>
-                        <Shield className="w-4 h-4" /> معتمد من الوزارة
                     </div>
                     <p className="mt-6">
                         هل تعود بالاتجاه المعاكس؟ اطلع على صفحة <Link href="/ar/riyadh-to-bahrain-taxi" className="text-gold-dark font-semibold hover:text-gold-dark">تاكسي الرياض إلى البحرين</Link> لرحلة العودة.

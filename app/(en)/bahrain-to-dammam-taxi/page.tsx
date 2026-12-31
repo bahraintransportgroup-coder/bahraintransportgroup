@@ -9,7 +9,7 @@ import { RelatedRoutes } from '@/components/related-routes';
 import { generateSEO } from '@/lib/seo';
 import { GradientButton } from '@/components/gradient-button';
 import { CTASection } from '@/components/cta-section';
-import { Shield, Clock } from 'lucide-react';
+import { Clock } from 'lucide-react';
 
 export const metadata: Metadata = generateSEO({
     title: 'Bahrain to Dammam Taxi Service | From 35 BHD, Toll Included',
@@ -105,21 +105,9 @@ export default function CompactRoutePage() {
                     </FaqGrid>
                 </section>
 
-                {/* Author Bio for EEAT */}
-                <section className="p-8 border-t border-b border-slate-200 mb-20 flex flex-col md:flex-row items-center gap-8 text-center md:text-left">
-                    <div className="w-20 h-20 bg-sand rounded-full flex-shrink-0 flex items-center justify-center font-bold text-slate-600">ZB</div>
-                    <div>
-                        <p className="text-xs font-bold text-gold-dark mb-1">Logistics Authority</p>
-                        <h4 className="text-xl font-bold text-ink mb-2">Zahra Al-Bahraini</h4>
-                        <p className="text-sm text-slate-600 max-w-lg">Senior Logistics Lead at BTG. With a decade of experience in cross-border transport, Zahra ensures every chauffeur follows the same-car rule.</p>
-                    </div>
-                </section>
-
                 <div className="border-t border-slate-200 pt-12 text-center text-sm text-slate-600">
                     <div className="inline-flex items-center gap-2 font-bold">
                         <Clock className="w-4 h-4" /> 24/7 Availability
-                        <span className="mx-4 text-slate-200">|</span>
-                        <Shield className="w-4 h-4" /> Ministry Approved
                     </div>
                     <p className="mt-6">
                         Traveling the other way? See our <Link href="/dammam-to-bahrain-taxi" className="text-gold-dark font-semibold hover:text-gold-dark">Dammam to Bahrain taxi</Link> page, or book a direct <Link href="/bahrain-to-dammam-airport-taxi" className="text-gold-dark font-semibold hover:text-gold-dark">Bahrain to Dammam Airport (DMM) transfer</Link>. Staying at a specific hotel? See our <Link href="/dammam-hotel-transfer" className="text-gold-dark font-semibold hover:text-gold-dark">Dammam hotel transfer directory</Link>.

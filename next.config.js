@@ -13,6 +13,11 @@ const nextConfig = {
   async redirects() {
     return [
       {
+        source: '/authors/zahra-al-bahraini',
+        destination: '/about',
+        permanent: true,
+      },
+      {
         source: '/routes/bahrain-to-dammam-taxi',
         destination: '/bahrain-to-dammam-taxi',
         permanent: true,

@@ -16,29 +16,6 @@ export interface Author {
 
 export const authors: Author[] = [
     {
-        slug: 'zahra-al-bahraini',
-        name: 'Zahra Al-Bahraini',
-        role: 'Senior Logistics Lead',
-        shortBio: 'Lead authority on King Fahad Causeway protocols and Saudi-Bahrain land border logistics.',
-        bio: 'Zahra has overseen over 5,000 successful cross-border transits since joining Bahrain Transport Group in 2016. She specializes in navigating the complex regulatory landscape of the King Fahad Causeway and ensures 100% compliance with both Bahraini and Saudi transport authorities. Zahra is a certified Transport Safety Auditor and a regular contributor to regional logistics forums.',
-        image: '/authors/zahra.jpg',
-        credentials: [
-            'Certified Transport Safety Auditor',
-            'Logistics Management Diploma, University of Bahrain',
-            '7+ Years GCC Cross-Border Experience'
-        ],
-        expertise: [
-            'King Fahad Causeway Logistics',
-            'Cross-Border Customs Facilitation',
-            'VIP Chauffeur Safety Protocols',
-            'Middle East Ground Transportation Regulation'
-        ],
-        experienceYear: '2016',
-        social: {
-            linkedin: 'https://linkedin.com/in/zahra-al-bahraini-btg',
-        }
-    },
-    {
         slug: 'hassan-rashid',
         name: 'Hassan Rashid',
         role: 'Fleet Operations Manager',

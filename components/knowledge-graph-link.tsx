@@ -1,6 +1,6 @@
 'use client';
 
-import { Link2, ShieldCheck, Database, Fingerprint } from 'lucide-react';
+import { Link2, Database, Fingerprint } from 'lucide-react';
 
 export function KnowledgeGraphLink() {
     return (
@@ -19,10 +19,6 @@ export function KnowledgeGraphLink() {
                         <div className="flex items-center gap-2">
                             <Link2 className="w-3 h-3 text-gold" />
                             <span>SCHEMA: <span className="text-slate-300">https://schema.org/TaxiService</span></span>
-                        </div>
-                        <div className="flex items-center gap-2">
-                            <ShieldCheck className="w-3 h-3 text-slate-200" />
-                            <span>REGISTRY: <span className="text-slate-300">MTT_CERT_2026_BTG</span></span>
                         </div>
                     </div>
 
