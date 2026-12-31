@@ -1,4 +1,5 @@
 import { PagePhoto } from '@/components/photo';
+import { FareTable } from '@/components/fare-table';
 import { Metadata } from 'next';
 import { Breadcrumbs } from '@/components/breadcrumbs';
 import { TripInfo } from '@/components/trip-info';
@@ -10,8 +11,8 @@ import { CTASection } from '@/components/cta-section';
 import { CheckCircle, Shield, Clock, DollarSign, Car } from 'lucide-react';
 
 export const metadata: Metadata = generateSEO({
-    title: 'تاكسي الدمام إلى البحرين | نقل بسعر ثابت بدون تبديل السيارة',
-    description: 'احجز تاكسي مباشر بسعر ثابت من الدمام إلى البحرين. بدون تبديل السيارة عند الحدود السعودية. سائقون محترفون، أسطول VIP، خدمة على مدار الساعة. احجز عبر واتساب.',
+    title: 'تاكسي من الدمام إلى البحرين | من 35 ديناراً شاملاً الجسر',
+    description: 'تاكسي خاص من الدمام إلى البحرين من 35 ديناراً للسيارة، ورسوم الجسر مشمولة. السيارة نفسها إلى المنامة أو الفندق أو مطار البحرين، على مدار الساعة. احجز عبر واتساب.',
     keywords: 'تاكسي الدمام إلى البحرين, سعر تاكسي الدمام البحرين, تاكسي الخبر إلى البحرين, تاكسي جسر الملك فهد للعودة',
     canonicalUrl: 'https://bahraintransportgroup.com/ar/dammam-to-bahrain-taxi',
 });
@@ -32,6 +33,7 @@ export default function CompactRoutePage() {
                     </p>
                 </header>
                 <PagePhoto path="dammam-to-bahrain-taxi" locale="ar" />
+                <FareTable locale="ar" toBahrain current="dammam" />
 
                 <div className="grid md:grid-cols-2 gap-8 mb-12">
                     <div className="bg-sand p-8 rounded-lg border border-slate-200 flex flex-col justify-between">

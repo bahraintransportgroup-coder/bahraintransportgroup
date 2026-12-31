@@ -6,8 +6,8 @@ import { TransferPage } from '@/components/transfer-page';
 const fare = getFare('kuwait');
 
 export const metadata: Metadata = generateSEO({
-  title: 'Kuwait to Bahrain Taxi by Road | Door to Door',
-  description: 'Private taxi from Kuwait to Bahrain by road. About 480 km through Saudi Arabia, from your door to Manama or Bahrain Airport. Get a fixed price on WhatsApp.',
+  title: `Kuwait to Bahrain Taxi by Road | From ${fare} BHD`,
+  description: `Private taxi from Kuwait to Bahrain by road from ${fare} BHD per car, one way. About 480 km through Saudi Arabia, from your door to Manama or Bahrain Airport. Book on WhatsApp.`,
   keywords: 'kuwait to bahrain taxi, kuwait to bahrain by road, kuwait to manama taxi',
   canonicalUrl: 'https://bahraintransportgroup.com/kuwait-to-bahrain-taxi',
 });
@@ -18,10 +18,10 @@ export default function KuwaitToBahrainPage() {
       path="kuwait-to-bahrain-taxi"
       breadcrumbs={[{ label: 'Gulf cities', href: '/gcc-city-transfer' }, { label: 'Kuwait to Bahrain' }]}
       title="Kuwait to Bahrain taxi by road"
-      intro="A private car from your address in Kuwait to Manama, any hotel in Bahrain or Bahrain Airport. One price for the whole car, agreed before you travel."
+      intro={`A private car from your address in Kuwait to Manama, any hotel in Bahrain or Bahrain Airport. Prices start from ${fare} BHD one way, for the whole car.`}
       defaultPickup="Kuwait City"
       facts={[
-        { label: 'Price', value: 'Fixed per car, on WhatsApp' },
+        { label: 'Price, one way', value: `From ${fare} BHD per car` },
         { label: 'Distance', value: 'About 480 km' },
         { label: 'Driving time', value: 'About 5 to 5.5 hours, plus the borders' },
         { label: 'Notice needed', value: '24 to 48 hours' },
@@ -47,7 +47,7 @@ export default function KuwaitToBahrainPage() {
         },
       ]}
       faqs={[
-        { question: 'How much is a taxi from Kuwait to Bahrain?', answer: 'It depends on the car, the number of passengers and your pickup address. Send your trip on WhatsApp and we reply with one price for the whole car.' },
+        { question: 'How much is a taxi from Kuwait to Bahrain?', answer: `From ${fare} BHD one way for the whole car. The price depends on the car, the number of passengers and public holidays. We confirm it on WhatsApp before you travel.` },
         { question: 'Can I go from Kuwait to Bahrain by road?', answer: 'Yes. The road goes through Saudi Arabia and is about 480 km. You cross the King Fahd Causeway and the Khafji and Nuwaiseeb border.' },
         { question: 'How long does the drive take?', answer: 'About 5 to 5.5 hours of driving. Passport control and customs at the two crossings add to that, and queues are longer at weekends and on holidays.' },
         { question: 'Do I need a Saudi visa?', answer: 'Most travelers who are not GCC citizens do, even when they only pass through. Check the rules for your nationality on the official Saudi visa website before you book.' },

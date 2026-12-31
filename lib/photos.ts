@@ -267,6 +267,11 @@ function keyFor(path: string): PhotoKey {
 
   const [section, slug = ''] = path.split('/');
   if (section === 'saudi-city-transfer' || section === 'saudi-to-bahrain-taxi') return saudiCities[slug] ?? 'causeway';
+  if (section === 'dammam-airport-taxi') {
+    if (!slug) return 'dammam-airport';
+    const own: Record<string, PhotoKey> = { dammam: 'dammam', khobar: 'khobar-tower', riyadh: 'riyadh', makkah: 'makkah' };
+    return own[slug] ?? saudiCities[slug];
+  }
   if (section === 'gcc-city-transfer') return gulfCities.find(([part]) => slug.includes(part))![1];
   if (section === 'saudi-golden-triangle-transfer') {
     const city = goldenTriangleCity.get(slug);

@@ -1,4 +1,5 @@
 import { PagePhoto } from '@/components/photo';
+import { FareTable } from '@/components/fare-table';
 import { Metadata } from 'next';
 import { Breadcrumbs } from '@/components/breadcrumbs';
 import { TripInfo } from '@/components/trip-info';
@@ -11,8 +12,8 @@ import { CTASection } from '@/components/cta-section';
 import { CheckCircle, Shield, Clock, DollarSign, Plane } from 'lucide-react';
 
 export const metadata: Metadata = generateSEO({
-    title: 'Dammam Airport to Bahrain Taxi | King Fahd International (DMM) Pickup',
-    description: 'Book a direct, fixed-rate taxi from King Fahd International Airport (DMM) in Dammam to Bahrain. Flight tracking, meet-and-greet, no car switch, 24/7 dispatch.',
+    title: 'Dammam Airport to Bahrain Taxi (DMM) | From 45 BHD',
+    description: 'Private taxi from Dammam Airport (DMM) to Bahrain from 45 BHD per car, causeway toll included. Meet your driver in arrivals, 24/7. Book on WhatsApp.',
     keywords: 'dammam airport to bahrain taxi, dmm airport pickup to bahrain, king fahd international airport transfer to bahrain, dammam airport taxi price',
     canonicalUrl: 'https://bahraintransportgroup.com/dammam-airport-to-bahrain-taxi',
 });
@@ -34,6 +35,7 @@ export default function CompactRoutePage() {
                     </p>
                 </header>
                 <PagePhoto path="dammam-airport-to-bahrain-taxi" />
+                <FareTable toBahrain current="dammam-airport" />
 
                 <div className="grid md:grid-cols-2 gap-8 mb-12">
                     <div className="bg-sand p-8 rounded-lg border border-slate-200 flex flex-col justify-between">
@@ -132,7 +134,7 @@ export default function CompactRoutePage() {
                         <Shield className="w-4 h-4" /> Ministry Approved
                     </div>
                     <p className="mt-6">
-                        Flying out of Dammam instead? See our <Link href="/bahrain-to-dammam-airport-taxi" className="text-gold-dark font-semibold hover:text-gold-dark">Bahrain to Dammam Airport taxi</Link> page, or a <Link href="/dammam-to-bahrain-taxi" className="text-gold-dark font-semibold hover:text-gold-dark">Dammam city to Bahrain</Link> transfer.
+                        Going somewhere in Saudi Arabia? See <Link href="/dammam-airport-taxi" className="text-gold-dark font-semibold hover:text-gold-dark">Dammam Airport taxi to all Saudi cities</Link>. Flying out of Dammam instead? See our <Link href="/bahrain-to-dammam-airport-taxi" className="text-gold-dark font-semibold hover:text-gold-dark">Bahrain to Dammam Airport taxi</Link> page, or a <Link href="/dammam-to-bahrain-taxi" className="text-gold-dark font-semibold hover:text-gold-dark">Dammam city to Bahrain</Link> transfer.
                     </p>
                 </div>
 

@@ -15,6 +15,7 @@ import { getAllSaudiCitySlugs } from '@/lib/saudi-cities';
 import { getAllFleetVehicleSlugs } from '@/lib/fleet';
 import { getAllClusterSlugs } from '@/lib/chauffeur-clusters';
 import { getAllGccCityLocationSlugs } from '@/lib/gcc-cities';
+import { dammamAirportTrips } from '@/lib/dammam-airport';
 import { arabicDataPaths } from '@/lib/ar/pages';
 
 // Date of the last site-wide content change (schema, booking terms and guides).
@@ -54,6 +55,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
         '/riyadh-to-bahrain-taxi',
         '/bahrain-to-dammam-airport-taxi',
         '/dammam-airport-to-bahrain-taxi',
+        '/dammam-airport-taxi',
+        ...dammamAirportTrips.map(({ slug }) => `/dammam-airport-taxi/${slug}`),
         '/fare-calculator',
         '/corporate-travel',
         '/student-transport',

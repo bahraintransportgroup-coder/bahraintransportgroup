@@ -45,6 +45,7 @@ const routeLinks = [
 ];
 const directoryLinks = [
   { name: 'All Saudi Arabia Airports', href: '/saudi-arabia-airports' },
+  { name: 'Dammam Airport to Saudi Cities', href: '/dammam-airport-taxi' },
   { name: 'All Doha, Dubai & Abu Dhabi', href: '/gcc-city-transfer' },
   { name: 'Bahrain to Saudi Cities', href: '/saudi-city-transfer' },
   { name: 'Saudi Cities to Bahrain', href: '/saudi-to-bahrain-taxi' },
@@ -105,6 +106,7 @@ const routeLinksAr = [
 ];
 const directoryLinksAr = [
   { name: 'مطارات السعودية', href: '/ar/saudi-arabia-airports' },
+  { name: 'مطار الدمام إلى مدن السعودية', href: '/ar/dammam-airport-taxi' },
   { name: 'مطارات البحرين', href: '/ar/airports' },
   { name: 'الدوحة ودبي وأبوظبي', href: '/ar/gcc-city-transfer' },
   { name: 'البحرين إلى مدن السعودية', href: '/ar/saudi-city-transfer' },

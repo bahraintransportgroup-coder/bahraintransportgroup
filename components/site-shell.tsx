@@ -6,6 +6,7 @@ import { SiteStructuredData } from '@/components/structured-data';
 import { Toaster } from 'sonner';
 
 import { WhatsAppButton } from '@/components/whatsapp-button';
+import { SitePrices } from '@/components/site-prices';
 import { InternalLinks } from '@/components/internal-links';
 import { CookieConsent } from '@/components/cookie-consent';
 
@@ -30,6 +31,7 @@ export function SiteShell({ locale, children }: { locale: 'en' | 'ar'; children:
         <main id="main-content-area" className="min-h-screen">
           {children}
         </main>
+        <SitePrices locale={locale} />
         <InternalLinks locale={locale} />
         <div id="site-footer-container">
           <Footer locale={locale} />

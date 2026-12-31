@@ -30,6 +30,7 @@ import { fleetAr } from './fleet';
 import { clustersAr, clusterCategoriesAr } from './chauffeur';
 import { saudiCitiesAr, saudiAirportsAr } from './saudi';
 import { getFare } from '@/lib/fares';
+import { dammamAirportPath, dammamAirportTrips, nearbyTrips, tripTime, type DammamAirportTrip } from '@/lib/dammam-airport';
 
 type TransferProps = Omit<ComponentProps<typeof TransferPage>, 'locale' | 'path'>;
 type DirectoryProps = Omit<ComponentProps<typeof DirectoryPage>, 'locale' | 'path'>;
@@ -547,7 +548,7 @@ for (const city of saudiCities) {
     },
   });
 
-  transfer(`saudi-to-bahrain-taxi/${city.slug}`, `تاكسي من ${t.name} إلى البحرين`, `سيارة خاصة من ${t.name} إلى مطار البحرين أو فنادق المنامة أو أي عنوان في البحرين. ${distance} في سيارة واحدة، ورسوم الجسر مشمولة.`, {
+  transfer(`saudi-to-bahrain-taxi/${city.slug}`, `تاكسي من ${t.name} إلى البحرين${fare ? ` | من ${fare} ديناراً` : ''}`, `سيارة خاصة من ${t.name} إلى مطار البحرين أو فنادق المنامة أو أي عنوان في البحرين. ${distance} في سيارة واحدة، ورسوم الجسر مشمولة.`, {
     breadcrumbs: [{ label: 'من السعودية إلى البحرين', href: '/ar/saudi-to-bahrain-taxi' }, { label: t.name }],
     title: `من ${t.name} إلى البحرين بالتاكسي`,
     intro: `سيارة خاصة من باب منزلك في ${t.name} إلى مطار البحرين الدولي أو فندقك أو أي عنوان في البحرين، دون تغيير السيارة عند الحدود.`,
@@ -807,6 +808,67 @@ transfer('makkah-to-bahrain-taxi', 'تاكسي من مكة المكرمة إلى
   related: { heading: 'رحلات ذات صلة', links: [{ href: '/ar/bahrain-to-makkah-umrah-taxi', label: 'من البحرين إلى مكة المكرمة' }, { href: '/ar/saudi-to-bahrain-taxi/jeddah', label: 'من جدة إلى البحرين' }, { href: '/ar/saudi-to-bahrain-taxi/taif', label: 'من الطائف إلى البحرين' }, { href: '/ar/saudi-to-bahrain-taxi', label: 'كل المدن إلى البحرين' }] },
 });
 
+/* ---------- Dammam Airport to Saudi cities ---------- */
+
+for (const t of dammamAirportTrips) {
+  const name = t.name.ar;
+  const isLong = t.km > LONG_DISTANCE_KM;
+  const distance = `نحو ${num(t.km)} كم`;
+  const time = tripTime(t.minutes, 'ar');
+  transfer(`${dammamAirportPath}/${t.slug}`, `تاكسي من مطار الدمام إلى ${name} (DMM)`, `سيارة خاصة من مطار الدمام (DMM) إلى ${name}. ${distance}، ${time}. يستقبلك السائق في صالة الوصول، واحصل على سعر واحد ثابت عبر واتساب.`, {
+    breadcrumbs: [{ label: 'تاكسي مطار الدمام', href: `/ar/${dammamAirportPath}` }, { label: name }],
+    title: `من مطار الدمام إلى ${name} بالتاكسي`,
+    intro: `سيارة خاصة من مطار الملك فهد الدولي (DMM) إلى أي عنوان في ${name}. يستقبلك السائق في صالة الوصول ويتابع رحلتك إذا تأخرت.`,
+    defaultPickup: 'مطار الدمام (DMM)',
+    defaultDropoff: name,
+    crossBorder: false,
+    facts: [
+      { label: 'المسافة من المطار', value: distance },
+      { label: 'وقت القيادة', value: time },
+      t.airport ? { label: 'مطار المدينة', value: t.airport.code } : { label: 'المنطقة', value: ar(t.region) },
+      { label: 'موعد الحجز', value: isLong ? 'قبل 48 إلى 72 ساعة' : 'قبل يوم على الأقل' },
+    ],
+    sections: [
+      { heading: `الطريق إلى ${name}`, text: t.road.ar },
+      { heading: `عن ${name}`, text: t.about.ar },
+      ...(t.airport ? [{ heading: `من مطار الدمام إلى ${t.airport.name.ar}`, text: `نوصلك أيضاً إلى ${t.airport.name.ar} (${t.airport.code})، على بعد نحو ${num(t.airport.km)} كم من مطار الدمام بالطريق. إذا كانت لديك رحلة أخرى فأرسل رقمي الرحلتين لنتأكد من أن الوقت كافٍ.` }] : []),
+      isLong
+        ? { heading: 'بالسيارة أم بالطائرة؟', text: 'لشخص أو شخصين، تكون الرحلة الداخلية من الدمام أسرع عادة. وتناسب السيارة العائلات والمجموعات ومن لديه أمتعة كثيرة أو أكثر من محطة. نتفق معك على الاستراحات والمبيت قبل الحجز.' }
+        : { heading: 'العودة إلى المطار', text: `نستقبلك أيضاً من ${name} لرحلة العودة. أرسل رقم الرحلة ونقترح موعداً يراعي الزحام وإجراءات السفر.` },
+    ],
+    faqs: [
+      faq(`كم تبعد ${name} عن مطار الدمام؟`, `${distance} بالطريق من صالة المطار، وتستغرق القيادة ${time}${isLong ? ' دون احتساب الاستراحات' : ' في الحركة العادية'}.`),
+      priceFaq(`من مطار الدمام إلى ${name}`),
+      faq('أين أقابل السائق؟', 'في صالة الوصول بمطار الملك فهد الدولي ومعه لوحة باسمك. الانتظار مجاني لمدة 45 دقيقة من هبوط الطائرة.'),
+    ],
+    related: {
+      heading: 'رحلات أخرى من مطار الدمام',
+      links: [
+        ...nearbyTrips(t).map((n) => ({ href: `/ar/${dammamAirportPath}/${n.slug}`, label: `من مطار الدمام إلى ${n.name.ar}` })),
+        { href: '/ar/dammam-airport-to-bahrain-taxi', label: 'من مطار الدمام إلى البحرين' },
+        { href: `/ar/${dammamAirportPath}`, label: 'كل المدن من مطار الدمام' },
+      ],
+    },
+  });
+}
+
+const fromDammamAirport = (list: DammamAirportTrip[]) =>
+  list.map((t) => ({ href: `/ar/${dammamAirportPath}/${t.slug}`, name: `من مطار الدمام إلى ${t.name.ar}`, detail: `نحو ${num(t.km)} كم، ${tripTime(t.minutes, 'ar')}` }));
+directory(dammamAirportPath, 'تاكسي مطار الدمام (DMM) إلى مدن السعودية والبحرين', 'سيارة خاصة من مطار الدمام (DMM) إلى الخبر والجبيل والأحساء والرياض والبحرين وبقية مدن السعودية. اعرف المسافة ووقت القيادة واحجز عبر واتساب.', {
+  title: 'تاكسي من مطار الدمام إلى جميع مدن السعودية',
+  intro: 'يستقبلك السائق في صالة الوصول بمطار الملك فهد الدولي (DMM) ويوصلك إلى باب وجهتك. اختر المدينة لترى المسافة والطريق وأقرب مطار.',
+  note: 'المسافات بالطريق من صالة المطار وتقريبية. مدينتك غير موجودة؟ راسلنا على واتساب.',
+  groups: [
+    { heading: 'المنطقة الشرقية', items: fromDammamAirport(dammamAirportTrips.filter((t) => t.region === 'Eastern Province')) },
+    { heading: 'البحرين', items: [
+      { href: '/ar/dammam-airport-to-bahrain-taxi', name: 'من مطار الدمام إلى البحرين', detail: `من ${getFare('dammam-airport')} ديناراً للسيارة، عبر جسر الملك فهد` },
+      { href: '/ar/bahrain-to-dammam-airport-taxi', name: 'من البحرين إلى مطار الدمام', detail: `من ${getFare('dammam-airport')} ديناراً للسيارة` },
+    ] },
+    { heading: 'الرياض والقصيم', items: fromDammamAirport(dammamAirportTrips.filter((t) => /Riyadh|Qassim/.test(t.region))) },
+    { heading: 'رحلات طويلة', items: fromDammamAirport(dammamAirportTrips.filter((t) => t.region !== 'Eastern Province' && !/Riyadh|Qassim/.test(t.region))) },
+  ],
+});
+
 /* ---------- Gulf cities ---------- */
 
 const gulf = [
@@ -845,19 +907,19 @@ for (const c of gulf) {
     const target = out ? c.country : 'البحرين';
     transfer(
       out ? `bahrain-to-${c.slug}-taxi` : `${c.slug}-to-bahrain-taxi`,
-      out ? `تاكسي ${trip} براً | من ${fare} ديناراً` : `تاكسي ${trip} براً | من الباب إلى الباب`,
+      out ? `تاكسي ${trip} براً | من ${fare} ديناراً` : `تاكسي ${trip} براً | من ${fare} ديناراً`,
       out
         ? `سيارة خاصة ${trip} بالطريق البري من ${fare} ديناراً للسيارة، ذهاب فقط. نحو ${r.km} كم عبر السعودية، على مدار الساعة. احجز عبر واتساب.`
-        : `سيارة خاصة ${trip} بالطريق البري. نحو ${r.km} كم عبر السعودية، من عنوانك إلى المنامة أو مطار البحرين. احصل على سعر ثابت عبر واتساب.`,
+        : `سيارة خاصة ${trip} بالطريق البري من ${fare} ديناراً للسيارة، ذهاب فقط. نحو ${r.km} كم عبر السعودية، من عنوانك إلى المنامة أو مطار البحرين. احجز عبر واتساب.`,
       {
         breadcrumbs: [...crumbs, { label: trip }],
         title: `تاكسي ${trip} بالطريق البري`,
         intro: out
           ? `يبدأ سعر السيارة الخاصة ${trip} من ${fare} ديناراً للسيارة كاملة، ذهاب فقط. نستقبلك من فندقك أو منزلك أو مطار البحرين ونوصلك إلى عنوانك في ${c.country}.`
-          : `سيارة خاصة من عنوانك في ${c.country} إلى المنامة أو أي فندق في البحرين أو مطار البحرين. سعر واحد للسيارة كاملة، متفق عليه قبل السفر.`,
+          : `سيارة خاصة من عنوانك في ${c.country} إلى المنامة أو أي فندق في البحرين أو مطار البحرين. يبدأ السعر من ${fare} ديناراً للسيارة كاملة، ذهاب فقط.`,
         ...(out ? { defaultDropoff: c.name } : { defaultPickup: c.name }),
         facts: [
-          out ? { label: 'السعر، ذهاب فقط', value: `من ${fare} ديناراً للسيارة` } : { label: 'السعر', value: 'ثابت للسيارة، عبر واتساب' },
+          { label: 'السعر، ذهاب فقط', value: `من ${fare} ديناراً للسيارة` },
           { label: 'المسافة', value: `نحو ${r.km} كم` },
           { label: 'وقت القيادة', value: `${r.time}، بالإضافة إلى الحدود` },
           { label: 'موعد الحجز', value: 'قبل 24 إلى 48 ساعة' },
@@ -869,7 +931,7 @@ for (const c of gulf) {
           { heading: 'بالسيارة أم بالطائرة؟', text: `الطائرة أسرع لشخص أو شخصين مع حقائب خفيفة. والسيارة أنسب للعائلات والمجموعات والأمتعة الكثيرة. وإذا فضلت الطيران، نرتب لك السيارة إلى المطار وسيارة تستقبلك عند الوصول، في مطار البحرين و${c.airport}.`, link: airportLink },
         ],
         faqs: [
-          out ? priceFaq(trip, false, fare) : priceFaq(trip),
+          priceFaq(trip, false, fare),
           faq(`هل يمكن السفر ${trip} براً؟`, `نعم. يمر الطريق عبر السعودية ويبلغ نحو ${r.km} كم. تعبر جسر الملك فهد ثم منفذ ${r.border}، أو بالعكس في رحلة العودة.`),
           faq('كم تستغرق الرحلة؟', `${r.time} من القيادة. وتضيف الجوازات والجمارك في المنفذين وقتاً إضافياً، ويزداد الانتظار في نهاية الأسبوع والعطلات.`),
           faq('هل أحتاج إلى تأشيرة سعودية؟', 'يحتاج إليها معظم المسافرين من غير مواطني دول مجلس التعاون، حتى عند المرور فقط. راجع شروط جنسيتك في موقع التأشيرات السعودي الرسمي قبل الحجز.'),

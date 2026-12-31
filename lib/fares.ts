@@ -2,13 +2,13 @@ export interface Fare {
   id: string;
   en: string;
   ar: string;
-  /** Starting price in BHD, one way, per car */
+  /** Starting price in BHD, one way, per car. The same in both directions */
   bhd: number;
   /** Page for this route. The Arabic page has the same path under /ar */
   href?: string;
 }
 
-/** Starting prices for trips out of Bahrain. Change a price here and every page follows. */
+/** Starting prices for trips between Bahrain and its neighbours. Change a price here and every page follows. */
 export const fares: Fare[] = [
   { id: 'causeway', en: 'King Fahd Causeway', ar: 'جسر الملك فهد', bhd: 25, href: '/saudi-causeway' },
   { id: 'khobar', en: 'Al Khobar', ar: 'الخبر', bhd: 30, href: '/bahrain-to-khobar-taxi' },

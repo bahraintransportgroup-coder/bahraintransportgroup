@@ -1,4 +1,5 @@
 import { PagePhoto } from '@/components/photo';
+import { FareTable } from '@/components/fare-table';
 import { Metadata } from 'next';
 import { Breadcrumbs } from '@/components/breadcrumbs';
 import { TripInfo } from '@/components/trip-info';
@@ -11,8 +12,8 @@ import { CTASection } from '@/components/cta-section';
 import { CheckCircle, Shield, Clock, DollarSign, Car } from 'lucide-react';
 
 export const metadata: Metadata = generateSEO({
-    title: 'Dammam to Bahrain Taxi Service | Fixed Rate No-Switch Transfer',
-    description: 'Book a direct, fixed-rate taxi from Dammam to Bahrain. No car switch at the Saudi border. Professional chauffeurs, VIP fleet, 24/7 service. Book on WhatsApp.',
+    title: 'Dammam to Bahrain Taxi | From 35 BHD, Toll Included',
+    description: 'Private taxi from Dammam to Bahrain from 35 BHD per car, causeway toll included. Same car to Manama, your hotel or Bahrain Airport, 24/7. Book on WhatsApp.',
     keywords: 'taxi dammam to bahrain, dammam to bahrain taxi price, khobar to bahrain taxi, king fahad causeway taxi return',
     canonicalUrl: 'https://bahraintransportgroup.com/dammam-to-bahrain-taxi',
 });
@@ -33,6 +34,7 @@ export default function CompactRoutePage() {
                     </p>
                 </header>
                 <PagePhoto path="dammam-to-bahrain-taxi" />
+                <FareTable toBahrain current="dammam" />
 
                 <div className="grid md:grid-cols-2 gap-8 mb-12">
                     <div className="bg-sand p-8 rounded-lg border border-slate-200 flex flex-col justify-between">
