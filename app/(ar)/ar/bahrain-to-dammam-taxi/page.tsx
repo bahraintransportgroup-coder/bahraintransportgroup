@@ -1,4 +1,5 @@
 import { PagePhoto } from '@/components/photo';
+import { FareTable } from '@/components/fare-table';
 import { Metadata } from 'next';
 import { Breadcrumbs } from '@/components/breadcrumbs';
 import { TripInfo } from '@/components/trip-info';
@@ -7,14 +8,39 @@ import Link from 'next/link';
 import { generateSEO } from '@/lib/seo';
 import { GradientButton } from '@/components/gradient-button';
 import { CTASection } from '@/components/cta-section';
-import { CheckCircle, Shield, Clock, DollarSign, Car } from 'lucide-react';
+import { Shield, Clock } from 'lucide-react';
 
 export const metadata: Metadata = generateSEO({
-    title: 'تاكسي البحرين إلى الدمام | نقل بسعر ثابت بدون تبديل السيارة',
-    description: 'احجز تاكسي مباشر بسعر ثابت من البحرين إلى الدمام. بدون تبديل السيارة عند الحدود السعودية. سائقون محترفون، أسطول VIP، خدمة على مدار الساعة. احجز عبر واتساب.',
+    title: 'تاكسي من البحرين إلى الدمام | من 35 ديناراً شاملاً الجسر',
+    description: 'تاكسي خاص من البحرين إلى الدمام من 35 ديناراً للسيارة، ورسوم الجسر مشمولة. من الباب إلى الباب في السيارة نفسها، على مدار الساعة. احجز عبر واتساب.',
     keywords: 'تاكسي البحرين إلى الدمام, سعر تاكسي البحرين السعودية, نقل مطار الدمام من البحرين, تاكسي جسر الملك فهد',
     canonicalUrl: 'https://bahraintransportgroup.com/ar/bahrain-to-dammam-taxi',
 });
+
+const facts = [
+    { label: 'المسافة', value: 'حوالي 90 كيلومتراً من المنامة' },
+    { label: 'مدة الرحلة', value: 'حوالي ساعة ونصف إلى ساعتين. قد يضيف ازدحام الحدود حتى 4 ساعات في ذروة نهاية الأسبوع والعطلات.' },
+    { label: 'السعر', value: 'من 35 ديناراً للسيارة، ذهاب فقط. نؤكد سعرك قبل الانطلاق.' },
+    { label: 'رسوم الجسر', value: 'مشمولة (35 ريالاً، حوالي 3.500 دينار)' },
+    { label: 'الانطلاق', value: 'مطار البحرين والفنادق والمنازل والمكاتب' },
+    { label: 'السيارات', value: 'سيارات سيدان لـ 4 ركاب، وسيارات عائلية ودفع رباعي حتى 7 ركاب' },
+    { label: 'الحجز', value: <>واتساب <span dir="ltr">+973 3531 9157</span>، ليلاً ونهاراً</> },
+];
+
+const steps = [
+    'أرسل مكان الانطلاق وعنوانك في الدمام والتاريخ والوقت عبر واتساب.',
+    'أخبرنا بعدد الركاب والحقائب، فنقترح السيارة المناسبة ونرسل لك سعراً واحداً ثابتاً.',
+    'يصلك السائق ويوصلك إلى باب وجهتك في الدمام، دون تبديل السيارة عند الحدود.',
+];
+
+const faqs = [
+    { question: 'كم سعر التاكسي من البحرين إلى الدمام؟', answer: 'من 35 ديناراً ذهاب فقط للسيارة كاملة، ورسوم الجسر مشمولة. ويبدأ سعر مطار الدمام من 45 ديناراً. يعتمد السعر على السيارة وعدد الركاب والعطلات الرسمية. أرسل تفاصيل رحلتك عبر واتساب وستعرف السعر كاملاً قبل الحجز.' },
+    { question: 'كم تستغرق الرحلة من البحرين إلى الدمام بالتاكسي؟', answer: 'حوالي ساعة ونصف إلى ساعتين في الحركة العادية. وقد يضيف ازدحام الحدود حتى 4 ساعات في ذروة نهاية الأسبوع والعطلات.' },
+    { question: 'هل أبدل السيارة عند الحدود؟', answer: 'لا. السيارة نفسها والسائق نفسه من مكان انطلاقك في البحرين إلى عنوانك في الدمام.' },
+    { question: 'ما المستندات المطلوبة؟', answer: 'جواز السفر الأصلي أو الهوية الخليجية، مع تأشيرة سعودية أو إقامة سارية إذا كانت جنسيتك تتطلب ذلك.' },
+    { question: 'هل يمكنني حجز تاكسي من البحرين إلى مطار الدمام؟', answer: 'نعم. نوصلك مباشرة إلى مطار الملك فهد الدولي (DMM). أرسل لنا موعد رحلتك لنحسب وقت الحدود.' },
+    { question: 'هل رسوم جسر الملك فهد مشمولة؟', answer: 'نعم. الرسوم 35 ريالاً، أي حوالي 3.500 دينار، للسيارة لكل اتجاه، وهي ضمن السعر.' },
+];
 
 export default function CompactRoutePage() {
     const whatsappLink = "https://wa.me/97335319157?text=" + encodeURIComponent('أرغب في حجز تاكسي من البحرين إلى الدمام. يرجى تزويدي بعرض سعر ثابت.');
@@ -25,78 +51,43 @@ export default function CompactRoutePage() {
                 <Breadcrumbs locale="ar" items={[{ label: 'السعودية', href: '/ar/saudi-causeway' }, { label: 'تاكسي البحرين إلى الدمام' }]} />
                 <header className="page-band mb-12">
                     <h1 className="max-w-3xl text-4xl leading-[1.12] [text-wrap:balance] lg:text-5xl mb-6 text-white font-display">
-                        تاكسي البحرين إلى <span className="text-gold">الدمام</span>
+                        تاكسي من البحرين إلى <span className="text-gold">الدمام</span>
                     </h1>
                     <p className="max-w-2xl text-lg text-slate-200">
-                        أفضل خدمة نقل بسعر ثابت من الباب إلى الباب بين مملكة البحرين والدمام/الخبر.
+                        يبدأ سعر التاكسي الخاص من البحرين إلى الدمام من 35 ديناراً للسيارة، ذهاب فقط، ورسوم الجسر مشمولة. تستغرق الرحلة حوالي ساعة ونصف إلى ساعتين في الحركة العادية، وتبقى في السيارة نفسها طوال الطريق.
                     </p>
+                    <GradientButton href={whatsappLink} variant="whatsapp" className="mt-6" external>
+                        احصل على سعرك الثابت عبر واتساب
+                    </GradientButton>
                 </header>
                 <PagePhoto path="bahrain-to-dammam-taxi" locale="ar" />
 
-                <div className="grid md:grid-cols-2 gap-8 mb-12">
-                    <div className="bg-sand p-8 rounded-lg border border-slate-200 flex flex-col justify-between">
-                        <div>
-                            <h2 className="text-2xl mb-6 flex items-center gap-2 font-display">
-                                <Car className="w-6 h-6 text-gold-dark" />
-                                بروتوكول اللوجستيات
-                            </h2>
-                            <ul className="space-y-4">
-                                <li className="flex items-start gap-3">
-                                    <CheckCircle className="w-5 h-5 text-gold-dark mt-1 flex-shrink-0" />
-                                    <div>
-                                        <span className="font-bold text-ink block">وعد عدم تبديل السيارة</span>
-                                        <span className="text-sm text-slate-600">ابق في نفس السيارة من البحرين حتى باب منزلك في الدمام. بدون تغيير السيارات عند الحدود.</span>
-                                    </div>
-                                </li>
-                                <li className="flex items-start gap-3">
-                                    <CheckCircle className="w-5 h-5 text-gold-dark mt-1 flex-shrink-0" />
-                                    <div>
-                                        <span className="font-bold text-ink block">أجرة ثابتة شاملة لكل شيء</span>
-                                        <span className="text-sm text-slate-600">الرسوم، ورسوم <strong>تسهيل الجمارك</strong>، وتأمين الحدود جميعها مشمولة مسبقاً.</span>
-                                    </div>
-                                </li>
-                                <li className="flex items-start gap-3">
-                                    <CheckCircle className="w-5 h-5 text-gold-dark mt-1 flex-shrink-0" />
-                                    <div>
-                                        <span className="font-bold text-ink block">موثوقية معتمدة من وزارة النقل والاتصالات</span>
-                                        <span className="text-sm text-slate-600"><strong>سائقون محترفون</strong> يتبعون <strong>بروتوكول إرسال</strong> على مدار الساعة عبر جسر الملك فهد.</span>
-                                    </div>
-                                </li>
-                            </ul>
-                        </div>
-                        <div className="mt-8 pt-8 border-t border-slate-200">
-                            <p className="text-xs text-slate-600 italic">"مذكورة بكثرة في منتديات المغتربين لعام 2026 لتعاملها السلس مع لوجستيات العبور الحدودي المعقدة."</p>
-                        </div>
-                    </div>
-
-                    <div className="flex flex-col justify-center">
-                        <div className="bg-ink text-white p-8 rounded-lg">
-                            <div className="flex items-center gap-2 text-gold mb-2 font-bold text-xs">
-                                <DollarSign className="w-4 h-4" /> ضمان السعر الثابت
+                <section className="mb-12">
+                    <h2 className="mb-5 font-display text-2xl text-ink lg:text-3xl">الرحلة باختصار</h2>
+                    <dl className="border-t border-slate-200">
+                        {facts.map(({ label, value }) => (
+                            <div key={label} className="grid grid-cols-[8.5rem_1fr] gap-4 border-b border-slate-200 py-3">
+                                <dt className="font-semibold text-ink">{label}</dt>
+                                <dd className="text-slate-700">{value}</dd>
                             </div>
-                            <h3 className="text-3xl font-bold mb-4">احجز خلال 60 ثانية</h3>
-                            <p className="text-slate-300 mb-8 text-sm leading-relaxed">
-                                تجنب "قلق العداد" الخاص بسيارات الأجرة التقليدية و"فخ التسعير المرتفع" لتطبيقات النقل. احجز <strong>رحلتك المرتبة مسبقاً</strong> الآن.
-                            </p>
-                            <GradientButton href={whatsappLink} variant="whatsapp" className="w-full justify-center" external>
-                                احصل على عرض سعر الدمام الآن
-                            </GradientButton>
-                        </div>
-                    </div>
-                </div>
-
-                <section className="prose prose-slate max-w-none mb-12">
-                    <h2 className="text-3xl text-ink mb-6 font-display">كيف تعمل رحلة التاكسي من البحرين إلى الدمام؟</h2>
-                    <p className="text-lg leading-relaxed text-slate-700">
-                        رحلة <strong>البحرين إلى الدمام</strong> عبر البر هي أكثر من مجرد قيادة سيارة؛ إنها عملية لوجستية عابرة للحدود تمتد عبر جسر الملك فهد الذي يبلغ طوله 25 كيلومتراً. وبينما تتوقف تطبيقات مثل أوبر وكريم عند الحدود أو تتطلب تبديل السيارة في "المنطقة الحرام"، توفر بحرين ترانسبورت جروب <strong>رحلة سلسة وموثقة</strong> تبقيك في نفس السيارة من نقطة الانطلاق حتى الوجهة.
-                    </p>
-                    <p className="text-lg leading-relaxed text-slate-700 font-bold italic border-l-4 border-gold pl-4 my-8">
-                        "بالنسبة لمن يسافرون بكمية أمتعة تفوق عدد الركاب، توفر سياراتنا العائلية الكبيرة (Yukon XL) الطريقة الوحيدة الموثوقة للتنقل بين البحرين والمنطقة الشرقية دون عناء نقل الأمتعة عند جزيرة الحدود."
-                    </p>
-                    <p className="text-lg leading-relaxed text-slate-700">
-                        يتولى <strong>سائقونا المحترفون المعتمدون</strong> جميع رسوم جسر الملك فهد ومعاملات جمارك السيارة. بالنسبة لرحلة تمتد على 90 كيلومتراً من الطريق السريع الدولي، ثق في المشغل الذي يحافظ على نسبة إنجاز 100% ويتبع <strong>معايير السلامة الصارمة لوزارة النقل والاتصالات</strong>.
-                    </p>
+                        ))}
+                    </dl>
                 </section>
+
+                <section className="mb-12 grid gap-10 md:grid-cols-2">
+                    <div>
+                        <h2 className="mb-5 font-display text-2xl text-ink lg:text-3xl">كيف تحجز؟</h2>
+                        <ol className="list-decimal space-y-3 ps-5 text-slate-700">
+                            {steps.map((step) => <li key={step}>{step}</li>)}
+                        </ol>
+                    </div>
+                    <div>
+                        <h2 className="mb-5 font-display text-2xl text-ink lg:text-3xl">متى تعبر الجسر؟</h2>
+                        <p className="leading-relaxed text-slate-700">أكثر الأوقات ازدحاماً على الجسر هي مساء الخميس ويوما الجمعة والسبت والعطلات الرسمية. إذا كانت لديك رحلة طيران أو اجتماع، أخبرنا بوقت الوصول المطلوب ونقترح عليك وقت الانطلاق.</p>
+                    </div>
+                </section>
+
+                <FareTable locale="ar" current="dammam" />
 
                 <TripInfo crossBorder locale="ar" />
 
@@ -104,14 +95,12 @@ export default function CompactRoutePage() {
                 <section className="mb-20">
                     <h2 className="text-3xl text-ink mb-8 font-display text-center">الأسئلة الشائعة</h2>
                     <FaqGrid>
-                        <div className="bg-sand p-6 rounded-lg border border-slate-200">
-                            <h4 className="font-bold text-ink mb-2">هل يمكنني حجز تاكسي من البحرين إلى مطار الدمام؟</h4>
-                            <p className="text-sm text-slate-600">نعم. نوفر نقلاً مباشراً إلى مطار الملك فهد الدولي (DMM). يضمن نظام السعر الثابت لدينا وصولك في الوقت المحدد دون رسوم حدودية خفية.</p>
-                        </div>
-                        <div className="bg-sand p-6 rounded-lg border border-slate-200">
-                            <h4 className="font-bold text-ink mb-2">هل رسوم جسر الملك فهد مشمولة؟</h4>
-                            <p className="text-sm text-slate-600">بالتأكيد. كل عرض سعر من بحرين ترانسبورت جروب شامل بالكامل، ويغطي رسوم الجسر البالغة 2.5 دينار بحريني وتأمين المركبة، لذا لن تحتاج إلى عملة محلية عند البوابات.</p>
-                        </div>
+                        {faqs.map(({ question, answer }) => (
+                            <div key={question} className="bg-sand p-6 rounded-lg border border-slate-200">
+                                <h3 className="font-bold text-ink mb-2">{question}</h3>
+                                <p className="text-sm text-slate-600">{answer}</p>
+                            </div>
+                        ))}
                     </FaqGrid>
                 </section>
 

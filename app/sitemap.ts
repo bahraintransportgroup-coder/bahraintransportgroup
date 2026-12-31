@@ -18,7 +18,7 @@ import { getAllGccCityLocationSlugs } from '@/lib/gcc-cities';
 import { arabicDataPaths } from '@/lib/ar/pages';
 
 // Date of the last site-wide content change (schema, booking terms and guides).
-const LAST_MODIFIED = '2026-12-27';
+const LAST_MODIFIED = '2026-12-31';
 
 export default function sitemap(): MetadataRoute.Sitemap {
     const baseUrl = 'https://bahraintransportgroup.com';

@@ -1,4 +1,5 @@
 import { PagePhoto } from '@/components/photo';
+import { FareTable } from '@/components/fare-table';
 import { Metadata } from 'next';
 import { Breadcrumbs } from '@/components/breadcrumbs';
 import { TripInfo } from '@/components/trip-info';
@@ -8,14 +9,39 @@ import { RelatedRoutes } from '@/components/related-routes';
 import { generateSEO } from '@/lib/seo';
 import { GradientButton } from '@/components/gradient-button';
 import { CTASection } from '@/components/cta-section';
-import { CheckCircle, Shield, Clock, DollarSign, Car } from 'lucide-react';
+import { Shield, Clock } from 'lucide-react';
 
 export const metadata: Metadata = generateSEO({
-    title: 'Bahrain to Dammam Taxi Service | Fixed Rate No-Switch Transfer',
-    description: 'Book a direct, fixed-rate taxi from Bahrain to Dammam. No car switch at the Saudi border. Professional chauffeurs, VIP fleet, 24/7 service. Book on WhatsApp.',
+    title: 'Bahrain to Dammam Taxi Service | From 35 BHD, Toll Included',
+    description: 'Private taxi from Bahrain to Dammam from 35 BHD per car, causeway toll included. Door to door in the same car, about 1.5 to 2 hours, 24/7. Book on WhatsApp.',
     keywords: 'taxi bahrain to dammam, bahrain to saudi taxi price, dammam airport transfer from bahrain, king fahad causeway taxi',
     canonicalUrl: 'https://bahraintransportgroup.com/bahrain-to-dammam-taxi',
 });
+
+const facts = [
+    { label: 'Distance', value: 'About 90 km from Manama' },
+    { label: 'Travel time', value: 'About 1.5 to 2 hours. Border queues can add up to 4 hours at weekend and holiday peaks.' },
+    { label: 'Price', value: 'From 35 BHD per car, one way. We confirm your price before pickup.' },
+    { label: 'Causeway toll', value: 'Included (SAR 35, about BHD 3.500)' },
+    { label: 'Pickup', value: 'Bahrain Airport, hotels, homes and offices' },
+    { label: 'Cars', value: 'Sedans for 4, and vans and SUVs for up to 7' },
+    { label: 'Booking', value: 'WhatsApp +973 3531 9157, day and night' },
+];
+
+const steps = [
+    'Send your pickup place, Dammam address, date and time on WhatsApp.',
+    'Tell us how many passengers and bags you have. We suggest a car and send one fixed price.',
+    'Your driver collects you and takes you to your door in Dammam. You do not change cars at the border.',
+];
+
+const faqs = [
+    { question: 'How much is a taxi from Bahrain to Dammam?', answer: 'From 35 BHD one way for the whole car, with the causeway toll included. Dammam Airport starts from 45 BHD. The price depends on the car, the number of passengers and public holidays. Send your trip on WhatsApp and you will have the full price before you book.' },
+    { question: 'How long does it take from Bahrain to Dammam by taxi?', answer: 'About 1.5 to 2 hours in normal traffic. Border queues can add up to 4 hours at weekend and holiday peaks.' },
+    { question: 'Do I change cars at the border?', answer: 'No. The same car and driver take you from your pickup in Bahrain to your address in Dammam.' },
+    { question: 'What documents do I need?', answer: 'Your original passport or GCC ID, plus a valid Saudi visa or residence permit if your nationality needs one.' },
+    { question: 'Can I book a taxi from Bahrain to Dammam Airport?', answer: 'Yes. We drive directly to King Fahd International Airport (DMM). Send us your flight time so we can plan for the border.' },
+    { question: 'Is the King Fahd Causeway toll included?', answer: 'Yes. The toll is SAR 35, about BHD 3.500, for a car each way, and it is already in your price.' },
+];
 
 export default function CompactRoutePage() {
     const whatsappLink = "https://wa.me/97335319157?text=I%20want%20to%20book%20a%20taxi%20from%20Bahrain%20to%20Dammam.%20Please%20provide%20a%20fixed%20quote.";
@@ -26,75 +52,43 @@ export default function CompactRoutePage() {
                 <Breadcrumbs items={[{ label: 'Saudi Arabia', href: '/saudi-causeway' }, { label: 'Bahrain to Dammam Taxi' }]} />
                 <header className="page-band mb-12">
                     <h1 className="max-w-3xl text-4xl leading-[1.12] [text-wrap:balance] lg:text-5xl mb-6 text-white font-display">
-                        Bahrain to <span className="text-gold">Dammam</span> Taxi
+                        Bahrain to <span className="text-gold">Dammam</span> Taxi Service
                     </h1>
                     <p className="max-w-2xl text-lg text-slate-200">
-                        The ultimate fixed-rate, door-to-door transfer between the Kingdom of Bahrain and Dammam/Khobar.
+                        A private taxi from Bahrain to Dammam starts from 35 BHD per car, one way, with the causeway toll included. The trip takes about 1.5 to 2 hours in normal traffic, and you stay in the same car all the way.
                     </p>
+                    <GradientButton href={whatsappLink} variant="whatsapp" className="mt-6" external>
+                        Get your fixed price on WhatsApp
+                    </GradientButton>
                 </header>
                 <PagePhoto path="bahrain-to-dammam-taxi" />
 
-                <div className="grid md:grid-cols-2 gap-8 mb-12">
-                    <div className="bg-sand p-8 rounded-lg border border-slate-200 flex flex-col justify-between">
-                        <div>
-                            <h2 className="text-2xl mb-6 flex items-center gap-2 font-display">
-                                <Car className="w-6 h-6 text-gold-dark" />
-                                The Logistics Protocol
-                            </h2>
-                            <ul className="space-y-4">
-                                <li className="flex items-start gap-3">
-                                    <CheckCircle className="w-5 h-5 text-gold-dark mt-1 flex-shrink-0" />
-                                    <div>
-                                        <span className="font-bold text-ink block">Same Car All the Way</span>
-                                        <span className="text-sm text-slate-600">Stay in the same vehicle from Bahrain to your Dammam doorstep. No border car changes.</span>
-                                    </div>
-                                </li>
-                                <li className="flex items-start gap-3">
-                                    <CheckCircle className="w-5 h-5 text-gold-dark mt-1 flex-shrink-0" />
-                                    <div>
-                                        <span className="font-bold text-ink block">All-Inclusive Fixed Fare</span>
-                                        <span className="text-sm text-slate-600">Tolls, <strong>customs facilitation</strong> fees, and border insurance are already included.</span>
-                                    </div>
-                                </li>
-                                <li className="flex items-start gap-3">
-                                    <CheckCircle className="w-5 h-5 text-gold-dark mt-1 flex-shrink-0" />
-                                    <div>
-                                        <span className="font-bold text-ink block">MTT-Certified Reliability</span>
-                                        <span className="text-sm text-slate-600"><strong>Professional chauffeurs</strong> who follow the 24/7 <strong>dispatch protocol</strong> for King Fahad Causeway.</span>
-                                    </div>
-                                </li>
-                            </ul>
-                        </div>
-                    </div>
-
-                    <div className="flex flex-col justify-center">
-                        <div className="bg-ink text-white p-8 rounded-lg">
-                            <div className="flex items-center gap-2 text-gold mb-2 font-bold text-xs">
-                                <DollarSign className="w-4 h-4" /> Fixed Rate Guarantee
+                <section className="mb-12">
+                    <h2 className="mb-5 font-display text-2xl text-ink lg:text-3xl">The trip at a glance</h2>
+                    <dl className="border-t border-slate-200">
+                        {facts.map(({ label, value }) => (
+                            <div key={label} className="grid grid-cols-[8.5rem_1fr] gap-4 border-b border-slate-200 py-3">
+                                <dt className="font-semibold text-ink">{label}</dt>
+                                <dd className="text-slate-700">{value}</dd>
                             </div>
-                            <h3 className="text-3xl font-bold mb-4">Book in 60 Seconds</h3>
-                            <p className="text-slate-300 mb-8 text-sm leading-relaxed">
-                                Avoid the "meter anxiety" of traditional street cabs and the "surge trap" of aggregator apps. Secure your <strong>pre-arranged transit</strong> now.
-                            </p>
-                            <GradientButton href={whatsappLink} variant="whatsapp" className="w-full justify-center" external>
-                                Get Dammam Quote Now
-                            </GradientButton>
-                        </div>
-                    </div>
-                </div>
-
-                <section className="prose prose-slate max-w-none mb-12">
-                    <h2 className="text-3xl text-ink mb-6 font-display">How does the Bahrain to Dammam taxi transit work?</h2>
-                    <p className="text-lg leading-relaxed text-slate-700">
-                        The <strong>Bahrain to Dammam</strong> trip via road is more than just a drive; it's a cross-border logistics operation spanning the 25km King Fahad Causeway. While apps like Uber/Careem stop at the border or require a "no-man's land" car switch, Bahrain Transport Group provides a <strong>verified seamless transit</strong> that keeps you in the same vehicle from origin to destination.
-                    </p>
-                    <p className="text-lg leading-relaxed text-slate-700 font-bold italic border-l-4 border-gold pl-4 my-8">
-                        "For those traveling with a 1.2:1 luggage-to-passenger ratio, our family SUVs (Yukon XL) provide the only reliable way to move between Bahrain and the Eastern Province without the stress of baggage transfer at the border island."
-                    </p>
-                    <p className="text-lg leading-relaxed text-slate-700">
-                        Our <strong>vetted professional drivers</strong> manage all King Fahad Causeway tolls and car customs paperwork. For a trip that spans 90km of international highway, trust the operator that maintains 100% fulfillments and follows the rigorous <strong>MTT safety standards</strong>.
-                    </p>
+                        ))}
+                    </dl>
                 </section>
+
+                <section className="mb-12 grid gap-10 md:grid-cols-2">
+                    <div>
+                        <h2 className="mb-5 font-display text-2xl text-ink lg:text-3xl">How to book</h2>
+                        <ol className="list-decimal space-y-3 ps-5 text-slate-700">
+                            {steps.map((step) => <li key={step}>{step}</li>)}
+                        </ol>
+                    </div>
+                    <div>
+                        <h2 className="mb-5 font-display text-2xl text-ink lg:text-3xl">When should you cross?</h2>
+                        <p className="leading-relaxed text-slate-700">Thursday evenings, Fridays, Saturdays and public holidays are the busiest times on the causeway. For a flight or a meeting, tell us the time you need to arrive and we will suggest when to leave.</p>
+                    </div>
+                </section>
+
+                <FareTable current="dammam" />
 
                 <TripInfo crossBorder />
 
@@ -102,14 +96,12 @@ export default function CompactRoutePage() {
                 <section className="mb-20">
                     <h2 className="text-3xl text-ink mb-8 font-display text-center">Frequently Asked Questions</h2>
                     <FaqGrid>
-                        <div className="bg-sand p-6 rounded-lg border border-slate-200">
-                            <h4 className="font-bold text-ink mb-2">Can I book a taxi from Bahrain to Dammam Airport?</h4>
-                            <p className="text-sm text-slate-600">Yes. We provide direct transfers to King Fahd International Airport (DMM). Our fixed-rate protocol ensures you arrive on time without hidden border fees.</p>
-                        </div>
-                        <div className="bg-sand p-6 rounded-lg border border-slate-200">
-                            <h4 className="font-bold text-ink mb-2">Is the King Fahad Causeway toll included?</h4>
-                            <p className="text-sm text-slate-600">Absolutely. Every BTG quote is all-inclusive, covering the causeway toll (SAR 35, about BHD 3.500, for a car) and vehicle insurance, so you don't need local currency at the gates.</p>
-                        </div>
+                        {faqs.map(({ question, answer }) => (
+                            <div key={question} className="bg-sand p-6 rounded-lg border border-slate-200">
+                                <h3 className="font-bold text-ink mb-2">{question}</h3>
+                                <p className="text-sm text-slate-600">{answer}</p>
+                            </div>
+                        ))}
                     </FaqGrid>
                 </section>
 

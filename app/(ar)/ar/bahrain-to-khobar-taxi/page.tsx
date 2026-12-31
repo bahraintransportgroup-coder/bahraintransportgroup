@@ -1,4 +1,5 @@
 import { PagePhoto } from '@/components/photo';
+import { FareTable } from '@/components/fare-table';
 import { Metadata } from 'next';
 import { Breadcrumbs } from '@/components/breadcrumbs';
 import { generateSEO } from '@/lib/seo';
@@ -7,8 +8,8 @@ import { CTASection } from '@/components/cta-section';
 import { CheckCircle, Shield, Clock, DollarSign, Car } from 'lucide-react';
 
 export const metadata: Metadata = generateSEO({
-    title: 'تاكسي البحرين إلى الخبر | عبور حدودي احترافي ولوجستيات',
-    description: 'تاكسي مباشر من البحرين إلى الخبر. أسعار ثابتة 100% شاملة تأمين الجسر والرسوم. بدون تبديل السيارة، خدمة VIP على مدار الساعة. احجز مع سائقين محترفين.',
+    title: 'تاكسي من البحرين إلى الخبر | من 30 ديناراً شاملاً الجسر',
+    description: 'تاكسي خاص من البحرين إلى الخبر من 30 ديناراً للسيارة، ورسوم الجسر مشمولة. السيارة نفسها عبر الحدود من الباب إلى الباب، على مدار الساعة. احجز عبر واتساب.',
     keywords: 'تاكسي البحرين إلى الخبر, تاكسي البحرين إلى الخبر السعودية, سيارة خاصة البحرين الخبر, تاكسي جسر الملك فهد',
     canonicalUrl: 'https://bahraintransportgroup.com/ar/bahrain-to-khobar-taxi',
 });
@@ -29,6 +30,7 @@ export default function KhobarRoutePage() {
                     </p>
                 </header>
                 <PagePhoto path="bahrain-to-khobar-taxi" locale="ar" />
+                <FareTable locale="ar" current="khobar" />
 
                 <div className="grid md:grid-cols-2 gap-8 mb-12">
                     <div className="bg-sand p-8 rounded-lg border border-slate-200 flex flex-col justify-between">

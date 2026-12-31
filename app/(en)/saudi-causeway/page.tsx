@@ -1,5 +1,6 @@
 import { HeroPhoto } from '@/components/photo';
 import { TripInfo } from '@/components/trip-info';
+import { FareTable } from '@/components/fare-table';
 import { Metadata } from 'next';
 import { generateSEO } from '@/lib/seo';
 import { Car, Clock, Shield, DollarSign, MapPin, Map } from 'lucide-react';
@@ -295,6 +296,7 @@ export default function SaudiCausewayPage() {
             </section>
 
             <div className="mx-auto max-w-7xl px-4 pt-20 sm:px-6 lg:px-8">
+              <FareTable current="causeway" />
               <TripInfo crossBorder />
             </div>
 

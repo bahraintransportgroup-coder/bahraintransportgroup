@@ -1,4 +1,5 @@
 import { PagePhoto } from '@/components/photo';
+import { FareTable } from '@/components/fare-table';
 import { Metadata } from 'next';
 import { Breadcrumbs } from '@/components/breadcrumbs';
 import { TripInfo } from '@/components/trip-info';
@@ -10,8 +11,8 @@ import { CTASection } from '@/components/cta-section';
 import { CheckCircle, Shield, Clock, DollarSign, Plane } from 'lucide-react';
 
 export const metadata: Metadata = generateSEO({
-    title: 'تاكسي البحرين إلى مطار الدمام | نقل إلى مطار الملك فهد الدولي (DMM)',
-    description: 'احجز تاكسي مباشر بسعر ثابت من البحرين إلى مطار الملك فهد الدولي (DMM) في الدمام. بدون تبديل السيارة، تتبع موعد الرحلة، إرسال على مدار الساعة. احجز عبر واتساب.',
+    title: 'تاكسي البحرين إلى مطار الدمام (DMM) | من 45 ديناراً',
+    description: 'تاكسي خاص من البحرين إلى مطار الملك فهد الدولي (DMM) من 45 ديناراً للسيارة، ورسوم الجسر مشمولة. دون تبديل السيارة عند الحدود، على مدار الساعة. احجز عبر واتساب.',
     keywords: 'تاكسي البحرين إلى مطار الدمام, نقل مطار الملك فهد الدولي, تاكسي مطار DMM من البحرين, سعر تاكسي البحرين إلى مطار الدمام',
     canonicalUrl: 'https://bahraintransportgroup.com/ar/bahrain-to-dammam-airport-taxi',
 });
@@ -33,6 +34,7 @@ export default function CompactRoutePage() {
                     </p>
                 </header>
                 <PagePhoto path="bahrain-to-dammam-airport-taxi" locale="ar" />
+                <FareTable locale="ar" current="dammam-airport" />
 
                 <div className="grid md:grid-cols-2 gap-8 mb-12">
                     <div className="bg-sand p-8 rounded-lg border border-slate-200 flex flex-col justify-between">

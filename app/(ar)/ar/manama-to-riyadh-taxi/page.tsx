@@ -1,4 +1,5 @@
 import { PagePhoto } from '@/components/photo';
+import { FareTable } from '@/components/fare-table';
 import { Metadata } from 'next';
 import Link from 'next/link';
 import { generateSEO } from '@/lib/seo';
@@ -7,8 +8,8 @@ import { CTASection } from '@/components/cta-section';
 import { CheckCircle, Shield, Clock, DollarSign, Car } from 'lucide-react';
 
 export const metadata: Metadata = generateSEO({
-    title: 'تاكسي المنامة إلى الرياض | نقل حدودي بسعر ثابت مع سائق خاص 2026',
-    description: 'احجز تاكسي مباشر من المنامة إلى الرياض. أسعار ثابتة 100% تشمل رسوم الجسر والتأمين السعودي. بدون تبديل السيارة، أسطول VIP، خدمة على مدار الساعة. احجز رحلة احترافية.',
+    title: 'تاكسي من البحرين إلى الرياض | من 120 ديناراً',
+    description: 'تاكسي خاص من المنامة في البحرين إلى الرياض من 120 ديناراً للسيارة، ورسوم الجسر مشمولة. السيارة نفسها والسائق نفسه طوال الطريق، على مدار الساعة. احجز عبر واتساب.',
     keywords: 'تاكسي المنامة إلى الرياض, تكلفة تاكسي البحرين إلى الرياض, سيارة خاصة البحرين الرياض, تاكسي طويل المسافة السعودية',
     canonicalUrl: 'https://bahraintransportgroup.com/ar/manama-to-riyadh-taxi',
 });
@@ -60,6 +61,7 @@ export default function RiyadhRoutePage() {
                     </div>
                 </div>
                 <PagePhoto path="manama-to-riyadh-taxi" locale="ar" />
+                <FareTable locale="ar" current="riyadh" />
                 <div className="grid md:grid-cols-2 gap-8 mb-16">
                     <div className="bg-sand p-8 rounded-lg border border-slate-200 flex flex-col justify-between">
                         <div>

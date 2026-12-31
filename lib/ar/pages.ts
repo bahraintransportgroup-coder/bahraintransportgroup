@@ -29,6 +29,7 @@ import { locationsAr } from './locations';
 import { fleetAr } from './fleet';
 import { clustersAr, clusterCategoriesAr } from './chauffeur';
 import { saudiCitiesAr, saudiAirportsAr } from './saudi';
+import { getFare } from '@/lib/fares';
 
 type TransferProps = Omit<ComponentProps<typeof TransferPage>, 'locale' | 'path'>;
 type DirectoryProps = Omit<ComponentProps<typeof DirectoryPage>, 'locale' | 'path'>;
@@ -70,8 +71,8 @@ function place(slug: string): [string, string] {
   return entry;
 }
 
-const priceFaq = (trip: string, toll = false) =>
-  faq(`كم سعر التاكسي ${trip}؟`, `يعتمد السعر على السيارة وعدد الركاب وهل تريد رحلة عودة. أرسل تفاصيلك عبر النموذج أو واتساب ونرد عليك بسعر واحد ثابت${toll ? ' يشمل رسوم الجسر' : ''}.`);
+const priceFaq = (trip: string, toll = false, fare?: number) =>
+  faq(`كم سعر التاكسي ${trip}؟`, `${fare ? `من ${fare} ديناراً ذهاب فقط للسيارة كاملة. ` : ''}يعتمد السعر على السيارة وعدد الركاب وهل تريد رحلة عودة. أرسل تفاصيلك عبر النموذج أو واتساب ونرد عليك بسعر واحد ثابت${toll ? ' يشمل رسوم الجسر' : ''}.`);
 const saudiVisaFaq = faq('هل أحتاج إلى تأشيرة لدخول السعودية؟', 'يحتاج إليها معظم الزوار ما عدا مواطني دول مجلس التعاون. جهز التأشيرة قبل السفر، فلا يمكن للسائق استخراجها عند الحدود.');
 const bahrainDocsFaq = faq('ما المستندات المطلوبة لدخول البحرين؟', 'جواز السفر الأصلي أو الهوية الخليجية، مع تأشيرة البحرين إذا كانت جنسيتك تتطلب ذلك. يمكن لكثير من الزوار التقديم على التأشيرة الإلكترونية. ويحتاج المقيمون في السعودية إلى تأشيرة خروج وعودة سارية.');
 const changeCarFaq = faq('هل أغيّر السيارة عند الحدود؟', 'لا. تبقى في السيارة نفسها ومع السائق نفسه طوال الرحلة، ويرشدك السائق إلى خطوات الجوازات والجمارك.');
@@ -506,15 +507,16 @@ for (const city of saudiCities) {
   const isLong = city.km > LONG_DISTANCE_KM;
   const distance = `نحو ${num(city.km)} كم`;
   const time = hours(city.driveTime);
+  const fare = getFare(city.slug);
   const airportIn = getSaudiToBahrainCity(city.slug)?.airportToBahrain?.href;
 
-  transfer(`saudi-city-transfer/${city.slug}`, `تاكسي من البحرين إلى ${t.name}`, `سيارة خاصة من مطار البحرين أو الفندق أو المنزل إلى ${t.name}، ${ar(city.region)}. ${distance} في سيارة واحدة بسعر ثابت قبل السفر.`, {
+  transfer(`saudi-city-transfer/${city.slug}`, `تاكسي من البحرين إلى ${t.name}${fare ? ` | من ${fare} ديناراً` : ''}`, `سيارة خاصة من مطار البحرين أو الفندق أو المنزل إلى ${t.name}، ${ar(city.region)}. ${distance} في سيارة واحدة ${fare ? `من ${fare} ديناراً للسيارة، ورسوم الجسر مشمولة` : 'بسعر ثابت قبل السفر'}.`, {
     breadcrumbs: [{ label: 'المدن السعودية', href: '/ar/saudi-city-transfer' }, { label: t.name }],
     title: `من البحرين إلى ${t.name} بالتاكسي`,
     intro: `سيارة خاصة من مطار البحرين أو فندقك أو منزلك إلى أي عنوان في ${t.name}، مع السائق نفسه عبر الحدود.`,
     defaultDropoff: t.name,
     facts: [
-      { label: 'المنطقة', value: ar(city.region) },
+      fare ? { label: 'السعر، ذهاب فقط', value: `من ${fare} ديناراً للسيارة` } : { label: 'المنطقة', value: ar(city.region) },
       { label: 'المسافة من المنامة', value: distance },
       { label: 'وقت القيادة', value: `${time}، بالإضافة إلى الحدود` },
       { label: 'موعد الحجز', value: isLong ? 'قبل 48 إلى 72 ساعة' : 'قبل عدة ساعات على الأقل' },
@@ -532,7 +534,7 @@ for (const city of saudiCities) {
     ],
     faqs: [
       faq(`كم تبعد ${t.name} عن البحرين؟`, `${distance} بالطريق من وسط المنامة، وتستغرق القيادة ${time}. يضاف إليها وقت الحدود والاستراحات.`),
-      priceFaq(`من البحرين إلى ${t.name}`, true),
+      priceFaq(`من البحرين إلى ${t.name}`, true, fare),
       saudiVisaFaq,
     ],
     related: {

@@ -1,5 +1,6 @@
 import { HeroPhoto } from '@/components/photo';
 import { TripInfo } from '@/components/trip-info';
+import { FareTable } from '@/components/fare-table';
 import { StructuredData } from '@/components/structured-data';
 import { GuideSections } from '@/components/arabic-guide';
 import { Metadata } from 'next';
@@ -121,6 +122,7 @@ export default function ArabicSaudiCausewayPage() {
   { heading: 'أدلة مفيدة', links: [{ href: '/ar/blog/king-fahd-causeway-toll-price-2026', label: 'رسوم الجسر 2026' }, { href: '/ar/blog/saudi-visa-king-fahad-causeway', label: 'التأشيرة والمستندات' }, { href: '/ar/blog/bahrain-to-riyadh-flight-vs-taxi', label: 'الرياض: بالطائرة أم بالسيارة؟' }] },
 ]} />
 <div className="h-16" />
+<FareTable locale="ar" current="causeway" />
 <TripInfo crossBorder locale="ar" />
             </div>
 

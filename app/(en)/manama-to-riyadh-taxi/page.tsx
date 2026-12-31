@@ -1,4 +1,5 @@
 import { PagePhoto } from '@/components/photo';
+import { FareTable } from '@/components/fare-table';
 import { Metadata } from 'next';
 import Link from 'next/link';
 import { RelatedRoutes } from '@/components/related-routes';
@@ -8,8 +9,8 @@ import { CTASection } from '@/components/cta-section';
 import { CheckCircle, Shield, Clock, DollarSign, Car } from 'lucide-react';
 
 export const metadata: Metadata = generateSEO({
-    title: 'Manama to Riyadh Taxi | Fixed Rate Cross-Border Chauffeur 2026',
-    description: 'Book a direct taxi from Manama to Riyadh. 100% fixed rates inclusive of causeway tolls and Saudi insurance. No car switch, VIP fleet, 24/7 service. Book professional transit.',
+    title: 'Bahrain to Riyadh Taxi | Manama to Riyadh From 120 BHD',
+    description: 'Private taxi from Manama, Bahrain to Riyadh from 120 BHD per car, causeway toll included. Same car and driver all the way, 24/7. Book on WhatsApp.',
     keywords: 'taxi manama to riyadh, bahrain to riyadh taxi cost, private car bahrain to riyadh, long distance taxi saudi arabia',
     canonicalUrl: 'https://bahraintransportgroup.com/manama-to-riyadh-taxi',
 });
@@ -51,6 +52,7 @@ export default function RiyadhRoutePage() {
                     </div>
                 </div>
                 <PagePhoto path="manama-to-riyadh-taxi" />
+                <FareTable current="riyadh" />
                 <div className="grid md:grid-cols-2 gap-8 mb-16">
                     <div className="bg-sand p-8 rounded-lg border border-slate-200 flex flex-col justify-between">
                         <div>

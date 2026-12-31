@@ -1,6 +1,7 @@
 'use client';
 
 import { PagePhoto } from '@/components/photo';
+import { FareTable } from '@/components/fare-table';
 import { useState } from 'react';
 import { TripInfo } from '@/components/trip-info';
 import { FaqGrid } from '@/components/faq-grid';
@@ -184,6 +185,7 @@ export default function FareCalculatorPage() {
             </div>
 
             <div className="mx-auto max-w-7xl px-4 pt-20 sm:px-6 lg:px-8">
+                <FareTable />
                 <TripInfo />
                 <section className="mb-20">
                     <h2 className="mb-8 font-display text-3xl text-ink">Frequently Asked Questions</h2>
@@ -197,8 +199,8 @@ export default function FareCalculatorPage() {
                             <p className="mt-2 text-slate-700">No. The price we confirm on WhatsApp is the price you pay, at any hour.</p>
                         </div>
                         <div>
-                            <h3 className="font-semibold text-ink">Why is a trip to Saudi Arabia not in the calculator?</h3>
-                            <p className="mt-2 text-slate-700">Those prices depend on the city, the car and the border. Send us your route on WhatsApp for a fixed price that includes the causeway toll.</p>
+                            <h3 className="font-semibold text-ink">How much is a taxi from Bahrain to Saudi Arabia?</h3>
+                            <p className="mt-2 text-slate-700">One way, per car, prices start from 30 BHD to Al Khobar, 35 BHD to Dammam and 120 BHD to Riyadh, with the causeway toll included. Send us your route on WhatsApp for your exact price.</p>
                         </div>
                         <div>
                             <h3 className="font-semibold text-ink">Do I pay per person?</h3>

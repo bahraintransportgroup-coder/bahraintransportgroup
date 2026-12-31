@@ -1,4 +1,5 @@
 import { PagePhoto } from '@/components/photo';
+import { FareTable } from '@/components/fare-table';
 import { Metadata } from 'next';
 import { Breadcrumbs } from '@/components/breadcrumbs';
 import Link from 'next/link';
@@ -9,8 +10,8 @@ import { CTASection } from '@/components/cta-section';
 import { CheckCircle, Shield, Clock, DollarSign, Car } from 'lucide-react';
 
 export const metadata: Metadata = generateSEO({
-    title: 'Taxi Bahrain to Khobar | Professional Border Transit & Logistics',
-    description: 'Direct taxi from Bahrain to Khobar. 100% fixed rates including causeway insurance and tolls. No car switch, 24/7 VIP service. Book professional chauffeurs.',
+    title: 'Bahrain to Khobar Taxi | From 30 BHD, Toll Included',
+    description: 'Private taxi from Bahrain to Al Khobar from 30 BHD per car, causeway toll included. Same car across the border, door to door, 24/7. Book on WhatsApp.',
     keywords: 'taxi bahrain to khobar, taxi bahrain to al khobar saudi, private car bahrain to khobar, king fahad causeway taxi',
     canonicalUrl: 'https://bahraintransportgroup.com/bahrain-to-khobar-taxi',
 });
@@ -31,6 +32,7 @@ export default function KhobarRoutePage() {
                     </p>
                 </header>
                 <PagePhoto path="bahrain-to-khobar-taxi" />
+                <FareTable current="khobar" />
 
                 <div className="grid md:grid-cols-2 gap-8 mb-12">
                     <div className="bg-sand p-8 rounded-lg border border-slate-200 flex flex-col justify-between">

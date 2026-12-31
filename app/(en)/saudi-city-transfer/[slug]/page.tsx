@@ -2,6 +2,7 @@ import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { generateSEO } from '@/lib/seo';
 import { getAllSaudiCitySlugs, getSaudiCityBySlug, saudiCities } from '@/lib/saudi-cities';
+import { getFare } from '@/lib/fares';
 import { TransferPage } from '@/components/transfer-page';
 
 interface Props {
@@ -17,9 +18,10 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const city = getSaudiCityBySlug((await params).slug);
   if (!city) return {};
+  const fare = getFare(city.slug);
   return generateSEO({
-    title: `Bahrain to ${city.name} Taxi`,
-    description: `Private taxi from Bahrain Airport, hotels and homes to ${city.name}, ${city.region}. About ${city.km.toLocaleString('en')} km by road in one car, at a price fixed before you travel.`,
+    title: fare ? `Bahrain to ${city.name} Taxi | From ${fare} BHD` : `Bahrain to ${city.name} Taxi`,
+    description: `Private taxi from Bahrain Airport, hotels and homes to ${city.name}, ${city.region}. About ${city.km.toLocaleString('en')} km by road in one car, ${fare ? `from ${fare} BHD per car, toll included` : 'at a price fixed before you travel'}.`,
     keywords: `bahrain to ${city.name.toLowerCase()} taxi, bahrain airport to ${city.name.toLowerCase()}, manama to ${city.name.toLowerCase()} taxi`,
     canonicalUrl: `https://bahraintransportgroup.com/saudi-city-transfer/${city.slug}`,
   });
@@ -28,6 +30,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function SaudiCityPage({ params }: Props) {
   const city = getSaudiCityBySlug((await params).slug);
   if (!city) notFound();
+  const fare = getFare(city.slug);
 
   const isLong = city.km > LONG_DISTANCE_KM;
   const distance = `About ${city.km.toLocaleString('en')} km`;
@@ -44,7 +47,7 @@ export default async function SaudiCityPage({ params }: Props) {
       intro={`A private car from Bahrain Airport, your hotel or your home to any address in ${city.name}. The same car and driver take you across the border.`}
       defaultDropoff={city.name}
       facts={[
-        { label: 'Region', value: city.region },
+        fare ? { label: 'Price, one way', value: `From ${fare} BHD per car` } : { label: 'Region', value: city.region },
         { label: 'Distance from Manama', value: distance },
         { label: 'Driving time', value: `${city.driveTime[0].toUpperCase()}${city.driveTime.slice(1)}, plus the border` },
         { label: 'Notice needed', value: isLong ? '48 to 72 hours' : 'A few hours is best' },
@@ -70,7 +73,7 @@ export default async function SaudiCityPage({ params }: Props) {
       ]}
       faqs={[
         { question: `How far is ${city.name} from Bahrain?`, answer: `${distance} by road from central Manama, which is ${city.driveTime} of driving. Border checks and rest stops are extra.` },
-        { question: `How much is a taxi from Bahrain to ${city.name}?`, answer: 'It depends on the car, the number of passengers and whether you want a return. Send your details with the form and we reply with one fixed price that includes the Causeway toll.' },
+        { question: `How much is a taxi from Bahrain to ${city.name}?`, answer: `${fare ? `From ${fare} BHD one way for the whole car. ` : ''}It depends on the car, the number of passengers and whether you want a return. Send your details with the form and we reply with one fixed price that includes the Causeway toll.` },
         { question: 'Do I need a visa for Saudi Arabia?', answer: 'Most visitors do, unless they are GCC citizens. Arrange your visa before you travel, because it cannot be handled by the driver at the border.' },
       ]}
       related={{

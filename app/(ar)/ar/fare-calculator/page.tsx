@@ -1,6 +1,7 @@
 'use client';
 
 import { PagePhoto } from '@/components/photo';
+import { FareTable } from '@/components/fare-table';
 import { GuideSections } from '@/components/arabic-guide';
 import { TripInfo } from '@/components/trip-info';
 import { useState } from 'react';
@@ -165,13 +166,14 @@ export default function ArabicFareCalculatorPage() {
             </div>
 
             <div className="mx-auto max-w-5xl px-4 pb-20 sm:px-6 lg:px-8">
+<FareTable locale="ar" />
 <TripInfo locale="ar" />
 <GuideSections
   sections={[]}
   faqs={[
     ['كم سعر التاكسي من مطار البحرين إلى المنامة؟', 'يتراوح سعر السيارة الخاصة إلى وسط المنامة عادة بين 12 و15 ديناراً ويشمل مواقف المطار. السيارات الأكبر أعلى سعراً.'],
     ['هل يرتفع السعر ليلاً أو في الزحام؟', 'لا. السعر الذي نؤكده على واتساب هو ما تدفعه في أي وقت.'],
-    ['لماذا لا تظهر الرحلات إلى السعودية في الحاسبة؟', 'لأن سعرها يعتمد على المدينة والسيارة. أرسل مسارك على واتساب لتحصل على سعر ثابت يشمل رسوم الجسر.'],
+    ['كم سعر التاكسي من البحرين إلى السعودية؟', 'تبدأ الأسعار، ذهاب فقط للسيارة، من 30 ديناراً إلى الخبر و35 ديناراً إلى الدمام و120 ديناراً إلى الرياض، ورسوم الجسر مشمولة. أرسل مسارك على واتساب لتعرف سعرك بالضبط.'],
     ['هل السعر لكل شخص؟', 'لا، السعر للسيارة كاملة حتى عدد مقاعدها.'],
   ]}
 />
