@@ -9,6 +9,7 @@ import { WhatsAppButton } from '@/components/whatsapp-button';
 import { SitePrices } from '@/components/site-prices';
 import { InternalLinks } from '@/components/internal-links';
 import { CookieConsent } from '@/components/cookie-consent';
+import { Analytics } from '@/components/analytics';
 
 const inter = Inter({ subsets: ['latin'] });
 const marcellus = Marcellus({ subsets: ['latin'], weight: '400', variable: '--font-display' });
@@ -40,6 +41,7 @@ export function SiteShell({ locale, children }: { locale: 'en' | 'ar'; children:
 
         <WhatsAppButton locale={locale} />
         <CookieConsent locale={locale} />
+        <Analytics />
       </body>
     </html>
   );

@@ -47,6 +47,11 @@ export default function PrivacyPolicyPage() {
                             We use industry-standard encryption (HTTPS only) to protect your connection. Our data is processed purely to facilitate your safe transport natively within the Kingdom of Bahrain. We do not sell your data to third parties.
                         </p>
 
+                        <h2 className="text-xl text-ink mt-8 mb-4 font-display">5. Cookies & Google Analytics</h2>
+                        <p className="text-slate-600 leading-relaxed mb-6">
+                            If you accept cookies, we use Google Analytics to count visits and see which pages lead to a WhatsApp message. Google receives the pages you open, your approximate location and your device type. We do not send it your name, phone number or trip details. If you decline, Google Analytics does not load. To change your choice, clear the site data for bahraintransportgroup.com in your browser.
+                        </p>
+
                         <hr className="my-8 border-slate-200" />
 
                         <p className="text-slate-600 leading-relaxed">

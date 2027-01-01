@@ -47,6 +47,11 @@ export default function PrivacyPolicyPage() {
                             نستخدم تشفيراً بمعايير الصناعة (HTTPS فقط) لحماية اتصالك. تتم معالجة بياناتنا فقط لتسهيل نقلك الآمن داخل مملكة البحرين. لا نبيع بياناتك لأطراف ثالثة.
                         </p>
 
+                        <h2 className="text-xl text-ink mt-8 mb-4 font-display">5. ملفات تعريف الارتباط وتحليلات Google</h2>
+                        <p className="text-slate-600 leading-relaxed mb-6">
+                            إذا وافقت على ملفات تعريف الارتباط، نستخدم Google Analytics لحساب الزيارات ومعرفة الصفحات التي تؤدي إلى رسالة عبر واتساب. تتلقى Google الصفحات التي تفتحها وموقعك التقريبي ونوع جهازك. ولا نرسل إليها اسمك أو رقم هاتفك أو تفاصيل رحلتك. إذا رفضت، فلن يتم تحميل Google Analytics. لتغيير اختيارك، امسح بيانات الموقع bahraintransportgroup.com من متصفحك.
+                        </p>
+
                         <hr className="my-8 border-slate-200" />
 
                         <p className="text-slate-600 leading-relaxed">

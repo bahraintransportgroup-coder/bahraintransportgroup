@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import { WhatsAppIcon } from '@/components/whatsapp-icon';
 import { whatsappHref } from '@/lib/contact';
+import { trackWhatsApp } from '@/lib/analytics';
 
 const field =
   'h-12 w-full min-w-0 rounded-md border border-slate-300 bg-white px-3 text-base text-ink placeholder:text-slate-500 focus:border-gold-dark focus:outline-none focus:ring-2 focus:ring-gold';
@@ -77,6 +78,7 @@ export function QuickBooking({ defaultPickup, defaultDropoff, locale = 'en', wit
       line('passengers', t.passengers),
       line('luggage', t.luggage),
     ].filter(Boolean).join('\n');
+    trackWhatsApp('booking_form');
     window.open(whatsappHref(message), '_blank', 'noopener,noreferrer');
   };
 

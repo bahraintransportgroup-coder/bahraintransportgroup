@@ -18,7 +18,7 @@ export function WhatsAppButton({ locale = 'en' }: WhatsAppButtonProps) {
     <>
       {/* Mobile: fixed WhatsApp bar. No call option, bookings are taken by message only */}
       {!pathname.startsWith('/admin') && (
-        <div className="fixed inset-x-0 bottom-0 z-40 border-t border-ink-line bg-ink pb-[env(safe-area-inset-bottom)] lg:hidden">
+        <div data-wa="sticky_bar" className="fixed inset-x-0 bottom-0 z-40 border-t border-ink-line bg-ink pb-[env(safe-area-inset-bottom)] lg:hidden">
           <div className="flex h-16 items-center gap-3 px-3">
             <p className="shrink-0 leading-tight text-white">
               <span className="block text-[15px] font-semibold">{price ?? (isArabic ? 'سعر ثابت' : 'Fixed price')}</span>
@@ -44,6 +44,7 @@ export function WhatsAppButton({ locale = 'en' }: WhatsAppButtonProps) {
         href={href}
         target="_blank"
         rel="noopener noreferrer"
+        data-wa="round_button"
         aria-label={isArabic ? 'تواصل عبر واتساب' : 'Chat on WhatsApp'}
         className={`fixed right-4 z-40 items-center justify-center rounded-full text-white shadow-xl transition-colors lg:bottom-6 lg:right-6 ${
           isHome

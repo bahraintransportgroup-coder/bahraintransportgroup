@@ -24,7 +24,7 @@ export function HeroCta({ locale = 'en' }: { locale?: 'en' | 'ar' }) {
   const { price, href } = useOffer(locale);
   const isArabic = locale === 'ar';
   return (
-    <div className="my-6 lg:hidden">
+    <div data-wa="page_header" className="my-6 lg:hidden">
       <a
         href={href}
         target="_blank"

@@ -6,6 +6,7 @@ import { Textarea } from './ui/textarea';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from './ui/select';
 import { WhatsAppIcon } from './whatsapp-icon';
 import { whatsappHref } from '@/lib/contact';
+import { trackWhatsApp } from '@/lib/analytics';
 
 interface BookingFormProps {
   locale?: 'en' | 'ar';
@@ -94,6 +95,7 @@ export function BookingForm({ locale = 'en' }: BookingFormProps) {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    trackWhatsApp('booking_form');
     window.open(whatsappHref(bookingMessage), '_blank', 'noopener,noreferrer');
     // Browsers can block the new tab, so the link stays on the page as well
     setOpened(true);

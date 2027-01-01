@@ -3,8 +3,8 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { Cookie } from 'lucide-react';
+import { CONSENT_EVENT, CONSENT_KEY } from '@/lib/analytics';
 
-const CONSENT_KEY = 'btg-cookie-consent';
 
 const copy = {
     en: { short: 'We use cookies.', before: 'We use cookies to improve your experience and understand how our site is used. See our', link: 'Privacy Policy', after: 'for details.', decline: 'Decline', accept: 'Accept' },
@@ -24,6 +24,7 @@ export function CookieConsent({ locale = 'en' }: { locale?: 'en' | 'ar' }) {
 
     function accept() {
         localStorage.setItem(CONSENT_KEY, 'accepted');
+        window.dispatchEvent(new Event(CONSENT_EVENT));
         setVisible(false);
     }
 
