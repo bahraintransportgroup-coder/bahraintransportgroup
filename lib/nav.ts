@@ -14,11 +14,14 @@ const en: NavItem[] = [
       { name: 'Weddings and events', href: '/wedding-transport' },
       { name: 'Student transport', href: '/student-transport' },
       { name: 'Pet transport', href: '/pet-transport' },
+      { name: 'Compare cars', href: '/compare-cars' },
     ],
   },
   {
     name: 'Routes',
     links: [
+      { name: 'Trip planner', href: '/trip-planner' },
+      { name: 'Tour plans', href: '/tour-plans' },
       { name: 'Saudi Causeway crossing', href: '/saudi-causeway' },
       { name: 'Bahrain to Khobar', href: '/bahrain-to-khobar-taxi' },
       { name: 'Bahrain to Dammam', href: '/bahrain-to-dammam-taxi' },
@@ -52,6 +55,7 @@ const en: NavItem[] = [
       { name: 'Travel guides', href: '/blog' },
       { name: 'Help center', href: '/help-center' },
       { name: 'Contact', href: '/contact' },
+      { name: 'Saved trips', href: '/saved' },
     ],
   },
 ];
@@ -69,11 +73,14 @@ const ar: NavItem[] = [
       { name: 'الأعراس والمناسبات', href: '/ar/wedding-transport' },
       { name: 'نقل الطلاب', href: '/ar/student-transport' },
       { name: 'نقل الحيوانات الأليفة', href: '/ar/pet-transport' },
+      { name: 'مقارنة السيارات', href: '/ar/compare-cars' },
     ],
   },
   {
     name: 'الرحلات',
     links: [
+      { name: 'مخطط الرحلة', href: '/ar/trip-planner' },
+      { name: 'برامج الرحلات', href: '/ar/tour-plans' },
       { name: 'عبور جسر الملك فهد', href: '/ar/saudi-causeway' },
       { name: 'البحرين إلى الخبر', href: '/ar/bahrain-to-khobar-taxi' },
       { name: 'البحرين إلى الدمام', href: '/ar/bahrain-to-dammam-taxi' },
@@ -107,6 +114,7 @@ const ar: NavItem[] = [
       { name: 'أدلة السفر', href: '/ar/blog' },
       { name: 'مركز المساعدة', href: '/ar/help-center' },
       { name: 'اتصل بنا', href: '/ar/contact' },
+      { name: 'المحفوظات', href: '/ar/saved' },
     ],
   },
 ];

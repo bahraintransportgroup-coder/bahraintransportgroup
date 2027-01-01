@@ -17,6 +17,7 @@ import { getAllClusterSlugs } from '@/lib/chauffeur-clusters';
 import { getAllGccCityLocationSlugs } from '@/lib/gcc-cities';
 import { dammamAirportTrips } from '@/lib/dammam-airport';
 import { arabicDataPaths } from '@/lib/ar/pages';
+import { tourPlans } from '@/lib/tour-plans';
 
 // Date of the last site-wide content change (schema, booking terms and guides).
 const LAST_MODIFIED = '2026-12-31';
@@ -293,8 +294,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
         priority: 0.8,
     }));
 
+    const toolPages = ['/trip-planner', '/tour-plans', '/compare-cars', ...tourPlans.map(({ slug }) => `/tour-plans/${slug}`)]
+        .flatMap((route) => [route, `/ar${route}`])
+        .map((route) => ({ url: `${baseUrl}${route}/`, lastModified: '2027-01-01', changeFrequency: 'monthly' as const, priority: 0.7 }));
+
     return [
-        ...staticPages, ...arPages, ...locationPages, ...airportPages,
+        ...staticPages, ...toolPages, ...arPages, ...locationPages, ...airportPages,
         ...dammamHotelPages, ...khobarHotelPages, ...saudiCityPages, ...bahrainHotelPages, ...businessLocationPages,
         ...landmarkPages, ...venuePages, ...serviceLocationPages,
         ...residentialLeisurePages, ...diplomaticIndustrialPages,

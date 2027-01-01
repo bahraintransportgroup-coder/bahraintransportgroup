@@ -13,6 +13,9 @@ const companyLinks = [
   { name: 'Help Center', href: '/help-center' },
   { name: 'Book a Taxi', href: '/contact' },
   { name: 'Our Fleet', href: '/fleet' },
+  { name: 'Compare Cars', href: '/compare-cars' },
+  { name: 'Trip Planner', href: '/trip-planner' },
+  { name: 'Tour Plans', href: '/tour-plans' },
 ];
 const serviceLinks = [
   { name: 'Airport Transfers', href: '/airport-transfer' },
@@ -73,6 +76,9 @@ const companyLinksAr = [
   { name: 'احجز تاكسي', href: '/ar/contact' },
   { name: 'الأسطول', href: '/ar/fleet' },
   { name: 'حاسبة الأجرة', href: '/ar/fare-calculator' },
+  { name: 'مقارنة السيارات', href: '/ar/compare-cars' },
+  { name: 'مخطط الرحلة', href: '/ar/trip-planner' },
+  { name: 'برامج الرحلات', href: '/ar/tour-plans' },
 ];
 const serviceLinksAr = [
   { name: 'توصيل المطار', href: '/ar/airport-transfer' },

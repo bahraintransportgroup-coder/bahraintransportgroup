@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { ChevronDown, Menu, X, Phone, Languages } from 'lucide-react';
 import { LogoSVG } from './logo-svg';
+import { SiteSearch } from './tools/site-search';
 import { hasArabicPage } from '@/lib/arabic-pages';
 import { navigation } from '@/lib/nav';
 import { PHONE_DISPLAY, TEL_HREF } from '@/lib/contact';
@@ -91,6 +92,8 @@ export function Navbar({ locale = 'en' }: NavbarProps) {
           })}
         </ul>
 
+        <div className="flex shrink-0 items-center gap-1 lg:gap-4">
+        <SiteSearch locale={locale} />
         <div className="hidden shrink-0 items-center gap-5 lg:flex">
           <Link href={switchHref} className="text-sm text-slate-200 transition-colors hover:text-gold-light">
             {isArabic ? 'English' : 'العربية'}
@@ -113,6 +116,7 @@ export function Navbar({ locale = 'en' }: NavbarProps) {
         >
           {isOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
         </button>
+        </div>
       </div>
 
       {isOpen && (

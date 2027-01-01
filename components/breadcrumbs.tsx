@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { ChevronRight } from 'lucide-react';
+import { SaveButton } from './tools/save-button';
 
 export interface BreadcrumbItem {
     label: string;
@@ -28,7 +29,8 @@ export function Breadcrumbs({ items, locale = 'en' }: { items: BreadcrumbItem[];
     return (
         <>
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-            <nav aria-label="Breadcrumb" className="flex items-center flex-wrap gap-x-1.5 gap-y-1 text-xs text-slate-600 mb-5 lg:mb-8">
+            <div className="mb-5 flex items-center justify-between gap-4 lg:mb-8">
+            <nav aria-label="Breadcrumb" className="flex items-center flex-wrap gap-x-1.5 gap-y-1 text-xs text-slate-600">
                 <Link href={home.href} className="hover:text-gold-dark transition-colors">{home.label}</Link>
                 {items.map((item, i) => (
                     <span key={i} className="flex items-center gap-1.5">
@@ -41,6 +43,8 @@ export function Breadcrumbs({ items, locale = 'en' }: { items: BreadcrumbItem[];
                     </span>
                 ))}
             </nav>
+            <SaveButton locale={locale} className="-my-3.5 shrink-0 text-slate-700 hover:text-ink" />
+            </div>
         </>
     );
 }
