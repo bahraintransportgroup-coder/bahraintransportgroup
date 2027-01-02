@@ -1,6 +1,7 @@
 import sitemap from '@/app/sitemap';
 import { navigation } from './nav';
 import { getArabicPage } from './ar/pages';
+import { gulfRoutes, routeName, routeSlug } from './gulf-routes';
 import { tourPlans } from './tour-plans';
 import type { SearchEntry } from './search';
 
@@ -13,6 +14,9 @@ const names: Record<string, [en: string, ar: string]> = {
   '/trip-planner': ['Trip planner', 'مخطط الرحلة'],
   '/tour-plans': ['Tour plans', 'برامج الرحلات'],
   '/compare-cars': ['Compare cars', 'مقارنة السيارات'],
+  '/gulf-road-trips': ['All Gulf road routes', 'كل الطرق البرية في الخليج'],
+  '/dubai-to-riyadh-taxi': ['Dubai to Riyadh', 'دبي إلى الرياض'],
+  '/abu-dhabi-to-riyadh-taxi': ['Abu Dhabi to Riyadh', 'أبوظبي إلى الرياض'],
   '/fare-calculator': ['Fare calculator and prices', 'حاسبة الأجرة والأسعار'],
   '/privacy-policy': ['Privacy policy', 'سياسة الخصوصية'],
   '/terms-and-conditions': ['Terms and conditions', 'الشروط والأحكام'],
@@ -66,7 +70,9 @@ export function buildSearchIndex(locale: Locale): SearchEntry[] {
     if (isArabic !== (locale === 'ar')) return [];
     const path = href.replace(/^\/ar(?=\/|$)/, '') || '/';
     const plan = path.startsWith('/tour-plans/') && tourPlans.find((p) => path.endsWith(`/${p.slug}`));
+    const gulf = gulfRoutes.find((r) => path === `/${routeSlug(r)}`);
     const title = (plan && plan.title[locale])
+      || (gulf && routeName(gulf, locale))
       || names[path]?.[locale === 'ar' ? 1 : 0]
       || fromNav.get(href)
       || (isArabic ? getArabicPage(path.slice(1))?.props.title : readable(path));

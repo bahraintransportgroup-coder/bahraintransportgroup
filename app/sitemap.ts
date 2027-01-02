@@ -17,6 +17,7 @@ import { getAllClusterSlugs } from '@/lib/chauffeur-clusters';
 import { getAllGccCityLocationSlugs } from '@/lib/gcc-cities';
 import { dammamAirportTrips } from '@/lib/dammam-airport';
 import { arabicDataPaths } from '@/lib/ar/pages';
+import { gulfRouteSlugs } from '@/lib/gulf-routes';
 import { tourPlans } from '@/lib/tour-plans';
 
 // Date of the last site-wide content change (schema, booking terms and guides).
@@ -294,12 +295,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
         priority: 0.8,
     }));
 
+    // Routes affected by the conflict. Bump the date when components/travel-status.tsx is updated
+    const conflictRoutes = ['/gulf-road-trips', '/dubai-to-riyadh-taxi', '/abu-dhabi-to-riyadh-taxi', ...gulfRouteSlugs.map((slug) => `/${slug}`)]
+        .flatMap((route) => [route, `/ar${route}`])
+        .map((route) => ({ url: `${baseUrl}${route}/`, lastModified: '2027-01-02', changeFrequency: 'weekly' as const, priority: 0.8 }));
     const toolPages = ['/trip-planner', '/tour-plans', '/compare-cars', ...tourPlans.map(({ slug }) => `/tour-plans/${slug}`)]
         .flatMap((route) => [route, `/ar${route}`])
         .map((route) => ({ url: `${baseUrl}${route}/`, lastModified: '2027-01-01', changeFrequency: 'monthly' as const, priority: 0.7 }));
 
     return [
-        ...staticPages, ...toolPages, ...arPages, ...locationPages, ...airportPages,
+        ...staticPages, ...conflictRoutes, ...toolPages, ...arPages, ...locationPages, ...airportPages,
         ...dammamHotelPages, ...khobarHotelPages, ...saudiCityPages, ...bahrainHotelPages, ...businessLocationPages,
         ...landmarkPages, ...venuePages, ...serviceLocationPages,
         ...residentialLeisurePages, ...diplomaticIndustrialPages,

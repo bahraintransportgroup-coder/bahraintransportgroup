@@ -16,6 +16,8 @@ interface TransferPageProps {
   defaultPickup?: string;
   defaultDropoff?: string;
   facts: { label: string; value: string }[];
+  /** Extra block between the photo and the details */
+  notice?: React.ReactNode;
   sections: { heading: string; text: string; link?: { href: string; label: string } }[];
   faqs: { question: string; answer: string }[];
   related: { heading: string; links: { href: string; label: string }[] };
@@ -25,7 +27,7 @@ interface TransferPageProps {
 }
 
 /** Shared layout for single-destination pages: booking box first, then facts, details and FAQs. */
-export function TransferPage({ path, breadcrumbs, title, intro, defaultPickup, defaultDropoff, facts, sections, faqs, related, crossBorder = true, locale = 'en' }: TransferPageProps) {
+export function TransferPage({ path, breadcrumbs, title, intro, defaultPickup, defaultDropoff, facts, notice, sections, faqs, related, crossBorder = true, locale = 'en' }: TransferPageProps) {
   const schema = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
@@ -67,6 +69,7 @@ export function TransferPage({ path, breadcrumbs, title, intro, defaultPickup, d
       <section className="bg-white py-16 lg:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <PagePhoto path={path} locale={locale} wide />
+          {notice}
         </div>
         <div className="mx-auto grid max-w-7xl gap-14 px-4 sm:px-6 lg:grid-cols-2 lg:gap-16 lg:px-8">
           <div className="space-y-9">

@@ -2,6 +2,7 @@ import { PagePhoto } from '@/components/photo';
 import { FareTable } from '@/components/fare-table';
 import { Metadata } from 'next';
 import Link from 'next/link';
+import { TravelStatus } from '@/components/travel-status';
 import { RelatedRoutes } from '@/components/related-routes';
 import { generateSEO } from '@/lib/seo';
 import { GradientButton } from '@/components/gradient-button';
@@ -30,7 +31,7 @@ export default function RiyadhReturnRoutePage() {
                         <span className="text-white">Luxury Taxi Transfer</span>
                     </h1>
                     <p className="max-w-2xl text-lg text-slate-200 mb-8 leading-relaxed">
-                        Bahrain Transport Group provides a specialized, cross-border chauffeur service connecting Riyadh back to Manama. This uninterrupted same-car service ensures corporate and VIP travelers reach Bahrain without vehicle changes or border delays.
+                        Bahrain Transport Group provides a specialized, cross-border chauffeur service connecting Riyadh back to Manama. This uninterrupted same-car service takes corporate and VIP travelers to Bahrain without a change of vehicle.
                     </p>
                     <div className="flex flex-col sm:flex-row gap-4 justify-start">
                         <GradientButton href={whatsappLink} variant="whatsapp" external>
@@ -52,6 +53,7 @@ export default function RiyadhReturnRoutePage() {
                     </div>
                 </div>
                 <PagePhoto path="riyadh-to-bahrain-taxi" />
+                <TravelStatus route="bahrain" />
                 <FareTable toBahrain current="riyadh" />
                 <div className="grid md:grid-cols-2 gap-8 mb-16">
                     <div className="bg-sand p-8 rounded-lg border border-slate-200 flex flex-col justify-between">
@@ -106,7 +108,7 @@ export default function RiyadhReturnRoutePage() {
                 </div>
 
                 <section className="prose prose-slate max-w-none mb-12">
-                    <h2 className="text-3xl text-ink mb-6 font-display">How does the Riyadh-Manama return corridor work in 2026?</h2>
+                    <h2 className="text-3xl text-ink mb-6 font-display">How does the Riyadh-Manama return corridor work in 2027?</h2>
                     <p className="text-lg leading-relaxed text-slate-700">
                         The journey from <strong>Riyadh to Bahrain</strong> spans approximately 480 kilometers across the Arabian Peninsula. This return leg is often harder to arrange on short notice than the outbound trip, since most Riyadh-based taxis are not licensed for cross-border transit. Bahrain Transport Group fills this gap with <strong>vetted professional drivers</strong> who manage both <strong>customs facilitation</strong> and <strong>King Fahad Causeway transit</strong> as a single, unified protocol.
                     </p>
@@ -120,15 +122,14 @@ export default function RiyadhReturnRoutePage() {
                         </p>
                     </div>
 
-                    <div className="bg-sand border border-slate-200 p-8 my-10 rounded-lg relative overflow-hidden">
-                        <div className="absolute top-0 right-0 p-4 opacity-10">
-                            <Car className="w-24 h-24 rotate-12" />
-                        </div>
-                        <h3 className="text-xl font-bold text-ink mb-4 italic">"The Riyadh Return Run" - A Personal Experience</h3>
-                        <p className="text-slate-600 leading-relaxed text-sm">
-                            A regular client wrapped up back-to-back meetings in Riyadh's Olaya District and needed to be home in Manama the same night. We had a chauffeur pre-positioned near his hotel by 8 PM. While other travelers waited on same-day flight availability, he was already crossing the Causeway by 9 PM and home before 2 AM. That is the <strong>Fixed-Protocol™</strong> in action, in either direction.
-                        </p>
-                    </div>
+                    <h2 className="mt-12 text-3xl text-ink mb-6 font-display">Leaving Riyadh by road when flights are limited</h2>
+                    <p className="text-lg leading-relaxed text-slate-700">
+                        Riyadh Airport has had fewer flights since October 2026, so some travelers drive to Bahrain and fly from there. We can drop you at Bahrain Airport (BAH) instead of a hotel. Confirm your flight before you leave Riyadh, and plan to arrive well before check-in, because the Causeway alone can take from 30 minutes to 4 hours. If you are landing in Riyadh, see <Link href="/riyadh-airport-to-bahrain-taxi" className="font-semibold text-gold-dark underline underline-offset-4">our Riyadh Airport to Bahrain taxi</Link>.
+                    </p>
+                    <h2 className="mt-12 text-3xl text-ink mb-6 font-display">Documents for the Causeway</h2>
+                    <p className="text-lg leading-relaxed text-slate-700">
+                        Bring your original passport, or your national ID if you are a GCC citizen. Saudi residents normally need a valid exit and re-entry visa to leave and come back. Most other nationalities need a visa or residence permit for Bahrain, so check the rules for your passport before you book. If you plan to return to Saudi Arabia, check that your Saudi visa has an entry left and allows entry by land.
+                    </p>
 
                     <p className="text-lg leading-relaxed text-slate-700">
                         Our <strong>fixed-fee protocol</strong> ensures your <strong>VIP private transit</strong> is never interrupted by surcharges or hidden fuel costs. We maintain constant communication with our 24/7 dispatch center to monitor border wait times in real-time, in both directions.
@@ -140,11 +141,19 @@ export default function RiyadhReturnRoutePage() {
                     <div className="grid md:grid-cols-2 gap-8">
                         <div className="bg-sand p-6 rounded-lg border border-slate-200">
                             <h4 className="font-bold text-ink mb-2">What is the taxi fare from Riyadh to Bahrain?</h4>
-                            <p className="text-sm text-slate-600">Bahrain Transport Group's 2026 fixed rates for the return Riyadh corridor are quoted individually based on vehicle tier (SUV vs VIP) and always include all causeway tolls and Saudi insurance.</p>
+                            <p className="text-sm text-slate-600">From 120 BHD one way for the whole car, with the Causeway toll and Saudi insurance included. Larger and luxury cars cost more. We confirm your price on WhatsApp before you travel.</p>
                         </div>
                         <div className="bg-sand p-6 rounded-lg border border-slate-200">
                             <h4 className="font-bold text-ink mb-2">Can I book a same-day return from Riyadh?</h4>
                             <p className="text-sm text-slate-600">Yes, subject to vehicle availability. We recommend contacting 24/7 dispatch via WhatsApp as early as possible to guarantee a pre-positioned chauffeur in Riyadh for your departure time.</p>
+                        </div>
+                        <div className="bg-sand p-6 rounded-lg border border-slate-200">
+                            <h4 className="font-bold text-ink mb-2">How long does it take from Riyadh to Bahrain?</h4>
+                            <p className="text-sm text-slate-600">About 5 hours of driving for 480 km, plus the Causeway. The crossing usually takes 30 minutes or more, and up to 4 hours at weekend and holiday peaks.</p>
+                        </div>
+                        <div className="bg-sand p-6 rounded-lg border border-slate-200">
+                            <h4 className="font-bold text-ink mb-2">Is the King Fahd Causeway open now?</h4>
+                            <p className="text-sm text-slate-600">It can close at short notice because of the conflict in the region. Check with the King Fahd Causeway Authority on the day, and message us before you leave so we can agree what to do if it closes.</p>
                         </div>
                     </div>
                 </section>

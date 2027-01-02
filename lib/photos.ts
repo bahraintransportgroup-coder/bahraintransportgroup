@@ -1,3 +1,4 @@
+import { gulfRoutePhotos } from './gulf-routes';
 import { bahrainHotels } from './hotels';
 import { businessLocations } from './business-locations';
 import { diplomaticIndustrialLocations } from './diplomatic-industrial';
@@ -54,6 +55,10 @@ const byPath: Record<string, PhotoKey> = {
   'dubai-to-bahrain-taxi': 'business-bay',
   'bahrain-to-abu-dhabi-taxi': 'abu-dhabi',
   'abu-dhabi-to-bahrain-taxi': 'abu-dhabi',
+  ...gulfRoutePhotos,
+  'gulf-road-trips': 'causeway',
+  'dubai-to-riyadh-taxi': 'business-bay',
+  'abu-dhabi-to-riyadh-taxi': 'abu-dhabi',
   'bahrain-to-jeddah-port-taxi': 'jeddah-port',
   'jeddah-port-to-bahrain-taxi': 'jeddah-port',
   'dammam-train-station-to-bahrain-taxi': 'dammam-train',
