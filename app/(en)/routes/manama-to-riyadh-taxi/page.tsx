@@ -1,3 +1,4 @@
+import { tripHref } from '@/lib/contact';
 import { HeroCta } from '@/components/hero-cta';
 import { PagePhoto } from '@/components/photo';
 import { Metadata } from 'next';
@@ -14,7 +15,7 @@ export const metadata: Metadata = generateSEO({
 });
 
 export default function RiyadhRoutePage() {
-    const whatsappLink = "https://wa.me/97335319157?text=I%20want%20to%20book%20a%20taxi%20from%20Manama%20to%20Riyadh.%20Please%20provide%20a%20fixed%20quote.";
+    const whatsappLink = tripHref('I want to book a taxi from Manama to Riyadh. Please provide a fixed quote.');
 
     return (
         <div className="bg-white">

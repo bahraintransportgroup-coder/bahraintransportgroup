@@ -5,7 +5,7 @@ import { CTASection } from './cta-section';
 import { FaqGrid } from './faq-grid';
 import { BlogStructuredData } from './blog-structured-data';
 import { PagePhoto } from './photo';
-import { whatsappHref } from '@/lib/contact';
+import { tripHref } from '@/lib/contact';
 
 export interface GuideSection {
   heading: string;
@@ -110,7 +110,7 @@ export function ArabicGuide({ path, title, description, url, datePublished, cate
 
         <div className="mt-14 space-y-14">
           <GuideSections sections={sections} faqs={faqs} />
-          <GradientButton href={whatsappHref(whatsapp.message)} variant="whatsapp" external>{whatsapp.label}</GradientButton>
+          <GradientButton href={tripHref(whatsapp.message)} variant="whatsapp" external>{whatsapp.label}</GradientButton>
           <p className="text-base text-slate-600">{note}</p>
         </div>
       </article>

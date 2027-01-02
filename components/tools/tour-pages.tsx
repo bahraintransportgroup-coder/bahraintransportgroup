@@ -3,7 +3,7 @@ import { Metadata } from 'next';
 import { generateSEO } from '@/lib/seo';
 import { tourPlans, type TourPlan } from '@/lib/tour-plans';
 import { formatDrive, placeById, roadBetween, roundKm } from '@/lib/planner';
-import { whatsappHref } from '@/lib/contact';
+import { tripHref } from '@/lib/contact';
 import { CardPhoto, PagePhoto } from '@/components/photo';
 import { WhatsAppIcon } from '@/components/whatsapp-icon';
 import { ToolPage } from './tool-page';
@@ -20,7 +20,7 @@ const copy = {
     day: (n: number) => `Day ${n}`, program: 'Day by day', drives: 'The drives', know: 'Good to know', about: 'about', km: 'km', sep: ', ', arrow: '→',
     includes: 'What we arrange', list: ['A private car with driver for every drive in the plan, for your group only', 'One price for the whole car, agreed before you book', 'Your own departure times and stops on the way'],
     not: 'What you arrange', notList: ['Hotels, meals and entry tickets', 'Visas, permits and travel documents'],
-    ask: 'Get a price on WhatsApp', change: 'Change this trip in the planner', message: (t: string) => `Hello, I would like a price for the plan "${t}".`, fields: 'Start date:\nPeople:\nLarge bags:', more: 'More tour plans',
+    ask: 'Get a price on WhatsApp', change: 'Change this trip in the planner', message: (t: string) => `Hello, I would like a price for the plan "${t}".`, more: 'More tour plans',
     times: 'Distances and times are planning figures for normal traffic, without the border.',
   },
   ar: {
@@ -31,7 +31,7 @@ const copy = {
     day: (n: number) => `اليوم ${n}`, program: 'البرنامج يوماً بيوم', drives: 'المسافات', know: 'معلومات مفيدة', about: 'حوالي', km: 'كم', sep: '، ', arrow: '←',
     includes: 'ما نرتبه نحن', list: ['سيارة خاصة مع سائق لكل مسافة في البرنامج، لمجموعتك فقط', 'سعر واحد للسيارة كاملة نتفق عليه قبل الحجز', 'مواعيد انطلاق ومحطات توقف تختارها أنت'],
     not: 'ما ترتبه أنت', notList: ['الفنادق والوجبات وتذاكر الدخول', 'التأشيرات والتصاريح ووثائق السفر'],
-    ask: 'اعرف السعر عبر واتساب', change: 'غيّر هذه الرحلة في المخطط', message: (t: string) => `مرحباً، أريد سعر برنامج "${t}".`, fields: 'تاريخ البداية:\nعدد الأشخاص:\nالحقائب الكبيرة:', more: 'برامج أخرى',
+    ask: 'اعرف السعر عبر واتساب', change: 'غيّر هذه الرحلة في المخطط', message: (t: string) => `مرحباً، أريد سعر برنامج "${t}".`, more: 'برامج أخرى',
     times: 'المسافات والأوقات تقديرية في الحركة العادية، ولا تشمل وقت المنفذ الحدودي.',
   },
 };
@@ -82,7 +82,7 @@ export function TourPage({ plan, locale = 'en' }: { plan: TourPlan; locale?: Loc
   const legs = plan.stops.slice(1).map((to, i) => ({ from: plan.stops[i], to, road: roadBetween(plan.stops[i], to)! }));
   const name = (id: string) => placeById(id)![locale];
   const ask = (
-    <a href={whatsappHref(`${t.message(plan.title[locale])}\n${t.fields}`)} target="_blank" rel="noopener noreferrer" data-wa="tour_plan" className="mt-6 inline-flex min-h-[52px] w-full items-center justify-center gap-2.5 rounded-md bg-[#0f7a43] px-6 text-lg font-semibold text-white hover:bg-[#0b6135] sm:w-fit">
+    <a href={tripHref(t.message(plan.title[locale]))} target="_blank" rel="noopener noreferrer" data-wa="tour_plan" className="mt-6 inline-flex min-h-[52px] w-full items-center justify-center gap-2.5 rounded-md bg-[#0f7a43] px-6 text-lg font-semibold text-white hover:bg-[#0b6135] sm:w-fit">
       <WhatsAppIcon className="h-6 w-6" />{t.ask}
     </a>
   );

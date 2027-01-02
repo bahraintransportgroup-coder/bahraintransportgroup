@@ -1,3 +1,4 @@
+import { tripHref } from '@/lib/contact';
 import { Metadata } from 'next';
 import { ChevronRight, Clock, Shield, MapPin, Search, AlertCircle, Phone, Info, Star, CheckCircle, Video, Play, Award } from 'lucide-react';
 import { notFound } from 'next/navigation';
@@ -123,7 +124,7 @@ export default async function ServiceLocationIntersection(props: Props) {
 
                     <div className="flex justify-center md:justify-start">
                         <GradientButton
-                            href={`https://wa.me/97335319157?text=Hello! I want to book ${service.name} in ${location.name}`}
+                            href={tripHref(`Hello! I want to book ${service.name} in ${location.name}`)}
                             variant="whatsapp"
                             className="w-full md:w-auto px-12 py-4 text-lg font-bold"
                             external

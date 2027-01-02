@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { Car, Clock, Landmark, PlaneLanding, Route } from 'lucide-react';
 import { WhatsAppIcon } from '@/components/whatsapp-icon';
-import { whatsappHref } from '@/lib/contact';
+import { tripHref } from '@/lib/contact';
 
 const icons = [PlaneLanding, Route, Car, Clock, Landmark];
 const hrefs = ['/airport-transfer', '/saudi-causeway', '/city-taxi', '/city-tour', '/things-to-do'];
@@ -72,7 +72,7 @@ export function HomeServices({ locale = 'en' }: { locale?: 'en' | 'ar' }) {
           <li className="flex flex-col items-start rounded-lg bg-ink p-6 text-white lg:p-7">
             <h3 className="font-display text-2xl rtl:font-semibold">{t.quoteTitle}</h3>
             <p className="mt-2 leading-relaxed text-slate-200">{t.quoteText}</p>
-            <a href={whatsappHref(t.message)} target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex items-center gap-2.5 rounded-md bg-[#0f7a43] px-5 py-3 font-semibold transition-colors hover:bg-[#0b6135]">
+            <a href={tripHref(t.message)} target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex items-center gap-2.5 rounded-md bg-[#0f7a43] px-5 py-3 font-semibold transition-colors hover:bg-[#0b6135]">
               <WhatsAppIcon />
               {t.quoteButton}
             </a>

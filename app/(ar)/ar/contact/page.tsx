@@ -1,3 +1,4 @@
+import { tripHref } from '@/lib/contact';
 import { HeroCta } from '@/components/hero-cta';
 import { HeroPhoto } from '@/components/photo';
 import { GuideSections } from '@/components/arabic-guide';
@@ -17,7 +18,7 @@ export const metadata: Metadata = generateSEO({
 
 const contactInfo = [
     { icon: Phone, title: 'اتصل بنا', details: '+973 3531 9157', link: 'tel:+97335319157' },
-    { icon: MessageCircle, title: 'واتساب', details: '+973 3531 9157', link: 'https://wa.me/97335319157?text=' + encodeURIComponent('مرحباً! أنا في صفحة التواصل وأرغب في حجز تاكسي.') },
+    { icon: MessageCircle, title: 'واتساب', details: '+973 3531 9157', link: tripHref('مرحباً! أنا في صفحة التواصل وأرغب في حجز تاكسي.') },
     { icon: Mail, title: 'البريد الإلكتروني', details: 'info@bahraintransportgroup.com', link: 'mailto:info@bahraintransportgroup.com' },
     { icon: MapPin, title: 'الموقع', details: 'المنامة، البحرين', link: '#map' },
 ];
@@ -119,7 +120,7 @@ export default function ArabicContactPage() {
                                         اتصل <span dir="ltr" className="me-1.5 whitespace-nowrap">+973 3531 9157</span>
                                     </GradientButton>
                                     <GradientButton
-                                        href={'https://wa.me/97335319157?text=' + encodeURIComponent('مرحباً! أنا في صفحة التواصل وأرغب في حجز تاكسي.')}
+                                        href={tripHref('مرحباً! أنا في صفحة التواصل وأرغب في حجز تاكسي.')}
                                         variant="whatsapp"
                                         className="w-full sm:w-auto h-12 px-8"
                                         external

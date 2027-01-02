@@ -1,3 +1,4 @@
+import { tripHref } from '@/lib/contact';
 import { HeroPhoto } from '@/components/photo';
 import { TripInfo } from '@/components/trip-info';
 import { GuideSections } from '@/components/arabic-guide';
@@ -25,7 +26,7 @@ const features = [
 ];
 
 export default function ArabicCityTaxiPage() {
-    const whatsappLink = "https://wa.me/97335319157?text=" + encodeURIComponent('مرحباً! أرغب في حجز تاكسي داخل المدينة.');
+    const whatsappLink = tripHref('مرحباً! أرغب في حجز تاكسي داخل المدينة.');
 
     return (
         <div className="bg-white" dir="rtl">

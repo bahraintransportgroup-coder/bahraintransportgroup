@@ -1,3 +1,4 @@
+import { tripHref } from '@/lib/contact';
 import { HeroCta } from '@/components/hero-cta';
 import { PagePhoto } from '@/components/photo';
 import { Metadata } from 'next';
@@ -128,7 +129,7 @@ export default function BlogPost() {
                             <li className="flex items-start gap-3"><CheckCircle className="w-5 h-5 text-slate-400 mt-1 flex-shrink-0" /> <span className="text-slate-700"><strong>Cons:</strong> Requires pre-booking (not a street-hail service).</span></li>
                         </ul>
                         <div className="mb-10">
-                            <GradientButton href="https://wa.me/97335319157?text=Hello%21%20I%20am%20reading%20the%20Top%205%20Taxis%20guide%20and%20I%20would%20like%20to%20book%20a%20ride." variant="whatsapp" className="w-full sm:w-auto px-8 py-3" external>
+                            <GradientButton href={tripHref('Hello! I am reading the Top 5 Taxis guide and I would like to book a ride.')} variant="whatsapp" className="w-full sm:w-auto px-8 py-3" external>
                                 Book a Fixed-Rate Taxi on WhatsApp
                             </GradientButton>
                         </div>

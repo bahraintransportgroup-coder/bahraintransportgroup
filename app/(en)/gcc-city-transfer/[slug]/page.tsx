@@ -1,3 +1,4 @@
+import { tripHref } from '@/lib/contact';
 import { HeroCta } from '@/components/hero-cta';
 import { PagePhoto } from '@/components/photo';
 import { Metadata } from 'next';
@@ -53,7 +54,7 @@ export default async function GccCityTransferPage(props: Props) {
     const Icon = categoryIcon[location.category] || Building2;
     const routeLink = cityRouteLink[location.city];
 
-    const whatsappLink = `https://wa.me/97335319157?text=${encodeURIComponent(`I want to book a taxi between ${location.name} (${location.city}) and Bahrain. Please provide a fixed quote.`)}`;
+    const whatsappLink = tripHref(`I want to book a taxi between ${location.name} (${location.city}) and Bahrain. Please provide a fixed quote.`);
 
     return (
         <div className="bg-white">

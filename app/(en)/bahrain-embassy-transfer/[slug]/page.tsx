@@ -1,3 +1,4 @@
+import { tripHref } from '@/lib/contact';
 import { HeroCta } from '@/components/hero-cta';
 import { PagePhoto } from '@/components/photo';
 import { Metadata } from 'next';
@@ -48,11 +49,11 @@ export default async function DiplomaticIndustrialTransferPage(props: Props) {
     const isEmbassy = location.category === 'Embassy';
     const Icon = isEmbassy ? Landmark : Factory;
 
-    const whatsappLink = `https://wa.me/97335319157?text=${encodeURIComponent(
+    const whatsappLink = tripHref(
         isEmbassy
             ? `I need a taxi for an appointment at the ${location.name} (${location.area}, Bahrain). Please provide a fixed quote.`
             : `I need a taxi to/from ${location.name} (${location.area}, Bahrain). Please provide a fixed quote.`
-    )}`;
+    );
 
     return (
         <div className="bg-white">

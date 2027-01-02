@@ -1,3 +1,4 @@
+import { tripHref } from '@/lib/contact';
 import { HeroCta } from '@/components/hero-cta';
 import { HeroPhoto } from '@/components/photo';
 import { Metadata } from 'next';
@@ -52,7 +53,7 @@ const contactInfo = [
     icon: MessageCircle,
     title: 'WhatsApp',
     details: '+973 3531 9157',
-    link: 'https://wa.me/97335319157?text=Hello%21%20I%20am%20on%20the%20Contact%20page%20and%20I%20would%20like%20to%20book%20a%20taxi.',
+    link: tripHref('Hello! I am on the Contact page and I would like to book a taxi.'),
   },
   {
     icon: Mail,
@@ -197,7 +198,7 @@ export default function ContactPage() {
                     Call: +973 3531 9157
                   </GradientButton>
                   <GradientButton
-                    href="https://wa.me/97335319157?text=Hello%21%20I%20am%20on%20the%20Contact%20page%20and%20I%20would%20like%20to%20book%20a%20taxi."
+                    href={tripHref('Hello! I am on the Contact page and I would like to book a taxi.')}
                     variant="whatsapp"
                     className="w-full sm:w-auto h-12 px-8"
                     external

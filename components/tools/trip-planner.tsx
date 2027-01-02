@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { ArrowUpDown, Check, Link2, Plus, X } from 'lucide-react';
 import { bordersBetween, formatDrive, placeById, plannerGroups, roadBetween, roundKm, startingPrice } from '@/lib/planner';
-import { whatsappHref } from '@/lib/contact';
+import { tripHref } from '@/lib/contact';
 import { WhatsAppIcon } from '@/components/whatsapp-icon';
 import type { Car } from '@/lib/cars';
 import { Stepper } from './stepper';
@@ -26,7 +26,7 @@ const copy = {
     borderNote: 'Driving time does not include the border. The Causeway usually takes 30 minutes or more, and up to 4 hours at holiday peaks.',
     note: 'Distances and times are planning figures for normal traffic.',
     send: 'Get a fixed price on WhatsApp', share: 'Copy link', shared: 'Link copied',
-    message: 'Hello, I would like a price for this trip:', mPeople: 'People', mBags: 'Large bags', mDate: 'Date and time:', sep: ' to ',
+    message: 'Hello, I would like a price for this trip:', sep: ' to ',
   },
   ar: {
     from: 'من', to: 'إلى', stop: (n: number) => `المحطة ${n}`, choose: 'اختر مدينة أو مطاراً',
@@ -41,7 +41,7 @@ const copy = {
     borderNote: 'وقت القيادة لا يشمل المنفذ الحدودي. يستغرق الجسر عادة 30 دقيقة أو أكثر، وقد يصل إلى 4 ساعات في ذروة العطلات.',
     note: 'المسافات والأوقات تقديرية في الحركة العادية.',
     send: 'احصل على سعر ثابت عبر واتساب', share: 'نسخ الرابط', shared: 'تم نسخ الرابط',
-    message: 'مرحباً، أريد سعر هذه الرحلة:', mPeople: 'الأشخاص', mBags: 'الحقائب الكبيرة', mDate: 'التاريخ والوقت:', sep: ' إلى ',
+    message: 'مرحباً، أريد سعر هذه الرحلة:', sep: ' إلى ',
   },
 };
 
@@ -92,7 +92,6 @@ export function TripPlanner({ cars, locale = 'en' }: { cars: Car[]; locale?: 'en
   const message = [
     t.message,
     ...legs.map((l, i) => `${i + 1}. ${name(l.from)}${t.sep}${name(l.to)}`),
-    `${t.mPeople}: ${people}`, `${t.mBags}: ${bags}`, t.mDate,
   ].join('\n');
 
   const share = async () => {
@@ -204,7 +203,7 @@ export function TripPlanner({ cars, locale = 'en' }: { cars: Car[]; locale?: 'en
             </ul>
 
             <div className="mt-6 flex flex-col gap-3 sm:flex-row" data-wa="trip_planner">
-              <a href={whatsappHref(message)} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[52px] items-center justify-center gap-2.5 rounded-md bg-[#0f7a43] px-6 font-semibold text-white hover:bg-[#0b6135]">
+              <a href={tripHref(message, { 1: name(stops[0]), 2: name(stops[stops.length - 1]), 3: people, 4: bags })} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[52px] items-center justify-center gap-2.5 rounded-md bg-[#0f7a43] px-6 font-semibold text-white hover:bg-[#0b6135]">
                 <WhatsAppIcon />{t.send}
               </a>
               <button type="button" onClick={share} className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-md border border-slate-300 px-5 font-semibold text-ink hover:border-gold-dark">

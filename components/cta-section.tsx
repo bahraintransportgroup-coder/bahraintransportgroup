@@ -3,7 +3,7 @@
 import { usePathname } from 'next/navigation';
 import { Phone } from 'lucide-react';
 import { WhatsAppIcon } from './whatsapp-icon';
-import { PHONE_DISPLAY, TEL_HREF, whatsappHref } from '@/lib/contact';
+import { PHONE_DISPLAY, TEL_HREF, tripHref } from '@/lib/contact';
 
 const copy = {
   en: {
@@ -33,7 +33,7 @@ export function CTASection({ locale = 'en' }: { locale?: 'en' | 'ar' }) {
         </div>
         <div className="flex shrink-0 flex-col gap-3 sm:flex-row">
           <a
-            href={whatsappHref(t.message(`https://bahraintransportgroup.com${pathname}`))}
+            href={tripHref(t.message(`https://bahraintransportgroup.com${pathname}`))}
             target="_blank"
             rel="noopener noreferrer"
             className="flex items-center justify-center gap-2.5 whitespace-nowrap rounded-md bg-[#0f7a43] px-6 py-3.5 font-semibold transition-colors hover:bg-[#0b6135]"

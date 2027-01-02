@@ -1,3 +1,4 @@
+import { tripHref } from '@/lib/contact';
 import { HeroCta } from '@/components/hero-cta';
 import { PagePhoto } from '@/components/photo';
 import { Metadata } from 'next';
@@ -19,7 +20,7 @@ export const metadata: Metadata = generateSEO({
 });
 
 export default function CompactRoutePage() {
-    const whatsappLink = "https://wa.me/97335319157?text=I%20want%20to%20book%20a%20pickup%20from%20Dubai%20and%20a%20Bahrain%20transfer%20for%20my%20upcoming%20trip.";
+    const whatsappLink = tripHref('I want to book a pickup from Dubai and a Bahrain transfer for my upcoming trip.');
 
     return (
         <div className="bg-white">

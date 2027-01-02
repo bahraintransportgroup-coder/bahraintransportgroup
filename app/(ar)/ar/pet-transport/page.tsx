@@ -1,3 +1,4 @@
+import { tripHref } from '@/lib/contact';
 import { HeroCta } from '@/components/hero-cta';
 import { HeroPhoto } from '@/components/photo';
 import { Metadata } from 'next';
@@ -38,7 +39,7 @@ const features = [
 ];
 
 export default function PetTransportArabicPage() {
-    const whatsappLink = `https://wa.me/97335319157?text=${encodeURIComponent('مرحباً بحرين ترانسبورت جروب! أرغب في حجز رحلة صديقة للحيوانات الأليفة. ما هي أسعاركم؟')}`;
+    const whatsappLink = tripHref('مرحباً بحرين ترانسبورت جروب! أرغب في حجز رحلة صديقة للحيوانات الأليفة. ما هي أسعاركم؟');
 
     return (
         <div className="bg-white" dir="rtl">

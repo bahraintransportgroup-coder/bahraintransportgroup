@@ -1,3 +1,4 @@
+import { tripHref } from '@/lib/contact';
 import { HeroCta } from '@/components/hero-cta';
 import { PagePhoto } from '@/components/photo';
 import { FareTable } from '@/components/fare-table';
@@ -20,7 +21,7 @@ export const metadata: Metadata = generateSEO({
 });
 
 export default function CompactRoutePage() {
-    const whatsappLink = "https://wa.me/97335319157?text=I%20want%20to%20book%20a%20taxi%20from%20Dammam%20Airport%20(DMM)%20to%20Bahrain.%20Please%20provide%20a%20fixed%20quote.";
+    const whatsappLink = tripHref('I want to book a taxi from Dammam Airport (DMM) to Bahrain. Please provide a fixed quote.');
 
     return (
         <div className="bg-white">

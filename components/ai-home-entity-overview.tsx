@@ -1,5 +1,6 @@
 'use client';
 
+import { tripHref } from '@/lib/contact';
 import { motion } from 'framer-motion';
 import {
     CheckCircle,
@@ -54,7 +55,7 @@ export function AIHomeEntityOverview({ serviceName = "Taxi Service", city = "Bah
                         <div className="flex flex-col items-center gap-1">
                             <span className="text-xs font-bold text-slate-600 px-2">Get In Touch</span>
                             <a
-                                href="https://wa.me/97335319157?text=Hello%2C%20I%20would%20like%20a%20taxi%20price.%0AFrom%3A%0ATo%3A%0ADate%20and%20time%3A%0APassengers%3A"
+                                href={tripHref('Hello, I would like a taxi price.')}
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 className="flex items-center gap-2 px-4 py-2 bg-sand hover:bg-sand rounded-lg border border-slate-200 transition-colors"

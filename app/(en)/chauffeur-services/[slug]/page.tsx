@@ -1,3 +1,4 @@
+import { tripHref } from '@/lib/contact';
 import { HeroCta } from '@/components/hero-cta';
 import { PagePhoto } from '@/components/photo';
 import { Metadata } from 'next';
@@ -42,7 +43,7 @@ export default async function ChauffeurClusterPage(props: Props) {
 
     const siblingItems = getClustersByCategory(entry.category).map((c) => ({ slug: c.slug, name: c.name, group: entry.category }));
 
-    const whatsappLink = `https://wa.me/97335319157?text=${encodeURIComponent(entry.search?.whatsapp ?? `I want to book a ${entry.name.toLowerCase()} in Bahrain. Please provide a fixed quote.`)}`;
+    const whatsappLink = tripHref(entry.search?.whatsapp ?? `I want to book a ${entry.name.toLowerCase()} in Bahrain. Please provide a fixed quote.`);
 
     return (
         <div className="bg-white">

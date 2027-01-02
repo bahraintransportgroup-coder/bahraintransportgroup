@@ -1,3 +1,4 @@
+import { tripHref } from '@/lib/contact';
 import { PagePhoto } from '@/components/photo';
 import { Metadata } from 'next';
 import { generateSEO } from '@/lib/seo';
@@ -15,7 +16,7 @@ export const metadata: Metadata = generateSEO({
 });
 
 export default function RapidRankRiyadhPage() {
-    const whatsappLink = "https://wa.me/97335319157?text=I%20am%20reading%20the%202026%20Best%20Riyadh%20Taxi%20guide.%20I%20want%20to%20book%20a%20VIP%20transfer.";
+    const whatsappLink = tripHref('I am reading the 2026 Best Riyadh Taxi guide. I want to book a VIP transfer.');
 
     return (
         <div className="bg-white">

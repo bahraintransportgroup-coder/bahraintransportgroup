@@ -1,3 +1,4 @@
+import { tripHref } from '@/lib/contact';
 import { HeroPhoto } from '@/components/photo';
 import { Metadata } from 'next';
 import { generateSEO, getPageSchema } from '@/lib/seo';
@@ -44,8 +45,8 @@ const eventTypes = [
 ];
 
 export default function WeddingTransportArabicPage() {
-    const whatsappMsg = `مرحباً بحرين ترانسبورت جروب! أرغب في حجز نقل لزفاف/مناسبة. تاريخ مناسبتي هو: `;
-    const whatsappLink = `https://wa.me/97335319157?text=${encodeURIComponent(whatsappMsg)}`;
+    const whatsappMsg = `مرحباً بحرين ترانسبورت جروب! أرغب في حجز نقل لزفاف/مناسبة.`;
+    const whatsappLink = tripHref(whatsappMsg);
 
     const faqs = [
         {

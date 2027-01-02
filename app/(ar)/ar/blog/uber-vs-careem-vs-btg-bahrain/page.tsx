@@ -1,3 +1,4 @@
+import { tripHref } from '@/lib/contact';
 import { HeroCta } from '@/components/hero-cta';
 import { PagePhoto } from '@/components/photo';
 import { Metadata } from 'next';
@@ -16,7 +17,7 @@ export const metadata: Metadata = generateSEO({
 });
 
 export default function ComparisonPost() {
-    const whatsappLink = "https://wa.me/97335319157?text=" + encodeURIComponent('مرحباً! أقارن بين أوبر و BTG وأرغب في حجز رحلة موثوقة.');
+    const whatsappLink = tripHref('مرحباً! أقارن بين أوبر و BTG وأرغب في حجز رحلة موثوقة.');
 
     return (
         <div className="bg-white" dir="rtl">

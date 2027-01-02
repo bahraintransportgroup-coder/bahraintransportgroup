@@ -1,3 +1,4 @@
+import { tripHref } from '@/lib/contact';
 import { HeroCta } from '@/components/hero-cta';
 import type { AttractionCategory } from '@/lib/attractions';
 import Image from 'next/image';
@@ -259,7 +260,7 @@ export default function ThingsToDoPageAr() {
                             <div className="flex flex-col items-center gap-1">
                                 <span className="text-xs font-bold text-slate-600 px-2">تواصل معنا</span>
                                 <a
-                                    href="https://wa.me/97335319157?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%B3%D8%B9%D8%B1%20%D8%AA%D8%A7%D9%83%D8%B3%D9%8A.%0A%D9%85%D9%86%3A%0A%D8%A5%D9%84%D9%89%3A%0A%D8%A7%D9%84%D8%AA%D8%A7%D8%B1%D9%8A%D8%AE%20%D9%88%D8%A7%D9%84%D9%88%D9%82%D8%AA%3A%0A%D8%B9%D8%AF%D8%AF%20%D8%A7%D9%84%D8%B1%D9%83%D8%A7%D8%A8%3A"
+                                    href={tripHref('مرحباً، أريد سعر تاكسي.')}
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     className="flex items-center gap-2 px-4 py-2 bg-sand hover:bg-sand rounded-lg border border-slate-200 transition-colors"

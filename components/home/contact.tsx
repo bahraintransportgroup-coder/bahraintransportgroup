@@ -1,6 +1,6 @@
 import { Phone } from 'lucide-react';
 import { WhatsAppIcon } from '@/components/whatsapp-icon';
-import { PHONE_DISPLAY, TEL_HREF, whatsappHref } from '@/lib/contact';
+import { PHONE_DISPLAY, TEL_HREF, tripHref } from '@/lib/contact';
 
 const stepsEn = [
   { title: 'Send your trip', text: 'Pickup, drop-off and time, by WhatsApp.' },
@@ -34,7 +34,7 @@ export function HomeContact({ locale = 'en' }: { locale?: 'en' | 'ar' }) {
           <p className="mt-5 max-w-md text-lg leading-relaxed text-slate-200">{t.text}</p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <a
-              href={whatsappHref(t.message)}
+              href={tripHref(t.message)}
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center justify-center gap-2.5 whitespace-nowrap rounded-md bg-[#0f7a43] px-6 py-3.5 font-semibold transition-colors hover:bg-[#0b6135]"

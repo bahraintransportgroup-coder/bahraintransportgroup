@@ -1,3 +1,4 @@
+import { tripHref } from '@/lib/contact';
 import { HeroCta } from '@/components/hero-cta';
 import { HeroPhoto } from '@/components/photo';
 import { Metadata } from 'next';
@@ -38,7 +39,7 @@ const features = [
 ];
 
 export default function StudentTransportArabicPage() {
-    const whatsappLink = `https://wa.me/97335319157?text=${encodeURIComponent('مرحباً بحرين ترانسبورت جروب! أنا مهتم بخدمات نقل الطلاب لديكم. هل يمكنني الحصول على عرض سعر؟')}`;
+    const whatsappLink = tripHref('مرحباً بحرين ترانسبورت جروب! أنا مهتم بخدمات نقل الطلاب لديكم. هل يمكنني الحصول على عرض سعر؟');
 
     return (
         <div className="bg-white" dir="rtl">

@@ -1,3 +1,4 @@
+import { tripHref } from '@/lib/contact';
 import { HeroPhoto } from '@/components/photo';
 import { Metadata } from 'next';
 import { generateSEO, getPageSchema } from '@/lib/seo';
@@ -46,8 +47,8 @@ const eventTypes = [
 ];
 
 export default function WeddingTransportPage() {
-    const whatsappMsg = `Hello Bahrain Transport Group! I would like to book Wedding/Event transport. My event date is: `;
-    const whatsappLink = `https://wa.me/97335319157?text=${encodeURIComponent(whatsappMsg)}`;
+    const whatsappMsg = `Hello Bahrain Transport Group! I would like to book Wedding/Event transport.`;
+    const whatsappLink = tripHref(whatsappMsg);
 
     const faqs = [
         {

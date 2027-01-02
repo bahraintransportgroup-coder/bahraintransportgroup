@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { X } from 'lucide-react';
 import { readSaved, SAVED_EVENT, toggleSaved, type SavedPage } from '@/lib/saved';
-import { whatsappHref } from '@/lib/contact';
+import { tripHref } from '@/lib/contact';
 import { WhatsAppIcon } from '@/components/whatsapp-icon';
 
 const copy = {
@@ -58,7 +58,7 @@ export function SavedList({ locale = 'en' }: { locale?: 'en' | 'ar' }) {
         ))}
       </ul>
       <a
-        href={whatsappHref([t.message, ...list.slice(0, 10).map((p) => `- ${p.title}`)].join('\n'))}
+        href={tripHref([t.message, ...list.slice(0, 10).map((p) => `- ${p.title}`)].join('\n'))}
         target="_blank"
         rel="noopener noreferrer"
         className="mt-8 inline-flex min-h-[52px] items-center gap-2.5 rounded-md bg-[#0f7a43] px-6 font-semibold text-white hover:bg-[#0b6135]"

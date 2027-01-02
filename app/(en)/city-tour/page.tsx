@@ -1,3 +1,4 @@
+import { tripHref } from '@/lib/contact';
 import { HeroPhoto } from '@/components/photo';
 import { Metadata } from 'next';
 import { generateSEO, getPageSchema } from '@/lib/seo';
@@ -45,7 +46,7 @@ const features = [
 
 export default function CityTourPage() {
     const whatsappMsg = `Hello Bahrain Transport Group! I would like to book a Hire-by-Hour city tour. My preferred duration is: `;
-    const whatsappLink = `https://wa.me/97335319157?text=${encodeURIComponent(whatsappMsg)}`;
+    const whatsappLink = tripHref(whatsappMsg);
 
     const faqs = [
         {

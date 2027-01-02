@@ -1,3 +1,4 @@
+import { tripHref } from '@/lib/contact';
 import { HeroPhoto } from '@/components/photo';
 import { Metadata } from 'next';
 import { generateSEO, getPageSchema } from '@/lib/seo';
@@ -44,7 +45,7 @@ const features = [
 
 export default function CityTourArabicPage() {
     const whatsappMsg = `مرحباً بحرين ترانسبورت جروب! أرغب في حجز جولة مدينة بالساعة. المدة المفضلة لدي هي: `;
-    const whatsappLink = `https://wa.me/97335319157?text=${encodeURIComponent(whatsappMsg)}`;
+    const whatsappLink = tripHref(whatsappMsg);
 
     const faqs = [
         {

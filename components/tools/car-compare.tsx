@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { Check, X } from 'lucide-react';
-import { whatsappHref } from '@/lib/contact';
+import { tripHref } from '@/lib/contact';
 import { WhatsAppIcon } from '@/components/whatsapp-icon';
 import type { Car } from '@/lib/cars';
 import { Stepper } from './stepper';
@@ -13,13 +13,13 @@ const copy = {
     people: 'People', bags: 'Large bags', less: 'Fewer', more: 'More', car: 'Car', type: 'Type', seats: 'Passengers', bagsCol: 'Large bags',
     best: 'Best for', fits: 'Fits', no: 'Too small', none: 'No single car fits this group. We can send two cars with one price for both.',
     some: (n: number) => (n === 1 ? '1 car fits your group.' : `${n} cars fit your group.`), only: 'Show only cars that fit', ask: 'Ask for a price',
-    message: (car: string) => `Hello, I would like a price with the ${car}.`, mPeople: 'People', mBags: 'Large bags', mTrip: 'From:\nTo:\nDate and time:',
+    message: (car: string) => `Hello, I would like a price with the ${car}.`,
   },
   ar: {
     people: 'الأشخاص', bags: 'الحقائب الكبيرة', less: 'أقل', more: 'أكثر', car: 'السيارة', type: 'النوع', seats: 'الركاب', bagsCol: 'حقائب كبيرة',
     best: 'الأنسب لـ', fits: 'مناسبة', no: 'صغيرة', none: 'لا تكفي سيارة واحدة لهذه المجموعة. يمكننا إرسال سيارتين بسعر واحد لهما.',
     some: (n: number) => `عدد السيارات المناسبة لمجموعتك: ${n}`, only: 'اعرض السيارات المناسبة فقط', ask: 'اسأل عن السعر',
-    message: (car: string) => `مرحباً، أريد سعر رحلة بسيارة ${car}.`, mPeople: 'الأشخاص', mBags: 'الحقائب الكبيرة', mTrip: 'من:\nإلى:\nالتاريخ والوقت:',
+    message: (car: string) => `مرحباً، أريد سعر رحلة بسيارة ${car}.`,
   },
 };
 
@@ -60,7 +60,7 @@ export function CarCompare({ cars, locale = 'en' }: { cars: Car[]; locale?: 'en'
               <p className="hidden text-slate-700 lg:block lg:text-center">{t.bagsCol}: <strong className="text-ink">{c.bags}</strong></p>
               <p className="text-[15px] leading-relaxed text-slate-700"><span className="font-semibold text-ink">{c.type}.</span> {c.bestFor}</p>
               <a
-                href={whatsappHref([t.message(c.name), `${t.mPeople}: ${people}`, `${t.mBags}: ${bags}`, t.mTrip].join('\n'))}
+                href={tripHref(t.message(c.name), { 3: people, 4: bags })}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={`${t.ask}: ${c.name}, WhatsApp`}

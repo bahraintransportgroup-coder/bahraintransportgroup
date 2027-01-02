@@ -1,3 +1,4 @@
+import { tripHref } from '@/lib/contact';
 import { HeroCta } from '@/components/hero-cta';
 import { HeroPhoto } from '@/components/photo';
 import { TripInfo } from '@/components/trip-info';
@@ -26,7 +27,7 @@ const features = [
 ];
 
 export default function ArabicSaudiCausewayPage() {
-    const whatsappLink = "https://wa.me/97335319157?text=" + encodeURIComponent('مرحباً! أرغب في حجز تاكسي عبر جسر الملك فهد.');
+    const whatsappLink = tripHref('مرحباً! أرغب في حجز تاكسي عبر جسر الملك فهد.');
 
     const faqs = [
         { q: 'هل أحتاج لتغيير السيارة عند الحدود السعودية البحرينية؟', a: 'لا، مع بحرين ترانسبورت جروب تبقى في نفس السيارة من البحرين إلى السعودية. أسطولنا يملك تصاريح عبور حدودي خاصة لرحلة سلسة.' },

@@ -2,7 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { Check } from 'lucide-react';
 import { photoFor } from '@/lib/photos';
-import { whatsappHref } from '@/lib/contact';
+import { tripHref } from '@/lib/contact';
 
 const copy = {
   en: {
@@ -34,7 +34,7 @@ export function HomeBusiness({ locale = 'en' }: { locale?: 'en' | 'ar' }) {
             ))}
           </ul>
           <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-4">
-            <a href={whatsappHref(t.message)} target="_blank" rel="noopener noreferrer" className="rounded-md bg-ink px-6 py-3.5 font-semibold text-white transition-colors hover:bg-ink-light">{t.ask}</a>
+            <a href={tripHref(t.message)} target="_blank" rel="noopener noreferrer" className="rounded-md bg-ink px-6 py-3.5 font-semibold text-white transition-colors hover:bg-ink-light">{t.ask}</a>
             <Link href={`${locale === 'ar' ? '/ar' : ''}/corporate-travel`} className="font-semibold text-gold-dark underline underline-offset-4 hover:text-ink">{t.more}</Link>
           </div>
         </div>

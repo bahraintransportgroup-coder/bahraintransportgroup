@@ -1,3 +1,4 @@
+import { tripHref } from '@/lib/contact';
 import { HeroCta } from '@/components/hero-cta';
 import { HeroPhoto } from '@/components/photo';
 import { Metadata } from 'next';
@@ -195,7 +196,7 @@ export default function HelpCenterPage() {
                 <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
                     <h2 className="text-3xl text-ink mb-4 font-display">Can't find your specific question?</h2>
                     <p className="text-slate-600 mb-8 italic">Our dispatch team answers on WhatsApp, day and night.</p>
-                    <GradientButton href="https://wa.me/97335319157?text=Hello%2C%20I%20would%20like%20a%20taxi%20price.%0AFrom%3A%0ATo%3A%0ADate%20and%20time%3A%0APassengers%3A" variant="whatsapp" external>
+                    <GradientButton href={tripHref('Hello, I would like a taxi price.')} variant="whatsapp" external>
                         Ask an Expert on WhatsApp (24/7)
                     </GradientButton>
                 </div>

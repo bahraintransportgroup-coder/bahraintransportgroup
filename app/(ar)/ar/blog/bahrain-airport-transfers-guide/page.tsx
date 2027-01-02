@@ -1,3 +1,4 @@
+import { tripHref } from '@/lib/contact';
 import { HeroCta } from '@/components/hero-cta';
 import { PagePhoto } from '@/components/photo';
 import { Metadata } from 'next';
@@ -16,7 +17,7 @@ export const metadata: Metadata = generateSEO({
 });
 
 export default function AirportGuidePage() {
-    const whatsappLink = "https://wa.me/97335319157?text=" + encodeURIComponent('مرحباً! أنا أقرأ مقال دليل النقل من المطار وأرغب في حجز رحلة.');
+    const whatsappLink = tripHref('مرحباً! أنا أقرأ مقال دليل النقل من المطار وأرغب في حجز رحلة.');
 
     return (
         <div className="bg-white" dir="rtl">

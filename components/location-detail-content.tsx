@@ -1,5 +1,6 @@
 'use client';
 
+import { tripHref } from '@/lib/contact';
 import { HeroCta } from './hero-cta';
 import Image from 'next/image';
 import type { ReactNode } from 'react';
@@ -43,7 +44,7 @@ export function LocationDetailContent({ photo, location, faqs }: Props) {
     const [openFaq, setOpenFaq] = useState<number | null>(null);
 
     const whatsappMsg = `Hello Bahrain Transport Group! I want to book a taxi from ${location.name}. I am looking at: https://bahraintransportgroup.com/locations/${location.slug}`;
-    const whatsappLink = `https://wa.me/97335319157?text=${encodeURIComponent(whatsappMsg)}`;
+    const whatsappLink = tripHref(whatsappMsg);
 
     const services = [
         {

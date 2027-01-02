@@ -1,3 +1,4 @@
+import { tripHref } from '@/lib/contact';
 import { HeroCta } from '@/components/hero-cta';
 import { PagePhoto } from '@/components/photo';
 import { FareTable } from '@/components/fare-table';
@@ -16,7 +17,7 @@ export const metadata: Metadata = generateSEO({
 });
 
 export default function KhobarRoutePage() {
-    const whatsappLink = "https://wa.me/97335319157?text=" + encodeURIComponent('أرغب في حجز تاكسي من البحرين إلى الخبر. يرجى تزويدي بعرض سعر ثابت.');
+    const whatsappLink = tripHref('أرغب في حجز تاكسي من البحرين إلى الخبر. يرجى تزويدي بعرض سعر ثابت.');
 
     return (
         <div className="bg-white" dir="rtl">

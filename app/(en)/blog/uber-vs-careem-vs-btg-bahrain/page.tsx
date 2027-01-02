@@ -1,3 +1,4 @@
+import { tripHref } from '@/lib/contact';
 import { HeroCta } from '@/components/hero-cta';
 import { PagePhoto } from '@/components/photo';
 import { Metadata } from 'next';
@@ -155,7 +156,7 @@ export default function ComparisonPost() {
                                 </div>
                             </div>
                             <div className="mt-10 pt-8 border-t border-white/10">
-                                <GradientButton href="https://wa.me/97335319157?text=I%20am%20comparing%20Uber%20vs%20BTG%20and%20want%20to%20book%20a%20reliable%20ride." variant="whatsapp" className="w-full sm:w-auto" external>
+                                <GradientButton href={tripHref('I am comparing Uber vs BTG and want to book a reliable ride.')} variant="whatsapp" className="w-full sm:w-auto" external>
                                     Book This Reliable Alternative
                                 </GradientButton>
                             </div>

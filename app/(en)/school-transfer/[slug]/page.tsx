@@ -1,3 +1,4 @@
+import { tripHref } from '@/lib/contact';
 import { HeroCta } from '@/components/hero-cta';
 import { PagePhoto } from '@/components/photo';
 import { Metadata } from 'next';
@@ -43,9 +44,9 @@ export default async function SchoolTransferPage(props: Props) {
 
     const isUni = school.type !== 'International School';
 
-    const whatsappLink = `https://wa.me/97335319157?text=${encodeURIComponent(
+    const whatsappLink = tripHref(
         `Hello Bahrain Transport Group! I am interested in a taxi transfer for ${school.name} (${school.area}, Bahrain). Can I get a fixed quote?`
-    )}`;
+    );
 
     const features = [
         {

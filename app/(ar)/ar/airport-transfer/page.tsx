@@ -1,3 +1,4 @@
+import { tripHref } from '@/lib/contact';
 import { HeroPhoto } from '@/components/photo';
 import { TripInfo } from '@/components/trip-info';
 import { StructuredData } from '@/components/structured-data';
@@ -24,7 +25,7 @@ const features = [
 ];
 
 export default function ArabicAirportTransferPage() {
-    const whatsappLink = "https://wa.me/97335319157?text=" + encodeURIComponent('مرحباً! أرغب في حجز توصيل من/إلى مطار البحرين.');
+    const whatsappLink = tripHref('مرحباً! أرغب في حجز توصيل من/إلى مطار البحرين.');
 
     const faqs = [
         { q: 'هل يمكنكم استقبالي من داخل صالة الوصول في مطار البحرين؟', a: 'نعم، يقف سائقنا داخل صالة الوصول حاملاً لوحة باسمك، ويتابع رحلتك لضمان وصوله في الوقت المناسب حتى لو تأخرت الرحلة.' },

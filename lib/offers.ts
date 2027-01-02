@@ -1,6 +1,6 @@
 import { fares } from './fares';
 import { dammamAirportSar } from './dammam-airport-prices';
-import { whatsappHref } from './contact';
+import { tripHref } from './contact';
 
 type Locale = 'en' | 'ar';
 
@@ -55,9 +55,6 @@ export function headingIsTrip(pathname: string): boolean {
 
 /** WhatsApp link that opens with a short form to fill in, so the customer does not start from an empty chat. */
 export function bookingHref(locale: Locale, trip?: string): string {
-  return whatsappHref(
-    locale === 'ar'
-      ? ['مرحباً، أريد سعر تاكسي.', trip ? `الرحلة: ${trip}` : 'من:\nإلى:', 'التاريخ والوقت:', 'عدد الركاب:'].join('\n')
-      : ['Hello, I would like a taxi price.', trip ? `Trip: ${trip}` : 'From:\nTo:', 'Date and time:', 'Passengers:'].join('\n'),
-  );
+  if (locale === 'ar') return tripHref(trip ? `مرحباً، أريد سعر تاكسي.\nالرحلة: ${trip}` : 'مرحباً، أريد سعر تاكسي.');
+  return tripHref(trip ? `Hello, I would like a taxi price.\nTrip: ${trip}` : 'Hello, I would like a taxi price.');
 }

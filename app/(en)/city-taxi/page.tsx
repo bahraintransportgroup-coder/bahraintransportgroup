@@ -1,3 +1,4 @@
+import { tripHref } from '@/lib/contact';
 import { HeroPhoto } from '@/components/photo';
 import { TripInfo } from '@/components/trip-info';
 import { Metadata } from 'next';
@@ -76,7 +77,7 @@ const cityAreas = [
 export default function CityTaxiPage() {
   const pathname = '/city-taxi';
   const whatsappMsg = `Hello Bahrain Transport Group! I want to book a city taxi. I am looking at: https://bahraintransportgroup.com${pathname}`;
-  const whatsappLink = `https://wa.me/97335319157?text=${encodeURIComponent(whatsappMsg)}`;
+  const whatsappLink = tripHref(whatsappMsg);
 
   return (
     <div className="bg-white">

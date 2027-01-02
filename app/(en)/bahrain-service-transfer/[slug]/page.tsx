@@ -1,3 +1,4 @@
+import { tripHref } from '@/lib/contact';
 import { HeroCta } from '@/components/hero-cta';
 import { PagePhoto } from '@/components/photo';
 import { Metadata } from 'next';
@@ -227,9 +228,9 @@ export default async function BahrainServiceTransferPage(props: Props) {
     const isHospital = location.category === 'Hospital';
     const HeaderIcon = isHospital ? HeartPulse : Landmark;
 
-    const whatsappLink = `https://wa.me/97335319157?text=${encodeURIComponent(
+    const whatsappLink = tripHref(
         `I need a taxi to/from ${location.name} (${location.area}, Bahrain). Please provide a fixed quote.`
-    )}`;
+    );
 
     const body = content[location.slug];
 

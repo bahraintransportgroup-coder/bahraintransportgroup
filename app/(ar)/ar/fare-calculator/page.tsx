@@ -1,5 +1,6 @@
 'use client';
 
+import { tripHref } from '@/lib/contact';
 import { PagePhoto } from '@/components/photo';
 import { FareTable } from '@/components/fare-table';
 import { GuideSections } from '@/components/arabic-guide';
@@ -136,7 +137,7 @@ export default function ArabicFareCalculatorPage() {
                                     <p className="flex items-center gap-2"><CheckCircle className="w-4 h-4" /> بدون تسعير مفاجئ</p>
                                 </div>
                                 <GradientButton
-                                    href={`https://wa.me/97335319157?text=${encodeURIComponent(`مرحباً! استخدمت حاسبة الأجرة لديكم. أحتاج رحلة من ${pickup} إلى ${dropoff} بسيارة ${vehicle}. السعر التقديري كان ${estimatedFare} دينار.`)}`}
+                                    href={tripHref(`مرحباً! استخدمت حاسبة الأجرة لديكم. أحتاج رحلة من ${pickup} إلى ${dropoff} بسيارة ${vehicle}. السعر التقديري كان ${estimatedFare} دينار.`)}
                                     variant="whatsapp"
                                     className="w-full py-4 font-bold bg-white text-gold-dark hover:bg-sand"
                                     external

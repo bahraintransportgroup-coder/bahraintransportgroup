@@ -1,3 +1,4 @@
+import { tripHref } from '@/lib/contact';
 import { HeroCta } from '@/components/hero-cta';
 import { PagePhoto } from '@/components/photo';
 import { Metadata } from 'next';
@@ -39,7 +40,7 @@ export default async function BusinessLocationTransferPage(props: Props) {
     const location = getBusinessLocationBySlug(params.slug);
     if (!location) notFound();
 
-    const whatsappLink = `https://wa.me/97335319157?text=${encodeURIComponent(`I want to book a corporate taxi from ${location.name} (${location.area}, Bahrain). Please provide a fixed quote.`)}`;
+    const whatsappLink = tripHref(`I want to book a corporate taxi from ${location.name} (${location.area}, Bahrain). Please provide a fixed quote.`);
 
     return (
         <div className="bg-white">

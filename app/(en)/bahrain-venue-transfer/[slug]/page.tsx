@@ -1,3 +1,4 @@
+import { tripHref } from '@/lib/contact';
 import { HeroCta } from '@/components/hero-cta';
 import { PagePhoto } from '@/components/photo';
 import { Metadata } from 'next';
@@ -187,7 +188,7 @@ export default async function BahrainVenueTransferPage(props: Props) {
     const { icon: CategoryIcon, badge } = categoryMeta[venue.category];
     const features = getFeatures(venue.category, venue.name);
 
-    const whatsappLink = `https://wa.me/97335319157?text=${encodeURIComponent(`I want to book a taxi to/from ${venue.name} (${venue.area}, Bahrain). Please provide a fixed quote.`)}`;
+    const whatsappLink = tripHref(`I want to book a taxi to/from ${venue.name} (${venue.area}, Bahrain). Please provide a fixed quote.`);
 
     return (
         <div className="bg-white">

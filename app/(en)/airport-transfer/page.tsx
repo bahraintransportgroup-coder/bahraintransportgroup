@@ -1,3 +1,4 @@
+import { tripHref } from '@/lib/contact';
 import { HeroCta } from '@/components/hero-cta';
 import { HeroPhoto } from '@/components/photo';
 import { TripInfo } from '@/components/trip-info';
@@ -75,7 +76,7 @@ import { getPageSchema } from '@/lib/seo';
 export default function AirportTransferPage() {
   const pathname = '/airport-transfer';
   const whatsappMsg = `Hello Bahrain Transport Group! I want to book an airport taxi. I am looking at: https://bahraintransportgroup.com${pathname}`;
-  const whatsappLink = `https://wa.me/97335319157?text=${encodeURIComponent(whatsappMsg)}`;
+  const whatsappLink = tripHref(whatsappMsg);
 
   const airportFaqs = [
     {

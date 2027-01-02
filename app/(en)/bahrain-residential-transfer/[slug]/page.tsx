@@ -1,3 +1,4 @@
+import { tripHref } from '@/lib/contact';
 import { HeroCta } from '@/components/hero-cta';
 import { PagePhoto } from '@/components/photo';
 import { Metadata } from 'next';
@@ -158,7 +159,7 @@ export default async function ResidentialLeisureTransferPage(props: Props) {
     const whatsappMessage = isResidential
         ? `I want to book a taxi from ${location.name} (${location.area}, Bahrain). Please provide a fixed quote.`
         : `I want to book transport to/from ${location.name} (${location.area}, Bahrain). Please provide a fixed quote.`;
-    const whatsappLink = `https://wa.me/97335319157?text=${encodeURIComponent(whatsappMessage)}`;
+    const whatsappLink = tripHref(whatsappMessage);
 
     const features = content.features(location.name);
 

@@ -1,5 +1,6 @@
 'use client';
 
+import { tripHref } from '@/lib/contact';
 import { motion } from 'framer-motion';
 import { User, Briefcase, Users, Plane, ShieldCheck, HelpCircle } from 'lucide-react';
 import { FloatingCard } from './floating-card';
@@ -83,7 +84,7 @@ export function SituationalBookingGuide() {
                         Our 24/7 dispatchers in Manama can guide you to the perfectly sized vehicle for your luggage, family, or business schedule.
                     </p>
                     <GradientButton
-                        href="https://wa.me/97335319157?text=Hello%21%20I%20need%20help%21%20Which%20vehicle%20is%20best%20for%20my%20specific%20situation%3F"
+                        href={tripHref('Hello! I need help! Which vehicle is best for my specific situation?')}
                         variant="whatsapp"
                     >
                         Ask Our Dispatch Team

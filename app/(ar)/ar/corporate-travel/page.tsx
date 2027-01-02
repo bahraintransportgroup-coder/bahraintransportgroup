@@ -1,3 +1,4 @@
+import { tripHref } from '@/lib/contact';
 import { HeroPhoto } from '@/components/photo';
 import { Metadata } from 'next';
 import { generateSEO } from '@/lib/seo';
@@ -38,7 +39,7 @@ const features = [
 ];
 
 export default function CorporateTravelArabicPage() {
-    const whatsappLink = `https://wa.me/97335319157?text=${encodeURIComponent('مرحباً بحرين ترانسبورت جروب! أرغب في مناقشة خدمات النقل للشركات لشركتي.')}`;
+    const whatsappLink = tripHref('مرحباً بحرين ترانسبورت جروب! أرغب في مناقشة خدمات النقل للشركات لشركتي.');
 
     return (
         <div className="bg-white" dir="rtl">

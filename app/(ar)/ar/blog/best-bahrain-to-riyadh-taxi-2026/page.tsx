@@ -1,3 +1,4 @@
+import { tripHref } from '@/lib/contact';
 import { PagePhoto } from '@/components/photo';
 import { Metadata } from 'next';
 import { generateSEO } from '@/lib/seo';
@@ -15,7 +16,7 @@ export const metadata: Metadata = generateSEO({
 });
 
 export default function RapidRankRiyadhPage() {
-    const whatsappLink = "https://wa.me/97335319157?text=" + encodeURIComponent('أنا أقرأ دليل أفضل تاكسي إلى الرياض 2026. أرغب في حجز نقل VIP.');
+    const whatsappLink = tripHref('أنا أقرأ دليل أفضل تاكسي إلى الرياض 2026. أرغب في حجز نقل VIP.');
 
     return (
         <div className="bg-white" dir="rtl">

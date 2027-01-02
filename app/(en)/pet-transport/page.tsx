@@ -1,3 +1,4 @@
+import { tripHref } from '@/lib/contact';
 import { HeroCta } from '@/components/hero-cta';
 import { HeroPhoto } from '@/components/photo';
 import { Metadata } from 'next';
@@ -39,7 +40,7 @@ const features = [
 ];
 
 export default function PetTransportPage() {
-    const whatsappLink = `https://wa.me/97335319157?text=${encodeURIComponent('Hello Bahrain Transport Group! I would like to book a Pet-Friendly ride. What are your rates?')}`;
+    const whatsappLink = tripHref('Hello Bahrain Transport Group! I would like to book a Pet-Friendly ride. What are your rates?');
 
     return (
         <div className="bg-white">

@@ -1,3 +1,4 @@
+import { tripHref } from '@/lib/contact';
 import { PagePhoto } from '@/components/photo';
 import { FareTable } from '@/components/fare-table';
 import { Metadata } from 'next';
@@ -15,7 +16,7 @@ export const metadata: Metadata = generateSEO({
 });
 
 export default function RiyadhRoutePage() {
-    const whatsappLink = "https://wa.me/97335319157?text=" + encodeURIComponent('أرغب في حجز تاكسي من المنامة إلى الرياض. يرجى تزويدي بعرض سعر ثابت.');
+    const whatsappLink = tripHref('أرغب في حجز تاكسي من المنامة إلى الرياض. يرجى تزويدي بعرض سعر ثابت.');
 
     return (
         <div className="bg-white" dir="rtl">

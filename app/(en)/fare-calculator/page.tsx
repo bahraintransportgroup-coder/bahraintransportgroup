@@ -1,5 +1,6 @@
 'use client';
 
+import { tripHref } from '@/lib/contact';
 import { PagePhoto } from '@/components/photo';
 import { FareTable } from '@/components/fare-table';
 import { useState } from 'react';
@@ -153,7 +154,7 @@ export default function FareCalculatorPage() {
                                     <p className="flex items-center gap-2"><CheckCircle className="w-4 h-4" /> No surge pricing applied</p>
                                 </div>
                                 <GradientButton
-                                    href={`https://wa.me/97335319157?text=Hello!%20I%20used%20your%20fare%20calculator.%20I%20need%20a%20ride%20from%20${pickup}%20to%20${dropoff}%20in%20a%20${vehicle}.%20The%20estimate%20was%20BHD%20${estimatedFare}.`}
+                                    href={tripHref(`Hello! I used your fare calculator. I need a ride from ${pickup} to ${dropoff} in a ${vehicle}. The estimate was BHD ${estimatedFare}.`)}
                                     variant="whatsapp"
                                     className="w-full py-4 font-bold bg-white text-gold-dark hover:bg-sand"
                                     external

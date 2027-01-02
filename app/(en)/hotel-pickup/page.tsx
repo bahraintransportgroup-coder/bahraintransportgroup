@@ -1,3 +1,4 @@
+import { tripHref } from '@/lib/contact';
 import { HeroPhoto } from '@/components/photo';
 import { TripInfo } from '@/components/trip-info';
 import { Metadata } from 'next';
@@ -49,7 +50,7 @@ const hotelAreas = [
 
 export default function HotelPickupPage() {
     const whatsappMsg = `Hello Bahrain Transport Group! I would like to book a hotel pickup/drop-off. My hotel is: `;
-    const whatsappLink = `https://wa.me/97335319157?text=${encodeURIComponent(whatsappMsg)}`;
+    const whatsappLink = tripHref(whatsappMsg);
 
     const faqs = [
         {
