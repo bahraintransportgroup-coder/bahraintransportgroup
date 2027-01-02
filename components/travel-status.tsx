@@ -24,7 +24,7 @@ const copy = {
         'The UK government advises against all but essential travel to Saudi Arabia, the UAE, Bahrain, Qatar and Kuwait.',
         'Riyadh Airport (RUH) is open with fewer flights. The UK government says it remains at risk of attack and that cancellations are very likely.',
       ],
-      uae: ['Flights from Dubai are being delayed and cancelled. Ask your airline before you go to the airport.', 'We found no official notice that the Ghuwaifat and Batha border is closed. This can change within hours.'],
+      uae: ['After new strikes on Iran, part of the UAE airspace closed for a time. Emirates paused check-in for flights leaving Dubai and asked passengers not to go to the airport until further notice.', 'Abu Dhabi Airport (AUH) was open, with some flights delayed or cancelled.', 'We found no official notice that the Ghuwaifat and Batha border is closed. This can change within hours.'],
       bahrain: ['We found no official notice that the King Fahd Causeway is closed. It was closed for short periods in April 2026, once at the same time as the airspace.'],
       qatar: ['We found no official notice that the Abu Samra and Salwa border is closed. This can change within hours.'],
       kuwait: ['We found no official notice that the Nuwaiseeb and Khafji border is closed. This can change within hours.', 'Kuwait Airport uses Terminals 4 and 5 only, with fewer flights. Terminal 1 is closed.'],
@@ -49,7 +49,7 @@ const copy = {
         'تنصح الحكومة البريطانية بعدم السفر إلى السعودية والإمارات والبحرين وقطر والكويت إلا للضرورة.',
         'مطار الرياض (RUH) مفتوح برحلات أقل. وتقول الحكومة البريطانية إنه ما زال معرضاً للهجمات وإن إلغاء الرحلات مرجح جداً.',
       ],
-      uae: ['هناك تأخير وإلغاء لرحلات جوية من دبي. اسأل شركة الطيران قبل التوجه إلى المطار.', 'لم نجد إعلاناً رسمياً بإغلاق منفذ الغويفات والبطحاء. وقد يتغير ذلك خلال ساعات.'],
+      uae: ['بعد ضربات جديدة على إيران أُغلق جزء من أجواء الإمارات لفترة. وأوقفت طيران الإمارات تسجيل المغادرين من دبي وطلبت عدم التوجه إلى المطار حتى إشعار آخر.', 'كان مطار أبوظبي (AUH) مفتوحاً مع تأخير أو إلغاء بعض الرحلات.', 'لم نجد إعلاناً رسمياً بإغلاق منفذ الغويفات والبطحاء. وقد يتغير ذلك خلال ساعات.'],
       bahrain: ['لم نجد إعلاناً رسمياً بإغلاق جسر الملك فهد. وقد أُغلق لفترات قصيرة في أبريل 2026، وتزامن ذلك مرة مع إغلاق الأجواء.'],
       qatar: ['لم نجد إعلاناً رسمياً بإغلاق منفذ أبو سمرة وسلوى. وقد يتغير ذلك خلال ساعات.'],
       kuwait: ['لم نجد إعلاناً رسمياً بإغلاق منفذ النويصيب والخفجي. وقد يتغير ذلك خلال ساعات.', 'يعمل مطار الكويت من المبنيين 4 و5 فقط وبرحلات أقل، والمبنى 1 مغلق.'],
@@ -68,8 +68,12 @@ const copy = {
 };
 
 /** Dated travel news plus official links, for routes affected by the conflict. */
-export function TravelStatus({ route, locale = 'en' }: { route: Route; locale?: Locale }) {
+export function TravelStatus({ route, locale = 'en' }: { route: Route | Route[]; locale?: Locale }) {
   const t = copy[locale];
+  const routes = Array.isArray(route) ? route : [route];
+  const facts = [...routes.flatMap((r) => t.facts[r]), ...t.facts.shared];
+  // Every country lists the Saudi advice first, so keep one copy of it
+  const links = Array.from(new Map(routes.flatMap((r) => t.links[r]).map((link) => [link[1], link])).values());
   const [fresh, setFresh] = useState(true);
 
   useEffect(() => setFresh(Date.now() < Date.parse(`${checked}T00:00:00+03:00`) + days * 86_400_000), []);
@@ -83,14 +87,14 @@ export function TravelStatus({ route, locale = 'en' }: { route: Route; locale?: 
           <div>
             <h3 className="font-semibold text-ink">{t.dated}</h3>
             <ul className="mt-2 list-disc space-y-2 ps-5 leading-relaxed text-slate-700 marker:text-gold-dark">
-              {[...t.facts[route], ...t.facts.shared].map((fact) => <li key={fact}>{fact}</li>)}
+              {facts.map((fact) => <li key={fact}>{fact}</li>)}
             </ul>
           </div>
         )}
         <div>
           <h3 className="font-semibold text-ink">{t.checks}</h3>
           <ul className="mt-1">
-            {t.links[route].map(([name, href]) => (
+            {links.map(([name, href]) => (
               <li key={href}>
                 <a href={href} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[44px] items-center font-semibold text-gold-dark underline underline-offset-4 hover:text-ink">{name}</a>
               </li>

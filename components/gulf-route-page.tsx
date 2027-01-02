@@ -1,6 +1,6 @@
 import { TransferPage } from './transfer-page';
 import { TravelStatus } from './travel-status';
-import { getGulfRoute, gulfRoutePage, routeCountry } from '@/lib/gulf-routes';
+import { getGulfRoute, gulfRoutePage, routeCountries } from '@/lib/gulf-routes';
 
 /** Road route between Saudi Arabia and another Gulf state. Content lives in lib/gulf-routes.ts. */
 export function GulfRoutePage({ slug, locale = 'en' }: { slug: string; locale?: 'en' | 'ar' }) {
@@ -15,7 +15,7 @@ export function GulfRoutePage({ slug, locale = 'en' }: { slug: string; locale?: 
       defaultPickup={p.pickup}
       defaultDropoff={p.dropoff}
       facts={p.facts}
-      notice={<TravelStatus route={routeCountry(route)} locale={locale} />}
+      notice={<TravelStatus route={routeCountries(route)} locale={locale} />}
       sections={p.sections}
       faqs={p.faqs}
       related={p.related}
